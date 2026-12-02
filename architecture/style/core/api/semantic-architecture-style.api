@@ -1,4 +1,4 @@
 public abstract interface annotation class pro/vlprojects/semantic/architecture/style/Layer : java/lang/annotation/Annotation {
-	public abstract fun dependencies ()[Ljava/lang/Class;
+	public abstract fun depends ()[Ljava/lang/Class;
 }
 

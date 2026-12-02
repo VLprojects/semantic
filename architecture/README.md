@@ -72,7 +72,7 @@ Three artifacts with code so far, group `pro.vlprojects.semantic`:
 
 | Artifact | For | Depends on |
 | --- | --- | --- |
-| `semantic-architecture-style` | any JVM code: the `@Layer` mark with the `dependencies` of a layer, shared by the architecture styles | nothing |
+| `semantic-architecture-style` | any JVM code: the `@Layer` mark with the `depends` of a layer, shared by the architecture styles | nothing |
 | `semantic-explicit` | any JVM code: the layers of a service | nothing |
 | `semantic-boundary` | any JVM code: the contracts of a component with other systems | nothing |
 
