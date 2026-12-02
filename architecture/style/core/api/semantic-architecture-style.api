@@ -1,0 +1,3 @@
+public abstract interface annotation class pro/vlprojects/semantic/architecture/style/Layer : java/lang/annotation/Annotation {
+}
+
