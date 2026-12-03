@@ -273,7 +273,7 @@ TREE = [
 				("layer", "layer annotations"), ("error", "layer exceptions"),
 			]))],
 			[(1, ("blue", "architecture/style/layered/core", "semantic-architecture-style-layered", "layers call downward", [
-				("three", "three-layer stack"), ("four", "four-layer stack"), ("osi", "OSI stack"),
+				("three", "three-layer stack"), ("four", "four-layer stack"),
 			])), (1, ("blue", "architecture/style/onion/core", "semantic-onion", "rings around a domain", [
 				("layer", "layer annotations"), ("error", "layer exceptions"),
 			]))],
