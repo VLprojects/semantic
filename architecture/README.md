@@ -68,11 +68,12 @@ class OrderPlaced(
 
 ## Modules
 
-Three artifacts with code so far, group `pro.vlprojects.semantic`:
+Four artifacts with code so far, group `pro.vlprojects.semantic`:
 
 | Artifact | For | Depends on |
 | --- | --- | --- |
 | `semantic-architecture-style` | any JVM code: the `@Layer` mark with the `dependsOn` of a layer, shared by the architecture styles | nothing |
+| `semantic-layered` | any JVM code: the layers of classic layered architecture, Presentation, Business, Data, Persistence, Database | `semantic-architecture-style` |
 | `semantic-explicit` | any JVM code: the layers of a service | nothing |
 | `semantic-boundary` | any JVM code: the contracts of a component with other systems | nothing |
 
@@ -80,6 +81,7 @@ Three artifacts with code so far, group `pro.vlprojects.semantic`:
 architecture/
 ├── style/
 │   ├── core/              semantic-architecture-style
+│   ├── layered/core/      semantic-layered
 │   └── explicit/core/     semantic-explicit
 └── boundary/core/         semantic-boundary
 ```

@@ -1,0 +1,15 @@
+public abstract interface annotation class pro/vlprojects/semantic/layered/layer/BusinessLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/layered/layer/DataLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/layered/layer/DatabaseLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/layered/layer/PersistenceLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/layered/layer/PresentationLayer : java/lang/annotation/Annotation {
+}
+
