@@ -52,6 +52,7 @@ module("semantic-algebra", "design/algebra/core")
 module("semantic-pattern", "design/pattern/core")
 module("semantic-pattern-spring", "design/pattern/spring/core")
 
+module("semantic-architecture-style", "architecture/style/core")
 module("semantic-layered", "architecture/style/layered/core")
 module("semantic-onion", "architecture/style/onion/core")
 module("semantic-clean", "architecture/style/clean/core")
