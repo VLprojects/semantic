@@ -1,0 +1,42 @@
+public abstract interface annotation class pro/vlprojects/semantic/layered/four/BusinessLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/layered/four/DatabaseLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/layered/four/PersistenceLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/layered/four/PresentationLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/layered/osi/ApplicationLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/layered/osi/DataLinkLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/layered/osi/NetworkLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/layered/osi/PhysicalLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/layered/osi/PresentationLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/layered/osi/SessionLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/layered/osi/TransportLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/layered/three/BusinessLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/layered/three/DataLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/layered/three/PresentationLayer : java/lang/annotation/Annotation {
+}
+
