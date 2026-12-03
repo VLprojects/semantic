@@ -7,5 +7,5 @@ import pro.vlprojects.semantic.architecture.style.LayerDependencyPolicy
 @Target(AnnotationTarget.CLASS)
 @Architecture
 public annotation class OsiArchitecture(
-    val layerDependencyPolicy: LayerDependencyPolicy,
+    val policy: LayerDependencyPolicy,
 )
