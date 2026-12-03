@@ -6,5 +6,5 @@ import kotlin.reflect.KClass
 @Target(AnnotationTarget.CLASS)
 public annotation class Architecture(
     val style: KClass<out Style>,
-    val policy: DependencyPolicy = DependencyPolicy.STRICT,
+    val dependencyPolicy: DependencyPolicy = DependencyPolicy.STRICT,
 )

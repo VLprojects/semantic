@@ -1,5 +1,5 @@
 public abstract interface annotation class pro/vlprojects/semantic/architecture/style/Architecture : java/lang/annotation/Annotation {
-	public abstract fun policy ()Lpro/vlprojects/semantic/architecture/style/DependencyPolicy;
+	public abstract fun dependencyPolicy ()Lpro/vlprojects/semantic/architecture/style/DependencyPolicy;
 	public abstract fun style ()Ljava/lang/Class;
 }
 
