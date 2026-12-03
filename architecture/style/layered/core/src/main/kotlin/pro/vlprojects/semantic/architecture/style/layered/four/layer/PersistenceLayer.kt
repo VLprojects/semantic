@@ -1,4 +1,4 @@
-package pro.vlprojects.semantic.architecture.style.layered.four
+package pro.vlprojects.semantic.architecture.style.layered.four.layer
 
 import pro.vlprojects.semantic.architecture.style.Layer
 
