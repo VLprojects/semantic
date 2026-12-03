@@ -34,31 +34,6 @@ public abstract interface annotation class pro/vlprojects/semantic/architecture/
 public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/four/layer/PresentationLayer : java/lang/annotation/Annotation {
 }
 
-public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/osi/OsiArchitecture : java/lang/annotation/Annotation {
-	public abstract fun policy ()Lpro/vlprojects/semantic/architecture/style/LayerDependencyPolicy;
-}
-
-public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/osi/layer/ApplicationLayer : java/lang/annotation/Annotation {
-}
-
-public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/osi/layer/DataLinkLayer : java/lang/annotation/Annotation {
-}
-
-public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/osi/layer/NetworkLayer : java/lang/annotation/Annotation {
-}
-
-public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/osi/layer/PhysicalLayer : java/lang/annotation/Annotation {
-}
-
-public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/osi/layer/PresentationLayer : java/lang/annotation/Annotation {
-}
-
-public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/osi/layer/SessionLayer : java/lang/annotation/Annotation {
-}
-
-public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/osi/layer/TransportLayer : java/lang/annotation/Annotation {
-}
-
 public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/three/ThreeLayerArchitecture : java/lang/annotation/Annotation {
 	public abstract fun policy ()Lpro/vlprojects/semantic/architecture/style/LayerDependencyPolicy;
 }
