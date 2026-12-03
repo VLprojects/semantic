@@ -3,9 +3,6 @@ public abstract interface annotation class pro/vlprojects/semantic/architecture/
 	public abstract fun style ()Ljava/lang/Class;
 }
 
-public abstract interface class pro/vlprojects/semantic/architecture/style/ArchitectureStyle {
-}
-
 public final class pro/vlprojects/semantic/architecture/style/DependencyPolicy : java/lang/Enum {
 	public static final field RELAXED Lpro/vlprojects/semantic/architecture/style/DependencyPolicy;
 	public static final field STRICT Lpro/vlprojects/semantic/architecture/style/DependencyPolicy;
@@ -16,5 +13,8 @@ public final class pro/vlprojects/semantic/architecture/style/DependencyPolicy :
 
 public abstract interface annotation class pro/vlprojects/semantic/architecture/style/Layer : java/lang/annotation/Annotation {
 	public abstract fun dependsOn ()[Ljava/lang/Class;
+}
+
+public abstract interface class pro/vlprojects/semantic/architecture/style/Style {
 }
 
