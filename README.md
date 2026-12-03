@@ -76,7 +76,7 @@ of each layer.
 | --- | --- | --- | --- |
 | [`clean`](architecture/style/clean/core) | entities, use cases, adapters, frameworks; dependencies point inward | `layer`, `error` | planned |
 | [`explicit`](architecture/README.md) | onion and clean combined, without ports and adapters | `layer`, `error` | design |
-| [`layered`](architecture/style/layered/core) | presentation, application, domain, infrastructure tiers, each calling only the one below | `layer`, `error` | planned |
+| [`layered`](architecture/style/layered/core) | three-layer, four-layer and OSI architectures, each layer depending only on the one below | `three`, `four`, `osi` | design |
 | [`onion`](architecture/style/onion/core) | the domain in the centre, rings around it | `layer`, `error` | planned |
 
 ### Correctness
