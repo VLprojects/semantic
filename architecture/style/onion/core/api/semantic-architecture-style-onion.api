@@ -1,0 +1,19 @@
+public abstract interface annotation class pro/vlprojects/semantic/architecture/style/onion/ApplicationServicesLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/architecture/style/onion/DomainModelLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/architecture/style/onion/DomainServicesLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/architecture/style/onion/InfrastructureLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/architecture/style/onion/OnionArchitecture : java/lang/annotation/Annotation {
+	public abstract fun policy ()Lpro/vlprojects/semantic/architecture/style/LayerDependencyPolicy;
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/architecture/style/onion/PresentationLayer : java/lang/annotation/Annotation {
+}
+
