@@ -1,15 +1,15 @@
 public abstract interface annotation class pro/vlprojects/semantic/architecture/style/Architecture : java/lang/annotation/Annotation {
 }
 
-public final class pro/vlprojects/semantic/architecture/style/DependencyPolicy : java/lang/Enum {
-	public static final field RELAXED Lpro/vlprojects/semantic/architecture/style/DependencyPolicy;
-	public static final field STRICT Lpro/vlprojects/semantic/architecture/style/DependencyPolicy;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lpro/vlprojects/semantic/architecture/style/DependencyPolicy;
-	public static fun values ()[Lpro/vlprojects/semantic/architecture/style/DependencyPolicy;
-}
-
 public abstract interface annotation class pro/vlprojects/semantic/architecture/style/Layer : java/lang/annotation/Annotation {
 	public abstract fun dependsOn ()[Ljava/lang/Class;
+}
+
+public final class pro/vlprojects/semantic/architecture/style/LayerDependencyPolicy : java/lang/Enum {
+	public static final field RELAXED Lpro/vlprojects/semantic/architecture/style/LayerDependencyPolicy;
+	public static final field STRICT Lpro/vlprojects/semantic/architecture/style/LayerDependencyPolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lpro/vlprojects/semantic/architecture/style/LayerDependencyPolicy;
+	public static fun values ()[Lpro/vlprojects/semantic/architecture/style/LayerDependencyPolicy;
 }
 
