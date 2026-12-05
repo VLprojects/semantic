@@ -69,15 +69,14 @@ divided further has a table of its own under it.
 
 `architecture/style/` — styles from the simplest to the strictest, each extending the one before. A style names the layers and which may depend on which.
 
-Each style holds `layer`, the annotations of layers, and `error`, the exceptions
-of each layer.
+Each style holds the annotations of its layers.
 
 | Directory | What it is | Contents | Status |
 | --- | --- | --- | --- |
-| [`clean`](architecture/style/clean/core) | entities, use cases, adapters, frameworks; dependencies point inward | `layer`, `error` | planned |
-| [`explicit`](architecture/README.md) | onion and clean combined, without ports and adapters | `layer`, `error` | design |
-| [`layered`](architecture/style/layered/core) | three-layer and four-layer architectures, each layer depending only on the one below | `three`, `four`, each with `layer` and `exception` | design |
-| [`onion`](architecture/style/onion/core) | the domain in the centre, rings around it | `layer`, `error` | planned |
+| [`clean`](architecture/style/clean/core) | entities, use cases, adapters, frameworks; dependencies point inward | `layer` | planned |
+| [`explicit`](architecture/README.md) | onion and clean combined, without ports and adapters | `layer` | design |
+| [`layered`](architecture/style/layered/core) | three-layer and four-layer architectures, each layer depending only on the one below | `three`, `four` | design |
+| [`onion`](architecture/style/onion/core) | the domain in the centre, rings around it | `layer` | planned |
 
 ### Correctness
 

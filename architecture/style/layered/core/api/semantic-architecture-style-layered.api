@@ -1,64 +1,29 @@
+public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/four/BusinessLayer : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/four/DatabaseLayer : java/lang/annotation/Annotation {
+}
+
 public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/four/FourLayerArchitecture : java/lang/annotation/Annotation {
 	public abstract fun policy ()Lpro/vlprojects/semantic/architecture/style/LayerDependencyPolicy;
 }
 
-public abstract class pro/vlprojects/semantic/architecture/style/layered/four/exception/BusinessLayerException : pro/vlprojects/semantic/architecture/style/LayerException {
-	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/four/PersistenceLayer : java/lang/annotation/Annotation {
 }
 
-public abstract class pro/vlprojects/semantic/architecture/style/layered/four/exception/DatabaseLayerException : pro/vlprojects/semantic/architecture/style/LayerException {
-	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/four/PresentationLayer : java/lang/annotation/Annotation {
 }
 
-public abstract class pro/vlprojects/semantic/architecture/style/layered/four/exception/PersistenceLayerException : pro/vlprojects/semantic/architecture/style/LayerException {
-	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/three/BusinessLayer : java/lang/annotation/Annotation {
 }
 
-public abstract class pro/vlprojects/semantic/architecture/style/layered/four/exception/PresentationLayerException : pro/vlprojects/semantic/architecture/style/LayerException {
-	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/three/DataLayer : java/lang/annotation/Annotation {
 }
 
-public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/four/layer/BusinessLayer : java/lang/annotation/Annotation {
-}
-
-public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/four/layer/DatabaseLayer : java/lang/annotation/Annotation {
-}
-
-public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/four/layer/PersistenceLayer : java/lang/annotation/Annotation {
-}
-
-public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/four/layer/PresentationLayer : java/lang/annotation/Annotation {
+public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/three/PresentationLayer : java/lang/annotation/Annotation {
 }
 
 public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/three/ThreeLayerArchitecture : java/lang/annotation/Annotation {
 	public abstract fun policy ()Lpro/vlprojects/semantic/architecture/style/LayerDependencyPolicy;
-}
-
-public abstract class pro/vlprojects/semantic/architecture/style/layered/three/exception/BusinessLayerException : pro/vlprojects/semantic/architecture/style/LayerException {
-	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-}
-
-public abstract class pro/vlprojects/semantic/architecture/style/layered/three/exception/DataLayerException : pro/vlprojects/semantic/architecture/style/LayerException {
-	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-}
-
-public abstract class pro/vlprojects/semantic/architecture/style/layered/three/exception/PresentationLayerException : pro/vlprojects/semantic/architecture/style/LayerException {
-	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-}
-
-public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/three/layer/BusinessLayer : java/lang/annotation/Annotation {
-}
-
-public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/three/layer/DataLayer : java/lang/annotation/Annotation {
-}
-
-public abstract interface annotation class pro/vlprojects/semantic/architecture/style/layered/three/layer/PresentationLayer : java/lang/annotation/Annotation {
 }
 

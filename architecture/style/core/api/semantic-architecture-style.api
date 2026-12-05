@@ -13,8 +13,3 @@ public final class pro/vlprojects/semantic/architecture/style/LayerDependencyPol
 	public static fun values ()[Lpro/vlprojects/semantic/architecture/style/LayerDependencyPolicy;
 }
 
-public abstract class pro/vlprojects/semantic/architecture/style/LayerException : java/lang/RuntimeException {
-	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-}
-
