@@ -1,0 +1,9 @@
+{
+  "groups": {
+    "semantic.architecture.style.layered": {
+      "displayName": "Layers",
+      "type": "architecture",
+      "priority": 30
+    }
+  }
+}

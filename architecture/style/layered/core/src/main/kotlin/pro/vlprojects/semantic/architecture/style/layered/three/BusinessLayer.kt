@@ -1,7 +1,9 @@
 package pro.vlprojects.semantic.architecture.style.layered.three
 
 import pro.vlprojects.semantic.architecture.style.Layer
+import pro.vlprojects.semantic.stereotype.Stereotype
 
 @MustBeDocumented
+@Stereotype(name = "Business layer", groups = ["semantic.architecture.style.layered"], priority = 100)
 @Layer(dependsOn = [DataLayer::class])
 public annotation class BusinessLayer

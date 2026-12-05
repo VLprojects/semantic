@@ -19,9 +19,9 @@ Package `pro.vlprojects.semantic.explicit.layer` of `semantic-explicit`:
 | `@InfrastructureLayer` | databases, brokers, clients of other services: what the inner layers ask for |
 
 A layer is an annotation, not an interface: it says where a class lives and
-asks nothing of it, so it stays out of the supertypes of the class. A Kotlin
-file takes it as a whole with `@file:DomainLayer`, and a package takes it in
-`package-info.java`, so a whole namespace can belong to a layer.
+asks nothing of it, so it stays out of the supertypes of the class. A package
+takes it in `package-info.java`, and every class of the package belongs to the
+layer. A subpackage does not: it takes the layer in its own `package-info.java`.
 
 ```kotlin
 @DomainLayer
@@ -88,7 +88,7 @@ Five artifacts with code so far, group `pro.vlprojects.semantic`:
 | Artifact | For | Depends on |
 | --- | --- | --- |
 | `semantic-architecture-style` | any JVM code: the `@Layer` mark with the layers directly below it in `dependsOn`, and the `@Architecture` mark of an annotation that names the architecture of an application with its `LayerDependencyPolicy`: `STRICT` allows only the layers in `dependsOn`, `RELAXED` also every layer below them | nothing |
-| `semantic-architecture-style-layered` | any JVM code: the three-layer and four-layer architectures, each with its layers depending only on the one below | `semantic-architecture-style` |
+| `semantic-architecture-style-layered` | any JVM code: the three-layer and four-layer architectures, each with its layers depending only on the one below, and the stereotypes of the layers in the catalog of the JAR | `semantic-architecture-style`, `semantic-stereotype` |
 | `semantic-architecture-style-onion` | any JVM code: the onion architecture, with the domain in the centre, the application around it, the infrastructure and the presentation in the outer ring, each depending only on the inner ones | `semantic-architecture-style` |
 | `semantic-explicit` | any JVM code: the layers of a service | nothing |
 | `semantic-boundary` | any JVM code: the contracts of a component with other systems | nothing |
