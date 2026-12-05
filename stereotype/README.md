@@ -92,19 +92,19 @@ Package `pro.vlprojects.semantic.stereotype` of `semantic-stereotype`:
 | Property of `@Stereotype` | What it is |
 | --- | --- |
 | `id` | the key of the stereotype in the catalog; when empty, the fully qualified name without `pro.vlprojects.` |
-| `name` | the name a person sees in a tree or a document |
-| `groups` | the identifiers of the groups the stereotype belongs to |
+| `displayName` | the name a person sees in a tree or a document |
+| `groupIds` | the identifiers of the groups the stereotype belongs to |
 | `priority` | the order of the stereotypes of one class, the lower first: DDD 0–30, layers 100, exceptions of layers 200, technical roles 300 |
 | `inherited` | whether the subtypes of a marked type take the stereotype too |
 
-The properties are the fields of the catalog one to one, so the processor
-copies them as they are. It builds the `assignments` of a stereotype from the
+The processor copies the properties into the fields of the catalog of the same
+name, `groupIds` into `groups`. It builds the `assignments` of a stereotype from the
 place of the annotation: `@` and the name of an annotation, the name of a class.
 
 ```kotlin
 @Stereotype(
-    name = "Business layer",
-    groups = ["semantic.architecture.layered.three"],
+    displayName = "Business layer",
+    groupIds = ["semantic.architecture.layered.three"],
     priority = 100,
 )
 @Layer(dependsOn = [DataLayer::class])

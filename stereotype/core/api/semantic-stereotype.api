@@ -1,8 +1,8 @@
 public abstract interface annotation class pro/vlprojects/semantic/stereotype/Stereotype : java/lang/annotation/Annotation {
-	public abstract fun groups ()[Ljava/lang/String;
+	public abstract fun displayName ()Ljava/lang/String;
+	public abstract fun groupIds ()[Ljava/lang/String;
 	public abstract fun id ()Ljava/lang/String;
 	public abstract fun inherited ()Z
-	public abstract fun name ()Ljava/lang/String;
 	public abstract fun priority ()I
 }
 
