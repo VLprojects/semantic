@@ -7,7 +7,7 @@ catalog is the one of [jMolecules](https://github.com/xmolecules/jmolecules),
 so Spring Tools shows our roles next to the ones it knows.
 
 The core holds the annotation, the KSP processor writes the catalog. The
-layers of the layered architectures are the first roles in it.
+layers of the layered and onion architectures are the first roles in it.
 
 ## Where it helps
 
