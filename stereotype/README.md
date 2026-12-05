@@ -103,11 +103,7 @@ processor copies them into the fields of the catalog, `name` into
 place of the annotation: `@` and the name of an annotation, the name of a class.
 
 ```kotlin
-@Stereotype(
-    name = "Business layer",
-    groups = ["semantic.architecture.layered"],
-    priority = 100,
-)
+@Stereotype(name = "Business layer", groups = ["semantic.architecture.layered"], priority = 100)
 @Layer(dependsOn = [DataLayer::class])
 annotation class BusinessLayer
 ```

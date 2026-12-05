@@ -4,10 +4,6 @@ import pro.vlprojects.semantic.architecture.style.Layer
 import pro.vlprojects.semantic.stereotype.Stereotype
 
 @MustBeDocumented
-@Stereotype(
-    name = "Database layer",
-    groups = ["semantic.architecture.layered"],
-    priority = 100,
-)
+@Stereotype(name = "Database layer", groups = ["semantic.architecture.layered"], priority = 100)
 @Layer
 public annotation class DatabaseLayer
