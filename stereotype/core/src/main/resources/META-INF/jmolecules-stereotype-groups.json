@@ -1,0 +1,20 @@
+{
+  "groups": {
+    "semantic": {
+      "displayName": "Semantic",
+      "type": "technical"
+    },
+    "semantic.architecture": {
+      "displayName": "Architecture",
+      "type": "architecture"
+    },
+    "semantic.design": {
+      "displayName": "Design",
+      "type": "design"
+    },
+    "semantic.correctness": {
+      "displayName": "Correctness",
+      "type": "design"
+    }
+  }
+}
