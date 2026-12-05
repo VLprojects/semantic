@@ -20,7 +20,7 @@ internal class StereotypeProcessor(
     private val logger: KSPLogger,
 ) : SymbolProcessor {
 
-    private val definitions = sortedMapOf<String, StereotypeDefinition>()
+    private val registry = StereotypeRegistry()
 
     private val sources = mutableListOf<KSFile>()
 
@@ -34,7 +34,7 @@ internal class StereotypeProcessor(
     }
 
     override fun finish() {
-        if (this.definitions.isEmpty()) {
+        if (!this.registry.hasStereotypes()) {
             return
         }
 
@@ -42,7 +42,7 @@ internal class StereotypeProcessor(
             .toTypedArray()
             .let { files -> Dependencies(aggregating = true, *files) }
             .let { dependencies -> this.generator.createNewFileByPath(dependencies, STEREOTYPE_LOCATION, "") }
-            .use { output -> MAPPER.writeValue(output, StereotypeDocument(this.definitions)) }
+            .use { output -> MAPPER.writeValue(output, this.registry) }
     }
 
     @OptIn(KspExperimental::class)
@@ -51,15 +51,16 @@ internal class StereotypeProcessor(
         val stereotype = declaration.getAnnotationsByType(Stereotype::class).single()
         val identifier = stereotype.id.ifEmpty { qualifiedName.removePrefix(VENDOR_PACKAGE_PREFIX) }
 
-        if (identifier in this.definitions) {
+        if (this.registry.isRegistered(identifier)) {
             this.logger.error("Stereotype identifier is not unique, [id: $identifier]", declaration)
 
             return
         }
 
-        this.definitions[identifier] = this
+        this
             .resolveAssignmentTarget(declaration.classKind, qualifiedName)
             .let { target -> stereotype.toDefinition(target) }
+            .let { definition -> this.registry.register(identifier, definition) }
 
         declaration.containingFile?.let(this.sources::add)
     }
