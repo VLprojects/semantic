@@ -7,4 +7,5 @@ dependencies {
 
     testImplementation(libs.jmolecules.stereotype)
     testRuntimeOnly(libs.json.path)
+    testRuntimeOnly(libs.spring.core)
 }

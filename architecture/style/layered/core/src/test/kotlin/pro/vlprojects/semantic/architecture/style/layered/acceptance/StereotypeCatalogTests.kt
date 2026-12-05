@@ -26,14 +26,14 @@ class StereotypeCatalogTests {
     }
 
     @Test
-    fun `a stereotype of a layer belongs to the group of its architecture`() {
+    fun `a stereotype of a layer belongs to the group of the layers`() {
         val group = this.factory
             .fromType(OrderRepository::class.java)
             .single()
             .let(this.catalog::getGroupsFor)
             .single()
 
-        assertEquals("semantic.architecture.layered.four", group.identifier)
-        assertEquals("Four-layer architecture", group.displayName)
+        assertEquals("semantic.architecture.layered", group.identifier)
+        assertEquals("Layers", group.displayName)
     }
 }

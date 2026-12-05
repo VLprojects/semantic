@@ -105,7 +105,7 @@ place of the annotation: `@` and the name of an annotation, the name of a class.
 ```kotlin
 @Stereotype(
     name = "Business layer",
-    groups = ["semantic.architecture.layered.three"],
+    groups = ["semantic.architecture.layered"],
     priority = 100,
 )
 @Layer(dependsOn = [DataLayer::class])
@@ -128,8 +128,8 @@ namespace, not a parent. A group has a `displayName`, a `priority` and a
 ```json
 {
   "groups": {
-    "semantic.architecture.layered.three": {
-      "displayName": "Three-layer architecture",
+    "semantic.architecture.layered": {
+      "displayName": "Layers",
       "type": "architecture",
       "priority": 30
     }

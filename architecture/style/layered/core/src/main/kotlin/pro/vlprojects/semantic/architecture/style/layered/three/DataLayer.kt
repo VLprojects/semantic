@@ -6,7 +6,7 @@ import pro.vlprojects.semantic.stereotype.Stereotype
 @MustBeDocumented
 @Stereotype(
     name = "Data layer",
-    groups = ["semantic.architecture.layered.three"],
+    groups = ["semantic.architecture.layered"],
     priority = 100,
 )
 @Layer

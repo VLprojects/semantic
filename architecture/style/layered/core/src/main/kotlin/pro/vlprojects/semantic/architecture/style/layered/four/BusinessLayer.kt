@@ -6,7 +6,7 @@ import pro.vlprojects.semantic.stereotype.Stereotype
 @MustBeDocumented
 @Stereotype(
     name = "Business layer",
-    groups = ["semantic.architecture.layered.four"],
+    groups = ["semantic.architecture.layered"],
     priority = 100,
 )
 @Layer(dependsOn = [PersistenceLayer::class])
