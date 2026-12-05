@@ -43,8 +43,18 @@ Package `pro.vlprojects.semantic.architecture.style.archunit` of
 `semantic-architecture-style-archunit`: `LayerDependencyRule.create()` is an
 ArchUnit rule saying that a class, a file or a package marked with a layer
 depends only on the layers its `@Layer(dependsOn)` lists. `STRICT` allows
-these alone, `RELAXED` allows the layers below them too. The policy comes from
-the annotation marked `@Architecture`, or from `create(policy)`.
+these alone, `RELAXED` allows the layers below them too.
+
+The policy comes from the nearest annotation marked `@Architecture` up the
+packages of a class: on the class of an application it covers the package of
+the class and everything under it, on `package-info.java` it covers a module
+and overrides the one of the application, so each module can have a style of
+its own. A dependency on a class of another architecture is left to the
+boundaries of the modules, Spring Modulith for one. `create(policy)` gives one
+policy to every class instead.
+
+The rule sees an architecture only in the classes it imports, so import the
+packages of the application rather than single classes:
 
 ```kotlin
 LayerDependencyRule.create().check(ClassFileImporter().importPackages("com.example"))

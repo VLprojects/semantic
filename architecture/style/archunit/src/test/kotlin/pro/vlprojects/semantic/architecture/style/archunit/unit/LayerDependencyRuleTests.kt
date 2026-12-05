@@ -4,16 +4,17 @@ import com.tngtech.archunit.core.importer.ClassFileImporter
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.assertThrows
 import pro.vlprojects.semantic.architecture.style.LayerDependencyPolicy
 import pro.vlprojects.semantic.architecture.style.archunit.LayerDependencyRule
 import pro.vlprojects.semantic.architecture.style.archunit.fixture.Lower
 import pro.vlprojects.semantic.architecture.style.archunit.fixture.LowerCallingUpper
 import pro.vlprojects.semantic.architecture.style.archunit.fixture.Middle
-import pro.vlprojects.semantic.architecture.style.archunit.fixture.RelaxedArchitectureMarker
-import pro.vlprojects.semantic.architecture.style.archunit.fixture.StrictArchitectureMarker
 import pro.vlprojects.semantic.architecture.style.archunit.fixture.Upper
 import pro.vlprojects.semantic.architecture.style.archunit.fixture.UpperSkippingMiddle
+import pro.vlprojects.semantic.architecture.style.archunit.fixture.application.ApplicationUpperSkippingMiddle
+import pro.vlprojects.semantic.architecture.style.archunit.fixture.application.FixtureApplication
+import pro.vlprojects.semantic.architecture.style.archunit.fixture.application.module.ModuleLowerCallingApplicationUpper
+import pro.vlprojects.semantic.architecture.style.archunit.fixture.application.module.ModuleUpperSkippingMiddle
 
 class LayerDependencyRuleTests {
 
@@ -56,21 +57,36 @@ class LayerDependencyRuleTests {
     }
 
     @Test
-    fun `policy is taken from the architecture annotation`() {
-        val strict = this.importer.importClasses(UpperSkippingMiddle::class.java, StrictArchitectureMarker::class.java)
-        val relaxed = this.importer.importClasses(
-            UpperSkippingMiddle::class.java,
-            RelaxedArchitectureMarker::class.java,
-        )
+    fun `an architecture on the class of an application applies to its package`() {
+        val details = this.evaluateApplication()
 
-        assertTrue(LayerDependencyRule.create().evaluate(strict).hasViolation())
-        assertFalse(LayerDependencyRule.create().evaluate(relaxed).hasViolation())
+        assertTrue(details.any { detail -> detail.contains(ApplicationUpperSkippingMiddle::class.java.name) })
     }
 
     @Test
-    fun `missing architecture annotation fails the rule`() {
+    fun `an architecture on the package of a module overrides the one of the application`() {
+        val details = this.evaluateApplication()
+
+        assertFalse(details.any { detail -> detail.contains(ModuleUpperSkippingMiddle::class.java.name) })
+    }
+
+    @Test
+    fun `a dependency on another architecture is left to the module boundaries`() {
+        val details = this.evaluateApplication()
+
+        assertFalse(details.any { detail -> detail.contains(ModuleLowerCallingApplicationUpper::class.java.name) })
+    }
+
+    @Test
+    fun `a class with a layer and no architecture violates the rule`() {
         val classes = this.importer.importClasses(Upper::class.java)
 
-        assertThrows<IllegalStateException> { LayerDependencyRule.create().evaluate(classes) }
+        assertTrue(LayerDependencyRule.create().evaluate(classes).hasViolation())
     }
+
+    private fun evaluateApplication() = this.importer
+        .importPackages(FixtureApplication::class.java.packageName)
+        .let(LayerDependencyRule.create()::evaluate)
+        .failureReport
+        .details
 }

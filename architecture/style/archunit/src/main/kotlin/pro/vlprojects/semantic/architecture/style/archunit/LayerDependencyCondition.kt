@@ -11,30 +11,44 @@ internal class LayerDependencyCondition(
     private val declaredPolicy: LayerDependencyPolicy?,
 ) : ArchCondition<JavaClass>("depend only on the layers they declare") {
 
-    private lateinit var policy: LayerDependencyPolicy
+    private var scopeResolver = ArchitectureScopeResolver(this.declaredPolicy)
 
     override fun init(allObjects: Collection<JavaClass>) {
-        this.policy = this.declaredPolicy ?: ArchitecturePolicyResolver.resolve(allObjects)
+        this.scopeResolver = ArchitectureScopeResolver(this.declaredPolicy)
     }
 
     override fun check(item: JavaClass, events: ConditionEvents) {
         val layer = item.resolveLayer() ?: return
-        val allowedLayers = AllowedLayers.resolve(layer, this.policy)
+        val scope = this.scopeResolver.resolve(item)
+
+        if (scope == null) {
+            events.add(
+                SimpleConditionEvent.violated(item, "Class has a layer but no architecture, [class: ${item.name}]"),
+            )
+
+            return
+        }
+
+        val allowedLayers = AllowedLayers.resolve(layer, scope.policy)
 
         item.directDependenciesFromSelf
-            .filter { dependency -> dependency.isForbidden(layer, allowedLayers) }
+            .filter { dependency -> this.isForbidden(dependency, layer, scope, allowedLayers) }
             .forEach { dependency -> events.add(SimpleConditionEvent.violated(item, dependency.description)) }
     }
 
-    private fun Dependency.isForbidden(
+    private fun isForbidden(
+        dependency: Dependency,
         layer: Class<out Annotation>,
+        scope: ArchitectureScope,
         allowedLayers: Set<Class<out Annotation>>,
     ): Boolean {
-        val targetLayer = this.targetClass.baseComponentType.resolveLayer()
+        val target = dependency.targetClass.baseComponentType
+        val targetLayer = target.resolveLayer()
 
         return when {
             targetLayer == null -> false
             targetLayer == layer -> false
+            this.scopeResolver.resolve(target) != scope -> false
             else -> targetLayer !in allowedLayers
         }
     }
