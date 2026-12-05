@@ -4,7 +4,10 @@ import org.jmolecules.stereotype.catalog.support.CatalogSource
 import org.jmolecules.stereotype.catalog.support.JsonPathStereotypeCatalog
 import org.jmolecules.stereotype.reflection.ReflectionStereotypeFactory
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import pro.vlprojects.semantic.architecture.style.onion.acceptance.billing.Invoice
+import pro.vlprojects.semantic.architecture.style.onion.acceptance.billing.tax.TaxRate
 
 class StereotypeCatalogTests {
 
@@ -35,5 +38,21 @@ class StereotypeCatalogTests {
 
         assertEquals("semantic.architecture.style.onion", group.identifier)
         assertEquals("Layers", group.displayName)
+    }
+
+    @Test
+    fun `a class of a package of the domain layer has the stereotype of the layer`() {
+        val stereotype = this.factory
+            .fromType(Invoice::class.java)
+            .single()
+
+        assertEquals("semantic.architecture.style.onion.DomainLayer", stereotype.identifier)
+    }
+
+    @Test
+    fun `a class of a subpackage of a package of the domain layer has no stereotype`() {
+        val stereotypes = this.factory.fromType(TaxRate::class.java)
+
+        assertTrue(stereotypes.none())
     }
 }
