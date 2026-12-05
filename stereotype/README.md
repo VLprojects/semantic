@@ -97,8 +97,9 @@ Package `pro.vlprojects.semantic.stereotype` of `semantic-stereotype`:
 | `priority` | the order of the stereotypes of one class, the lower first: DDD 0–30, layers 100, exceptions of layers 200, technical roles 300 |
 | `inherited` | whether the subtypes of a marked type take the stereotype too |
 
-The properties are the fields of the catalog one to one, so the processor
-copies them as they are. It builds the `assignments` of a stereotype from the
+The names of the properties are the ones of the annotation of jMolecules. The
+processor copies them into the fields of the catalog, `name` into
+`displayName`. It builds the `assignments` of a stereotype from the
 place of the annotation: `@` and the name of an annotation, the name of a class.
 
 ```kotlin
