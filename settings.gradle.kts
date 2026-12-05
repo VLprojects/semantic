@@ -56,7 +56,7 @@ module("semantic-pattern-spring", "design/pattern/spring/core")
 
 module("semantic-architecture-style", "architecture/style/core")
 module("semantic-architecture-style-layered", "architecture/style/layered/core")
-module("semantic-onion", "architecture/style/onion/core")
+module("semantic-architecture-style-onion", "architecture/style/onion/core")
 module("semantic-clean", "architecture/style/clean/core")
 module("semantic-explicit", "architecture/style/explicit/core")
 module("semantic-boundary", "architecture/boundary/core")
