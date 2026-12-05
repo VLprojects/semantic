@@ -6,8 +6,8 @@ and the build puts the catalog of the roles into the JAR. The format of the
 catalog is the one of [jMolecules](https://github.com/xmolecules/jmolecules),
 so Spring Tools shows our roles next to the ones it knows.
 
-The core holds the annotation, the KSP processor writes the catalog. The roles
-of the layered architectures come next.
+The core holds the annotation, the KSP processor writes the catalog. The
+layers of the layered architectures are the first roles in it.
 
 ## Where it helps
 
@@ -148,6 +148,9 @@ fail the build, and so does a stereotype on a local class. A nested type is
 assigned by its binary name, `Outer$Inner`, the one a tool reads from the
 class file. The groups stay in the file a module writes by hand: the
 processor, like `jmolecules-apt`, does not write them.
+
+A module of the library applies the `semantic.stereotype` convention plugin,
+which does the same. A service applies KSP itself:
 
 ```kotlin
 plugins {

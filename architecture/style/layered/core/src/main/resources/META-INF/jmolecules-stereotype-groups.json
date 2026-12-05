@@ -1,0 +1,14 @@
+{
+  "groups": {
+    "semantic.architecture.layered.three": {
+      "displayName": "Three-layer architecture",
+      "type": "architecture",
+      "priority": 30
+    },
+    "semantic.architecture.layered.four": {
+      "displayName": "Four-layer architecture",
+      "type": "architecture",
+      "priority": 30
+    }
+  }
+}
