@@ -50,7 +50,7 @@ class LayerDependencyRuleTests {
 
     @Test
     fun `a package annotated with a layer puts its classes in that layer`() {
-        val classes = this.importer.importPackages(MarkedCallingUpper::class.java.packageName)
+        val classes = this.importer.importPackages("pro.vlprojects.semantic.architecture.style.archunit.fixture.marked")
 
         assertTrue(LayerDependencyRule.create(LayerDependencyPolicy.RELAXED).evaluate(classes).hasViolation())
     }
