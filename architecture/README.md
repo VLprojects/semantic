@@ -18,9 +18,9 @@ Package `pro.vlprojects.semantic.explicit.layer` of `semantic-explicit`:
 | `@InfrastructureLayer` | databases, brokers, clients of other services: what the inner layers ask for |
 
 A layer is an annotation, not an interface: it says where a class lives and
-asks nothing of it, so it stays out of the supertypes of the class. A Kotlin
-file takes it as a whole with `@file:DomainLayer`, and a package takes it in
-`package-info.java`, so a whole namespace can belong to a layer.
+asks nothing of it, so it stays out of the supertypes of the class. A package
+takes it in `package-info.java`, and every class of the package belongs to the
+layer. A subpackage does not: it takes the layer in its own `package-info.java`.
 
 ```kotlin
 @DomainLayer
