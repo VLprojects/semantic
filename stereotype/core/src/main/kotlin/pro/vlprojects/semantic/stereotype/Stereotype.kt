@@ -4,8 +4,8 @@ package pro.vlprojects.semantic.stereotype
 @Target(AnnotationTarget.ANNOTATION_CLASS, AnnotationTarget.CLASS)
 public annotation class Stereotype(
     val id: String = "",
-    val displayName: String = "",
-    val groupIds: Array<String> = [],
+    val name: String = "",
+    val groups: Array<String> = [],
     val priority: Int = 0,
     val inherited: Boolean = true,
 )
