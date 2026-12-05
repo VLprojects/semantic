@@ -103,7 +103,7 @@ processor copies them into the fields of the catalog, `name` into
 place of the annotation: `@` and the name of an annotation, the name of a class.
 
 ```kotlin
-@Stereotype(name = "Business layer", groups = ["semantic.architecture.layered"], priority = 100)
+@Stereotype(name = "Business layer", groups = ["semantic.architecture.style.layered"], priority = 100)
 @Layer(dependsOn = [DataLayer::class])
 annotation class BusinessLayer
 ```
@@ -124,7 +124,7 @@ namespace, not a parent. A group has a `displayName`, a `priority` and a
 ```json
 {
   "groups": {
-    "semantic.architecture.layered": {
+    "semantic.architecture.style.layered": {
       "displayName": "Layers",
       "type": "architecture",
       "priority": 30

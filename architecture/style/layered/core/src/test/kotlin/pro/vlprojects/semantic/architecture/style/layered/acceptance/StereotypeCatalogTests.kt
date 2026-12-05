@@ -36,7 +36,7 @@ class StereotypeCatalogTests {
             .let(this.catalog::getGroupsFor)
             .single()
 
-        assertEquals("semantic.architecture.layered", group.identifier)
+        assertEquals("semantic.architecture.style.layered", group.identifier)
         assertEquals("Layers", group.displayName)
     }
 
