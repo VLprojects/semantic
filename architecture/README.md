@@ -75,7 +75,7 @@ Five artifacts with code so far, group `pro.vlprojects.semantic`:
 | --- | --- | --- |
 | `semantic-architecture-style` | any JVM code: the `@Layer` mark with the layers directly below it in `dependsOn`, and the `@Architecture` mark of an annotation that names the architecture of an application with its `LayerDependencyPolicy`: `STRICT` allows only the layers in `dependsOn`, `RELAXED` also every layer below them | nothing |
 | `semantic-architecture-style-layered` | any JVM code: the three-layer and four-layer architectures, each with its layers depending only on the one below | `semantic-architecture-style` |
-| `semantic-architecture-style-onion` | any JVM code: the onion architecture, with the domain model, domain services and application services rings and the infrastructure and presentation outside them, each depending only on the inner ones | `semantic-architecture-style` |
+| `semantic-architecture-style-onion` | any JVM code: the onion architecture, with the domain in the centre, the application around it and the infrastructure and presentation outside, each ring depending only on the inner ones | `semantic-architecture-style` |
 | `semantic-explicit` | any JVM code: the layers of a service | nothing |
 | `semantic-boundary` | any JVM code: the contracts of a component with other systems | nothing |
 
