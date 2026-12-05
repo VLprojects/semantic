@@ -42,7 +42,7 @@ internal class StereotypeProcessor(
             .toTypedArray()
             .let { files -> Dependencies(aggregating = true, *files) }
             .let { dependencies -> this.generator.createNewFileByPath(dependencies, STEREOTYPE_LOCATION, "") }
-            .use { output -> MAPPER.writeValue(output, StereotypeMetadata(this.definitions)) }
+            .use { output -> MAPPER.writeValue(output, StereotypeDocument(this.definitions)) }
     }
 
     @OptIn(KspExperimental::class)

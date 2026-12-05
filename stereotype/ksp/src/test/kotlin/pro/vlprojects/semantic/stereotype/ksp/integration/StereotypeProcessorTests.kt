@@ -51,7 +51,7 @@ class StereotypeProcessorTests {
                 }
                 """,
             ),
-            this.readMetadata(compilation),
+            this.readDocument(compilation),
         )
     }
 
@@ -87,7 +87,7 @@ class StereotypeProcessorTests {
                 }
                 """,
             ),
-            this.readMetadata(compilation),
+            this.readDocument(compilation),
         )
     }
 
@@ -121,7 +121,7 @@ class StereotypeProcessorTests {
         assertEquals(ExitCode.OK, compilation.compile().exitCode)
         assertEquals(
             listOf("example.data", "example.repository"),
-            this.readMetadata(compilation)
+            this.readDocument(compilation)
                 .get("stereotypes")
                 .propertyNames()
                 .toList(),
@@ -175,7 +175,7 @@ class StereotypeProcessorTests {
             this.configureKsp { symbolProcessorProviders += StereotypeProcessorProvider() }
         }
 
-    private fun readMetadata(compilation: KotlinCompilation) = compilation.kspSourcesDir
+    private fun readDocument(compilation: KotlinCompilation) = compilation.kspSourcesDir
         .resolve(STEREOTYPE_LOCATION)
         .readText()
         .let(this.mapper::readTree)
