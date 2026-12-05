@@ -16,7 +16,7 @@ import tools.jackson.databind.SerializationFeature
 import tools.jackson.databind.json.JsonMapper
 
 internal class StereotypeProcessor(
-    private val codeGenerator: CodeGenerator,
+    private val generator: CodeGenerator,
     private val logger: KSPLogger,
 ) : SymbolProcessor {
 
@@ -41,7 +41,7 @@ internal class StereotypeProcessor(
         this.sources
             .toTypedArray()
             .let { files -> Dependencies(aggregating = true, *files) }
-            .let { dependencies -> this.codeGenerator.createNewFileByPath(dependencies, STEREOTYPE_LOCATION, "") }
+            .let { dependencies -> this.generator.createNewFileByPath(dependencies, STEREOTYPE_LOCATION, "") }
             .use { output -> MAPPER.writeValue(output, StereotypeMetadata(this.definitions)) }
     }
 
@@ -51,19 +51,17 @@ internal class StereotypeProcessor(
         val stereotype = declaration.getAnnotationsByType(Stereotype::class).single()
         val identifier = stereotype.id.ifEmpty { qualifiedName.removePrefix(VENDOR_PACKAGE_PREFIX) }
 
-        when (identifier) {
-            in this.definitions -> {
-                this.logger.error("Stereotype identifier is not unique, [id: $identifier]", declaration)
-            }
+        if (identifier in this.definitions) {
+            this.logger.error("Stereotype identifier is not unique, [id: $identifier]", declaration)
 
-            else -> {
-                this.definitions[identifier] = this
-                    .resolveAssignmentTarget(declaration.classKind, qualifiedName)
-                    .let { target -> stereotype.toDefinition(target) }
-
-                declaration.containingFile?.let(this.sources::add)
-            }
+            return
         }
+
+        this.definitions[identifier] = this
+            .resolveAssignmentTarget(declaration.classKind, qualifiedName)
+            .let { target -> stereotype.toDefinition(target) }
+
+        declaration.containingFile?.let(this.sources::add)
     }
 
     private fun Stereotype.toDefinition(assignmentTarget: String) = StereotypeDefinition(
