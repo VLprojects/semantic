@@ -4,7 +4,8 @@ The layers of a service for Kotlin and Java: a class says which layer it
 belongs to, and the rules of a project can check that the layers depend on
 each other the right way. The family does not depend on `ddd` or `cqrs`.
 
-The core holds the four layers so far. The rules that check them come next.
+The core holds the four layers so far. The rule that checks them for every
+style is `semantic-architecture-style-archunit`.
 
 ## The core
 
@@ -34,6 +35,19 @@ class JpaOrders(private val repository: OrderRepository) : Orders
 
 @PresentationLayer
 class OrderController(private val placeOrder: PlaceOrderService)
+```
+
+## The rule
+
+Package `pro.vlprojects.semantic.architecture.style.archunit` of
+`semantic-architecture-style-archunit`: `LayerDependencyRule.create()` is an
+ArchUnit rule saying that a class, a file or a package marked with a layer
+depends only on the layers its `@Layer(dependsOn)` lists. `STRICT` allows
+these alone, `RELAXED` allows the layers below them too. The policy comes from
+the annotation marked `@Architecture`, or from `create(policy)`.
+
+```kotlin
+LayerDependencyRule.create().check(ClassFileImporter().importPackages("com.example"))
 ```
 
 ## Integration
