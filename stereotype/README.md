@@ -6,8 +6,8 @@ and the build puts the catalog of the roles into the JAR. The format of the
 catalog is the one of [jMolecules](https://github.com/xmolecules/jmolecules),
 so Spring Tools shows our roles next to the ones it knows.
 
-The core holds the annotation. The KSP processor that writes the catalog comes
-next, then the roles of the layered architectures.
+The core holds the annotation, the KSP processor writes the catalog. The roles
+of the layered architectures come next.
 
 ## Where it helps
 
@@ -137,10 +137,32 @@ namespace, not a parent. A group has a `displayName`, a `priority` and a
 }
 ```
 
+## The processor
+
+`StereotypeProcessorProvider` of `semantic-stereotype-ksp` is a KSP processor,
+the Kotlin counterpart of `jmolecules-apt`. It finds every type marked with
+`@Stereotype` and writes all of them to one
+`META-INF/jmolecules-stereotypes.json` of the module, sorted by identifier. A
+module without stereotypes gets no file. Two stereotypes with one identifier
+fail the build. The groups stay in the file a module writes by hand: the
+processor, like `jmolecules-apt`, does not write them.
+
+```kotlin
+plugins {
+    id("com.google.devtools.ksp")
+}
+
+dependencies {
+    implementation("pro.vlprojects.semantic:semantic-stereotype")
+    ksp("pro.vlprojects.semantic:semantic-stereotype-ksp")
+}
+```
+
 ## Modules
 
-One artifact so far, group `pro.vlprojects.semantic`:
+Group `pro.vlprojects.semantic`:
 
 | Artifact | For | Depends on |
 | --- | --- | --- |
 | `semantic-stereotype` | any JVM code: the `@Stereotype` mark of a role | nothing |
+| `semantic-stereotype-ksp` | the build of a module with roles: the catalog of its stereotypes | `semantic-stereotype`, KSP API, Jackson |

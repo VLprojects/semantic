@@ -35,6 +35,7 @@ module("semantic-type-version", "type/version")
 module("semantic-math", "math/core")
 
 module("semantic-stereotype", "stereotype/core")
+module("semantic-stereotype-ksp", "stereotype/ksp")
 
 module("semantic-constraint", "correctness/constraint/core")
 module("semantic-rule", "correctness/rule/core")
