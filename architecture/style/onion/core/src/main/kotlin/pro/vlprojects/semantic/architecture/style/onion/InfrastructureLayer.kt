@@ -3,5 +3,5 @@ package pro.vlprojects.semantic.architecture.style.onion
 import pro.vlprojects.semantic.architecture.style.Layer
 
 @MustBeDocumented
-@Layer(dependsOn = [ApplicationLayer::class, DomainLayer::class])
+@Layer(dependsOn = [ApplicationLayer::class])
 public annotation class InfrastructureLayer
