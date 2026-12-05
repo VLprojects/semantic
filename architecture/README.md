@@ -19,7 +19,8 @@ Package `pro.vlprojects.semantic.explicit.layer` of `semantic-explicit`:
 
 A layer is an annotation, not an interface: it says where a class lives and
 asks nothing of it, so it stays out of the supertypes of the class. A Kotlin
-file takes it as a whole with `@file:DomainLayer`.
+file takes it as a whole with `@file:DomainLayer`, and a package takes it in
+`package-info.java`, so a whole namespace can belong to a layer.
 
 ```kotlin
 @DomainLayer
