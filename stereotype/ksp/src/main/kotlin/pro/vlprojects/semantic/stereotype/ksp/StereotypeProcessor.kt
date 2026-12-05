@@ -26,7 +26,7 @@ internal class StereotypeProcessor(
 
     override fun process(resolver: Resolver): List<KSAnnotated> {
         resolver
-            .getSymbolsWithAnnotation(STEREOTYPE_ANNOTATION)
+            .getSymbolsWithAnnotation(STEREOTYPE_ANNOTATION, inDepth = true)
             .filterIsInstance<KSClassDeclaration>()
             .forEach(::register)
 
@@ -47,7 +47,17 @@ internal class StereotypeProcessor(
 
     @OptIn(KspExperimental::class)
     private fun register(declaration: KSClassDeclaration) {
-        val qualifiedName = declaration.qualifiedName?.asString() ?: return
+        val qualifiedName = declaration.qualifiedName?.asString()
+
+        if (qualifiedName == null) {
+            this.logger.error(
+                "Stereotype is not allowed on a local class, [class: ${declaration.simpleName.asString()}]",
+                declaration,
+            )
+
+            return
+        }
+
         val stereotype = declaration.getAnnotationsByType(Stereotype::class).single()
         val identifier = stereotype.id.ifEmpty { qualifiedName.removePrefix(VENDOR_PACKAGE_PREFIX) }
 
@@ -58,7 +68,8 @@ internal class StereotypeProcessor(
         }
 
         this
-            .resolveAssignmentTarget(declaration.classKind, qualifiedName)
+            .resolveBinaryName(declaration.packageName.asString(), qualifiedName)
+            .let { binaryName -> this.resolveAssignmentTarget(declaration.classKind, binaryName) }
             .let { target -> stereotype.toDefinition(target) }
             .let { definition -> this.registry.register(identifier, definition) }
 
@@ -73,9 +84,22 @@ internal class StereotypeProcessor(
         inherited = this.inherited,
     )
 
-    private fun resolveAssignmentTarget(classKind: ClassKind, qualifiedName: String) = when (classKind) {
-        ClassKind.ANNOTATION_CLASS -> "@$qualifiedName"
-        else -> qualifiedName
+    private fun resolveBinaryName(packageName: String, qualifiedName: String) = when {
+        packageName.isEmpty() -> {
+            qualifiedName.replace('.', '$')
+        }
+
+        else -> {
+            qualifiedName
+                .removePrefix("$packageName.")
+                .replace('.', '$')
+                .let { nestedName -> "$packageName.$nestedName" }
+        }
+    }
+
+    private fun resolveAssignmentTarget(classKind: ClassKind, binaryName: String) = when (classKind) {
+        ClassKind.ANNOTATION_CLASS -> "@$binaryName"
+        else -> binaryName
     }
 
     private companion object {

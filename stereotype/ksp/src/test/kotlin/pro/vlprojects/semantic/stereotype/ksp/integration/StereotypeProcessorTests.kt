@@ -129,6 +129,133 @@ class StereotypeProcessorTests {
     }
 
     @Test
+    fun `a nested type is assigned by its binary name`() {
+        val compilation = this.prepare(
+            SourceFile.kotlin(
+                "Layers.kt",
+                """
+                package com.example
+
+                import pro.vlprojects.semantic.stereotype.Stereotype
+
+                class Layers {
+
+                    @Stereotype(groups = ["example.layered"])
+                    annotation class BusinessLayer
+                }
+                """,
+            ),
+        )
+
+        assertEquals(ExitCode.OK, compilation.compile().exitCode)
+        assertEquals(
+            this.mapper.readTree(
+                """
+                {
+                  "stereotypes": {
+                    "com.example.Layers.BusinessLayer": {
+                      "assignments": ["@com.example.Layers${'$'}BusinessLayer"],
+                      "groups": ["example.layered"],
+                      "priority": 0,
+                      "inherited": true
+                    }
+                  }
+                }
+                """,
+            ),
+            this.loadStereotypes(compilation),
+        )
+    }
+
+    @Test
+    fun `an enum class and an object are assigned by their names`() {
+        val compilation = this.prepare(
+            SourceFile.kotlin(
+                "Roles.kt",
+                """
+                package com.example
+
+                import pro.vlprojects.semantic.stereotype.Stereotype
+
+                @Stereotype(id = "example.status", groups = ["example.ddd"])
+                enum class Status
+
+                @Stereotype(id = "example.registry", groups = ["example.ddd"])
+                object Registry
+                """,
+            ),
+        )
+
+        assertEquals(ExitCode.OK, compilation.compile().exitCode)
+
+        val stereotypes = this.loadStereotypes(compilation).get("stereotypes")
+
+        assertEquals("com.example.Status", stereotypes.at("/example.status/assignments/0").asString())
+        assertEquals("com.example.Registry", stereotypes.at("/example.registry/assignments/0").asString())
+    }
+
+    @Test
+    fun `a Java annotation is a stereotype`() {
+        val compilation = this.prepare(
+            SourceFile.java(
+                "DomainLayer.java",
+                """
+                package com.example;
+
+                import pro.vlprojects.semantic.stereotype.Stereotype;
+
+                @Stereotype(name = "Domain layer", groups = {"example.layered"}, priority = 100)
+                public @interface DomainLayer {
+                }
+                """,
+            ),
+        )
+
+        assertEquals(ExitCode.OK, compilation.compile().exitCode)
+        assertEquals(
+            this.mapper.readTree(
+                """
+                {
+                  "stereotypes": {
+                    "com.example.DomainLayer": {
+                      "displayName": "Domain layer",
+                      "assignments": ["@com.example.DomainLayer"],
+                      "groups": ["example.layered"],
+                      "priority": 100,
+                      "inherited": true
+                    }
+                  }
+                }
+                """,
+            ),
+            this.loadStereotypes(compilation),
+        )
+    }
+
+    @Test
+    fun `a local class with a stereotype fails the compilation`() {
+        val compilation = this.prepare(
+            SourceFile.kotlin(
+                "Factory.kt",
+                """
+                package com.example
+
+                import pro.vlprojects.semantic.stereotype.Stereotype
+
+                fun create(): Any {
+                    @Stereotype(groups = ["example.ddd"])
+                    class Local
+
+                    return Local()
+                }
+                """,
+            ),
+        )
+
+        assertEquals(ExitCode.COMPILATION_ERROR, compilation.compile().exitCode)
+    }
+
+    @Test
     fun `no catalog is written without stereotypes`() {
         val compilation = this.prepare(
             SourceFile.kotlin(

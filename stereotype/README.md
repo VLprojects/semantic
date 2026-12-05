@@ -144,7 +144,9 @@ the Kotlin counterpart of `jmolecules-apt`. It finds every type marked with
 `@Stereotype` and writes all of them to one
 `META-INF/jmolecules-stereotypes.json` of the module, sorted by identifier. A
 module without stereotypes gets no file. Two stereotypes with one identifier
-fail the build. The groups stay in the file a module writes by hand: the
+fail the build, and so does a stereotype on a local class. A nested type is
+assigned by its binary name, `Outer$Inner`, the one a tool reads from the
+class file. The groups stay in the file a module writes by hand: the
 processor, like `jmolecules-apt`, does not write them.
 
 ```kotlin
