@@ -6,8 +6,8 @@ and the build puts the catalog of the roles into the JAR. The format of the
 catalog is the one of [jMolecules](https://github.com/xmolecules/jmolecules),
 so Spring Tools shows our roles next to the ones it knows.
 
-The core holds the annotation and the root groups. The KSP processor that
-writes the catalog comes next, then the roles of the layered architectures.
+The core holds the annotation. The KSP processor that writes the catalog comes
+next, then the roles of the layered architectures.
 
 ## Where it helps
 
@@ -111,15 +111,30 @@ place of the annotation: `@` and the name of an annotation, the name of a class.
 annotation class BusinessLayer
 ```
 
-The core brings the root groups in its own `jmolecules-stereotype-groups.json`.
-A module adds the groups of its stereotypes in a file of the same name.
+A module with stereotypes declares its own groups in its
+`META-INF/jmolecules-stereotype-groups.json`, as every module of jMolecules
+does: `architecture.layered` in `jmolecules-layered-architecture`, `events`
+in `jmolecules-events`. There is no root group: a dot in an identifier is a
+namespace, not a parent. A group has a `displayName`, a `priority` and a
+`type`, the category of its stereotypes:
 
-| Group | Type |
+| Type | Stereotypes |
 | --- | --- |
-| `semantic` | technical |
-| `semantic.architecture` | architecture |
-| `semantic.design` | design |
-| `semantic.correctness` | design |
+| `architecture` | styles and layers: layered, onion, hexagonal, CQRS |
+| `design` | the model: DDD, events |
+| `technical` | the roles of a framework: Spring, JPA; the default |
+
+```json
+{
+  "groups": {
+    "semantic.architecture.layered.three": {
+      "displayName": "Three-layer architecture",
+      "type": "architecture",
+      "priority": 30
+    }
+  }
+}
+```
 
 ## Modules
 
@@ -127,4 +142,4 @@ One artifact so far, group `pro.vlprojects.semantic`:
 
 | Artifact | For | Depends on |
 | --- | --- | --- |
-| `semantic-stereotype` | any JVM code: the `@Stereotype` mark and the root groups | nothing |
+| `semantic-stereotype` | any JVM code: the `@Stereotype` mark of a role | nothing |
