@@ -4,7 +4,10 @@ import org.jmolecules.stereotype.catalog.support.CatalogSource
 import org.jmolecules.stereotype.catalog.support.JsonPathStereotypeCatalog
 import org.jmolecules.stereotype.reflection.ReflectionStereotypeFactory
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import pro.vlprojects.semantic.architecture.style.layered.acceptance.billing.InvoiceService
+import pro.vlprojects.semantic.architecture.style.layered.acceptance.billing.tax.TaxCalculator
 
 class StereotypeCatalogTests {
 
@@ -35,5 +38,21 @@ class StereotypeCatalogTests {
 
         assertEquals("semantic.architecture.layered", group.identifier)
         assertEquals("Layers", group.displayName)
+    }
+
+    @Test
+    fun `a class of a package of the business layer has the stereotype of the layer`() {
+        val stereotype = this.factory
+            .fromType(InvoiceService::class.java)
+            .single()
+
+        assertEquals("semantic.architecture.style.layered.three.BusinessLayer", stereotype.identifier)
+    }
+
+    @Test
+    fun `a class of a subpackage of a package of the business layer has no stereotype`() {
+        val stereotypes = this.factory.fromType(TaxCalculator::class.java)
+
+        assertTrue(stereotypes.none())
     }
 }
