@@ -69,7 +69,7 @@ divided further has a table of its own under it.
 
 `architecture/style/` — styles from the simplest to the strictest, each extending the one before. A style names the layers and which may depend on which.
 
-Each style holds the annotations of its layers.
+Each style holds the annotations of its layers and the annotation of its architecture, which marks the class of an application or the package of a module.
 
 | Directory | What it is | Contents | Status |
 | --- | --- | --- | --- |
