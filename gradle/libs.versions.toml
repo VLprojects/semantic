@@ -19,6 +19,8 @@ slf4j = "2.0.18"
 # The KSP that kotlin-compile-testing is built with, so the tests run the processor on the same KSP.
 ksp = "2.3.12"
 kotlin-compile-testing = "0.14.0"
+jmolecules-integrations = "0.34.0"
+json-path = "2.10.0"
 
 [libraries]
 # Gradle plugins, for the convention plugins in gradle/build-logic
@@ -26,6 +28,7 @@ kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", v
 kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin" }
 kotlin-noarg = { module = "org.jetbrains.kotlin:kotlin-noarg", version.ref = "kotlin" }
 kotlinter-gradle = { module = "org.jmailen.gradle:kotlinter-gradle", version.ref = "kotlinter" }
+ksp-gradle-plugin = { module = "com.google.devtools.ksp:symbol-processing-gradle-plugin", version.ref = "ksp" }
 
 jakarta-persistence-api = { module = "jakarta.persistence:jakarta.persistence-api", version.ref = "jakarta-persistence" }
 hibernate-core = { module = "org.hibernate.orm:hibernate-core", version.ref = "hibernate" }
@@ -52,3 +55,5 @@ testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version
 testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgresql" }
 kotlin-compile-testing = { module = "dev.zacsweers.kctfork:core", version.ref = "kotlin-compile-testing" }
 kotlin-compile-testing-ksp = { module = "dev.zacsweers.kctfork:ksp", version.ref = "kotlin-compile-testing" }
+jmolecules-stereotype = { module = "org.jmolecules.integrations:jmolecules-stereotype", version.ref = "jmolecules-integrations" }
+json-path = { module = "com.jayway.jsonpath:json-path", version.ref = "json-path" }
