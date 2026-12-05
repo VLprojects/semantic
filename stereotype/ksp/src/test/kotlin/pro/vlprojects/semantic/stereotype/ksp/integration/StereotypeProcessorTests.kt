@@ -51,7 +51,7 @@ class StereotypeProcessorTests {
                 }
                 """,
             ),
-            this.readCatalog(compilation),
+            this.readMetadata(compilation),
         )
     }
 
@@ -87,7 +87,7 @@ class StereotypeProcessorTests {
                 }
                 """,
             ),
-            this.readCatalog(compilation),
+            this.readMetadata(compilation),
         )
     }
 
@@ -121,7 +121,7 @@ class StereotypeProcessorTests {
         assertEquals(ExitCode.OK, compilation.compile().exitCode)
         assertEquals(
             listOf("example.data", "example.repository"),
-            this.readCatalog(compilation)
+            this.readMetadata(compilation)
                 .get("stereotypes")
                 .propertyNames()
                 .toList(),
@@ -142,7 +142,7 @@ class StereotypeProcessorTests {
         )
 
         assertEquals(ExitCode.OK, compilation.compile().exitCode)
-        assertFalse(compilation.kspSourcesDir.resolve(CATALOG).exists())
+        assertFalse(compilation.kspSourcesDir.resolve(STEREOTYPE_LOCATION).exists())
     }
 
     @Test
@@ -175,13 +175,13 @@ class StereotypeProcessorTests {
             this.configureKsp { symbolProcessorProviders += StereotypeProcessorProvider() }
         }
 
-    private fun readCatalog(compilation: KotlinCompilation) = compilation.kspSourcesDir
-        .resolve(CATALOG)
+    private fun readMetadata(compilation: KotlinCompilation) = compilation.kspSourcesDir
+        .resolve(STEREOTYPE_LOCATION)
         .readText()
         .let(this.mapper::readTree)
 
     private companion object {
 
-        private const val CATALOG = "resources/META-INF/jmolecules-stereotypes.json"
+        private const val STEREOTYPE_LOCATION = "resources/META-INF/jmolecules-stereotypes.json"
     }
 }

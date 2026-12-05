@@ -1,5 +1,5 @@
 package pro.vlprojects.semantic.stereotype.ksp
 
-internal class StereotypeCatalog(
+internal class StereotypeMetadata(
     val stereotypes: Map<String, StereotypeDefinition>,
 )

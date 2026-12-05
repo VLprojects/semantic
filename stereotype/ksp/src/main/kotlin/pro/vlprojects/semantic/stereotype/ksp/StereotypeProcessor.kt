@@ -26,7 +26,7 @@ internal class StereotypeProcessor(
 
     override fun process(resolver: Resolver): List<KSAnnotated> {
         resolver
-            .getSymbolsWithAnnotation(STEREOTYPE)
+            .getSymbolsWithAnnotation(STEREOTYPE_ANNOTATION)
             .filterIsInstance<KSClassDeclaration>()
             .forEach(::register)
 
@@ -41,15 +41,15 @@ internal class StereotypeProcessor(
         this.sources
             .toTypedArray()
             .let { files -> Dependencies(aggregating = true, *files) }
-            .let { dependencies -> this.codeGenerator.createNewFileByPath(dependencies, CATALOG, "json") }
-            .use { output -> MAPPER.writeValue(output, StereotypeCatalog(this.definitions)) }
+            .let { dependencies -> this.codeGenerator.createNewFileByPath(dependencies, STEREOTYPE_LOCATION, "") }
+            .use { output -> MAPPER.writeValue(output, StereotypeMetadata(this.definitions)) }
     }
 
     @OptIn(KspExperimental::class)
     private fun register(declaration: KSClassDeclaration) {
-        val name = declaration.qualifiedName?.asString() ?: return
+        val qualifiedName = declaration.qualifiedName?.asString() ?: return
         val stereotype = declaration.getAnnotationsByType(Stereotype::class).single()
-        val identifier = stereotype.id.ifEmpty { name.removePrefix(ORGANIZATION) }
+        val identifier = stereotype.id.ifEmpty { qualifiedName.removePrefix(VENDOR_PACKAGE_PREFIX) }
 
         when (identifier) {
             in this.definitions -> {
@@ -57,35 +57,35 @@ internal class StereotypeProcessor(
             }
 
             else -> {
-                this.definitions[identifier] = declaration
-                    .toAssignment(name)
-                    .let { assignment -> stereotype.toDefinition(assignment) }
+                this.definitions[identifier] = this
+                    .resolveAssignmentTarget(declaration.classKind, qualifiedName)
+                    .let { target -> stereotype.toDefinition(target) }
 
                 declaration.containingFile?.let(this.sources::add)
             }
         }
     }
 
-    private fun Stereotype.toDefinition(assignment: String) = StereotypeDefinition(
+    private fun Stereotype.toDefinition(assignmentTarget: String) = StereotypeDefinition(
         displayName = this.name.takeUnless(String::isEmpty),
-        assignments = listOf(assignment),
+        assignments = listOf(assignmentTarget),
         groups = this.groups.toList(),
         priority = this.priority,
         inherited = this.inherited,
     )
 
-    private fun KSClassDeclaration.toAssignment(name: String) = when (this.classKind) {
-        ClassKind.ANNOTATION_CLASS -> "@$name"
-        else -> name
+    private fun resolveAssignmentTarget(classKind: ClassKind, qualifiedName: String) = when (classKind) {
+        ClassKind.ANNOTATION_CLASS -> "@$qualifiedName"
+        else -> qualifiedName
     }
 
     private companion object {
 
-        private val STEREOTYPE = Stereotype::class.java.name
+        private val STEREOTYPE_ANNOTATION = Stereotype::class.java.name
 
-        private const val CATALOG = "META-INF/jmolecules-stereotypes"
+        private const val STEREOTYPE_LOCATION = "META-INF/jmolecules-stereotypes.json"
 
-        private const val ORGANIZATION = "pro.vlprojects."
+        private const val VENDOR_PACKAGE_PREFIX = "pro.vlprojects."
 
         private val MAPPER = JsonMapper
             .builder()
