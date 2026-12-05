@@ -76,7 +76,7 @@ Each style holds the annotations of its layers.
 | [`clean`](architecture/style/clean/core) | entities, use cases, adapters, frameworks; dependencies point inward | `layer` | planned |
 | [`explicit`](architecture/README.md) | onion and clean combined, without ports and adapters | `layer` | design |
 | [`layered`](architecture/style/layered/core) | three-layer and four-layer architectures, each layer depending only on the one below | `three`, `four` | design |
-| [`onion`](architecture/style/onion/core) | the domain in the centre, rings around it | `layer` | planned |
+| [`onion`](architecture/style/onion/core) | the domain in the centre, rings around it, each ring depending only on the inner ones | `onion` | design |
 
 ### Correctness
 
