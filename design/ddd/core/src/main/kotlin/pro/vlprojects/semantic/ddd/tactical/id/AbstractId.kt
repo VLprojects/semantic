@@ -1,6 +1,5 @@
 package pro.vlprojects.semantic.ddd.tactical.id
 
-import pro.vlprojects.semantic.ddd.tactical.id.BoxedIdentifier
 import java.io.Serializable
 
 public abstract class AbstractId<out T : Serializable>(

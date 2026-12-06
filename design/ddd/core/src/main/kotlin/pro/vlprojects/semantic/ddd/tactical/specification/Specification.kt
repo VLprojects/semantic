@@ -1,12 +1,10 @@
 package pro.vlprojects.semantic.ddd.tactical.specification
 
-import pro.vlprojects.semantic.ddd.tactical.DomainObject
 import pro.vlprojects.semantic.ddd.tactical.specification.composite.allOf
 import pro.vlprojects.semantic.ddd.tactical.specification.composite.anyOf
 import pro.vlprojects.semantic.ddd.tactical.specification.composite.negate
 
 public interface Specification<in T> :
-    DomainObject,
     (T) -> Boolean {
 
     public fun isSatisfiedBy(candidate: T): Boolean

@@ -15,7 +15,6 @@ Packages of `semantic-ddd`, under `pro.vlprojects.semantic.ddd`:
 
 | Package | What is there |
 | --- | --- |
-| `tactical` | `DomainObject` every block extends, with `typeName`, the class name in kebab case, on an object and on its class |
 | `tactical.id` | `Identifier`, `BoxedIdentifier`, a key that boxes one serializable value such as a `UUID` or a `Long`, `Identifiable`, and `AbstractId` to extend, equal by value |
 | `tactical.entity` | `Entity` with its version, `Versioned`, and `AbstractEntity` to extend, equal by identifier, with the version set by `assignVersion` |
 | `tactical.aggregate` | `AggregateRoot`, `Revision` of an aggregate, `AbstractAggregateRoot` that registers events and `BaseRevision` built of any aggregate |
@@ -49,7 +48,7 @@ An event carries its meta, the revision of its aggregate and fields of its own. 
 meta, `EventMeta`, holds the id of the event, its name and the time it
 happened; the revision, `Revision`, built by `BaseRevision.of(aggregate)`, holds the
 name, the identifier and the version of the aggregate. Both are set once when the event
-is raised. The name of an event and of an aggregate is its `typeName`, the class in kebab case, `ItemAdded` is
+is raised. The name of an event and of an aggregate is its class in kebab case, `ItemAdded` is
 `item-added` and `ShoppingCart` is `shopping-cart`, so renaming a class
 renames it for the receivers. An event is typed by its aggregate and the identifier of
 it, `Event<Cart, CartId>`, so an event cannot name an aggregate of another

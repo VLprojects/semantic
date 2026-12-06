@@ -1,7 +1,6 @@
 package pro.vlprojects.semantic.ddd.tactical.entity
 
 import pro.vlprojects.semantic.ddd.dsl.check
-import pro.vlprojects.semantic.ddd.tactical.entity.Entity
 import pro.vlprojects.semantic.ddd.tactical.id.Identifier
 import pro.vlprojects.semantic.ddd.tactical.rule.BusinessRule
 import pro.vlprojects.semantic.format.abbreviation.abbreviated

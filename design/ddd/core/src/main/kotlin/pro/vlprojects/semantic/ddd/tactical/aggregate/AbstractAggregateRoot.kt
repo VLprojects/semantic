@@ -1,6 +1,5 @@
 package pro.vlprojects.semantic.ddd.tactical.aggregate
 
-import pro.vlprojects.semantic.ddd.tactical.aggregate.AggregateRoot
 import pro.vlprojects.semantic.ddd.tactical.entity.AbstractEntity
 import pro.vlprojects.semantic.ddd.tactical.event.Event
 import pro.vlprojects.semantic.ddd.tactical.id.Identifier
