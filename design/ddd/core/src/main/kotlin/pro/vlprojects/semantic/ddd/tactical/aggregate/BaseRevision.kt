@@ -1,9 +1,7 @@
 package pro.vlprojects.semantic.ddd.tactical.aggregate
 
-import pro.vlprojects.semantic.ddd.tactical.aggregate.AggregateRoot
-import pro.vlprojects.semantic.ddd.tactical.aggregate.Revision
+import pro.vlprojects.semantic.ddd.support.toTypeName
 import pro.vlprojects.semantic.ddd.tactical.id.Identifier
-import pro.vlprojects.semantic.ddd.tactical.typeName
 import pro.vlprojects.semantic.format.abbreviation.abbreviated
 import java.util.Objects
 
@@ -26,7 +24,7 @@ public class BaseRevision<out I : Identifier>(
     public companion object Factory {
 
         public fun <I : Identifier> of(aggregate: AggregateRoot<*, I>): BaseRevision<I> = BaseRevision(
-            name = aggregate.typeName,
+            name = aggregate::class.toTypeName(),
             identifier = aggregate.identifier,
             version = aggregate.version,
         )

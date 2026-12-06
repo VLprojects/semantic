@@ -1,8 +1,7 @@
 package pro.vlprojects.semantic.ddd.tactical.event
 
-import pro.vlprojects.semantic.ddd.tactical.event.EventId
+import pro.vlprojects.semantic.ddd.support.toTypeName
 import pro.vlprojects.semantic.ddd.tactical.id.Identifier
-import pro.vlprojects.semantic.ddd.tactical.typeName
 import pro.vlprojects.semantic.format.abbreviation.abbreviated
 import java.time.Instant
 
@@ -30,7 +29,7 @@ public class EventMeta(
             eventOccurredAt: Instant = Instant.now(),
         ): EventMeta = EventMeta(
             eventId = eventId,
-            eventName = E::class.typeName,
+            eventName = E::class.toTypeName(),
             eventOccurredAt = eventOccurredAt,
         )
     }

@@ -2,8 +2,6 @@ package pro.vlprojects.semantic.ddd.tactical.event
 
 import pro.vlprojects.semantic.ddd.tactical.aggregate.AggregateRoot
 import pro.vlprojects.semantic.ddd.tactical.aggregate.Revision
-import pro.vlprojects.semantic.ddd.tactical.event.Event
-import pro.vlprojects.semantic.ddd.tactical.event.EventMeta
 import pro.vlprojects.semantic.ddd.tactical.id.Identifier
 import pro.vlprojects.semantic.format.abbreviation.abbreviated
 
