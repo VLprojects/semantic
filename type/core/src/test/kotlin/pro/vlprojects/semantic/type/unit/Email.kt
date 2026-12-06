@@ -1,13 +1,13 @@
 package pro.vlprojects.semantic.type.unit
 
-import pro.vlprojects.semantic.type.AbstractTyped
-import pro.vlprojects.semantic.type.TypedFactory
+import pro.vlprojects.semantic.type.TypedString
+import pro.vlprojects.semantic.type.TypedStringFactory
 
-class Email private constructor(value: String) : AbstractTyped<String>(value) {
+class Email private constructor(value: String) : TypedString(value) {
 
     init {
         require('@' in value) { "Email is not valid, [value: $value]" }
     }
 
-    companion object Factory : TypedFactory<Email, String>(::Email, String::toString)
+    companion object Factory : TypedStringFactory<Email>(::Email)
 }
