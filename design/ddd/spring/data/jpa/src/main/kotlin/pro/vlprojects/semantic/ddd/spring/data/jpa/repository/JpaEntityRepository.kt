@@ -4,10 +4,9 @@ import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.Lock
 import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.NoRepositoryBean
-import pro.vlprojects.semantic.ddd.architecture.error.NotFoundException
 import pro.vlprojects.semantic.ddd.spring.data.repository.EntityRepository
-import pro.vlprojects.semantic.ddd.tactical.Entity
-import pro.vlprojects.semantic.ddd.tactical.Identifier
+import pro.vlprojects.semantic.ddd.tactical.entity.Entity
+import pro.vlprojects.semantic.ddd.tactical.id.Identifier
 import jakarta.persistence.LockModeType
 
 @NoRepositoryBean
@@ -19,8 +18,4 @@ public interface JpaEntityRepository<E : Entity<E, I>, I : Identifier> :
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT e FROM #{#entityName} e WHERE e.id = ?1")
     public fun findForUpdateByIdOrNull(id: I): E?
-
-    // A default body keeps Spring Data from deriving a query out of the name.
-    public fun findForUpdateByIdOrThrow(id: I): E = findForUpdateByIdOrNull(id)
-        ?: throw NotFoundException("Entity not found [id: $id]")
 }

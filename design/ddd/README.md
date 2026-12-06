@@ -15,16 +15,22 @@ Packages of `semantic-ddd`, under `pro.vlprojects.semantic.ddd`:
 
 | Package | What is there |
 | --- | --- |
-| `tactical` | The building blocks, side by side: `DomainObject` they all extend, with `typeName`, the class name in kebab case, on an object and on its class; `Identifier`, `BoxedIdentifier`, a key that boxes one serializable value such as a `UUID` or a `Long`, `Identifiable`, `Entity` with its version, `AggregateRoot`, `Revision` of an aggregate, `Versioned`, `ValueObject`, `Event` with its `EventMeta`, built by `EventMeta.of<ItemAdded>()` with a new `EventId`, the current time and the class name in kebab case by default, `BusinessRule`, `Specification` |
+| `tactical` | `DomainObject` every block extends, with `typeName`, the class name in kebab case, on an object and on its class |
+| `tactical.id` | `Identifier`, `BoxedIdentifier`, a key that boxes one serializable value such as a `UUID` or a `Long`, `Identifiable`, and `AbstractId` to extend, equal by value |
+| `tactical.entity` | `Entity` with its version, `Versioned`, and `AbstractEntity` to extend, equal by identifier, with the version set by `assignVersion` |
+| `tactical.aggregate` | `AggregateRoot`, `Revision` of an aggregate, `AbstractAggregateRoot` that registers events and `BaseRevision` built of any aggregate |
+| `tactical.vo` | `ValueObject` |
+| `tactical.event` | `Event` with its `EventMeta`, built by `EventMeta.of<ItemAdded>()` with a new `EventId`, the current time and the class name in kebab case by default; `EventId` on a `UUID`, the default id of an event, and `AbstractEvent` to extend, equal by id |
+| `tactical.rule` | `BusinessRule` |
+| `tactical.specification` | `Specification` |
 | `tactical.specification.composite` | The parts a specification is composed of: `AllOf`, `AnyOf` and `Not` hold other specifications, `Always` and `Never` hold for every candidate and for none, `allOf` and `anyOf` combine any number of specifications |
-| `tactical.base` | Base classes to extend, free of any framework: `AbstractEntity` and `AbstractId` equal by identifier and value, the version of an entity set by `assignVersion`, `AbstractAggregateRoot` that registers events, `BaseRevision` built of any aggregate, `AbstractEvent` equal by id, and `EventId` on a `UUID`, the default id of an event |
+| `tactical.exception` | What the blocks raise, with no layer of the application in it: `EntityNotFoundException` and `AggregateNotFoundException` that keep the class of the entity and its identifier, `ConflictException` of an entity that clashes with its stored state, `BusinessRuleException` of a broken rule. Every one is open: a service extends one for an entity of its own and marks it with its layer |
 | `dsl` | The ways to write the blocks down: `rule` builds a `BusinessRule`, `check` runs a list of them, `checkRule` checks a one-off condition |
-| `architecture.error` | What a layer of the application raises, not a pattern of the model: `DomainException` and the refusals a service extends, `NotFoundException`, `ConflictException`, `BusinessRuleException` |
 
 The strategic patterns, bounded contexts and the like, will get a `strategic`
 package of their own.
 
-The contracts are interfaces; `tactical.base` gives classes to extend. What
+The contracts are interfaces; the package of each gives a class to extend, free of any framework. What
 needs a framework, handing the events out on save, telling a new aggregate from
 a saved one, the mapping of the identifier and the version and the proxies, is
 left to the Spring Data modules.
@@ -152,8 +158,10 @@ proxy class of a store counts as the class of the entity.
 is the repository of an entity, for a table of an admin page that lists entities
 which are not roots: a `ListCrudRepository` and a
 `ListPagingAndSortingRepository` of Spring Data, which give saving, finding,
-counting and deleting, sorted and by page, with `findByIdOrThrow`, which raises
-`NotFoundException` of the core when there is no such entity.
+counting and deleting, sorted and by page. `findByIdOrThrow`, an extension as
+`findByIdOrNull` of Spring Data is, raises `EntityNotFoundException` of the core
+when there is no such entity, `AggregateNotFoundException` on a repository of a
+root: it is reified, since a repository does not tell the class of its entity.
 `AggregateRepository` extends it for an aggregate root and adds nothing yet:
 it takes a root only. A store gives a repository of its own on top of each,
 `JpaEntityRepository` and `JpaAggregateRepository` with `JpaRepository`.
@@ -163,7 +171,7 @@ it takes a root only. A store gives a repository of its own on top of each,
 which hands a `FetchableFluentQuery` of Spring Data to a lambda: sort, limit,
 project, take a page, a slice, a window or a stream. The other methods say in
 their name what the lambda would do and are written through it. `findOne` gives
-one or null, `findOneOrThrow` raises `NotFoundException` instead. `findAll`
+one or null, `findOneOrThrow` raises `EntityNotFoundException` instead. `findAll`
 gives every candidate in a list, and a suffix tells another shape of the same:
 `findAllPaged` a page with the total of rows, `findAllSliced` a page with no
 total, for a table where counting the rows costs too much, `findAllStreamed` a
@@ -238,8 +246,8 @@ interface CartRepository : JpaAggregateRepository<Cart, CartId>
 transaction ends: `@Lock(PESSIMISTIC_WRITE)` on a query of its own, one
 `SELECT … FOR UPDATE`, `FOR NO KEY UPDATE` on PostgreSQL. Another transaction
 that locks the same row waits for this one to end.
-`findForUpdateByIdOrThrow` raises `NotFoundException`, as `findByIdOrThrow`
-does. The query is written out: Spring Data would split a derived name at
+`findForUpdateByIdOrThrow` raises `EntityNotFoundException` or
+`AggregateNotFoundException`, as `findByIdOrThrow` does. The query is written out: Spring Data would split a derived name at
 `Or`. It compares `id`, which Hibernate reads as the identifier of the entity
 whatever its attribute is named. How long a transaction waits for the lock is
 up to the service: the library sets no timeout, as it sets none for any other

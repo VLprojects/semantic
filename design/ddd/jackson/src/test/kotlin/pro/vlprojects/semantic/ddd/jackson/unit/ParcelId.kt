@@ -1,7 +1,7 @@
 package pro.vlprojects.semantic.ddd.jackson.unit
 
 import com.fasterxml.jackson.annotation.JsonCreator
-import pro.vlprojects.semantic.ddd.tactical.base.AbstractId
+import pro.vlprojects.semantic.ddd.tactical.id.AbstractId
 import java.util.UUID
 
 class ParcelId private constructor(value: UUID) : AbstractId<UUID>(value) {

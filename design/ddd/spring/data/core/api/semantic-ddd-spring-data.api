@@ -1,16 +1,16 @@
-public abstract class pro/vlprojects/semantic/ddd/spring/data/AbstractSpringDataAggregateRoot : pro/vlprojects/semantic/ddd/spring/data/AbstractSpringDataEntity, pro/vlprojects/semantic/ddd/tactical/AggregateRoot {
+public abstract class pro/vlprojects/semantic/ddd/spring/data/AbstractSpringDataAggregateRoot : pro/vlprojects/semantic/ddd/spring/data/AbstractSpringDataEntity, pro/vlprojects/semantic/ddd/tactical/aggregate/AggregateRoot {
 	public fun <init> ()V
 	protected final fun clearEvents ()V
 	protected final fun getEvents ()Ljava/util/List;
-	protected final fun register (Lpro/vlprojects/semantic/ddd/tactical/AggregateRoot;Lpro/vlprojects/semantic/ddd/tactical/Event;)Lpro/vlprojects/semantic/ddd/tactical/AggregateRoot;
+	protected final fun register (Lpro/vlprojects/semantic/ddd/tactical/aggregate/AggregateRoot;Lpro/vlprojects/semantic/ddd/tactical/event/Event;)Lpro/vlprojects/semantic/ddd/tactical/aggregate/AggregateRoot;
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract class pro/vlprojects/semantic/ddd/spring/data/AbstractSpringDataEntity : pro/vlprojects/semantic/ddd/tactical/base/AbstractEntity, org/springframework/data/domain/Persistable {
+public abstract class pro/vlprojects/semantic/ddd/spring/data/AbstractSpringDataEntity : pro/vlprojects/semantic/ddd/tactical/entity/AbstractEntity, org/springframework/data/domain/Persistable {
 	public fun <init> ()V
 	public fun equals (Ljava/lang/Object;)Z
 	public synthetic fun getId ()Ljava/lang/Object;
-	public final fun getId ()Lpro/vlprojects/semantic/ddd/tactical/Identifier;
+	public final fun getId ()Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;
 	public final fun isNew ()Z
 	protected fun markPersisted ()V
 }
@@ -19,7 +19,6 @@ public abstract interface class pro/vlprojects/semantic/ddd/spring/data/reposito
 }
 
 public abstract interface class pro/vlprojects/semantic/ddd/spring/data/repository/EntityRepository : org/springframework/data/repository/ListCrudRepository, org/springframework/data/repository/ListPagingAndSortingRepository {
-	public fun findByIdOrThrow (Lpro/vlprojects/semantic/ddd/tactical/Identifier;)Lpro/vlprojects/semantic/ddd/tactical/Entity;
 }
 
 public final class pro/vlprojects/semantic/ddd/spring/data/repository/SortExtensionsKt {
@@ -28,18 +27,17 @@ public final class pro/vlprojects/semantic/ddd/spring/data/repository/SortExtens
 }
 
 public abstract interface class pro/vlprojects/semantic/ddd/spring/data/repository/SpecificationExecutor {
-	public fun count (Lpro/vlprojects/semantic/ddd/tactical/Specification;)J
-	public fun exists (Lpro/vlprojects/semantic/ddd/tactical/Specification;)Z
-	public fun findAll (Lpro/vlprojects/semantic/ddd/tactical/Specification;Lorg/springframework/data/domain/Sort;)Ljava/util/List;
-	public static synthetic fun findAll$default (Lpro/vlprojects/semantic/ddd/spring/data/repository/SpecificationExecutor;Lpro/vlprojects/semantic/ddd/tactical/Specification;Lorg/springframework/data/domain/Sort;ILjava/lang/Object;)Ljava/util/List;
-	public fun findAllPaged (Lpro/vlprojects/semantic/ddd/tactical/Specification;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;
-	public fun findAllScrolled (Lpro/vlprojects/semantic/ddd/tactical/Specification;Lorg/springframework/data/domain/ScrollPosition;Lorg/springframework/data/domain/Sort;)Lorg/springframework/data/domain/Window;
-	public static synthetic fun findAllScrolled$default (Lpro/vlprojects/semantic/ddd/spring/data/repository/SpecificationExecutor;Lpro/vlprojects/semantic/ddd/tactical/Specification;Lorg/springframework/data/domain/ScrollPosition;Lorg/springframework/data/domain/Sort;ILjava/lang/Object;)Lorg/springframework/data/domain/Window;
-	public fun findAllSliced (Lpro/vlprojects/semantic/ddd/tactical/Specification;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Slice;
-	public fun findAllStreamed (Lpro/vlprojects/semantic/ddd/tactical/Specification;Lorg/springframework/data/domain/Sort;)Ljava/util/stream/Stream;
-	public static synthetic fun findAllStreamed$default (Lpro/vlprojects/semantic/ddd/spring/data/repository/SpecificationExecutor;Lpro/vlprojects/semantic/ddd/tactical/Specification;Lorg/springframework/data/domain/Sort;ILjava/lang/Object;)Ljava/util/stream/Stream;
-	public abstract fun findBy (Lpro/vlprojects/semantic/ddd/tactical/Specification;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
-	public fun findOne (Lpro/vlprojects/semantic/ddd/tactical/Specification;)Ljava/lang/Object;
-	public fun findOneOrThrow (Lpro/vlprojects/semantic/ddd/tactical/Specification;)Ljava/lang/Object;
+	public fun count (Lpro/vlprojects/semantic/ddd/tactical/specification/Specification;)J
+	public fun exists (Lpro/vlprojects/semantic/ddd/tactical/specification/Specification;)Z
+	public fun findAll (Lpro/vlprojects/semantic/ddd/tactical/specification/Specification;Lorg/springframework/data/domain/Sort;)Ljava/util/List;
+	public static synthetic fun findAll$default (Lpro/vlprojects/semantic/ddd/spring/data/repository/SpecificationExecutor;Lpro/vlprojects/semantic/ddd/tactical/specification/Specification;Lorg/springframework/data/domain/Sort;ILjava/lang/Object;)Ljava/util/List;
+	public fun findAllPaged (Lpro/vlprojects/semantic/ddd/tactical/specification/Specification;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Page;
+	public fun findAllScrolled (Lpro/vlprojects/semantic/ddd/tactical/specification/Specification;Lorg/springframework/data/domain/ScrollPosition;Lorg/springframework/data/domain/Sort;)Lorg/springframework/data/domain/Window;
+	public static synthetic fun findAllScrolled$default (Lpro/vlprojects/semantic/ddd/spring/data/repository/SpecificationExecutor;Lpro/vlprojects/semantic/ddd/tactical/specification/Specification;Lorg/springframework/data/domain/ScrollPosition;Lorg/springframework/data/domain/Sort;ILjava/lang/Object;)Lorg/springframework/data/domain/Window;
+	public fun findAllSliced (Lpro/vlprojects/semantic/ddd/tactical/specification/Specification;Lorg/springframework/data/domain/Pageable;)Lorg/springframework/data/domain/Slice;
+	public fun findAllStreamed (Lpro/vlprojects/semantic/ddd/tactical/specification/Specification;Lorg/springframework/data/domain/Sort;)Ljava/util/stream/Stream;
+	public static synthetic fun findAllStreamed$default (Lpro/vlprojects/semantic/ddd/spring/data/repository/SpecificationExecutor;Lpro/vlprojects/semantic/ddd/tactical/specification/Specification;Lorg/springframework/data/domain/Sort;ILjava/lang/Object;)Ljava/util/stream/Stream;
+	public abstract fun findBy (Lpro/vlprojects/semantic/ddd/tactical/specification/Specification;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
+	public fun findOne (Lpro/vlprojects/semantic/ddd/tactical/specification/Specification;)Ljava/lang/Object;
 }
 

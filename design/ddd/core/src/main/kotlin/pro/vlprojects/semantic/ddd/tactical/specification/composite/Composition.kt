@@ -1,6 +1,6 @@
 package pro.vlprojects.semantic.ddd.tactical.specification.composite
 
-import pro.vlprojects.semantic.ddd.tactical.Specification
+import pro.vlprojects.semantic.ddd.tactical.specification.Specification
 
 public fun <T> allOf(vararg specifications: Specification<T>?): Specification<T> = specifications.asList().allOf()
 

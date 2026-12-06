@@ -1,6 +1,6 @@
 package pro.vlprojects.semantic.ddd.unit.tactical.specification.composite
 
-import pro.vlprojects.semantic.ddd.tactical.Specification
+import pro.vlprojects.semantic.ddd.tactical.specification.Specification
 
 data object Positive : Specification<Int> {
 

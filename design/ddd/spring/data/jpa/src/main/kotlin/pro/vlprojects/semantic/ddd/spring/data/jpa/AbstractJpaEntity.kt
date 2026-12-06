@@ -1,8 +1,8 @@
 package pro.vlprojects.semantic.ddd.spring.data.jpa
 
 import pro.vlprojects.semantic.ddd.spring.data.AbstractSpringDataEntity
-import pro.vlprojects.semantic.ddd.tactical.BoxedIdentifier
-import pro.vlprojects.semantic.ddd.tactical.Entity
+import pro.vlprojects.semantic.ddd.tactical.entity.Entity
+import pro.vlprojects.semantic.ddd.tactical.id.BoxedIdentifier
 import jakarta.persistence.AttributeOverride
 import jakarta.persistence.Column
 import jakarta.persistence.EmbeddedId
