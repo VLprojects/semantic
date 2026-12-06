@@ -1,5 +1,6 @@
-package pro.vlprojects.semantic.type
+package pro.vlprojects.semantic.type.factory
 
+import pro.vlprojects.semantic.type.Typed
 import java.time.LocalDateTime
 
 public abstract class TypedLocalDateTimeFactory<T : Typed<LocalDateTime>>(

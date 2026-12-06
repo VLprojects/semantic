@@ -1,4 +1,6 @@
-package pro.vlprojects.semantic.type
+package pro.vlprojects.semantic.type.factory
+
+import pro.vlprojects.semantic.type.Typed
 
 public abstract class TypedFloatFactory<T : Typed<Float>>(
     transform: (Float) -> T,

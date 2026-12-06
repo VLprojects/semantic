@@ -10,97 +10,97 @@ public abstract interface class pro/vlprojects/semantic/type/Typed {
 	public abstract fun getValue ()Ljava/io/Serializable;
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedBigDecimalFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedBigDecimalFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedBigIntegerFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedBigIntegerFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedBooleanFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedBooleanFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedCharFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedCharFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedDoubleFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedDoubleFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedDurationFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedDurationFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
 	public final fun of (Ljava/io/Serializable;)Lpro/vlprojects/semantic/type/Typed;
 	public final fun parse (Ljava/lang/String;)Lpro/vlprojects/semantic/type/Typed;
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedFloatFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedFloatFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedInstantFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedInstantFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedIntFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedIntFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedLocalDateFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedLocalDateFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedLocalDateTimeFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedLocalDateTimeFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedLocalTimeFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedLocalTimeFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedLongFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedLongFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedMonthFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedMonthFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedOffsetDateTimeFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedOffsetDateTimeFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedOffsetTimeFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedOffsetTimeFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedPeriodFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedPeriodFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedStringFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedStringFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedUuidFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedUuidFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedYearFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedYearFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedYearMonthFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedYearMonthFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public abstract class pro/vlprojects/semantic/type/TypedZonedDateTimeFactory : pro/vlprojects/semantic/type/TypedFactory {
+public abstract class pro/vlprojects/semantic/type/factory/TypedZonedDateTimeFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
