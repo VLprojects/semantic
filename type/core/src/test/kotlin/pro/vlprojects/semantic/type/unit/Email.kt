@@ -9,5 +9,5 @@ class Email private constructor(value: String) : AbstractTyped<String>(value) {
         require('@' in value) { "Email is not valid, [value: $value]" }
     }
 
-    companion object Factory : TypedFactory<Email, String>(::Email, String::trim)
+    companion object Factory : TypedFactory<Email, String>(::Email)
 }
