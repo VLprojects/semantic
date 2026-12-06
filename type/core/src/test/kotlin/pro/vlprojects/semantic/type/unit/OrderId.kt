@@ -1,10 +1,10 @@
 package pro.vlprojects.semantic.type.unit
 
-import pro.vlprojects.semantic.type.AbstractTyped
-import pro.vlprojects.semantic.type.TypedFactory
+import pro.vlprojects.semantic.type.TypedUuid
+import pro.vlprojects.semantic.type.TypedUuidFactory
 import java.util.UUID
 
-class OrderId private constructor(value: UUID) : AbstractTyped<UUID>(value) {
+class OrderId private constructor(value: UUID) : TypedUuid(value) {
 
-    companion object Factory : TypedFactory<OrderId, UUID>(::OrderId, UUID::fromString)
+    companion object Factory : TypedUuidFactory<OrderId>(::OrderId)
 }
