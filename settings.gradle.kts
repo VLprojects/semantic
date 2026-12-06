@@ -30,6 +30,7 @@ fun module(name: String, directory: String) {
 module("semantic-helper", "idiom/helper/core")
 module("semantic-format", "idiom/format/core")
 
+module("semantic-type", "type/core")
 module("semantic-type-version", "type/version")
 
 module("semantic-math", "math/core")

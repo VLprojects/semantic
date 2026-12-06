@@ -1,0 +1,20 @@
+public abstract class pro/vlprojects/semantic/type/AbstractTyped : java/io/Serializable, pro/vlprojects/semantic/type/Typed {
+	public fun <init> (Ljava/lang/Object;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class pro/vlprojects/semantic/type/Typed {
+	public abstract fun getValue ()Ljava/lang/Object;
+}
+
+public abstract class pro/vlprojects/semantic/type/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun format (Lpro/vlprojects/semantic/type/Typed;)Ljava/lang/String;
+	public final fun of (Ljava/lang/Object;)Lpro/vlprojects/semantic/type/Typed;
+	public final fun parse (Ljava/lang/String;)Lpro/vlprojects/semantic/type/Typed;
+}
+
