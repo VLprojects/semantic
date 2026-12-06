@@ -1,5 +1,6 @@
-package pro.vlprojects.semantic.type
+package pro.vlprojects.semantic.type.factory
 
+import pro.vlprojects.semantic.type.Typed
 import java.time.Year
 
 public abstract class TypedYearFactory<T : Typed<Year>>(

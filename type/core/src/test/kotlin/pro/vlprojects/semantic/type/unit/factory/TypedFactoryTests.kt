@@ -1,8 +1,10 @@
-package pro.vlprojects.semantic.type.unit
+package pro.vlprojects.semantic.type.unit.factory
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import pro.vlprojects.semantic.type.unit.Email
+import pro.vlprojects.semantic.type.unit.Quantity
 
 class TypedFactoryTests {
 

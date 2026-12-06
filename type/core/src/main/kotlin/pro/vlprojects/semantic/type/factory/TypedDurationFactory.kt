@@ -1,5 +1,6 @@
-package pro.vlprojects.semantic.type
+package pro.vlprojects.semantic.type.factory
 
+import pro.vlprojects.semantic.type.Typed
 import java.time.Duration
 
 public abstract class TypedDurationFactory<T : Typed<Duration>>(

@@ -1,7 +1,7 @@
 package pro.vlprojects.semantic.type.unit
 
 import pro.vlprojects.semantic.type.TypedString
-import pro.vlprojects.semantic.type.TypedStringFactory
+import pro.vlprojects.semantic.type.factory.TypedStringFactory
 
 class Email private constructor(value: String) : TypedString(value) {
 

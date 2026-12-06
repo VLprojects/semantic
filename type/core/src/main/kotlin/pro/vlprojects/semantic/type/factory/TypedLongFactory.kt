@@ -1,4 +1,6 @@
-package pro.vlprojects.semantic.type
+package pro.vlprojects.semantic.type.factory
+
+import pro.vlprojects.semantic.type.Typed
 
 public abstract class TypedLongFactory<T : Typed<Long>>(
     transform: (Long) -> T,

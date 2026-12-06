@@ -1,7 +1,7 @@
 package pro.vlprojects.semantic.type.unit
 
 import pro.vlprojects.semantic.type.TypedUuid
-import pro.vlprojects.semantic.type.TypedUuidFactory
+import pro.vlprojects.semantic.type.factory.TypedUuidFactory
 import java.util.UUID
 
 class CartId private constructor(value: UUID) : TypedUuid(value) {
