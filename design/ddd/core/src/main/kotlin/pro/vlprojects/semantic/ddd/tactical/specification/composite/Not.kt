@@ -1,6 +1,6 @@
 package pro.vlprojects.semantic.ddd.tactical.specification.composite
 
-import pro.vlprojects.semantic.ddd.tactical.Specification
+import pro.vlprojects.semantic.ddd.tactical.specification.Specification
 
 public class Not<in T> internal constructor(
     public val specification: Specification<T>,

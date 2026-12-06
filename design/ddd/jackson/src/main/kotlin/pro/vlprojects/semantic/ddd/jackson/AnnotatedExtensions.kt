@@ -1,6 +1,6 @@
 package pro.vlprojects.semantic.ddd.jackson
 
-import pro.vlprojects.semantic.ddd.tactical.BoxedIdentifier
+import pro.vlprojects.semantic.ddd.tactical.id.BoxedIdentifier
 import tools.jackson.databind.cfg.MapperConfig
 import tools.jackson.databind.introspect.Annotated
 import tools.jackson.databind.introspect.AnnotatedConstructor

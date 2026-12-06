@@ -1,6 +1,6 @@
 package pro.vlprojects.semantic.ddd.spring.data.jpa.integration
 
-import pro.vlprojects.semantic.ddd.tactical.BoxedIdentifier
+import pro.vlprojects.semantic.ddd.tactical.id.BoxedIdentifier
 import jakarta.persistence.MappedSuperclass
 
 // Not AbstractId of the core: JPA builds a key by a constructor with no arguments, and AbstractId has none.

@@ -2,7 +2,7 @@ package pro.vlprojects.semantic.ddd.tactical.specification.composite
 
 import pro.vlprojects.semantic.ddd.support.hasSameElementsAs
 import pro.vlprojects.semantic.ddd.support.unorderedHashCode
-import pro.vlprojects.semantic.ddd.tactical.Specification
+import pro.vlprojects.semantic.ddd.tactical.specification.Specification
 
 public class AnyOf<in T> internal constructor(
     public val specifications: List<Specification<T>>,

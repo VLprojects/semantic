@@ -6,10 +6,12 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.springframework.data.jpa.repository.support.JpaRepositoryFactory
-import pro.vlprojects.semantic.ddd.architecture.error.NotFoundException
 import pro.vlprojects.semantic.ddd.spring.data.jpa.integration.Database.runInTransaction
 import pro.vlprojects.semantic.ddd.spring.data.jpa.integration.Item
 import pro.vlprojects.semantic.ddd.spring.data.jpa.integration.ItemId
+import pro.vlprojects.semantic.ddd.spring.data.jpa.repository.findForUpdateByIdOrThrow
+import pro.vlprojects.semantic.ddd.spring.data.repository.findByIdOrThrow
+import pro.vlprojects.semantic.ddd.tactical.exception.EntityNotFoundException
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit.MILLISECONDS
@@ -39,12 +41,12 @@ class JpaEntityRepositoryTests {
     fun `an entity that is not stored is not found`() {
         SQLStatementCountValidator.reset()
 
-        val error = assertThrows<NotFoundException> {
+        val error = assertThrows<EntityNotFoundException> {
             runInTransaction { createItems().findByIdOrThrow(itemId) }
         }
 
         SQLStatementCountValidator.assertSelectCount(1)
-        assertEquals("Entity not found [id: $itemId]", error.message)
+        assertEquals("Entity is not found, [class: Item, id: $itemId]", error.message)
     }
 
     @Test
@@ -62,12 +64,12 @@ class JpaEntityRepositoryTests {
     fun `an entity that is not stored is not found for update`() {
         SQLStatementCountValidator.reset()
 
-        val error = assertThrows<NotFoundException> {
+        val error = assertThrows<EntityNotFoundException> {
             runInTransaction { createItems().findForUpdateByIdOrThrow(itemId) }
         }
 
         SQLStatementCountValidator.assertSelectCount(1)
-        assertEquals("Entity not found [id: $itemId]", error.message)
+        assertEquals("Entity is not found, [class: Item, id: $itemId]", error.message)
     }
 
     @Test

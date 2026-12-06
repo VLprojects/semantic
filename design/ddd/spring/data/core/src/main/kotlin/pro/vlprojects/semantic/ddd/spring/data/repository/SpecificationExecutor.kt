@@ -7,8 +7,7 @@ import org.springframework.data.domain.Slice
 import org.springframework.data.domain.Sort
 import org.springframework.data.domain.Window
 import org.springframework.data.repository.query.FluentQuery.FetchableFluentQuery
-import pro.vlprojects.semantic.ddd.architecture.error.NotFoundException
-import pro.vlprojects.semantic.ddd.tactical.Specification
+import pro.vlprojects.semantic.ddd.tactical.specification.Specification
 import java.util.stream.Stream
 
 public interface SpecificationExecutor<T : Any> {
@@ -16,9 +15,6 @@ public interface SpecificationExecutor<T : Any> {
     public fun <R> findBy(specification: Specification<T>, query: (FetchableFluentQuery<T>) -> R): R
 
     public fun findOne(specification: Specification<T>): T? = findBy(specification) { it.oneValue() }
-
-    public fun findOneOrThrow(specification: Specification<T>): T = findOne(specification)
-        ?: throw NotFoundException("Entity not found [specification: $specification]")
 
     public fun findAll(specification: Specification<T>, sort: Sort = Sort.unsorted()): List<T> =
         findBy(specification) { it.sortBy(sort).all() }

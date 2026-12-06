@@ -2,9 +2,9 @@ package pro.vlprojects.semantic.ddd.spring.data
 
 import org.springframework.data.domain.AfterDomainEventPublication
 import org.springframework.data.domain.DomainEvents
-import pro.vlprojects.semantic.ddd.tactical.AggregateRoot
-import pro.vlprojects.semantic.ddd.tactical.Event
-import pro.vlprojects.semantic.ddd.tactical.Identifier
+import pro.vlprojects.semantic.ddd.tactical.aggregate.AggregateRoot
+import pro.vlprojects.semantic.ddd.tactical.event.Event
+import pro.vlprojects.semantic.ddd.tactical.id.Identifier
 import pro.vlprojects.semantic.format.abbreviation.abbreviated
 import org.springframework.data.annotation.Transient as StoreTransient
 

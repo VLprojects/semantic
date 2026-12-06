@@ -9,7 +9,7 @@ import org.springframework.util.ReflectionUtils
 import pro.vlprojects.semantic.ddd.spring.data.jpa.integration.Cart
 import pro.vlprojects.semantic.ddd.spring.data.jpa.integration.CartId
 import pro.vlprojects.semantic.ddd.spring.data.jpa.integration.ItemAdded
-import pro.vlprojects.semantic.ddd.tactical.base.BaseRevision
+import pro.vlprojects.semantic.ddd.tactical.aggregate.BaseRevision
 
 class AbstractJpaAggregateRootTests {
 
