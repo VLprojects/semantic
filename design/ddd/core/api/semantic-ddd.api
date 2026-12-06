@@ -124,12 +124,12 @@ public abstract class pro/vlprojects/semantic/ddd/tactical/id/AbstractId : pro/v
 	public fun <init> (Ljava/io/Serializable;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getValue ()Ljava/io/Serializable;
+	public synthetic fun getValue ()Ljava/lang/Object;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
-public abstract interface class pro/vlprojects/semantic/ddd/tactical/id/BoxedIdentifier : pro/vlprojects/semantic/ddd/tactical/id/Identifier {
-	public abstract fun getValue ()Ljava/io/Serializable;
+public abstract interface class pro/vlprojects/semantic/ddd/tactical/id/BoxedIdentifier : pro/vlprojects/semantic/ddd/tactical/id/Identifier, pro/vlprojects/semantic/ddd/tactical/vo/BoxedValueObject {
 }
 
 public abstract interface class pro/vlprojects/semantic/ddd/tactical/id/Identifiable {
@@ -197,6 +197,18 @@ public final class pro/vlprojects/semantic/ddd/tactical/specification/composite/
 	public fun hashCode ()I
 	public fun isSatisfiedBy (Ljava/lang/Object;)Z
 	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class pro/vlprojects/semantic/ddd/tactical/vo/AbstractBoxedValueObject : pro/vlprojects/semantic/ddd/tactical/vo/BoxedValueObject {
+	public fun <init> (Ljava/lang/Object;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class pro/vlprojects/semantic/ddd/tactical/vo/BoxedValueObject : pro/vlprojects/semantic/ddd/tactical/vo/ValueObject {
+	public abstract fun getValue ()Ljava/lang/Object;
 }
 
 public abstract interface class pro/vlprojects/semantic/ddd/tactical/vo/ValueObject {
