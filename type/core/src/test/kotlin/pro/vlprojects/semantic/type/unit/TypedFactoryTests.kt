@@ -15,4 +15,19 @@ class TypedFactoryTests {
     fun `a factory keeps the invariant of the typed value`() {
         assertThrows<IllegalArgumentException> { Email.of("not an email") }
     }
+
+    @Test
+    fun `a factory parses a typed value from text`() {
+        assertEquals(Quantity.of(42), Quantity.parse("42"))
+    }
+
+    @Test
+    fun `a factory keeps the invariant of a parsed typed value`() {
+        assertThrows<IllegalArgumentException> { Email.parse("not an email") }
+    }
+
+    @Test
+    fun `a factory fails to parse text that is not a value`() {
+        assertThrows<NumberFormatException> { Quantity.parse("many") }
+    }
 }

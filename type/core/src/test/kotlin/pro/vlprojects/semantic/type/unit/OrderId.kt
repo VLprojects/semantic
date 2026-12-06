@@ -6,5 +6,5 @@ import java.util.UUID
 
 class OrderId private constructor(value: UUID) : AbstractTyped<UUID>(value) {
 
-    companion object Factory : TypedFactory<OrderId, UUID>(::OrderId)
+    companion object Factory : TypedFactory<OrderId, UUID>(::OrderId, UUID::fromString)
 }
