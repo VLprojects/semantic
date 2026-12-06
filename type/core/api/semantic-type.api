@@ -10,6 +10,16 @@ public abstract interface class pro/vlprojects/semantic/type/Typed {
 	public abstract fun getValue ()Ljava/io/Serializable;
 }
 
+public abstract interface class pro/vlprojects/semantic/type/comparison/ComparableTyped : java/lang/Comparable, pro/vlprojects/semantic/type/Typed {
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo (Lpro/vlprojects/semantic/type/Typed;)I
+}
+
+public final class pro/vlprojects/semantic/type/comparison/TypedComparatorsKt {
+	public static final fun compareByValue ()Ljava/util/Comparator;
+	public static final fun compareByValue (Ljava/util/Comparator;)Ljava/util/Comparator;
+}
+
 public abstract class pro/vlprojects/semantic/type/factory/TypedBigDecimalFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
