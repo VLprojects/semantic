@@ -1,6 +1,8 @@
 package pro.vlprojects.semantic.type
 
-public abstract class TypedFactory<T : Typed<V>, V : Any>(
+import java.io.Serializable
+
+public abstract class TypedFactory<T : Typed<V>, V : Serializable>(
     private val creator: (V) -> T,
     private val parser: (String) -> V,
     private val formatter: (V) -> String = Any::toString,
