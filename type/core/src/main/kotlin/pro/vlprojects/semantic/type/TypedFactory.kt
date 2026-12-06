@@ -9,7 +9,7 @@ public abstract class TypedFactory<T : Typed<V>, V : Serializable>(
 
     public fun of(value: V): T = this.transform(value)
 
-    public fun parse(text: String): T = text
+    public fun parse(value: String): T = value
         .let(this.convert)
         .let(::of)
 }
