@@ -15,10 +15,10 @@ Packages of `semantic-ddd`, under `pro.vlprojects.semantic.ddd`:
 
 | Package | What is there |
 | --- | --- |
-| `tactical.id` | `Identifier`, `BoxedIdentifier`, a key that boxes one serializable value such as a `UUID` or a `Long`, `Identifiable`, and `AbstractId` to extend, equal by value |
+| `tactical.id` | `Identifier`, `BoxedIdentifier`, a `BoxedValueObject` that is a key and boxes one serializable value such as a `UUID` or a `Long`, `Identifiable`, and `AbstractId` to extend, equal by value |
 | `tactical.entity` | `Entity` with its version, `Versioned`, and `AbstractEntity` to extend, equal by identifier, with the version set by `assignVersion` |
 | `tactical.aggregate` | `AggregateRoot`, `Revision` of an aggregate, `AbstractAggregateRoot` that registers events and `BaseRevision` built of any aggregate |
-| `tactical.vo` | `ValueObject` |
+| `tactical.vo` | `ValueObject`, `BoxedValueObject`, a value object that boxes one value such as an email in a `String`, and `AbstractBoxedValueObject` to extend, equal by value |
 | `tactical.event` | `Event` with its `EventMeta`, built by `EventMeta.of<ItemAdded>()` with a new `EventId`, the current time and the class name in kebab case by default; `EventId` on a `UUID`, the default id of an event, and `AbstractEvent` to extend, equal by id |
 | `tactical.rule` | `BusinessRule` |
 | `tactical.specification` | `Specification` |
