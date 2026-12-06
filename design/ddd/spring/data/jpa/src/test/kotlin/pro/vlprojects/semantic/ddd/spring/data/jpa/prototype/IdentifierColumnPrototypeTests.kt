@@ -45,6 +45,18 @@ class IdentifierColumnPrototypeTests {
         assertEquals(9L to 9L, stored)
     }
 
+    @Test
+    fun `a converter named on a plain id maps it`() {
+        val stored = open(Tag::class.java) {
+            persist(Tag().apply { identifier = TagId(10) })
+            flush()
+            clear()
+            find(Tag::class.java, TagId(10)).identifier.value to selectId("tag")
+        }
+
+        assertEquals(10L to 10L, stored)
+    }
+
     private fun EntityManager.selectId(table: String) = this
         .createNativeQuery("select id from $table", Long::class.java)
         .singleResult
