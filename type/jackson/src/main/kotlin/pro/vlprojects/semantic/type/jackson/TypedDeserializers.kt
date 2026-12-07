@@ -21,7 +21,7 @@ internal class TypedDeserializers(
 
     override fun hasDeserializerFor(config: DeserializationConfig, type: Class<*>) = type.isTyped()
 
-    private fun createTypedDeserializer(wrapperType: JavaType, config: DeserializationConfig) = wrapperType
+    private fun createTypedDeserializer(wrapper: JavaType, config: DeserializationConfig) = wrapper
         .resolveTypedFactory(this.factoryResolver, config)
-        .let { factory -> TypedDeserializer(wrapperType, factory, factory.resolvePrimitiveType(config)) }
+        .let { factory -> TypedDeserializer(wrapper, factory, factory.resolvePrimitive(config)) }
 }
