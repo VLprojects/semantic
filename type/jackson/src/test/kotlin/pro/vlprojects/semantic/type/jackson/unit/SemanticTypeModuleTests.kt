@@ -1,7 +1,6 @@
 package pro.vlprojects.semantic.type.jackson.unit
 
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import pro.vlprojects.semantic.type.jackson.SemanticTypeModule
@@ -166,14 +165,11 @@ class SemanticTypeModuleTests {
 
     @Test
     fun `refuses a key of a type that declares no factory`() {
-        val failure = assertThrows<RuntimeException> {
+        val failure = assertThrows<InvalidDefinitionException> {
             mapper.readValue<Map<Nickname, Int>>("{\"neo\":2}")
         }
-        val messages = generateSequence<Throwable>(failure) { cause -> cause.cause }
-            .map { cause -> cause.message }
-            .toList()
 
-        assertTrue("Typed has no declared factory, [type: ${Nickname::class.java.name}]" in messages)
+        assertEquals("Typed has no declared factory, [type: ${Nickname::class.java.name}]", failure.originalMessage)
     }
 
     @Test
