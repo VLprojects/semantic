@@ -5,6 +5,7 @@ import org.hibernate.boot.spi.MetadataBuildingContext
 import org.hibernate.mapping.Column
 import org.hibernate.mapping.Component
 import org.hibernate.mapping.PersistentClass
+import org.hibernate.mapping.Property
 
 public class TypedColumnBinder : TypeBinder<TypedColumn> {
 
@@ -21,8 +22,8 @@ public class TypedColumnBinder : TypeBinder<TypedColumn> {
             column.rename("$VALUE${System.identityHashCode(column)}", embeddable)
             // The field that holds the value is known only once the entity is bound.
             context.metadataCollector.addSecondPass { _ ->
-                embeddable.roleName
-                    .substringAfterLast('.')
+                embeddable
+                    .resolveFieldName()
                     .let { fieldName -> toPhysicalColumnName(fieldName, context) }
                     .let { name -> column.rename(name, embeddable) }
             }
@@ -33,6 +34,22 @@ public class TypedColumnBinder : TypeBinder<TypedColumn> {
         this.name = name
         embeddable.table.columnRenamed(this)
     }
+
+    private fun Component.resolveFieldName() = this.owner
+        .let(::listProperties)
+        .first { property -> property.value === this }
+        .name
+
+    private fun listProperties(entity: PersistentClass) = sequenceOf(entity.identifierProperty)
+        .filterNotNull()
+        .plus(entity.propertyClosure)
+        .flatMap(::expand)
+
+    private fun expand(property: Property): Sequence<Property> = property.value
+        .let { value -> (value as? Component)?.properties.orEmpty() }
+        .asSequence()
+        .flatMap(::expand)
+        .plus(property)
 
     private fun toPhysicalColumnName(name: String, context: MetadataBuildingContext): String {
         val database = context.metadataCollector.database

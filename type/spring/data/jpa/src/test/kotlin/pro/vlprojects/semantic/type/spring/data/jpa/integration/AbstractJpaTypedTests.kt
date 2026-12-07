@@ -24,6 +24,20 @@ class AbstractJpaTypedTests {
     }
 
     @Test
+    fun `a typed column of a late initialized field is named after the field`() {
+        assertEquals(setOf("id", "cart_id"), selectColumns("refund"))
+    }
+
+    @Test
+    fun `an entity with late initialized typed fields keeps them`() {
+        runInTransaction { persist(Refund.of(purchaseId, cartId)) }
+
+        val found = runInTransaction { find(Refund::class.java, purchaseId) }
+
+        assertEquals(cartId, found.cartId)
+    }
+
+    @Test
     fun `an entity is found by a key made from its value`() {
         runInTransaction { persist(Cart(cartId, Email.of("a@b.c"), Measure(BigDecimal.ONE, "kg"))) }
 
