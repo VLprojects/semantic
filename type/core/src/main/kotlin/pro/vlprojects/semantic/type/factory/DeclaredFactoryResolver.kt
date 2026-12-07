@@ -9,7 +9,9 @@ import kotlin.reflect.full.createInstance
 public class DeclaredFactoryResolver {
 
     public fun resolve(type: Class<*>): TypedFactory<Typed<Any>, Any> {
-        val declaredFactory = checkDeclaredFactory(type)
+        checkDeclaredFactory(type)
+
+        val declaredFactory = type.getAnnotation(DeclaredFactory::class.java)
         val factoryClass = declaredFactory.value
 
         checkExternalType(type, factoryClass)
@@ -21,10 +23,10 @@ public class DeclaredFactoryResolver {
         return factory
     }
 
-    private fun checkDeclaredFactory(type: Class<*>): DeclaredFactory {
-        val declaredFactory = type.getAnnotation(DeclaredFactory::class.java)
-
-        return requireNotNull(declaredFactory) { "Typed has no declared factory, [type: ${type.name}]" }
+    private fun checkDeclaredFactory(type: Class<*>) {
+        require(type.isAnnotationPresent(DeclaredFactory::class.java)) {
+            "Typed has no declared factory, [type: ${type.name}]"
+        }
     }
 
     private fun checkExternalType(type: Class<*>, factoryClass: KClass<out TypedFactory<*, *>>) {
