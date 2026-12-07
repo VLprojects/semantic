@@ -2,16 +2,16 @@ package pro.vlprojects.semantic.type.jackson.unit
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import pro.vlprojects.semantic.type.jackson.SemanticTypedModule
+import pro.vlprojects.semantic.type.jackson.SemanticTypeModule
 import tools.jackson.databind.json.JsonMapper
 import tools.jackson.module.kotlin.KotlinModule
 import tools.jackson.module.kotlin.readValue
 import java.util.UUID
 
-class SemanticTypedModuleWithKotlinModuleTests {
+class SemanticTypeModuleWithKotlinModuleTests {
 
     private val mapper = JsonMapper.builder()
-        .addModule(SemanticTypedModule())
+        .addModule(SemanticTypeModule())
         .addModule(KotlinModule.Builder().build())
         .build()
 

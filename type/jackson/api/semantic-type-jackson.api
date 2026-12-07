@@ -1,4 +1,4 @@
-public final class pro/vlprojects/semantic/type/jackson/SemanticTypedModule : tools/jackson/databind/JacksonModule {
+public final class pro/vlprojects/semantic/type/jackson/SemanticTypeModule : tools/jackson/databind/JacksonModule {
 	public fun <init> ()V
 	public fun getModuleName ()Ljava/lang/String;
 	public fun setupModule (Ltools/jackson/databind/JacksonModule$SetupContext;)V

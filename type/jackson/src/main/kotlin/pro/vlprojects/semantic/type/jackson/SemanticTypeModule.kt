@@ -4,7 +4,7 @@ import pro.vlprojects.semantic.type.factory.DeclaredFactoryResolver
 import tools.jackson.core.Version
 import tools.jackson.databind.JacksonModule
 
-public class SemanticTypedModule : JacksonModule() {
+public class SemanticTypeModule : JacksonModule() {
 
     private val factoryResolver = DeclaredFactoryResolver()
 

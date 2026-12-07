@@ -3,7 +3,7 @@ package pro.vlprojects.semantic.type.jackson.unit
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
-import pro.vlprojects.semantic.type.jackson.SemanticTypedModule
+import pro.vlprojects.semantic.type.jackson.SemanticTypeModule
 import tools.jackson.databind.exc.InvalidDefinitionException
 import tools.jackson.databind.exc.InvalidFormatException
 import tools.jackson.databind.exc.ValueInstantiationException
@@ -11,10 +11,10 @@ import tools.jackson.databind.json.JsonMapper
 import tools.jackson.module.kotlin.readValue
 import java.util.UUID
 
-class SemanticTypedModuleTests {
+class SemanticTypeModuleTests {
 
     private val mapper = JsonMapper.builder()
-        .addModule(SemanticTypedModule())
+        .addModule(SemanticTypeModule())
         .build()
 
     private val uuid = UUID.fromString("0192f0c1-7a3e-7c2d-9b1a-3f4e5d6c7b8a")
