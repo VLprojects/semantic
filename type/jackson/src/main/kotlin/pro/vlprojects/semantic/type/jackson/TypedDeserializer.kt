@@ -8,10 +8,10 @@ import tools.jackson.databind.JavaType
 import tools.jackson.databind.deser.std.StdDeserializer
 
 internal class TypedDeserializer(
-    type: JavaType,
+    typedType: JavaType,
     private val factory: TypedFactory<Typed<Any>, Any>,
     private val valueType: JavaType,
-) : StdDeserializer<Typed<*>>(type) {
+) : StdDeserializer<Typed<*>>(typedType) {
 
     override fun deserialize(parser: JsonParser, context: DeserializationContext): Typed<*>? {
         val value = context.readValue<Any>(parser, this.valueType)

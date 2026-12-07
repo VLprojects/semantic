@@ -7,7 +7,7 @@ import tools.jackson.databind.ser.std.StdSerializer
 
 internal object TypedSerializer : StdSerializer<Typed<*>>(Typed::class.java) {
 
-    override fun serialize(value: Typed<*>, generator: JsonGenerator, context: SerializationContext) {
-        context.writeValue(generator, value.value)
+    override fun serialize(typed: Typed<*>, generator: JsonGenerator, context: SerializationContext) {
+        context.writeValue(generator, typed.value)
     }
 }
