@@ -14,12 +14,12 @@ internal class TypedDeserializer(
 ) : StdDeserializer<Typed<*>>(wrapper) {
 
     override fun deserialize(parser: JsonParser, context: DeserializationContext): Typed<*>? {
-        val value = context.readValue<Any>(parser, this.primitive)
+        val value = context.readValue<Any>(parser, primitive)
 
-        return this.factory
+        return factory
             .runCatching { this.of(value) }
             .getOrElse { failure ->
-                context.handleInstantiationProblem(this.handledType(), value, failure) as Typed<*>?
+                context.handleInstantiationProblem(handledType(), value, failure) as Typed<*>?
             }
     }
 }

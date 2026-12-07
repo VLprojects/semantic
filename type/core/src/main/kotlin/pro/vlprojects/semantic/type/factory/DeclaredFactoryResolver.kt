@@ -16,13 +16,13 @@ public class DeclaredFactoryResolver {
         requireNotNull(declaredFactory) { "Typed has no declared factory, [type: ${type.name}]" }
 
         val factoryClass = declaredFactory.value
-        val createdType = this.resolveCreatedType(factoryClass)
+        val createdType = resolveCreatedType(factoryClass)
 
         require(createdType == type.kotlin) {
             "Declared factory creates another type, [type: ${type.name}, factory: ${factoryClass.java.name}]"
         }
 
-        return this.resolveInstance(factoryClass) as TypedFactory<Typed<Any>, Any>
+        return resolveInstance(factoryClass) as TypedFactory<Typed<Any>, Any>
     }
 
     private fun resolveCreatedType(factoryClass: KClass<out TypedFactory<*, *>>): KClassifier? {
@@ -40,7 +40,7 @@ public class DeclaredFactoryResolver {
             return objectInstance
         }
 
-        return this.create(factoryClass)
+        return create(factoryClass)
     }
 
     private fun create(factoryClass: KClass<out TypedFactory<*, *>>) = factoryClass

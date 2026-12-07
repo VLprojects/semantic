@@ -15,12 +15,12 @@ internal class TypedKeyDeserializers(
         config: DeserializationConfig,
         beanDescriptionSupplier: BeanDescription.Supplier,
     ) = when {
-        type.isTyped() -> this.createTypedKeyDeserializer(type)
+        type.isTyped() -> createTypedKeyDeserializer(type)
         else -> null
     }
 
     private fun createTypedKeyDeserializer(wrapper: JavaType): TypedKeyDeserializer {
-        val factory = this.factoryResolver.resolve(wrapper.rawClass)
+        val factory = factoryResolver.resolve(wrapper.rawClass)
 
         return TypedKeyDeserializer(wrapper.rawClass, factory)
     }

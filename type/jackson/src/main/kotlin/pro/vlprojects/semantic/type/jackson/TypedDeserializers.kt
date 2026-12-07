@@ -16,15 +16,15 @@ internal class TypedDeserializers(
         config: DeserializationConfig,
         beanDescriptionSupplier: BeanDescription.Supplier,
     ) = when {
-        type.isTyped() -> this.createTypedDeserializer(type, config)
+        type.isTyped() -> createTypedDeserializer(type, config)
         else -> null
     }
 
     override fun hasDeserializerFor(config: DeserializationConfig, type: Class<*>) = type.isTyped()
 
     private fun createTypedDeserializer(wrapper: JavaType, config: DeserializationConfig): TypedDeserializer {
-        val factory = this.factoryResolver.resolve(wrapper.rawClass)
-        val primitive = this.resolvePrimitiveType(factory, config)
+        val factory = factoryResolver.resolve(wrapper.rawClass)
+        val primitive = resolvePrimitiveType(factory, config)
 
         return TypedDeserializer(wrapper, factory, primitive)
     }

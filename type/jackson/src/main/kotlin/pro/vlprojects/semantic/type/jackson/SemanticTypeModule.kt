@@ -16,7 +16,7 @@ public class SemanticTypeModule : JacksonModule() {
         context
             .addSerializers(TypedSerializers)
             .addKeySerializers(TypedKeySerializers)
-            .addDeserializers(TypedDeserializers(this.factoryResolver))
-            .addKeyDeserializers(TypedKeyDeserializers(this.factoryResolver))
+            .addDeserializers(TypedDeserializers(factoryResolver))
+            .addKeyDeserializers(TypedKeyDeserializers(factoryResolver))
     }
 }
