@@ -31,8 +31,8 @@ internal class TypedDeserializers(
 
     private fun resolvePrimitiveType(factory: TypedFactory<*, *>, config: DeserializationConfig): JavaType {
         val factoryType = config.constructType(factory.javaClass)
-        val typeParameters = config.typeFactory.findTypeParameters(factoryType, TypedFactory::class.java)
+        val factoryGenericParameters = config.typeFactory.findTypeParameters(factoryType, TypedFactory::class.java)
 
-        return typeParameters.last()
+        return factoryGenericParameters.last()
     }
 }
