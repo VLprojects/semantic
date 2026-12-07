@@ -52,7 +52,8 @@ internal class TypedColumnNamer(
         }
     }
 
-    private fun resolveValueColumn(embedded: Component) = embedded.properties
+    private fun resolveValueColumn(embedded: Component) = embedded
+        .properties
         .singleOrNull { property -> property.name == VALUE }
         ?.columns
         ?.singleOrNull()
