@@ -24,12 +24,14 @@ internal class TypedDeserializers(
 
     private fun createTypedDeserializer(wrapper: JavaType, config: DeserializationConfig): TypedDeserializer {
         val factory = this.factoryResolver.resolve(wrapper.rawClass)
-        val primitive = factory
-            .javaClass
-            .let(config::constructType)
-            .let { factoryType -> config.typeFactory.findTypeParameters(factoryType, TypedFactory::class.java) }
-            .last()
+        val primitive = this.resolvePrimitiveType(factory, config)
 
         return TypedDeserializer(wrapper, factory, primitive)
     }
+
+    private fun resolvePrimitiveType(factory: TypedFactory<*, *>, config: DeserializationConfig) = factory
+        .javaClass
+        .let(config::constructType)
+        .let { factoryType -> config.typeFactory.findTypeParameters(factoryType, TypedFactory::class.java) }
+        .last()
 }
