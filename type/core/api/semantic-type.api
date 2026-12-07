@@ -2,12 +2,13 @@ public abstract class pro/vlprojects/semantic/type/AbstractTyped : java/io/Seria
 	public fun <init> (Ljava/io/Serializable;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getValue ()Ljava/io/Serializable;
+	public synthetic fun getValue ()Ljava/lang/Object;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
 public abstract interface class pro/vlprojects/semantic/type/Typed {
-	public abstract fun getValue ()Ljava/io/Serializable;
+	public abstract fun getValue ()Ljava/lang/Object;
 }
 
 public abstract interface class pro/vlprojects/semantic/type/comparison/ComparableTyped : java/lang/Comparable, pro/vlprojects/semantic/type/Typed {
@@ -46,7 +47,7 @@ public abstract class pro/vlprojects/semantic/type/factory/TypedDurationFactory 
 
 public abstract class pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
-	public final fun of (Ljava/io/Serializable;)Lpro/vlprojects/semantic/type/Typed;
+	public final fun of (Ljava/lang/Object;)Lpro/vlprojects/semantic/type/Typed;
 	public final fun parse (Ljava/lang/String;)Lpro/vlprojects/semantic/type/Typed;
 }
 

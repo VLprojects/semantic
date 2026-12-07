@@ -1,9 +1,8 @@
 package pro.vlprojects.semantic.type.factory
 
 import pro.vlprojects.semantic.type.Typed
-import java.io.Serializable
 
-public abstract class TypedFactory<T : Typed<V>, V : Serializable>(
+public abstract class TypedFactory<T : Typed<V>, V : Any>(
     private val transform: (V) -> T,
     private val convert: (String) -> V,
 ) {
