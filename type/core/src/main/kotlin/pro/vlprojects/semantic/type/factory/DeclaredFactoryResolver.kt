@@ -8,7 +8,7 @@ import kotlin.reflect.full.createInstance
 
 public class DeclaredFactoryResolver {
 
-    // The factory is checked to create the type, so it accepts the primitive the type wraps.
+    // The factory is checked to create the type, so it accepts the value the type wraps.
     @Suppress("UNCHECKED_CAST")
     public fun resolve(type: Class<*>): TypedFactory<Typed<Any>, Any> {
         val declaredFactory = type.getAnnotation(DeclaredFactory::class.java)
