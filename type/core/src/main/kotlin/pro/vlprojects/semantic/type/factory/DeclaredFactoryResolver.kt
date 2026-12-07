@@ -16,21 +16,21 @@ public class DeclaredFactoryResolver {
         requireNotNull(declaredFactory) { "Typed has no declared factory, [type: ${type.name}]" }
 
         val factoryClass = declaredFactory.value
-        val createdType = resolveCreatedType(factoryClass)
+        val externalType = resolveExternalType(factoryClass)
 
-        require(createdType == type.kotlin) {
+        require(externalType == type.kotlin) {
             "Declared factory creates another type, [type: ${type.name}, factory: ${factoryClass.java.name}]"
         }
 
         return resolveInstance(factoryClass) as TypedFactory<Typed<Any>, Any>
     }
 
-    private fun resolveCreatedType(factoryClass: KClass<out TypedFactory<*, *>>): KClassifier? {
+    private fun resolveExternalType(factoryClass: KClass<out TypedFactory<*, *>>): KClassifier? {
         val supertypes = factoryClass.allSupertypes
         val factorySupertype = supertypes.single { supertype -> supertype.classifier == TypedFactory::class }
-        val createdTypeArgument = factorySupertype.arguments.first()
+        val externalTypeArgument = factorySupertype.arguments.first()
 
-        return createdTypeArgument.type?.classifier
+        return externalTypeArgument.type?.classifier
     }
 
     private fun resolveInstance(factoryClass: KClass<out TypedFactory<*, *>>): TypedFactory<*, *> {
