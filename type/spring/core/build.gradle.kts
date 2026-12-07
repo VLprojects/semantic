@@ -11,4 +11,7 @@ dependencies {
     testImplementation(libs.jakarta.servlet.api)
     testImplementation(libs.spring.boot)
     testImplementation(libs.spring.messaging)
+    testImplementation(libs.spring.rabbit)
+    testImplementation(platform(libs.testcontainers.bom))
+    testImplementation(libs.testcontainers.rabbitmq)
 }
