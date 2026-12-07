@@ -21,11 +21,10 @@ class RabbitConfiguration : RabbitListenerConfigurer {
     @Bean
     fun connectionFactory() = Broker.createConnectionFactory()
 
+    // Declared on creation, before the listener container looks the queue up.
     @Bean
     fun rabbitAdmin(connectionFactory: ConnectionFactory) = RabbitAdmin(connectionFactory)
-
-    @Bean
-    fun cartQueue() = Queue(QUEUE, false, false, true)
+        .apply { declareQueue(Queue(QUEUE, false, false, true)) }
 
     @Bean
     fun rabbitTemplate(connectionFactory: ConnectionFactory) = RabbitTemplate(connectionFactory)
