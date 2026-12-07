@@ -164,7 +164,7 @@ Depends on nothing: `ddd` and the architecture styles build on it.
 
 | Directory | What it is | Contents | Status |
 | --- | --- | --- | --- |
-| [`core`](type/core) | one plain value wrapped in a type of the model: equal by class and value, made by a factory from a value or from text, compared by value | `Typed`, `AbstractTyped`, `TypedFactory`, aliases and factories for common values: `TypedString`, `TypedUuid`, `TypedInstant`; `TypedComparable`, `TypedComparator` | design |
+| [`core`](type/core) | one plain value wrapped in a type of the model: equal by class and value, made by a factory from a value or from text, or else null or a default, compared by value | `Typed`, `AbstractTyped`, `TypedFactory`, aliases and factories for common values: `TypedString`, `TypedUuid`, `TypedInstant`; `TypedComparable`, `TypedComparator` | design |
 | [`version`](type/version) | a version as a value: order, stages, compatibility, increment; sequential, semantic and calendar schemes | | design |
 
 Artifacts are named `semantic-<module>[-<adapter>]` and live in the group
