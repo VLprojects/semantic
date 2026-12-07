@@ -15,7 +15,7 @@ public class TypedColumnBinder : TypeBinder<TypedColumn> {
         if (namer.isNamedByDefault()) {
             namer.reserveName()
             // The fields of the entity are known only once Hibernate has bound it.
-            context.metadataCollector.addSecondPass { _ -> namer.nameAfterFields() }
+            context.metadataCollector.addSecondPass { _ -> namer.renameReservedColumns() }
         }
     }
 }

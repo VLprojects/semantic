@@ -23,27 +23,27 @@ internal class TypedColumnNamer(
         rename(column, "$RESERVED_NAME_PREFIX${System.identityHashCode(column)}", embeddable.table)
     }
 
-    // The first call for an entity names all its reserved columns, the calls of its other typed fields find theirs named:
+    // The first call for an entity renames all its reserved columns, the calls of its other typed fields find theirs renamed:
     // O(fields) time per entity, O(depth of embedding) memory.
-    fun nameAfterFields() {
+    fun renameReservedColumns() {
         if (isReserved(column)) {
-            listProperties().forEach(::nameColumn)
+            collectEntityProperties().forEach(::renameReservedColumn)
         }
     }
 
-    private fun listProperties() = sequenceOf(embeddable.owner.identifierProperty)
+    private fun collectEntityProperties() = sequenceOf(embeddable.owner.identifierProperty)
         .filterNotNull()
         .plus(embeddable.owner.propertyClosure)
-        .flatMap(::listWithNested)
+        .flatMap(::collectEmbeddedProperties)
 
-    private fun listWithNested(property: Property): Sequence<Property> = (property.value as? Component)
+    private fun collectEmbeddedProperties(property: Property): Sequence<Property> = (property.value as? Component)
         ?.properties
         .orEmpty()
         .asSequence()
-        .flatMap(::listWithNested)
+        .flatMap(::collectEmbeddedProperties)
         .plus(property)
 
-    private fun nameColumn(property: Property) {
+    private fun renameReservedColumn(property: Property) {
         val embedded = property.value as? Component
         val valueColumn = embedded?.let(::resolveValueColumn)
 
