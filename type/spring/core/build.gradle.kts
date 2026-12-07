@@ -9,4 +9,6 @@ dependencies {
     testImplementation(libs.spring.webmvc)
     testImplementation(libs.spring.test)
     testImplementation(libs.jakarta.servlet.api)
+    testImplementation(libs.spring.boot)
+    testImplementation(libs.spring.messaging)
 }
