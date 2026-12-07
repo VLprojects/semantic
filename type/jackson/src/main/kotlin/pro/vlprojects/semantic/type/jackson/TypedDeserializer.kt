@@ -11,13 +11,15 @@ internal class TypedDeserializer(
     type: JavaType,
     private val factory: TypedFactory<Typed<Any>, Any>,
     private val valueType: JavaType,
-) : StdDeserializer<Any>(type) {
+) : StdDeserializer<Typed<*>>(type) {
 
-    override fun deserialize(parser: JsonParser, context: DeserializationContext): Any? {
+    override fun deserialize(parser: JsonParser, context: DeserializationContext): Typed<*>? {
         val value = context.readValue<Any>(parser, this.valueType)
 
         return this.factory
             .runCatching { this.of(value) }
-            .getOrElse { failure -> context.handleInstantiationProblem(this.handledType(), value, failure) }
+            .getOrElse { failure ->
+                context.handleInstantiationProblem(this.handledType(), value, failure) as Typed<*>?
+            }
     }
 }
