@@ -21,10 +21,12 @@ class RabbitConfiguration : RabbitListenerConfigurer {
     @Bean
     fun connectionFactory() = Broker.createConnectionFactory()
 
-    // Declared on creation, before the listener container looks the queue up.
     @Bean
     fun rabbitAdmin(connectionFactory: ConnectionFactory) = RabbitAdmin(connectionFactory)
-        .apply { declareQueue(Queue(QUEUE, false, false, true)) }
+
+    // Durable: RabbitMQ 4.3 denies transient queues that are not exclusive.
+    @Bean
+    fun cartQueue() = Queue(QUEUE, true, false, true)
 
     @Bean
     fun rabbitTemplate(connectionFactory: ConnectionFactory) = RabbitTemplate(connectionFactory)
