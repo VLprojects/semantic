@@ -13,7 +13,15 @@ class TypedComparatorTests {
     fun `a comparator orders typed values in the natural order of their values`() {
         assertEquals(
             listOf("B@x.y", "a@x.y", "c@x.y").map(Email::of),
-            this.emails.sortedWith(TypedComparator(naturalOrder())),
+            this.emails.sortedWith(TypedComparator.naturalOrder()),
+        )
+    }
+
+    @Test
+    fun `a comparator orders typed values in the reverse order of their values`() {
+        assertEquals(
+            listOf("c@x.y", "a@x.y", "B@x.y").map(Email::of),
+            this.emails.sortedWith(TypedComparator.reverseOrder()),
         )
     }
 
@@ -21,7 +29,7 @@ class TypedComparatorTests {
     fun `a comparator orders typed values in a given order of their values`() {
         assertEquals(
             listOf("a@x.y", "B@x.y", "c@x.y").map(Email::of),
-            this.emails.sortedWith(TypedComparator(String.CASE_INSENSITIVE_ORDER)),
+            this.emails.sortedWith(TypedComparator.of(String.CASE_INSENSITIVE_ORDER)),
         )
     }
 }

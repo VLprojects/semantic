@@ -16,9 +16,15 @@ public abstract interface class pro/vlprojects/semantic/type/comparison/TypedCom
 }
 
 public final class pro/vlprojects/semantic/type/comparison/TypedComparator : java/util/Comparator {
-	public fun <init> (Ljava/util/Comparator;)V
+	public static final field Factory Lpro/vlprojects/semantic/type/comparison/TypedComparator$Factory;
 	public synthetic fun compare (Ljava/lang/Object;Ljava/lang/Object;)I
 	public fun compare (Lpro/vlprojects/semantic/type/Typed;Lpro/vlprojects/semantic/type/Typed;)I
+}
+
+public final class pro/vlprojects/semantic/type/comparison/TypedComparator$Factory {
+	public final fun naturalOrder ()Lpro/vlprojects/semantic/type/comparison/TypedComparator;
+	public final fun of (Ljava/util/Comparator;)Lpro/vlprojects/semantic/type/comparison/TypedComparator;
+	public final fun reverseOrder ()Lpro/vlprojects/semantic/type/comparison/TypedComparator;
 }
 
 public abstract class pro/vlprojects/semantic/type/factory/TypedBigDecimalFactory : pro/vlprojects/semantic/type/factory/TypedFactory {

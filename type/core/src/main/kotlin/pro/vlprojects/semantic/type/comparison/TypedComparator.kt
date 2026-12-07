@@ -2,7 +2,23 @@ package pro.vlprojects.semantic.type.comparison
 
 import pro.vlprojects.semantic.type.Typed
 
-public class TypedComparator<T : Typed<V>, V : Any>(private val valueComparator: Comparator<in V>) : Comparator<T> {
+public class TypedComparator<T : Typed<V>, V : Any> private constructor(
+    private val comparator: Comparator<in V>,
+) : Comparator<T> {
 
-    override fun compare(first: T, second: T): Int = this.valueComparator.compare(first.value, second.value)
+    override fun compare(first: T, second: T): Int = this.comparator.compare(first.value, second.value)
+
+    public companion object Factory {
+
+        public fun <T : Typed<V>, V : Any> of(comparator: Comparator<in V>): TypedComparator<T, V> =
+            TypedComparator(comparator)
+
+        public fun <T : Typed<V>, V : Comparable<V>> naturalOrder(): TypedComparator<T, V> = Comparator
+            .naturalOrder<V>()
+            .let(::of)
+
+        public fun <T : Typed<V>, V : Comparable<V>> reverseOrder(): TypedComparator<T, V> = Comparator
+            .reverseOrder<V>()
+            .let(::of)
+    }
 }
