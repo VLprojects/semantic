@@ -1,19 +1,15 @@
 package pro.vlprojects.semantic.type.spring.data.jpa
 
 import org.hibernate.boot.spi.MetadataBuildingContext
-import org.hibernate.boot.spi.SecondPass
 import org.hibernate.mapping.Column
 import org.hibernate.mapping.Component
-import org.hibernate.mapping.PersistentClass
 import org.hibernate.mapping.Property
 import org.hibernate.mapping.Table
 
-// The first pass of an entity names all its reserved columns, the passes of its other typed fields find theirs named:
-// O(fields) time per entity, O(depth of embedding) memory.
-internal class TypedColumnSecondPass(
+internal class TypedColumnNamer(
     private val embeddable: Component,
     private val context: MetadataBuildingContext,
-) : SecondPass {
+) {
 
     private val column = embeddable
         .getProperty(VALUE)
@@ -23,11 +19,13 @@ internal class TypedColumnSecondPass(
     fun isNamedByDefault() = column.name == toPhysicalColumnName(VALUE)
 
     // The table keys its columns by name, so the next typed column named value would be taken for this one.
-    fun reserveColumn() {
+    fun reserveName() {
         rename(column, "$RESERVED_NAME_PREFIX${System.identityHashCode(column)}", embeddable.table)
     }
 
-    override fun doSecondPass(persistentClasses: Map<String, PersistentClass>) {
+    // The first call for an entity names all its reserved columns, the calls of its other typed fields find theirs named:
+    // O(fields) time per entity, O(depth of embedding) memory.
+    fun nameAfterFields() {
         if (isReserved(column)) {
             listProperties().forEach(::nameColumn)
         }
