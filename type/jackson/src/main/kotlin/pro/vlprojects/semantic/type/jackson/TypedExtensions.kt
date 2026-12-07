@@ -1,8 +1,8 @@
 package pro.vlprojects.semantic.type.jackson
 
 import pro.vlprojects.semantic.type.Typed
+import pro.vlprojects.semantic.type.factory.DeclaredFactoryResolver
 import pro.vlprojects.semantic.type.factory.TypedFactory
-import pro.vlprojects.semantic.type.factory.resolveDeclaredFactory
 import tools.jackson.core.JsonParser
 import tools.jackson.databind.JavaType
 import tools.jackson.databind.cfg.MapperConfig
@@ -12,7 +12,8 @@ internal fun JavaType.isTyped() = this.isTypeOrSubTypeOf(Typed::class.java)
 
 internal fun Class<*>.isTyped() = Typed::class.java.isAssignableFrom(this)
 
-internal fun JavaType.resolveTypedFactory(config: MapperConfig<*>) = this.rawClass.resolveDeclaredFactory()
+internal fun JavaType.resolveTypedFactory(config: MapperConfig<*>) = this.rawClass
+    .let(DeclaredFactoryResolver::resolve)
     ?.also { factory -> this.checkCreatedBy(factory, config) }
     ?.toValueFactory()
     ?: throw this.toDefinitionException("Typed has no declared factory, [type: ${this.rawClass.name}]")

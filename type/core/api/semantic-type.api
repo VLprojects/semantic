@@ -31,8 +31,9 @@ public abstract interface annotation class pro/vlprojects/semantic/type/factory/
 	public abstract fun value ()Ljava/lang/Class;
 }
 
-public final class pro/vlprojects/semantic/type/factory/DeclaredFactoryExtensionsKt {
-	public static final fun resolveDeclaredFactory (Ljava/lang/Class;)Lpro/vlprojects/semantic/type/factory/TypedFactory;
+public final class pro/vlprojects/semantic/type/factory/DeclaredFactoryResolver {
+	public static final field INSTANCE Lpro/vlprojects/semantic/type/factory/DeclaredFactoryResolver;
+	public final fun resolve (Ljava/lang/Class;)Lpro/vlprojects/semantic/type/factory/TypedFactory;
 }
 
 public abstract class pro/vlprojects/semantic/type/factory/TypedBigDecimalFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
