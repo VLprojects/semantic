@@ -16,9 +16,3 @@ dependencies {
     // Spring Data reads a repository declared in Kotlin through kotlin-reflect.
     testRuntimeOnly(libs.kotlin.reflect)
 }
-
-tasks.test {
-    testLogging {
-        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
-    }
-}
