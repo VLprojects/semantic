@@ -2,6 +2,7 @@ package pro.vlprojects.semantic.type.factory
 
 import pro.vlprojects.semantic.type.Typed
 import kotlin.reflect.KClass
+import kotlin.reflect.KClassifier
 import kotlin.reflect.full.allSupertypes
 import kotlin.reflect.full.createInstance
 
@@ -24,13 +25,13 @@ public class DeclaredFactoryResolver {
         return this.resolveInstance(factoryClass) as TypedFactory<Typed<Any>, Any>
     }
 
-    private fun resolveCreatedType(factoryClass: KClass<out TypedFactory<*, *>>) = factoryClass
-        .allSupertypes
-        .single { supertype -> supertype.classifier == TypedFactory::class }
-        .arguments
-        .first()
-        .type
-        ?.classifier
+    private fun resolveCreatedType(factoryClass: KClass<out TypedFactory<*, *>>): KClassifier? {
+        val supertypes = factoryClass.allSupertypes
+        val factorySupertype = supertypes.single { supertype -> supertype.classifier == TypedFactory::class }
+        val createdTypeArgument = factorySupertype.arguments.first()
+
+        return createdTypeArgument.type?.classifier
+    }
 
     private fun resolveInstance(factoryClass: KClass<out TypedFactory<*, *>>): TypedFactory<*, *> {
         val objectInstance = factoryClass.objectInstance
