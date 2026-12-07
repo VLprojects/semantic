@@ -16,9 +16,9 @@ public class DeclaredFactoryResolver {
 
         checkExternalType(type, factoryClass)
 
-        val factory = resolveInstance(factoryClass)
-
-        return cast(factory)
+        return factoryClass
+            .let(::resolveInstance)
+            .let(::cast)
     }
 
     private fun checkDeclaredFactory(type: Class<*>) {
