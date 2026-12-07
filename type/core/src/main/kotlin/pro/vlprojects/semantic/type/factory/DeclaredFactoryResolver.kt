@@ -43,14 +43,12 @@ public class DeclaredFactoryResolver {
         return this.create(factoryClass)
     }
 
-    private fun create(factoryClass: KClass<out TypedFactory<*, *>>): TypedFactory<*, *> {
-        return factoryClass
-            .runCatching { this.createInstance() }
-            .getOrElse { failure ->
-                throw IllegalArgumentException(
-                    "Declared factory has no instance, [factory: ${factoryClass.java.name}]",
-                    failure,
-                )
-            }
-    }
+    private fun create(factoryClass: KClass<out TypedFactory<*, *>>) = factoryClass
+        .runCatching { this.createInstance() }
+        .getOrElse { failure ->
+            throw IllegalArgumentException(
+                "Declared factory has no instance, [factory: ${factoryClass.java.name}]",
+                failure,
+            )
+        }
 }
