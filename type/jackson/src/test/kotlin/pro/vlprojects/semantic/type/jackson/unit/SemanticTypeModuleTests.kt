@@ -1,11 +1,13 @@
 package pro.vlprojects.semantic.type.jackson.unit
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import pro.vlprojects.semantic.type.jackson.SemanticTypeModule
 import tools.jackson.databind.exc.InvalidDefinitionException
 import tools.jackson.databind.exc.InvalidFormatException
+import tools.jackson.databind.exc.MismatchedInputException
 import tools.jackson.databind.exc.ValueInstantiationException
 import tools.jackson.databind.json.JsonMapper
 import tools.jackson.module.kotlin.readValue
@@ -94,6 +96,20 @@ class SemanticTypeModuleTests {
     }
 
     @Test
+    fun `writes a typed number as a key of a map`() {
+        val json = mapOf(Quantity.of(3) to 2).let(mapper::writeValueAsString)
+
+        assertEquals("{\"3\":2}", json)
+    }
+
+    @Test
+    fun `reads a typed number as a key of a map`() {
+        val typed = mapper.readValue<Map<Quantity, Int>>("{\"3\":2}")
+
+        assertEquals(mapOf(Quantity.of(3) to 2), typed)
+    }
+
+    @Test
     fun `reads null as null`() {
         val typed = mapper.readValue<Email?>("null")
 
@@ -115,6 +131,20 @@ class SemanticTypeModuleTests {
     }
 
     @Test
+    fun `refuses a value of another JSON type`() {
+        assertThrows<MismatchedInputException> {
+            mapper.readValue<Quantity>("\"three\"")
+        }
+    }
+
+    @Test
+    fun `refuses a key the factory cannot convert`() {
+        assertThrows<InvalidFormatException> {
+            mapper.readValue<Map<Quantity, Int>>("{\"three\":2}")
+        }
+    }
+
+    @Test
     fun `refuses a type that declares no factory`() {
         val failure = assertThrows<InvalidDefinitionException> {
             mapper.readValue<Nickname>("\"neo\"")
@@ -132,6 +162,18 @@ class SemanticTypeModuleTests {
             "[type: ${Login::class.java.name}, factory: ${Email.Factory::class.java.name}]"
 
         assertEquals(message, failure.originalMessage)
+    }
+
+    @Test
+    fun `refuses a key of a type that declares no factory`() {
+        val failure = assertThrows<RuntimeException> {
+            mapper.readValue<Map<Nickname, Int>>("{\"neo\":2}")
+        }
+        val messages = generateSequence<Throwable>(failure) { cause -> cause.cause }
+            .map { cause -> cause.message }
+            .toList()
+
+        assertTrue("Typed has no declared factory, [type: ${Nickname::class.java.name}]" in messages)
     }
 
     @Test

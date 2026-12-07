@@ -55,8 +55,10 @@ class DeclaredFactoryResolverTests {
 
     @Test
     fun `refuses a declared factory it cannot create`() {
-        assertThrows<IllegalArgumentException> {
+        val failure = assertThrows<IllegalArgumentException> {
             factoryResolver.resolve(Coupon::class.java)
         }
+
+        assertEquals("Declared factory has no instance, [factory: ${CouponFactory::class.java.name}]", failure.message)
     }
 }
