@@ -11,7 +11,7 @@ internal object TypedSerializers : Serializers.Base() {
     override fun findSerializer(
         config: SerializationConfig,
         type: JavaType,
-        beanDescRef: BeanDescription.Supplier,
+        beanDescriptionSupplier: BeanDescription.Supplier,
         formatOverrides: JsonFormat.Value?,
     ) = when {
         type.isTyped() -> TypedSerializer

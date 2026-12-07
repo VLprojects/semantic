@@ -6,7 +6,7 @@ import tools.jackson.databind.JacksonModule
 
 public class SemanticTypeModule : JacksonModule() {
 
-    private val factoryResolver = DeclaredFactoryResolver()
+    private val factoryResolver = DeclaredFactoryResolver().let(::TypedFactoryResolver)
 
     override fun getModuleName(): String = "semantic-type-jackson"
 
