@@ -5,10 +5,10 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
 import org.springframework.core.convert.support.DefaultConversionService
-import pro.vlprojects.semantic.type.spring.TypedToValueConverter
+import pro.vlprojects.semantic.type.spring.TypedUnboxingConverter
 import java.util.UUID
 
-class TypedToValueConverterTests {
+class TypedUnboxingConverterTests {
 
     private val conversionService = DefaultConversionService()
 
@@ -17,7 +17,7 @@ class TypedToValueConverterTests {
     private val cartId = CartId.of(uuid)
 
     init {
-        conversionService.addConverter(TypedToValueConverter { conversionService })
+        conversionService.addConverter(TypedUnboxingConverter { conversionService })
     }
 
     @Test

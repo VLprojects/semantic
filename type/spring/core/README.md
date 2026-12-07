@@ -6,8 +6,8 @@ and there a typed value needs these converters.
 
 | Converter | Direction | How |
 | --- | --- | --- |
-| `ValueToTypedConverter` | a value or text → a typed value | converts the source to the type the factory takes with the converters already registered (`String → UUID`, `Long → Int`), then calls the factory the type declares with `@DeclaredFactory` |
-| `TypedToValueConverter` | a typed value → its value or text | takes `value` and converts it to the target type with the converters already registered |
+| `TypedBoxingConverter` | a value or text → a typed value | converts the source to the type the factory takes with the converters already registered (`String → UUID`, `Long → Int`), then calls the factory the type declares with `@DeclaredFactory` |
+| `TypedUnboxingConverter` | a typed value → its value or text | takes `value` and converts it to the target type with the converters already registered |
 
 Neither converts one typed value to another (`CartId` to `OrderId`), and a typed value stays
 itself where any object is expected. A value the type rejects fails the conversion with
@@ -17,11 +17,11 @@ itself where any object is expected. A value the type rejects fails the conversi
 
 | Case | Example | Converter |
 | --- | --- | --- |
-| Parameters of an HTTP request | `@PathVariable cartId: CartId`, `@RequestParam`, `@RequestHeader`, `@CookieValue` | `ValueToTypedConverter` |
-| An object bound from query parameters | `fun search(filter: CartFilter)` with `filter.cartId: CartId` | `ValueToTypedConverter` |
-| Configuration properties | `@ConfigurationProperties` with `currency: CurrencyCode`, `@Value` | `ValueToTypedConverter` |
-| Headers of a message | `@Header("cartId") cartId: CartId` in `@RabbitListener` or `@KafkaListener` | `ValueToTypedConverter` |
-| Clients of HTTP interfaces | `@HttpExchange` with `@PathVariable cartId: CartId` | `TypedToValueConverter` |
+| Parameters of an HTTP request | `@PathVariable cartId: CartId`, `@RequestParam`, `@RequestHeader`, `@CookieValue` | `TypedBoxingConverter` |
+| An object bound from query parameters | `fun search(filter: CartFilter)` with `filter.cartId: CartId` | `TypedBoxingConverter` |
+| Configuration properties | `@ConfigurationProperties` with `currency: CurrencyCode`, `@Value` | `TypedBoxingConverter` |
+| Headers of a message | `@Header("cartId") cartId: CartId` in `@RabbitListener` or `@KafkaListener` | `TypedBoxingConverter` |
+| Clients of HTTP interfaces | `@HttpExchange` with `@PathVariable cartId: CartId` | `TypedUnboxingConverter` |
 
 Without the converters Spring looks for a static `valueOf`, `of` or `from` that takes the
 source, or a public constructor; a typed value has neither, so the conversion fails. Text of a
@@ -36,8 +36,8 @@ lazily.
 ```kotlin
 val conversionService = DefaultConversionService()
 
-conversionService.addConverter(ValueToTypedConverter { conversionService })
-conversionService.addConverter(TypedToValueConverter { conversionService })
+conversionService.addConverter(TypedBoxingConverter { conversionService })
+conversionService.addConverter(TypedUnboxingConverter { conversionService })
 ```
 
 In Spring MVC the converters go to the conversion service of the requests:
@@ -49,8 +49,8 @@ class WebConfiguration(
 ) : WebMvcConfigurer {
 
     override fun addFormatters(registry: FormatterRegistry) {
-        registry.addConverter(ValueToTypedConverter(conversionService::getObject))
-        registry.addConverter(TypedToValueConverter(conversionService::getObject))
+        registry.addConverter(TypedBoxingConverter(conversionService::getObject))
+        registry.addConverter(TypedUnboxingConverter(conversionService::getObject))
     }
 }
 ```

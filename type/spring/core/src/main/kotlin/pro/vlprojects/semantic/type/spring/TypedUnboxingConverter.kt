@@ -6,7 +6,7 @@ import org.springframework.core.convert.converter.ConditionalGenericConverter
 import org.springframework.core.convert.converter.GenericConverter.ConvertiblePair
 import pro.vlprojects.semantic.type.Typed
 
-public class TypedToValueConverter(
+public class TypedUnboxingConverter(
     supplier: () -> ConversionService,
 ) : ConditionalGenericConverter {
 

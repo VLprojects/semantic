@@ -7,17 +7,17 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.springframework.core.convert.ConversionFailedException
 import org.springframework.core.convert.support.DefaultConversionService
-import pro.vlprojects.semantic.type.spring.ValueToTypedConverter
+import pro.vlprojects.semantic.type.spring.TypedBoxingConverter
 import java.util.UUID
 
-class ValueToTypedConverterTests {
+class TypedBoxingConverterTests {
 
     private val conversionService = DefaultConversionService()
 
     private val uuid = UUID.fromString("0192f0c1-7a3e-7c2d-9b1a-3f4e5d6c7b8a")
 
     init {
-        conversionService.addConverter(ValueToTypedConverter { conversionService })
+        conversionService.addConverter(TypedBoxingConverter { conversionService })
     }
 
     @Test

@@ -11,7 +11,7 @@ import pro.vlprojects.semantic.type.factory.DeclaredFactory
 import pro.vlprojects.semantic.type.factory.DeclaredFactoryResolver
 import pro.vlprojects.semantic.type.factory.TypedFactory
 
-public class ValueToTypedConverter(
+public class TypedBoxingConverter(
     supplier: () -> ConversionService,
 ) : ConditionalGenericConverter {
 
