@@ -62,4 +62,33 @@ class TypedBoxingConverterTests {
     fun `does not convert a typed value to another typed value`() {
         assertFalse(conversionService.canConvert(CartId::class.java, OrderId::class.java))
     }
+
+    @Test
+    fun `converts a value to a typed value through a factory of its own class`() {
+        val typed = conversionService.convert("12", Barcode::class.java)
+
+        assertEquals(BarcodeFactory().of(12), typed)
+    }
+
+    @Test
+    fun `fails to convert text that is not a value`() {
+        assertThrows<ConversionFailedException> { conversionService.convert("not a uuid", CartId::class.java) }
+    }
+
+    @Test
+    fun `converts blank text to no typed value as the registered converter does`() {
+        val typed = conversionService.convert("", CartId::class.java)
+
+        assertNull(typed)
+    }
+
+    @Test
+    fun `does not convert a source the value cannot be converted from`() {
+        assertFalse(conversionService.canConvert(Boolean::class.javaObjectType, CartId::class.java))
+    }
+
+    @Test
+    fun `rejects a declared factory of another type`() {
+        assertThrows<IllegalArgumentException> { conversionService.canConvert(String::class.java, Login::class.java) }
+    }
 }

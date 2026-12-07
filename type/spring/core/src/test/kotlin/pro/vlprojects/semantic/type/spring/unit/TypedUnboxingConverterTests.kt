@@ -2,10 +2,14 @@ package pro.vlprojects.semantic.type.spring.unit
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
+import org.springframework.core.convert.converter.Converter
 import org.springframework.core.convert.support.DefaultConversionService
 import pro.vlprojects.semantic.type.spring.TypedUnboxingConverter
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import java.util.UUID
 
 class TypedUnboxingConverterTests {
@@ -58,5 +62,29 @@ class TypedUnboxingConverterTests {
     @Test
     fun `does not convert a typed value to another typed value`() {
         assertFalse(conversionService.canConvert(CartId::class.java, OrderId::class.java))
+    }
+
+    @Test
+    fun `converts no typed value to no value`() {
+        val value = conversionService.convert(null, String::class.java)
+
+        assertNull(value)
+    }
+
+    @Test
+    fun `does not convert a typed value to a type its value cannot be converted to`() {
+        assertFalse(conversionService.canConvert(CartId::class.java, Int::class.javaObjectType))
+    }
+
+    @Test
+    fun `converts a typed value to text with the converter registered for its value`() {
+        val formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy")
+        val dateToText = Converter<LocalDate, String>(formatter::format)
+        conversionService.addConverter(LocalDate::class.java, String::class.java, dateToText)
+        val birthday = Birthday.of(LocalDate.of(2026, 12, 8))
+
+        val value = conversionService.convert(birthday, String::class.java)
+
+        assertEquals("08.12.2026", value)
     }
 }
