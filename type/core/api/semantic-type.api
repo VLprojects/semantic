@@ -1,4 +1,4 @@
-public abstract class pro/vlprojects/semantic/type/AbstractTyped : pro/vlprojects/semantic/type/Typed {
+public abstract class pro/vlprojects/semantic/type/AbstractTyped : java/io/Serializable, pro/vlprojects/semantic/type/Typed {
 	public fun <init> (Ljava/lang/Object;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getValue ()Ljava/lang/Object;
