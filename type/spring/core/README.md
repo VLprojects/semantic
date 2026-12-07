@@ -13,6 +13,10 @@ Neither converts one typed value to another (`CartId` to `OrderId`), and a typed
 itself where any object is expected. A value the type rejects fails the conversion with
 `ConversionFailedException`.
 
+Annotations of a typed value, such as `@DateTimeFormat` and `@NumberFormat`, apply to the value it
+wraps: `@DateTimeFormat(pattern = "dd.MM.yyyy") birthday: Birthday` reads and writes `08.12.2026`.
+Lists, arrays, `Optional` and map keys of typed values convert element by element.
+
 ## Where Spring converts without Jackson
 
 | Case | Example | Converter |

@@ -22,7 +22,7 @@ public class TypedBoxingConverter(
 
     private val factories = ConcurrentReferenceHashMap<Class<*>, TypedFactory<Typed<Any>, Any>>()
 
-    private val internalTypes = ConcurrentReferenceHashMap<Class<*>, TypeDescriptor>()
+    private val internalClasses = ConcurrentReferenceHashMap<Class<*>, Class<*>>()
 
     override fun getConvertibleTypes(): Set<ConvertiblePair> = setOf(
         ConvertiblePair(Any::class.java, Typed::class.java),
@@ -37,14 +37,14 @@ public class TypedBoxingConverter(
     // A rejected value needs no catch: the conversion service wraps it in ConversionFailedException.
     override fun convert(source: Any?, sourceType: TypeDescriptor, targetType: TypeDescriptor): Any? {
         val factory = resolveFactory(targetType.type)
-        val internalType = resolveInternalType(targetType.type)
+        val internalType = resolveInternalType(targetType)
         val internalValue = conversionService.convert(source, sourceType, internalType)
 
         return internalValue?.let(factory::of)
     }
 
     private fun isConvertibleToInternalType(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean {
-        val internalType = resolveInternalType(targetType.type)
+        val internalType = resolveInternalType(targetType)
 
         return conversionService.canConvert(sourceType, internalType)
     }
@@ -53,16 +53,21 @@ public class TypedBoxingConverter(
         factoryResolver.resolve(externalType)
     }
 
-    private fun resolveInternalType(externalType: Class<*>) = internalTypes.getOrPut(externalType) {
-        val factory = resolveFactory(externalType)
+    private fun resolveInternalType(externalType: TypeDescriptor): TypeDescriptor {
+        val internalClass = resolveInternalClass(externalType.type)
 
-        resolveFactoryInternalType(factory)
+        return externalType.toInternalType(internalClass)
     }
 
-    private fun resolveFactoryInternalType(factory: TypedFactory<*, *>): TypeDescriptor {
-        val factorySupertype = ResolvableType.forClass(factory.javaClass).`as`(TypedFactory::class.java)
-        val internalClass = factorySupertype.generics.last().toClass()
+    private fun resolveInternalClass(externalType: Class<*>) = internalClasses.getOrPut(externalType) {
+        val factory = resolveFactory(externalType)
 
-        return TypeDescriptor.valueOf(internalClass)
+        resolveFactoryInternalClass(factory)
+    }
+
+    private fun resolveFactoryInternalClass(factory: TypedFactory<*, *>): Class<*> {
+        val factorySupertype = ResolvableType.forClass(factory.javaClass).`as`(TypedFactory::class.java)
+
+        return factorySupertype.generics.last().toClass()
     }
 }

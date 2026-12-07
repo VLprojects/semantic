@@ -16,6 +16,8 @@ class TypedRequestBindingTests {
 
     private val uuid = "0192f0c1-7a3e-7c2d-9b1a-3f4e5d6c7b8a"
 
+    private val otherUuid = "0192f0c1-7a3e-7c2d-9b1a-3f4e5d6c7b8b"
+
     init {
         conversionService.addConverter(TypedBoxingConverter { conversionService })
 
@@ -76,6 +78,46 @@ class TypedRequestBindingTests {
     fun `answers bad request to a value the typed value rejects`() {
         mockMvc.get("/carts/by-email?email=not-an-email").andExpect {
             status { isBadRequest() }
+        }
+    }
+
+    @Test
+    fun `binds a list of typed request parameters`() {
+        mockMvc.get("/carts/list?ids=$uuid,$otherUuid").andExpect {
+            status { isOk() }
+            content { string("$uuid, $otherUuid") }
+        }
+    }
+
+    @Test
+    fun `binds an array of typed request parameters`() {
+        mockMvc.get("/carts/array?ids=$uuid&ids=$otherUuid").andExpect {
+            status { isOk() }
+            content { string("$uuid, $otherUuid") }
+        }
+    }
+
+    @Test
+    fun `binds an optional typed request parameter`() {
+        mockMvc.get("/carts/optional?cartId=$uuid").andExpect {
+            status { isOk() }
+            content { string(uuid) }
+        }
+    }
+
+    @Test
+    fun `binds a missing optional typed request parameter as empty`() {
+        mockMvc.get("/carts/optional").andExpect {
+            status { isOk() }
+            content { string("none") }
+        }
+    }
+
+    @Test
+    fun `binds a typed request parameter in the annotated format`() {
+        mockMvc.get("/birthdays?birthday=08.12.2026").andExpect {
+            status { isOk() }
+            content { string("2026-12-08") }
         }
     }
 }
