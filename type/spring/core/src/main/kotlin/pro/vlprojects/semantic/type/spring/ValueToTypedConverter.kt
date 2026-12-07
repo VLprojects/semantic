@@ -11,14 +11,18 @@ import pro.vlprojects.semantic.type.factory.DeclaredFactory
 import pro.vlprojects.semantic.type.factory.DeclaredFactoryResolver
 import pro.vlprojects.semantic.type.factory.TypedFactory
 
-// Lazy: the converter is added to the very conversion service it delegates to.
 public class ValueToTypedConverter(
-    private val conversionService: () -> ConversionService,
+    conversionServiceSupplier: () -> ConversionService,
 ) : ConditionalGenericConverter {
+
+    // Lazy: the converter is added to the very conversion service it delegates to.
+    private val conversionService by lazy(conversionServiceSupplier)
 
     private val factoryResolver = DeclaredFactoryResolver()
 
     private val factories = ConcurrentReferenceHashMap<Class<*>, TypedFactory<Typed<Any>, Any>>()
+
+    private val internalTypes = ConcurrentReferenceHashMap<Class<*>, TypeDescriptor>()
 
     override fun getConvertibleTypes(): Set<ConvertiblePair> = setOf(
         ConvertiblePair(Any::class.java, Typed::class.java),
@@ -34,24 +38,29 @@ public class ValueToTypedConverter(
         source: Any?,
         sourceType: TypeDescriptor,
         targetType: TypeDescriptor,
-    ): Any? = source?.let { value -> create(value, sourceType, targetType) }
+    ): Any? = source?.let { value -> createTyped(value, sourceType, targetType) }
 
     private fun canConvertToInternalType(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean {
-        val factory = resolveFactory(targetType.type)
-        val internalType = resolveInternalType(factory)
+        val internalType = resolveInternalType(targetType.type)
 
-        return conversionService().canConvert(sourceType, internalType)
+        return conversionService.canConvert(sourceType, internalType)
     }
 
-    private fun create(source: Any, sourceType: TypeDescriptor, targetType: TypeDescriptor): Typed<*>? {
+    private fun createTyped(source: Any, sourceType: TypeDescriptor, targetType: TypeDescriptor): Typed<*>? {
         val factory = resolveFactory(targetType.type)
-        val internalType = resolveInternalType(factory)
-        val internalValue = conversionService().convert(source, sourceType, internalType)
+        val internalType = resolveInternalType(targetType.type)
+        val internalValue = conversionService.convert(source, sourceType, internalType)
 
         return internalValue?.let(factory::of)
     }
 
-    private fun resolveInternalType(factory: TypedFactory<*, *>): TypeDescriptor {
+    private fun resolveInternalType(externalType: Class<*>) = internalTypes.getOrPut(externalType) {
+        externalType
+            .let(::resolveFactory)
+            .let(::resolveFactoryInternalType)
+    }
+
+    private fun resolveFactoryInternalType(factory: TypedFactory<*, *>): TypeDescriptor {
         val factoryType = ResolvableType.forClass(factory.javaClass)
         val factoryGenericParameters = factoryType.`as`(TypedFactory::class.java).generics
 
