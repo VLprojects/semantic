@@ -40,6 +40,10 @@ public class DeclaredFactoryResolver {
             return objectInstance
         }
 
+        return this.create(factoryClass)
+    }
+
+    private fun create(factoryClass: KClass<out TypedFactory<*, *>>): TypedFactory<*, *> {
         return factoryClass
             .runCatching { this.createInstance() }
             .getOrElse { failure ->
