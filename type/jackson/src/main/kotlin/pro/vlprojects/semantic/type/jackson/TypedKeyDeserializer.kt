@@ -9,9 +9,9 @@ internal class TypedKeyDeserializer(
     private val factory: TypedFactory<*, *>,
 ) : KeyDeserializer() {
 
-    override fun deserializeKey(key: String, context: DeserializationContext): Any? = try {
-        this.factory.parse(key)
-    } catch (failure: RuntimeException) {
-        context.handleWeirdKey(this.typedClass, key, "Typed rejects the key, [cause: %s]", failure.message)
-    }
+    override fun deserializeKey(key: String, context: DeserializationContext): Any? = this.factory
+        .runCatching { this.parse(key) }
+        .getOrElse { failure ->
+            context.handleWeirdKey(this.typedClass, key, "Typed rejects the key, [cause: %s]", failure.message)
+        }
 }

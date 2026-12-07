@@ -16,10 +16,8 @@ internal class TypedDeserializer(
     override fun deserialize(parser: JsonParser, context: DeserializationContext): Any? {
         val value = context.readValue<Any>(parser, this.valueType)
 
-        return try {
-            this.factory.of(value)
-        } catch (failure: RuntimeException) {
-            context.handleInstantiationProblem(this.handledType(), value, failure)
-        }
+        return this.factory
+            .runCatching { this.of(value) }
+            .getOrElse { failure -> context.handleInstantiationProblem(this.handledType(), value, failure) }
     }
 }
