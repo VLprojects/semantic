@@ -3,10 +3,6 @@ package pro.vlprojects.semantic.type.unit
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Test
-import java.io.ByteArrayInputStream
-import java.io.ByteArrayOutputStream
-import java.io.ObjectInputStream
-import java.io.ObjectOutputStream
 import java.util.UUID
 
 class AbstractTypedTests {
@@ -37,23 +33,5 @@ class AbstractTypedTests {
     @Test
     fun `a typed value is written as the value it holds`() {
         assertEquals("a@b.c", Email.of("a@b.c").toString())
-    }
-
-    @Test
-    fun `a typed value keeps its value through java serialization`() {
-        val email = Email.of("a@b.c")
-
-        assertEquals(email, email.let(::serializeAndBack))
-    }
-
-    private fun serializeAndBack(value: Any): Any {
-        val bytes = ByteArrayOutputStream()
-        ObjectOutputStream(bytes).use { output -> output.writeObject(value) }
-
-        return bytes
-            .toByteArray()
-            .let(::ByteArrayInputStream)
-            .let(::ObjectInputStream)
-            .use(ObjectInputStream::readObject)
     }
 }

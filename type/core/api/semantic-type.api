@@ -1,8 +1,7 @@
-public abstract class pro/vlprojects/semantic/type/AbstractTyped : java/io/Serializable, pro/vlprojects/semantic/type/Typed {
-	public fun <init> (Ljava/io/Serializable;)V
+public abstract class pro/vlprojects/semantic/type/AbstractTyped : pro/vlprojects/semantic/type/Typed {
+	public fun <init> (Ljava/lang/Object;)V
 	public fun equals (Ljava/lang/Object;)Z
-	public fun getValue ()Ljava/io/Serializable;
-	public synthetic fun getValue ()Ljava/lang/Object;
+	public fun getValue ()Ljava/lang/Object;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
