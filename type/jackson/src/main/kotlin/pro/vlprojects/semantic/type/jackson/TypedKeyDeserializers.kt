@@ -12,7 +12,7 @@ internal object TypedKeyDeserializers : KeyDeserializers {
         config: DeserializationConfig,
         beanDescRef: BeanDescription.Supplier,
     ) = when {
-        type.isTyped() -> TypedKeyDeserializer(type.rawClass, type.resolveTypedFactory())
+        type.isTyped() -> TypedKeyDeserializer(type.rawClass, type.resolveTypedFactory(config))
         else -> null
     }
 }

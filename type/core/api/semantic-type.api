@@ -27,6 +27,14 @@ public final class pro/vlprojects/semantic/type/comparison/TypedComparator$Facto
 	public final fun reverseOrder ()Lpro/vlprojects/semantic/type/comparison/TypedComparator;
 }
 
+public abstract interface annotation class pro/vlprojects/semantic/type/factory/DeclaredFactory : java/lang/annotation/Annotation {
+	public abstract fun value ()Ljava/lang/Class;
+}
+
+public final class pro/vlprojects/semantic/type/factory/DeclaredFactoryExtensionsKt {
+	public static final fun resolveDeclaredFactory (Ljava/lang/Class;)Lpro/vlprojects/semantic/type/factory/TypedFactory;
+}
+
 public abstract class pro/vlprojects/semantic/type/factory/TypedBigDecimalFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }

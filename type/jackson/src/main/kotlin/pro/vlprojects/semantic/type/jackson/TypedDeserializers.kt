@@ -12,9 +12,13 @@ internal object TypedDeserializers : Deserializers.Base() {
         config: DeserializationConfig,
         beanDescRef: BeanDescription.Supplier,
     ) = when {
-        type.isTyped() -> TypedDeserializer(type, type.resolveTypedFactory(), type.resolveValueType(config))
+        type.isTyped() -> type.toTypedDeserializer(config)
         else -> null
     }
 
     override fun hasDeserializerFor(config: DeserializationConfig, valueType: Class<*>) = valueType.isTyped()
+
+    private fun JavaType.toTypedDeserializer(config: DeserializationConfig) = this
+        .resolveTypedFactory(config)
+        .let { factory -> TypedDeserializer(this, factory, factory.resolveValueType(config)) }
 }

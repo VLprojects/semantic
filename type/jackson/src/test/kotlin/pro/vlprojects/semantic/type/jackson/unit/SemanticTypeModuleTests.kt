@@ -115,12 +115,23 @@ class SemanticTypeModuleTests {
     }
 
     @Test
-    fun `refuses a type without a factory`() {
+    fun `refuses a type that declares no factory`() {
         val failure = assertThrows<InvalidDefinitionException> {
             mapper.readValue<Nickname>("\"neo\"")
         }
 
-        assertEquals("Typed has no factory, [type: ${Nickname::class.java.name}]", failure.originalMessage)
+        assertEquals("Typed has no declared factory, [type: ${Nickname::class.java.name}]", failure.originalMessage)
+    }
+
+    @Test
+    fun `refuses a declared factory of another type`() {
+        val failure = assertThrows<InvalidDefinitionException> {
+            mapper.readValue<Login>("\"a@b.c\"")
+        }
+        val message = "Declared factory creates another type, " +
+            "[type: ${Login::class.java.name}, factory: ${Email.Factory::class.java.name}]"
+
+        assertEquals(message, failure.originalMessage)
     }
 
     @Test
