@@ -3,7 +3,7 @@ package pro.vlprojects.semantic.type.factory
 import kotlin.reflect.KClass
 import kotlin.reflect.full.createInstance
 
-public object DeclaredFactoryResolver {
+public class DeclaredFactoryResolver {
 
     public fun resolve(type: Class<*>): TypedFactory<*, *>? = type
         .getAnnotation(DeclaredFactory::class.java)

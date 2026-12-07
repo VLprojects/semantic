@@ -10,30 +10,32 @@ import pro.vlprojects.semantic.type.unit.Quantity
 
 class DeclaredFactoryResolverTests {
 
+    private val factoryResolver = DeclaredFactoryResolver()
+
     @Test
     fun `resolves a companion object declared as the factory`() {
-        val factory = DeclaredFactoryResolver.resolve(Sku::class.java)
+        val factory = factoryResolver.resolve(Sku::class.java)
 
         assertSame(Sku.Factory, factory)
     }
 
     @Test
     fun `resolves an object declared as the factory`() {
-        val factory = DeclaredFactoryResolver.resolve(Isbn::class.java)
+        val factory = factoryResolver.resolve(Isbn::class.java)
 
         assertSame(IsbnFactory, factory)
     }
 
     @Test
     fun `creates a class declared as the factory`() {
-        val factory = DeclaredFactoryResolver.resolve(Barcode::class.java)
+        val factory = factoryResolver.resolve(Barcode::class.java)
 
         assertInstanceOf(BarcodeFactory::class.java, factory)
     }
 
     @Test
     fun `resolves no factory for a type that declares none`() {
-        val factory = DeclaredFactoryResolver.resolve(Quantity::class.java)
+        val factory = factoryResolver.resolve(Quantity::class.java)
 
         assertNull(factory)
     }
@@ -41,7 +43,7 @@ class DeclaredFactoryResolverTests {
     @Test
     fun `refuses a declared factory it cannot create`() {
         assertThrows<IllegalStateException> {
-            DeclaredFactoryResolver.resolve(Coupon::class.java)
+            factoryResolver.resolve(Coupon::class.java)
         }
     }
 }

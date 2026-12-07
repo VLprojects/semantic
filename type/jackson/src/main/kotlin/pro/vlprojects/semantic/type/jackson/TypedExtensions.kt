@@ -12,8 +12,11 @@ internal fun JavaType.isTyped() = this.isTypeOrSubTypeOf(Typed::class.java)
 
 internal fun Class<*>.isTyped() = Typed::class.java.isAssignableFrom(this)
 
-internal fun JavaType.resolveTypedFactory(config: MapperConfig<*>) = this.rawClass
-    .let(DeclaredFactoryResolver::resolve)
+internal fun JavaType.resolveTypedFactory(
+    factoryResolver: DeclaredFactoryResolver,
+    config: MapperConfig<*>,
+) = this.rawClass
+    .let(factoryResolver::resolve)
     ?.also { factory -> this.checkCreatedBy(factory, config) }
     ?.toValueFactory()
     ?: throw this.toDefinitionException("Typed has no declared factory, [type: ${this.rawClass.name}]")
