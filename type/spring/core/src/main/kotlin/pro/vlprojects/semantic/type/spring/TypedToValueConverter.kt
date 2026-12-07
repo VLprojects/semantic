@@ -36,7 +36,7 @@ public class TypedToValueConverter(
 
     private fun resolveInternalType(externalType: TypeDescriptor): TypeDescriptor {
         val typedSupertype = externalType.resolvableType.`as`(Typed::class.java)
-        val internalClass = typedSupertype.getGeneric(0).toClass()
+        val internalClass = typedSupertype.generics.first().toClass()
 
         return TypeDescriptor.valueOf(internalClass)
     }
