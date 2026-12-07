@@ -7,11 +7,11 @@ import org.springframework.core.convert.converter.GenericConverter.ConvertiblePa
 import pro.vlprojects.semantic.type.Typed
 
 public class TypedToValueConverter(
-    conversionServiceSupplier: () -> ConversionService,
+    supplier: () -> ConversionService,
 ) : ConditionalGenericConverter {
 
     // Lazy: the converter is added to the very conversion service it delegates to.
-    private val conversionService by lazy(conversionServiceSupplier)
+    private val conversionService by lazy(supplier)
 
     override fun getConvertibleTypes(): Set<ConvertiblePair> = setOf(
         ConvertiblePair(Typed::class.java, Any::class.java),
@@ -20,30 +20,26 @@ public class TypedToValueConverter(
     override fun matches(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean = when {
         targetType.type.isAssignableFrom(sourceType.type) -> false
         targetType.isTyped() -> false
-        else -> canConvertInternalType(sourceType, targetType)
+        else -> canConvertValue(sourceType, targetType)
     }
 
-    override fun convert(
-        source: Any?,
-        sourceType: TypeDescriptor,
-        targetType: TypeDescriptor,
-    ): Any? = (source as Typed<*>?)?.let { typed -> convertInternalValue(typed, targetType) }
+    override fun convert(source: Any?, sourceType: TypeDescriptor, targetType: TypeDescriptor): Any? {
+        val internalValue = (source as Typed<*>?)?.value
+        val internalType = TypeDescriptor.forObject(internalValue)
 
-    private fun canConvertInternalType(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean {
-        val externalType = sourceType.resolvableType
-        val internalType = externalType
-            .`as`(Typed::class.java)
-            .getGeneric(0)
-            .toClass()
-            .let(TypeDescriptor::valueOf)
+        return conversionService.convert(internalValue, internalType, targetType)
+    }
+
+    private fun canConvertValue(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean {
+        val internalType = resolveInternalType(sourceType)
 
         return conversionService.canConvert(internalType, targetType)
     }
 
-    private fun convertInternalValue(typed: Typed<*>, targetType: TypeDescriptor): Any? {
-        val internalValue = typed.value
-        val internalType = TypeDescriptor.forObject(internalValue)
+    private fun resolveInternalType(externalType: TypeDescriptor): TypeDescriptor {
+        val typedSupertype = externalType.resolvableType.`as`(Typed::class.java)
+        val internalClass = typedSupertype.getGeneric(0).toClass()
 
-        return conversionService.convert(internalValue, internalType, targetType)
+        return TypeDescriptor.valueOf(internalClass)
     }
 }
