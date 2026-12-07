@@ -21,7 +21,7 @@ internal fun JavaType.resolveTypedFactory(
     ?.toValueFactory()
     ?: throw this.toDefinitionException("Typed has no declared factory, [type: ${this.rawClass.name}]")
 
-internal fun TypedFactory<*, *>.resolveUnderlyingType(config: MapperConfig<*>) = this
+internal fun TypedFactory<*, *>.resolvePrimitiveType(config: MapperConfig<*>) = this
     .resolveTypeParameters(config)
     .last()
 

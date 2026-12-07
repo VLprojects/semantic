@@ -10,16 +10,16 @@ import tools.jackson.databind.deser.std.StdDeserializer
 internal class TypedDeserializer(
     wrapperType: JavaType,
     private val factory: TypedFactory<Typed<Any>, Any>,
-    private val underlyingType: JavaType,
+    private val primitiveType: JavaType,
 ) : StdDeserializer<Typed<*>>(wrapperType) {
 
     override fun deserialize(parser: JsonParser, context: DeserializationContext): Typed<*>? {
-        val underlyingValue = context.readValue<Any>(parser, this.underlyingType)
+        val primitiveValue = context.readValue<Any>(parser, this.primitiveType)
 
         return this.factory
-            .runCatching { this.of(underlyingValue) }
+            .runCatching { this.of(primitiveValue) }
             .getOrElse { failure ->
-                context.handleInstantiationProblem(this.handledType(), underlyingValue, failure) as Typed<*>?
+                context.handleInstantiationProblem(this.handledType(), primitiveValue, failure) as Typed<*>?
             }
     }
 }
