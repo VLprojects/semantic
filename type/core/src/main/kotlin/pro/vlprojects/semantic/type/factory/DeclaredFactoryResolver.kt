@@ -11,16 +11,14 @@ public class DeclaredFactoryResolver {
     public fun resolve(type: Class<*>): TypedFactory<Typed<Any>, Any> {
         checkDeclaredFactory(type)
 
-        val declaredFactory = type.getAnnotation(DeclaredFactory::class.java)
-        val factoryClass = declaredFactory.value
+        val annotation = type.getAnnotation(DeclaredFactory::class.java)
+        val factoryClass = annotation.value
 
         checkExternalType(type, factoryClass)
 
-        // The factory is checked to create the type, so it accepts the value the type wraps.
-        @Suppress("UNCHECKED_CAST")
-        val factory = resolveInstance(factoryClass) as TypedFactory<Typed<Any>, Any>
+        val factory = resolveInstance(factoryClass)
 
-        return factory
+        return cast(factory)
     }
 
     private fun checkDeclaredFactory(type: Class<*>) {
@@ -47,6 +45,10 @@ public class DeclaredFactoryResolver {
 
     private fun resolveInstance(factoryClass: KClass<out TypedFactory<*, *>>) = factoryClass.objectInstance
         ?: instantiate(factoryClass)
+
+    // The factory is checked to create the type, so it accepts the value the type wraps.
+    @Suppress("UNCHECKED_CAST")
+    private fun cast(factory: TypedFactory<*, *>) = factory as TypedFactory<Typed<Any>, Any>
 
     private fun instantiate(factoryClass: KClass<out TypedFactory<*, *>>) = factoryClass
         .runCatching { this.createInstance() }
