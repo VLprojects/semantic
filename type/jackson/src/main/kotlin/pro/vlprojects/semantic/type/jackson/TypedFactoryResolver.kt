@@ -12,9 +12,11 @@ internal class TypedFactoryResolver(
     private val declaredFactoryResolver: DeclaredFactoryResolver,
 ) {
 
+    // The factory is checked to create the wrapper, so it accepts the primitive the wrapper is read from.
+    @Suppress("UNCHECKED_CAST")
     fun resolve(wrapper: JavaType, config: MapperConfig<*>): TypedFactory<Typed<Any>, Any> {
         val factory = this.declaredFactoryResolver.resolve(wrapper.rawClass)
-            ?: throw this.createDefinitionException(
+            ?: this.reportBadDefinition(
                 wrapper,
                 "Typed has no declared factory, [type: ${wrapper.rawClass.name}]",
             )
@@ -23,16 +25,16 @@ internal class TypedFactoryResolver(
             .first()
 
         if (created.rawClass != wrapper.rawClass) {
-            throw this.createDefinitionException(
+            this.reportBadDefinition(
                 wrapper,
                 "Declared factory creates another type, [type: ${wrapper.rawClass.name}, factory: ${factory.javaClass.name}]",
             )
         }
 
-        return this.toValueFactory(factory)
+        return factory as TypedFactory<Typed<Any>, Any>
     }
 
-    fun resolvePrimitive(factory: TypedFactory<*, *>, config: MapperConfig<*>): JavaType = this
+    fun resolvePrimitiveType(factory: TypedFactory<*, *>, config: MapperConfig<*>): JavaType = this
         .resolveTypeParameters(factory, config)
         .last()
 
@@ -41,13 +43,7 @@ internal class TypedFactoryResolver(
         .let(config::constructType)
         .let { factoryType -> config.typeFactory.findTypeParameters(factoryType, TypedFactory::class.java) }
 
-    // The factory is checked to create the wrapper, so it accepts the primitive the wrapper is read from.
-    @Suppress("UNCHECKED_CAST")
-    private fun toValueFactory(factory: TypedFactory<*, *>) = factory as TypedFactory<Typed<Any>, Any>
-
-    private fun createDefinitionException(wrapper: JavaType, message: String) = InvalidDefinitionException.from(
-        null as JsonParser?,
-        message,
-        wrapper,
-    )
+    // Mirrors DeserializationContext.reportBadDefinition, which needs a context the lookup of a deserializer lacks.
+    private fun reportBadDefinition(wrapper: JavaType, message: String): Nothing =
+        throw InvalidDefinitionException.from(null as JsonParser?, message, wrapper)
 }

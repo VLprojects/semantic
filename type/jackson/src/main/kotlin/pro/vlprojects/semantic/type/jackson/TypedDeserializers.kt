@@ -22,7 +22,7 @@ internal class TypedDeserializers(
 
     private fun createTypedDeserializer(wrapper: JavaType, config: DeserializationConfig): TypedDeserializer {
         val factory = this.factoryResolver.resolve(wrapper, config)
-        val primitive = this.factoryResolver.resolvePrimitive(factory, config)
+        val primitive = this.factoryResolver.resolvePrimitiveType(factory, config)
 
         return TypedDeserializer(wrapper, factory, primitive)
     }
