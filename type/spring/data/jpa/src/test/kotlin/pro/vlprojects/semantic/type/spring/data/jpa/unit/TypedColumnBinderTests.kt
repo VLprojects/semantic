@@ -44,6 +44,16 @@ class TypedColumnBinderTests {
     }
 
     @Test
+    fun `the element of a collection of typed keys keeps the column JPA gives it`() {
+        assertEquals(setOf("purchase_id", "value"), listCollectionColumns(Purchase::class, "relatedCartIds"))
+    }
+
+    @Test
+    fun `a join column refers to a typed key by the name of its field`() {
+        assertEquals(setOf("id", "cart_id"), listColumns(CartItem::class))
+    }
+
+    @Test
     fun `the column takes the name of its field as the physical naming strategy gives it`() {
         assertEquals(
             setOf("id", "cartId", "previousCartId", "source_cart"),

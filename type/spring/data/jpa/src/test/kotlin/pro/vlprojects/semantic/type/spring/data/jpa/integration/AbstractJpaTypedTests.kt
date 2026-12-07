@@ -24,6 +24,8 @@ class AbstractJpaTypedTests {
         assertEquals(setOf("id", "cart_id", "previous_cart_id", "source_cart"), selectColumns("purchase"))
         assertEquals(setOf("id", "cart_id"), selectColumns("refund"))
         assertEquals(setOf("cart_id", "value"), selectColumns("cart_recipients"))
+        assertEquals(setOf("purchase_id", "value"), selectColumns("purchase_related_cart_ids"))
+        assertEquals(setOf("id", "cart_id"), selectColumns("cart_item"))
     }
 
     @Test
@@ -39,13 +41,27 @@ class AbstractJpaTypedTests {
 
     @Test
     fun `an entity is found by a key parsed from text and keeps its references`() {
-        runInTransaction { persist(Purchase(purchaseId, cartId, null, sourceCartId)) }
+        runInTransaction { persist(Purchase(purchaseId, cartId, null, sourceCartId, listOf(sourceCartId))) }
 
         val found = runInTransaction { find(Purchase::class.java, PurchaseId.parse(purchaseId.toString())) }
 
         assertEquals(cartId, found.cartId)
         assertNull(found.previousCartId)
         assertEquals(sourceCartId, found.sourceCartId)
+        assertEquals(listOf(sourceCartId), found.relatedCartIds)
+    }
+
+    @Test
+    fun `an entity refers to an entity with a typed key`() {
+        val cart = Cart(cartId, email, Measure(BigDecimal.ONE, "kg"), emptySet())
+        runInTransaction {
+            persist(cart)
+            persist(CartItem(purchaseId, cart))
+        }
+
+        val found = runInTransaction { find(CartItem::class.java, purchaseId) }
+
+        assertEquals(cartId, found.cart.id)
     }
 
     @Test
@@ -59,7 +75,7 @@ class AbstractJpaTypedTests {
 
     @Test
     fun `a query selects entities by a typed reference`() {
-        runInTransaction { persist(Purchase(purchaseId, cartId, sourceCartId, sourceCartId)) }
+        runInTransaction { persist(Purchase(purchaseId, cartId, sourceCartId, sourceCartId, emptyList())) }
 
         val found = runInTransaction {
             createQuery("select p from Purchase p where p.cartId = :cartId", Purchase::class.java)

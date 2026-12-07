@@ -1,0 +1,13 @@
+package pro.vlprojects.semantic.type.spring.data.jpa.unit
+
+import jakarta.persistence.EmbeddedId
+import jakarta.persistence.Entity
+import jakarta.persistence.ManyToOne
+
+@Entity
+class CartItem(
+    @EmbeddedId
+    val id: PurchaseId,
+    @ManyToOne
+    val cart: Cart,
+)

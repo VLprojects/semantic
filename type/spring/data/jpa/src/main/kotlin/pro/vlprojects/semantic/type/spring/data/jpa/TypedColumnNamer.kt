@@ -31,7 +31,7 @@ internal class TypedColumnNamer(
         }
         // A typed value the walk does not reach keeps the name JPA gives it.
         if (isReserved(column)) {
-            rename(column, toPhysicalColumnName(VALUE), embeddable.table)
+            rename(column, VALUE, embeddable.table)
         }
     }
 
@@ -55,7 +55,7 @@ internal class TypedColumnNamer(
         val valueColumn = embedded?.let(::resolveValueColumn)
 
         if (valueColumn?.let(::isReserved) == true) {
-            rename(valueColumn, toPhysicalColumnName(property.name), embedded.table)
+            rename(valueColumn, property.name, embedded.table)
         }
     }
 
@@ -67,18 +67,20 @@ internal class TypedColumnNamer(
 
     private fun isReserved(column: Column) = column.name.startsWith(RESERVED_NAME_PREFIX)
 
-    private fun rename(column: Column, name: String, table: Table) {
-        column.name = name
+    // Hibernate resolves a join column through the logical name of the column it refers to.
+    private fun rename(column: Column, logicalName: String, table: Table) {
+        column.name = toPhysicalColumnName(logicalName)
         table.columnRenamed(column)
+        context.metadataCollector.addColumnNameBinding(table, logicalName, column)
     }
 
-    private fun toPhysicalColumnName(name: String): String {
+    private fun toPhysicalColumnName(logicalName: String): String {
         val database = context.metadataCollector.database
         val namingStrategy = context.buildingOptions.physicalNamingStrategy
 
-        return name
+        return logicalName
             .let(database::toIdentifier)
-            .let { logicalName -> namingStrategy.toPhysicalColumnName(logicalName, database.jdbcEnvironment) }
+            .let { identifier -> namingStrategy.toPhysicalColumnName(identifier, database.jdbcEnvironment) }
             .text
     }
 

@@ -22,6 +22,7 @@ object Database {
 
     private val entityManagerFactory = PersistenceConfiguration("semantic-type")
         .managedClass(Cart::class.java)
+        .managedClass(CartItem::class.java)
         .managedClass(Purchase::class.java)
         .managedClass(Refund::class.java)
         .property("jakarta.persistence.nonJtaDataSource", dataSource)
