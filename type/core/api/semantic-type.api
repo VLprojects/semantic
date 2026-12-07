@@ -53,10 +53,10 @@ public abstract class pro/vlprojects/semantic/type/factory/TypedDurationFactory 
 
 public abstract class pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+	public final fun createOrDefault (Ljava/lang/Object;Lpro/vlprojects/semantic/type/Typed;)Lpro/vlprojects/semantic/type/Typed;
+	public final fun createOrElse (Ljava/lang/Object;Lkotlin/jvm/functions/Function0;)Lpro/vlprojects/semantic/type/Typed;
+	public final fun createOrNull (Ljava/lang/Object;)Lpro/vlprojects/semantic/type/Typed;
 	public final fun of (Ljava/lang/Object;)Lpro/vlprojects/semantic/type/Typed;
-	public final fun ofOrDefault (Ljava/lang/Object;Lpro/vlprojects/semantic/type/Typed;)Lpro/vlprojects/semantic/type/Typed;
-	public final fun ofOrElse (Ljava/lang/Object;Lkotlin/jvm/functions/Function0;)Lpro/vlprojects/semantic/type/Typed;
-	public final fun ofOrNull (Ljava/lang/Object;)Lpro/vlprojects/semantic/type/Typed;
 	public final fun parse (Ljava/lang/String;)Lpro/vlprojects/semantic/type/Typed;
 	public final fun parseOrDefault (Ljava/lang/String;Lpro/vlprojects/semantic/type/Typed;)Lpro/vlprojects/semantic/type/Typed;
 	public final fun parseOrElse (Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Lpro/vlprojects/semantic/type/Typed;

@@ -9,15 +9,15 @@ public abstract class TypedFactory<T : Typed<V>, V : Any>(
 
     public fun of(value: V): T = this.transform(value)
 
-    public fun ofOrNull(value: V): T? = try {
+    public fun createOrNull(value: V): T? = try {
         this.of(value)
     } catch (exception: Exception) {
         null
     }
 
-    public fun ofOrDefault(value: V, defaultValue: T): T = this.ofOrNull(value) ?: defaultValue
+    public fun createOrDefault(value: V, defaultValue: T): T = this.createOrNull(value) ?: defaultValue
 
-    public inline fun ofOrElse(value: V, defaultValue: () -> T): T = this.ofOrNull(value) ?: defaultValue()
+    public inline fun createOrElse(value: V, defaultValue: () -> T): T = this.createOrNull(value) ?: defaultValue()
 
     public fun parse(value: String): T = value
         .let(this.convert)

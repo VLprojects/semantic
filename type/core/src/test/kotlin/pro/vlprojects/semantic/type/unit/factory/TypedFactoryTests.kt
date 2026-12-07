@@ -37,36 +37,36 @@ class TypedFactoryTests {
 
     @Test
     fun `a factory creates a typed value or null`() {
-        assertEquals(Email.of("user@example.com"), Email.ofOrNull("user@example.com"))
+        assertEquals(Email.of("user@example.com"), Email.createOrNull("user@example.com"))
     }
 
     @Test
     fun `a factory gives null for a value that breaks the invariant`() {
-        assertNull(Email.ofOrNull("not an email"))
+        assertNull(Email.createOrNull("not an email"))
     }
 
     @Test
     fun `a factory creates a typed value or the default`() {
-        assertEquals(Quantity.of(3), Quantity.ofOrDefault(3, Quantity.of(0)))
+        assertEquals(Quantity.of(3), Quantity.createOrDefault(3, Quantity.of(0)))
     }
 
     @Test
     fun `a factory gives the default for a value that breaks the invariant`() {
         val fallback = Email.of("fallback@example.com")
 
-        assertEquals(fallback, Email.ofOrDefault("not an email", fallback))
+        assertEquals(fallback, Email.createOrDefault("not an email", fallback))
     }
 
     @Test
     fun `a factory creates a typed value without computing the default`() {
-        assertEquals(Quantity.of(3), Quantity.ofOrElse(3) { error("Default is computed") })
+        assertEquals(Quantity.of(3), Quantity.createOrElse(3) { error("Default is computed") })
     }
 
     @Test
     fun `a factory computes the default for a value that breaks the invariant`() {
         val fallback = Email.of("fallback@example.com")
 
-        assertEquals(fallback, Email.ofOrElse("not an email") { fallback })
+        assertEquals(fallback, Email.createOrElse("not an email") { fallback })
     }
 
     @Test
@@ -106,7 +106,7 @@ class TypedFactoryTests {
 
     @Test
     fun `a factory does not swallow an error of the typed value`() {
-        assertThrows<StackOverflowError> { Fragile.ofOrNull("text") }
+        assertThrows<StackOverflowError> { Fragile.createOrNull("text") }
     }
 
     @Test
