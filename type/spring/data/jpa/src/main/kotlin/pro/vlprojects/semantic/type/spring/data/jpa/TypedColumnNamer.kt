@@ -29,6 +29,10 @@ internal class TypedColumnNamer(
         if (isReserved(column)) {
             collectEntityProperties().forEach(::renameReservedColumn)
         }
+        // A typed value the walk does not reach keeps the name JPA gives it.
+        if (isReserved(column)) {
+            rename(column, toPhysicalColumnName(VALUE), embeddable.table)
+        }
     }
 
     private fun collectEntityProperties() = sequenceOf(embeddable.owner.identifierProperty)

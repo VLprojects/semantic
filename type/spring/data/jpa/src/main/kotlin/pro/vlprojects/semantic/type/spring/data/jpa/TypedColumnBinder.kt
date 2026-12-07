@@ -10,6 +10,11 @@ public class TypedColumnBinder : TypeBinder<TypedColumn> {
     override fun bind(annotation: TypedColumn, context: MetadataBuildingContext, entity: PersistentClass): Unit = Unit
 
     override fun bind(annotation: TypedColumn, context: MetadataBuildingContext, embeddable: Component) {
+        // Hibernate binds the elements of a collection while it runs the second passes, and those take no new ones.
+        if (context.metadataCollector.isInSecondPass) {
+            return
+        }
+
         val columnNamer = TypedColumnNamer(embeddable, context)
 
         if (columnNamer.isNamedByDefault()) {

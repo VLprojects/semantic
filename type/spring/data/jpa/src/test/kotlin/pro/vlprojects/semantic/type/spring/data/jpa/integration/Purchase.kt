@@ -10,6 +10,7 @@ class Purchase(
     @EmbeddedId
     val id: PurchaseId,
     val cartId: CartId,
+    val previousCartId: CartId?,
     @AttributeOverride(name = "value", column = Column(name = "source_cart"))
     val sourceCartId: CartId,
 )

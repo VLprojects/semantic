@@ -1,7 +1,9 @@
 package pro.vlprojects.semantic.type.spring.data.jpa.integration
 
+import jakarta.persistence.ElementCollection
 import jakarta.persistence.EmbeddedId
 import jakarta.persistence.Entity
+import jakarta.persistence.FetchType
 
 @Entity
 class Cart(
@@ -9,4 +11,6 @@ class Cart(
     val id: CartId,
     val email: Email,
     val weight: Measure,
+    @ElementCollection(fetch = FetchType.EAGER)
+    val recipients: Set<Email>,
 )

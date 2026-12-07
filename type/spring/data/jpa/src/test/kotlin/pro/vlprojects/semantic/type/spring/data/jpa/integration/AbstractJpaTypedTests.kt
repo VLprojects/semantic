@@ -1,6 +1,7 @@
 package pro.vlprojects.semantic.type.spring.data.jpa.integration
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import pro.vlprojects.semantic.type.spring.data.jpa.integration.Database.runInTransaction
 import java.math.BigDecimal
@@ -11,21 +12,40 @@ class AbstractJpaTypedTests {
 
     private val cartId = CartId.of(UUID.randomUUID())
 
+    private val sourceCartId = CartId.of(UUID.randomUUID())
+
     private val purchaseId = PurchaseId.of(sequence.incrementAndGet())
 
+    private val email = Email.of("a@b.c")
+
     @Test
-    fun `a typed column is named after the field that holds it`() {
+    fun `the schema names typed columns after their fields`() {
         assertEquals(setOf("id", "email", "value", "unit"), selectColumns("cart"))
-    }
-
-    @Test
-    fun `a typed column of a reference is named after the field in snake case unless overridden`() {
-        assertEquals(setOf("id", "cart_id", "source_cart"), selectColumns("purchase"))
-    }
-
-    @Test
-    fun `a typed column of a late initialized field is named after the field`() {
+        assertEquals(setOf("id", "cart_id", "previous_cart_id", "source_cart"), selectColumns("purchase"))
         assertEquals(setOf("id", "cart_id"), selectColumns("refund"))
+        assertEquals(setOf("cart_id", "value"), selectColumns("cart_recipients"))
+    }
+
+    @Test
+    fun `an entity is found by a key made from its value`() {
+        runInTransaction { persist(Cart(cartId, email, Measure(BigDecimal.ONE, "kg"), setOf(email))) }
+
+        val found = runInTransaction { find(Cart::class.java, CartId.of(cartId.value)) }
+
+        assertEquals(cartId, found.id)
+        assertEquals(email, found.email)
+        assertEquals(setOf(email), found.recipients)
+    }
+
+    @Test
+    fun `an entity is found by a key parsed from text and keeps its references`() {
+        runInTransaction { persist(Purchase(purchaseId, cartId, null, sourceCartId)) }
+
+        val found = runInTransaction { find(Purchase::class.java, PurchaseId.parse(purchaseId.toString())) }
+
+        assertEquals(cartId, found.cartId)
+        assertNull(found.previousCartId)
+        assertEquals(sourceCartId, found.sourceCartId)
     }
 
     @Test
@@ -38,24 +58,17 @@ class AbstractJpaTypedTests {
     }
 
     @Test
-    fun `an entity is found by a key made from its value`() {
-        runInTransaction { persist(Cart(cartId, Email.of("a@b.c"), Measure(BigDecimal.ONE, "kg"))) }
+    fun `a query selects entities by a typed reference`() {
+        runInTransaction { persist(Purchase(purchaseId, cartId, sourceCartId, sourceCartId)) }
 
-        val found = runInTransaction { find(Cart::class.java, CartId.of(cartId.value)) }
+        val found = runInTransaction {
+            createQuery("select p from Purchase p where p.cartId = :cartId", Purchase::class.java)
+                .setParameter("cartId", cartId)
+                .resultList
+                .map(Purchase::id)
+        }
 
-        assertEquals(cartId, found.id)
-        assertEquals(Email.of("a@b.c"), found.email)
-    }
-
-    @Test
-    fun `an entity keeps the references it holds`() {
-        val sourceCartId = CartId.of(UUID.randomUUID())
-        runInTransaction { persist(Purchase(purchaseId, cartId, sourceCartId)) }
-
-        val found = runInTransaction { find(Purchase::class.java, PurchaseId.parse(purchaseId.toString())) }
-
-        assertEquals(cartId, found.cartId)
-        assertEquals(sourceCartId, found.sourceCartId)
+        assertEquals(listOf(purchaseId), found)
     }
 
     private fun selectColumns(table: String) = runInTransaction {

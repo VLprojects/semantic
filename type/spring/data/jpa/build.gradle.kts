@@ -12,4 +12,7 @@ dependencies {
     testImplementation(platform(libs.testcontainers.bom))
     testImplementation(libs.testcontainers.postgresql)
     testImplementation(libs.postgresql)
+    testImplementation(libs.spring.data.jpa)
+    // Spring Data reads a repository declared in Kotlin through kotlin-reflect.
+    testRuntimeOnly(libs.kotlin.reflect)
 }
