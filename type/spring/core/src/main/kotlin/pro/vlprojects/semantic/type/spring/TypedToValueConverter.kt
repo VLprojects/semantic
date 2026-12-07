@@ -17,10 +17,14 @@ public class TypedToValueConverter(
         ConvertiblePair(Typed::class.java, Any::class.java),
     )
 
-    override fun matches(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean = when {
-        targetType.type.isAssignableFrom(sourceType.type) -> false
-        targetType.isTyped() -> false
-        else -> canConvertValue(sourceType, targetType)
+    override fun matches(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean {
+        val internalType = resolveInternalType(sourceType)
+
+        return when {
+            targetType.type.isAssignableFrom(sourceType.type) -> false
+            targetType.isTyped() -> false
+            else -> conversionService.canConvert(internalType, targetType)
+        }
     }
 
     override fun convert(source: Any?, sourceType: TypeDescriptor, targetType: TypeDescriptor): Any? {
@@ -28,12 +32,6 @@ public class TypedToValueConverter(
         val internalType = TypeDescriptor.forObject(internalValue)
 
         return conversionService.convert(internalValue, internalType, targetType)
-    }
-
-    private fun canConvertValue(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean {
-        val internalType = resolveInternalType(sourceType)
-
-        return conversionService.canConvert(internalType, targetType)
     }
 
     private fun resolveInternalType(externalType: TypeDescriptor): TypeDescriptor {

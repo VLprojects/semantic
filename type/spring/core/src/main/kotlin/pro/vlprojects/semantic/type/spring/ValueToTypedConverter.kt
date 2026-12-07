@@ -31,7 +31,7 @@ public class ValueToTypedConverter(
     override fun matches(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean = when {
         sourceType.isTyped() -> false
         !targetType.type.isAnnotationPresent(DeclaredFactory::class.java) -> false
-        else -> canConvertToValue(sourceType, targetType)
+        else -> isConvertibleToInternalType(sourceType, targetType)
     }
 
     // A rejected value needs no catch: the conversion service wraps it in ConversionFailedException.
@@ -43,7 +43,7 @@ public class ValueToTypedConverter(
         return internalValue?.let(factory::of)
     }
 
-    private fun canConvertToValue(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean {
+    private fun isConvertibleToInternalType(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean {
         val internalType = resolveInternalType(targetType.type)
 
         return conversionService.canConvert(sourceType, internalType)
@@ -61,7 +61,7 @@ public class ValueToTypedConverter(
 
     private fun resolveFactoryInternalType(factory: TypedFactory<*, *>): TypeDescriptor {
         val factorySupertype = ResolvableType.forClass(factory.javaClass).`as`(TypedFactory::class.java)
-        val internalClass = factorySupertype.getGeneric(1).toClass()
+        val internalClass = factorySupertype.generics.last().toClass()
 
         return TypeDescriptor.valueOf(internalClass)
     }
