@@ -44,6 +44,7 @@ class RabbitConfiguration : RabbitListenerConfigurer {
 
         val messageHandlerMethodFactory = DefaultMessageHandlerMethodFactory()
         messageHandlerMethodFactory.setConversionService(conversionService)
+        messageHandlerMethodFactory.afterPropertiesSet()
         registrar.setMessageHandlerMethodFactory(messageHandlerMethodFactory)
     }
 
