@@ -15,9 +15,7 @@ public class DeclaredFactoryResolver {
         requireNotNull(declaredFactory) { "Typed has no declared factory, [type: ${type.name}]" }
 
         val factoryClass = declaredFactory.value
-        val createdType = this
-            .resolveTypeArguments(factoryClass)
-            .first()
+        val createdType = this.resolveCreatedType(factoryClass)
 
         require(createdType == type.kotlin) {
             "Declared factory creates another type, [type: ${type.name}, factory: ${factoryClass.java.name}]"
@@ -26,16 +24,13 @@ public class DeclaredFactoryResolver {
         return this.resolveInstance(factoryClass) as TypedFactory<Typed<Any>, Any>
     }
 
-    public fun resolvePrimitiveType(factory: TypedFactory<*, *>): Class<*> = this
-        .resolveTypeArguments(factory::class)
-        .last()
-        .javaObjectType
-
-    private fun resolveTypeArguments(factoryClass: KClass<out TypedFactory<*, *>>) = factoryClass
+    private fun resolveCreatedType(factoryClass: KClass<out TypedFactory<*, *>>) = factoryClass
         .allSupertypes
         .single { supertype -> supertype.classifier == TypedFactory::class }
         .arguments
-        .map { argument -> argument.type?.classifier as KClass<*> }
+        .first()
+        .type
+        ?.classifier
 
     private fun resolveInstance(factoryClass: KClass<out TypedFactory<*, *>>): TypedFactory<*, *> {
         val objectInstance = factoryClass.objectInstance

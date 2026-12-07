@@ -59,18 +59,4 @@ class DeclaredFactoryResolverTests {
             factoryResolver.resolve(Coupon::class.java)
         }
     }
-
-    @Test
-    fun `resolves the primitive type of a factory`() {
-        val primitiveType = factoryResolver.resolvePrimitiveType(Sku.Factory)
-
-        assertEquals(String::class.java, primitiveType)
-    }
-
-    @Test
-    fun `resolves the object type of a primitive the factory wraps`() {
-        val primitiveType = factoryResolver.resolvePrimitiveType(BarcodeFactory())
-
-        assertEquals(Long::class.javaObjectType, primitiveType)
-    }
 }
