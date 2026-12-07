@@ -11,18 +11,26 @@ public class DeclaredFactoryResolver {
     // The factory is checked to create the type, so it accepts the value the type wraps.
     @Suppress("UNCHECKED_CAST")
     public fun resolve(type: Class<*>): TypedFactory<Typed<Any>, Any> {
+        val declaredFactory = checkDeclaredFactory(type)
+        val factoryClass = declaredFactory.value
+
+        checkExternalType(type, factoryClass)
+
+        return resolveInstance(factoryClass) as TypedFactory<Typed<Any>, Any>
+    }
+
+    private fun checkDeclaredFactory(type: Class<*>): DeclaredFactory {
         val declaredFactory = type.getAnnotation(DeclaredFactory::class.java)
 
-        requireNotNull(declaredFactory) { "Typed has no declared factory, [type: ${type.name}]" }
+        return requireNotNull(declaredFactory) { "Typed has no declared factory, [type: ${type.name}]" }
+    }
 
-        val factoryClass = declaredFactory.value
+    private fun checkExternalType(type: Class<*>, factoryClass: KClass<out TypedFactory<*, *>>) {
         val externalType = resolveExternalType(factoryClass)
 
         require(externalType == type.kotlin) {
             "Declared factory creates another type, [type: ${type.name}, factory: ${factoryClass.java.name}]"
         }
-
-        return resolveInstance(factoryClass) as TypedFactory<Typed<Any>, Any>
     }
 
     private fun resolveExternalType(factoryClass: KClass<out TypedFactory<*, *>>): KClassifier? {
@@ -33,17 +41,10 @@ public class DeclaredFactoryResolver {
         return externalTypeArgument.type?.classifier
     }
 
-    private fun resolveInstance(factoryClass: KClass<out TypedFactory<*, *>>): TypedFactory<*, *> {
-        val objectInstance = factoryClass.objectInstance
+    private fun resolveInstance(factoryClass: KClass<out TypedFactory<*, *>>) = factoryClass.objectInstance
+        ?: instantiate(factoryClass)
 
-        if (objectInstance != null) {
-            return objectInstance
-        }
-
-        return create(factoryClass)
-    }
-
-    private fun create(factoryClass: KClass<out TypedFactory<*, *>>) = factoryClass
+    private fun instantiate(factoryClass: KClass<out TypedFactory<*, *>>) = factoryClass
         .runCatching { this.createInstance() }
         .getOrElse { failure ->
             throw IllegalArgumentException(
