@@ -10,12 +10,12 @@ public class TypedColumnBinder : TypeBinder<TypedColumn> {
     override fun bind(annotation: TypedColumn, context: MetadataBuildingContext, entity: PersistentClass): Unit = Unit
 
     override fun bind(annotation: TypedColumn, context: MetadataBuildingContext, embeddable: Component) {
-        val namer = TypedColumnNamer(embeddable, context)
+        val columnNamer = TypedColumnNamer(embeddable, context)
 
-        if (namer.isNamedByDefault()) {
-            namer.reserveName()
+        if (columnNamer.isNamedByDefault()) {
+            columnNamer.reserveName()
             // The fields of the entity are known only once Hibernate has bound it.
-            context.metadataCollector.addSecondPass { _ -> namer.renameReservedColumns() }
+            context.metadataCollector.addSecondPass { _ -> columnNamer.renameReservedColumns() }
         }
     }
 }
