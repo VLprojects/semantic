@@ -5,7 +5,7 @@ import pro.vlprojects.semantic.type.spring.data.jpa.AbstractJpaTyped
 import jakarta.persistence.Embeddable
 
 @Embeddable
-class ReceiptId private constructor(value: Long) : AbstractJpaTyped<Long>(value) {
+class PurchaseId private constructor(value: Long) : AbstractJpaTyped<Long>(value) {
 
-    companion object Factory : TypedLongFactory<ReceiptId>(::ReceiptId)
+    companion object Factory : TypedLongFactory<PurchaseId>(::PurchaseId)
 }

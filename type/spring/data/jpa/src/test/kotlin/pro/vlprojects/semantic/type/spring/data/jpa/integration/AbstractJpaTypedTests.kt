@@ -3,6 +3,7 @@ package pro.vlprojects.semantic.type.spring.data.jpa.integration
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import pro.vlprojects.semantic.type.spring.data.jpa.integration.Database.runInTransaction
+import java.math.BigDecimal
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicLong
 
@@ -10,50 +11,47 @@ class AbstractJpaTypedTests {
 
     private val cartId = CartId.of(UUID.randomUUID())
 
-    private val receiptId = ReceiptId.of(sequence.incrementAndGet())
+    private val purchaseId = PurchaseId.of(sequence.incrementAndGet())
+
+    @Test
+    fun `a typed column is named after the field that holds it`() {
+        assertEquals(setOf("id", "email", "value", "unit"), selectColumns("cart"))
+    }
+
+    @Test
+    fun `a typed column of a reference is named after the field in snake case unless overridden`() {
+        assertEquals(setOf("id", "cart_id", "source_cart"), selectColumns("purchase"))
+    }
 
     @Test
     fun `an entity is found by a key made from its value`() {
-        runInTransaction { persist(Cart(cartId)) }
+        runInTransaction { persist(Cart(cartId, Email.of("a@b.c"), Measure(BigDecimal.ONE, "kg"))) }
 
         val found = runInTransaction { find(Cart::class.java, CartId.of(cartId.value)) }
 
-        assertEquals(cartId, found.identifier)
+        assertEquals(cartId, found.id)
+        assertEquals(Email.of("a@b.c"), found.email)
     }
 
     @Test
-    fun `an entity is found by a key parsed from text`() {
-        runInTransaction { persist(Receipt(receiptId)) }
+    fun `an entity keeps the references it holds`() {
+        val sourceCartId = CartId.of(UUID.randomUUID())
+        runInTransaction { persist(Purchase(purchaseId, cartId, sourceCartId)) }
 
-        val found = runInTransaction { find(Receipt::class.java, ReceiptId.parse(receiptId.toString())) }
+        val found = runInTransaction { find(Purchase::class.java, PurchaseId.parse(purchaseId.toString())) }
 
-        assertEquals(receiptId, found.identifier)
+        assertEquals(cartId, found.cartId)
+        assertEquals(sourceCartId, found.sourceCartId)
     }
 
-    @Test
-    fun `the key is stored in the value column by default`() {
-        runInTransaction { persist(Receipt(receiptId)) }
-
-        val stored = runInTransaction {
-            createNativeQuery("select value from receipt where value = :value", Long::class.java)
-                .setParameter("value", receiptId.value)
-                .singleResult
-        }
-
-        assertEquals(receiptId.value, stored)
-    }
-
-    @Test
-    fun `the key is stored in the column an attribute override names`() {
-        runInTransaction { persist(Cart(cartId)) }
-
-        val stored = runInTransaction {
-            createNativeQuery("select id from cart where id = :id", UUID::class.java)
-                .setParameter("id", cartId.value)
-                .singleResult
-        }
-
-        assertEquals(cartId.value, stored)
+    private fun selectColumns(table: String) = runInTransaction {
+        createNativeQuery(
+            "select column_name from information_schema.columns where table_name = :table",
+            String::class.java,
+        )
+            .setParameter("table", table)
+            .resultList
+            .toSet()
     }
 
     companion object {

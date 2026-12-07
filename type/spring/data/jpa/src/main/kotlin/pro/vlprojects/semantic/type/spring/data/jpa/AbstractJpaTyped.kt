@@ -6,6 +6,7 @@ import jakarta.persistence.MappedSuperclass
 
 // Not AbstractTyped: JPA builds an embeddable by a constructor with no arguments, and kotlin-jpa writes one
 // into a subclass only when its superclass has one.
+@TypedColumn
 @MappedSuperclass
 public abstract class AbstractJpaTyped<out V : Any>(override val value: V) : Typed<V>, Serializable {
 

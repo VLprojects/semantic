@@ -5,6 +5,8 @@ plugins {
 dependencies {
     api(project(":semantic-type"))
     api(libs.jakarta.persistence.api)
+    // The binder names the column only where Hibernate maps the entities; another provider skips the annotation.
+    compileOnly(libs.hibernate.core)
 
     testImplementation(libs.hibernate.core)
     testImplementation(platform(libs.testcontainers.bom))

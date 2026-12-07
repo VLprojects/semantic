@@ -1,5 +1,7 @@
 package pro.vlprojects.semantic.type.spring.data.jpa.integration
 
+import org.hibernate.boot.model.naming.PhysicalNamingStrategySnakeCaseImpl
+import org.hibernate.cfg.MappingSettings
 import org.postgresql.ds.PGSimpleDataSource
 import org.testcontainers.postgresql.PostgreSQLContainer
 import jakarta.persistence.EntityManager
@@ -20,8 +22,9 @@ object Database {
 
     private val entityManagerFactory = PersistenceConfiguration("semantic-type")
         .managedClass(Cart::class.java)
-        .managedClass(Receipt::class.java)
+        .managedClass(Purchase::class.java)
         .property("jakarta.persistence.nonJtaDataSource", dataSource)
+        .property(MappingSettings.PHYSICAL_NAMING_STRATEGY, PhysicalNamingStrategySnakeCaseImpl::class.java.name)
         .property(PersistenceConfiguration.SCHEMAGEN_DATABASE_ACTION, "drop-and-create")
         .createEntityManagerFactory()
 
