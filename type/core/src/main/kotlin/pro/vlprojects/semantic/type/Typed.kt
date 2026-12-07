@@ -1,7 +1,5 @@
 package pro.vlprojects.semantic.type
 
-import java.io.Serializable
-
-public interface Typed<out V : Serializable> {
+public interface Typed<out V : Any> {
     public val value: V
 }

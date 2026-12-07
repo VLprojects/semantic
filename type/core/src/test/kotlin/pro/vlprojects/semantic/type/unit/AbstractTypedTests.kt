@@ -41,9 +41,9 @@ class AbstractTypedTests {
 
     @Test
     fun `a typed value keeps its value through java serialization`() {
-        val email = Email.of("a@b.c")
+        val cartId = CartId.of(this.uuid)
 
-        assertEquals(email, email.let(::serializeAndBack))
+        assertEquals(cartId, cartId.let(::serializeAndBack))
     }
 
     private fun serializeAndBack(value: Any): Any {

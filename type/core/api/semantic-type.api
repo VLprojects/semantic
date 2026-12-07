@@ -1,13 +1,30 @@
 public abstract class pro/vlprojects/semantic/type/AbstractTyped : java/io/Serializable, pro/vlprojects/semantic/type/Typed {
-	public fun <init> (Ljava/io/Serializable;)V
+	public fun <init> (Ljava/lang/Object;)V
 	public fun equals (Ljava/lang/Object;)Z
-	public fun getValue ()Ljava/io/Serializable;
+	public fun getValue ()Ljava/lang/Object;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
 public abstract interface class pro/vlprojects/semantic/type/Typed {
-	public abstract fun getValue ()Ljava/io/Serializable;
+	public abstract fun getValue ()Ljava/lang/Object;
+}
+
+public abstract interface class pro/vlprojects/semantic/type/comparison/TypedComparable : java/lang/Comparable {
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo (Lpro/vlprojects/semantic/type/comparison/TypedComparable;)I
+}
+
+public final class pro/vlprojects/semantic/type/comparison/TypedComparator : java/util/Comparator {
+	public static final field Factory Lpro/vlprojects/semantic/type/comparison/TypedComparator$Factory;
+	public synthetic fun compare (Ljava/lang/Object;Ljava/lang/Object;)I
+	public fun compare (Lpro/vlprojects/semantic/type/Typed;Lpro/vlprojects/semantic/type/Typed;)I
+}
+
+public final class pro/vlprojects/semantic/type/comparison/TypedComparator$Factory {
+	public final fun naturalOrder ()Lpro/vlprojects/semantic/type/comparison/TypedComparator;
+	public final fun of (Ljava/util/Comparator;)Lpro/vlprojects/semantic/type/comparison/TypedComparator;
+	public final fun reverseOrder ()Lpro/vlprojects/semantic/type/comparison/TypedComparator;
 }
 
 public abstract class pro/vlprojects/semantic/type/factory/TypedBigDecimalFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
@@ -36,7 +53,7 @@ public abstract class pro/vlprojects/semantic/type/factory/TypedDurationFactory 
 
 public abstract class pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
-	public final fun of (Ljava/io/Serializable;)Lpro/vlprojects/semantic/type/Typed;
+	public final fun of (Ljava/lang/Object;)Lpro/vlprojects/semantic/type/Typed;
 	public final fun parse (Ljava/lang/String;)Lpro/vlprojects/semantic/type/Typed;
 }
 
