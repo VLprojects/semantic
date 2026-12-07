@@ -1,0 +1,9 @@
+public abstract class pro/vlprojects/semantic/type/spring/data/jpa/AbstractJpaTyped : java/io/Serializable, pro/vlprojects/semantic/type/Typed {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Object;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
