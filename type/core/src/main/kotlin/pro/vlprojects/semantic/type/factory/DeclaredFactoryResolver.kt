@@ -5,13 +5,21 @@ import kotlin.reflect.full.createInstance
 
 public class DeclaredFactoryResolver {
 
-    public fun resolve(type: Class<*>): TypedFactory<*, *>? = type
-        .getAnnotation(DeclaredFactory::class.java)
-        ?.value
-        ?.let(::resolveInstance)
+    public fun resolve(type: Class<*>): TypedFactory<*, *>? {
+        val declaredFactory = type.getAnnotation(DeclaredFactory::class.java)
+            ?: return null
 
-    private fun resolveInstance(factoryClass: KClass<out TypedFactory<*, *>>) = factoryClass.objectInstance
-        ?: factoryClass
+        return this.resolveInstance(declaredFactory.value)
+    }
+
+    private fun resolveInstance(factoryClass: KClass<out TypedFactory<*, *>>): TypedFactory<*, *> {
+        val objectInstance = factoryClass.objectInstance
+
+        if (objectInstance != null) {
+            return objectInstance
+        }
+
+        return factoryClass
             .runCatching { this.createInstance() }
             .getOrElse { failure ->
                 throw IllegalStateException(
@@ -19,4 +27,5 @@ public class DeclaredFactoryResolver {
                     failure,
                 )
             }
+    }
 }
