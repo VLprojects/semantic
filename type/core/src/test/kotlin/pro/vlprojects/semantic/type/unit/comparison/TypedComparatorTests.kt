@@ -2,26 +2,26 @@ package pro.vlprojects.semantic.type.unit.comparison
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import pro.vlprojects.semantic.type.comparison.compareByValue
+import pro.vlprojects.semantic.type.comparison.TypedComparator
 import pro.vlprojects.semantic.type.unit.Email
 
-class TypedComparatorsTests {
+class TypedComparatorTests {
 
     private val emails = listOf("c@x.y", "a@x.y", "B@x.y").map(Email::of)
 
     @Test
-    fun `a comparator orders typed values by their values`() {
+    fun `a comparator orders typed values in the natural order of their values`() {
         assertEquals(
             listOf("B@x.y", "a@x.y", "c@x.y").map(Email::of),
-            this.emails.sortedWith(compareByValue()),
+            this.emails.sortedWith(TypedComparator(naturalOrder())),
         )
     }
 
     @Test
-    fun `a comparator orders typed values by a given order of their values`() {
+    fun `a comparator orders typed values in a given order of their values`() {
         assertEquals(
             listOf("a@x.y", "B@x.y", "c@x.y").map(Email::of),
-            this.emails.sortedWith(compareByValue(String.CASE_INSENSITIVE_ORDER)),
+            this.emails.sortedWith(TypedComparator(String.CASE_INSENSITIVE_ORDER)),
         )
     }
 }
