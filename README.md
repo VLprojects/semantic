@@ -166,7 +166,7 @@ Depends on nothing: `ddd` and the architecture styles build on it.
 | --- | --- | --- | --- |
 | [`core`](type/core) | one plain value wrapped in a type of the model: equal by class and value, made by a factory from a value or from text, compared by value | `Typed`, `AbstractTyped`, `TypedFactory`, `DeclaredFactory`, aliases and factories for common values: `TypedString`, `TypedUuid`, `TypedInstant`; `TypedComparable`, `TypedComparator` | design |
 | [`jackson`](type/jackson) | Jackson 3 module: a typed value is written as its plain value, read back through the factory the type declares, map keys included | `SemanticTypeModule` | design |
-| [`spring`](type/spring/core) | Spring conversion of a typed value: to its value and back through its factory, text included, for request parameters and Spring Data | `ValueToTypedConverter`, `TypedToValueConverter`, `addTypedConverters` | design |
+| [`spring`](type/spring/core/README.md) | converters of the Spring conversion service: text or a value to a typed value through the factory the type declares, and back | `ValueToTypedConverter`, `TypedToValueConverter` | design |
 | [`version`](type/version) | a version as a value: order, stages, compatibility, increment; sequential, semantic and calendar schemes | | design |
 
 Artifacts are named `semantic-<module>[-<adapter>]` and live in the group

@@ -1,63 +1,67 @@
 package pro.vlprojects.semantic.type.spring
 
+import org.springframework.core.ResolvableType
 import org.springframework.core.convert.ConversionService
 import org.springframework.core.convert.TypeDescriptor
 import org.springframework.core.convert.converter.ConditionalGenericConverter
 import org.springframework.core.convert.converter.GenericConverter.ConvertiblePair
-import org.springframework.util.ReflectionUtils
+import org.springframework.util.ConcurrentReferenceHashMap
 import pro.vlprojects.semantic.type.Typed
+import pro.vlprojects.semantic.type.factory.DeclaredFactory
+import pro.vlprojects.semantic.type.factory.DeclaredFactoryResolver
 import pro.vlprojects.semantic.type.factory.TypedFactory
-import java.lang.reflect.Field
-import java.lang.reflect.Modifier
 
+// Lazy: the converter is added to the very conversion service it delegates to.
 public class ValueToTypedConverter(
-    private val conversionService: ConversionService,
+    private val conversionService: () -> ConversionService,
 ) : ConditionalGenericConverter {
+
+    private val factoryResolver = DeclaredFactoryResolver()
+
+    private val factories = ConcurrentReferenceHashMap<Class<*>, TypedFactory<Typed<Any>, Any>>()
 
     override fun getConvertibleTypes(): Set<ConvertiblePair> = setOf(
         ConvertiblePair(Any::class.java, Typed::class.java),
     )
 
     override fun matches(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean = when {
-        Typed::class.java.isAssignableFrom(sourceType.type) -> false
-        resolveFactory(targetType.type) == null -> false
-        else -> canConvertToValueType(sourceType, targetType)
+        sourceType.isTyped() -> false
+        !targetType.type.isAnnotationPresent(DeclaredFactory::class.java) -> false
+        else -> canConvertToInternalType(sourceType, targetType)
     }
 
     override fun convert(
         source: Any?,
         sourceType: TypeDescriptor,
         targetType: TypeDescriptor,
-    ): Any? = source
-        ?.let { value -> convertToValueType(value, sourceType, targetType) }
-        ?.let { value -> createTyped(targetType.type, value) }
+    ): Any? = source?.let { value -> create(value, sourceType, targetType) }
 
-    private fun canConvertToValueType(sourceType: TypeDescriptor, targetType: TypeDescriptor) = targetType
-        .resolveValueType()
-        .let { valueType -> this.conversionService.canConvert(sourceType, valueType) }
+    private fun canConvertToInternalType(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean {
+        val factory = resolveFactory(targetType.type)
+        val internalType = resolveInternalType(factory)
 
-    private fun convertToValueType(value: Any, sourceType: TypeDescriptor, targetType: TypeDescriptor) = targetType
-        .resolveValueType()
-        .let { valueType -> this.conversionService.convert(value, sourceType, valueType) }
-
-    private fun createTyped(type: Class<*>, value: Any) = resolveFactory(type)
-        ?.of(value)
-        ?: error("Typed value has no factory, [type: ${type.name}]")
-
-    @Suppress("UNCHECKED_CAST")
-    private fun resolveFactory(type: Class<*>) = ReflectionUtils
-        .findField(type, FACTORY, TypedFactory::class.java)
-        ?.takeIf { field -> field.isStaticOf(type) }
-        ?.also(ReflectionUtils::makeAccessible)
-        ?.let { field -> ReflectionUtils.getField(field, null) as TypedFactory<*, Any>? }
-
-    private fun Field.isStaticOf(type: Class<*>) = when {
-        this.declaringClass != type -> false
-        else -> this.modifiers.let(Modifier::isStatic)
+        return conversionService().canConvert(sourceType, internalType)
     }
 
-    private companion object {
+    private fun create(source: Any, sourceType: TypeDescriptor, targetType: TypeDescriptor): Typed<*>? {
+        val factory = resolveFactory(targetType.type)
+        val internalType = resolveInternalType(factory)
+        val internalValue = conversionService().convert(source, sourceType, internalType)
 
-        const val FACTORY = "Factory"
+        return internalValue?.let(factory::of)
+    }
+
+    private fun resolveInternalType(factory: TypedFactory<*, *>): TypeDescriptor {
+        val factoryType = ResolvableType.forClass(factory.javaClass)
+        val factoryGenericParameters = factoryType.`as`(TypedFactory::class.java).generics
+
+        return factoryGenericParameters
+            .last()
+            .toClass()
+            .let(TypeDescriptor::valueOf)
+    }
+
+    private fun resolveFactory(externalType: Class<*>) = factories.getOrPut(externalType) {
+        factoryResolver.resolve(externalType)
     }
 }

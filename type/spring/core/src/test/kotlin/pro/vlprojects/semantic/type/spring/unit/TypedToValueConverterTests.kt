@@ -1,37 +1,62 @@
 package pro.vlprojects.semantic.type.spring.unit
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
 import org.springframework.core.convert.support.DefaultConversionService
-import pro.vlprojects.semantic.type.spring.addTypedConverters
+import pro.vlprojects.semantic.type.spring.TypedToValueConverter
 import java.util.UUID
 
 class TypedToValueConverterTests {
 
-    private val conversionService = DefaultConversionService().apply { addTypedConverters() }
+    private val conversionService = DefaultConversionService()
 
-    private val identifier = UUID.randomUUID()
+    private val uuid = UUID.fromString("0192f0c1-7a3e-7c2d-9b1a-3f4e5d6c7b8a")
 
-    @Test
-    fun `a typed value converts to its value`() {
-        assertEquals(identifier, conversionService.convert(CartId.of(identifier), UUID::class.java))
+    private val cartId = CartId.of(uuid)
+
+    init {
+        conversionService.addConverter(TypedToValueConverter { conversionService })
     }
 
     @Test
-    fun `a typed value converts to text through a registered converter`() {
-        assertEquals(identifier.toString(), conversionService.convert(CartId.of(identifier), String::class.java))
+    fun `converts a typed value to its value`() {
+        val value = conversionService.convert(cartId, UUID::class.java)
+
+        assertEquals(uuid, value)
     }
 
     @Test
-    fun `a typed value converts to a value of another type through a registered converter`() {
-        assertEquals(3L, conversionService.convert(Quantity.of(3), Long::class.javaObjectType))
+    fun `converts a typed value to text through a registered converter`() {
+        val value = conversionService.convert(cartId, String::class.java)
+
+        assertEquals(uuid.toString(), value)
     }
 
     @Test
-    fun `a typed value stays itself where any object is expected`() {
-        val cartId = CartId.of(identifier)
+    fun `converts a typed value to a value of another type through a registered converter`() {
+        val value = conversionService.convert(Quantity.of(3), Long::class.javaObjectType)
 
-        assertSame(cartId, conversionService.convert(cartId, Any::class.java))
+        assertEquals(3L, value)
+    }
+
+    @Test
+    fun `converts a typed value to text of its value whatever its toString`() {
+        val value = conversionService.convert(Nickname("neo"), String::class.java)
+
+        assertEquals("neo", value)
+    }
+
+    @Test
+    fun `keeps a typed value where any object is expected`() {
+        val value = conversionService.convert(cartId, Any::class.java)
+
+        assertSame(cartId, value)
+    }
+
+    @Test
+    fun `does not convert a typed value to another typed value`() {
+        assertFalse(conversionService.canConvert(CartId::class.java, OrderId::class.java))
     }
 }
