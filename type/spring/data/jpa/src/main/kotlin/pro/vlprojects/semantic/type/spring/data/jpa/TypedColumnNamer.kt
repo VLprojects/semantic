@@ -36,18 +36,14 @@ internal class TypedColumnNamer(
         .plus(embeddable.owner.propertyClosure)
         .flatMap(::collectEmbeddedProperties)
 
-    private fun collectEmbeddedProperties(property: Property): Sequence<Property> = when (val value = property.value) {
-        is Component -> {
-            value
-                .properties
-                .asSequence()
-                .flatMap(::collectEmbeddedProperties)
-                .plus(property)
-        }
+    private fun collectEmbeddedProperties(property: Property): Sequence<Property> {
+        val embedded = property.value as? Component
+        val nestedProperties = embedded?.properties.orEmpty()
 
-        else -> {
-            sequenceOf(property)
-        }
+        return nestedProperties
+            .asSequence()
+            .flatMap(::collectEmbeddedProperties)
+            .plus(property)
     }
 
     private fun renameReservedColumn(property: Property) {
