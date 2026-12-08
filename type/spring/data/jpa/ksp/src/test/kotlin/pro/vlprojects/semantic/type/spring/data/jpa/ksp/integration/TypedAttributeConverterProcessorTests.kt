@@ -21,8 +21,8 @@ import jakarta.persistence.Converter
 class TypedAttributeConverterProcessorTests {
 
     @Test
-    fun `a typed value with a factory in its companion gets an auto-applied converter`() {
-        val result = this.compile(
+    fun `a wrapper with a factory in its companion gets an auto-applied converter`() {
+        val compilation = this.prepare(
             """
             package com.example
 
@@ -35,15 +35,17 @@ class TypedAttributeConverterProcessorTests {
             }
             """,
         )
-        val converterClass = result.classLoader.loadClass("com.example.EmailConverter")
 
-        assertTrue(converterClass.getAnnotation(Converter::class.java).autoApply)
-        assertEquals("a@b.c", this.convertToEntityAttribute(converterClass, "a@b.c").toString())
+        val result = this.compile(compilation)
+        val converter = this.createConverter(result, "com.example.EmailConverter")
+
+        assertTrue(converter.javaClass.getAnnotation(Converter::class.java).autoApply)
+        assertEquals("a@b.c", converter.convertToEntityAttribute("a@b.c").toString())
     }
 
     @Test
-    fun `a typed value takes a declared factory class through its constructor`() {
-        val result = this.compile(
+    fun `a wrapper creates its declared factory class through the constructor`() {
+        val compilation = this.prepare(
             """
             package com.example
 
@@ -57,14 +59,16 @@ class TypedAttributeConverterProcessorTests {
             class BarcodeFactory : TypedLongFactory<Barcode>(::Barcode)
             """,
         )
-        val converterClass = result.classLoader.loadClass("com.example.BarcodeConverter")
 
-        assertEquals("42", this.convertToEntityAttribute(converterClass, 42L).toString())
+        val result = this.compile(compilation)
+        val converter = this.createConverter(result, "com.example.BarcodeConverter")
+
+        assertEquals("42", converter.convertToEntityAttribute(42L).toString())
     }
 
     @Test
-    fun `a typed value takes a declared factory object as it is`() {
-        val result = this.compile(
+    fun `a wrapper takes its declared factory object as it is`() {
+        val compilation = this.prepare(
             """
             package com.example
 
@@ -78,14 +82,16 @@ class TypedAttributeConverterProcessorTests {
             object QuantityFactory : TypedIntFactory<Quantity>(::Quantity)
             """,
         )
-        val converterClass = result.classLoader.loadClass("com.example.QuantityConverter")
 
-        assertEquals("7", this.convertToEntityAttribute(converterClass, 7).toString())
+        val result = this.compile(compilation)
+        val converter = this.createConverter(result, "com.example.QuantityConverter")
+
+        assertEquals("7", converter.convertToEntityAttribute(7).toString())
     }
 
     @Test
-    fun `the column of a converter takes the value type resolved through the supertypes`() {
-        val result = this.compile(
+    fun `a converter takes the value type bound through the supertypes of the wrapper`() {
+        val compilation = this.prepare(
             """
             package com.example
 
@@ -101,15 +107,16 @@ class TypedAttributeConverterProcessorTests {
             }
             """,
         )
-        val converterSupertype = result.classLoader
-            .loadClass("com.example.OrderIdConverter")
-            .genericSuperclass as ParameterizedType
+
+        val result = this.compile(compilation)
+        val converter = this.createConverter(result, "com.example.OrderIdConverter")
+        val converterSupertype = converter.javaClass.genericSuperclass as ParameterizedType
 
         assertEquals(UUID::class.java, converterSupertype.actualTypeArguments.last())
     }
 
     @Test
-    fun `a nested typed value gets a converter named after its outer classes`() {
+    fun `a nested wrapper gets a converter named after its outer classes`() {
         val compilation = this.prepare(
             """
             package com.example
@@ -133,7 +140,7 @@ class TypedAttributeConverterProcessorTests {
     }
 
     @Test
-    fun `an internal typed value gets an internal converter`() {
+    fun `an internal wrapper gets an internal converter`() {
         val compilation = this.prepare(
             """
             package com.example
@@ -147,6 +154,7 @@ class TypedAttributeConverterProcessorTests {
             }
             """,
         )
+
         this.compile(compilation)
 
         val converterSource = compilation.kspSourcesDir
@@ -199,17 +207,12 @@ class TypedAttributeConverterProcessorTests {
         assertEquals(emptySet<String>(), this.collectGeneratedFileNames(compilation))
     }
 
-    private fun prepare(source: String) = KotlinCompilation()
-        .apply {
-            this.sources = listOf(SourceFile.kotlin("Source.kt", source))
-            this.inheritClassPath = true
-            this.useKsp2()
-            this.configureKsp { symbolProcessorProviders += TypedAttributeConverterProcessorProvider() }
-        }
-
-    private fun compile(source: String) = source
-        .let(::prepare)
-        .let(::compile)
+    private fun prepare(source: String) = KotlinCompilation().apply {
+        this.sources = listOf(SourceFile.kotlin("Source.kt", source))
+        this.inheritClassPath = true
+        this.useKsp2()
+        this.configureKsp { symbolProcessorProviders += TypedAttributeConverterProcessorProvider() }
+    }
 
     private fun compile(compilation: KotlinCompilation): JvmCompilationResult {
         val result = compilation.compile()
@@ -219,17 +222,20 @@ class TypedAttributeConverterProcessorTests {
         return result
     }
 
+    // The converter is generated, so its types are known only at runtime.
+    @Suppress("UNCHECKED_CAST")
+    private fun createConverter(result: JvmCompilationResult, converterName: String): AttributeConverter<Any, Any> {
+        val converter = result.classLoader
+            .loadClass(converterName)
+            .getDeclaredConstructor()
+            .newInstance()
+
+        return converter as AttributeConverter<Any, Any>
+    }
+
     private fun collectGeneratedFileNames(compilation: KotlinCompilation) = compilation.kspSourcesDir
         .walk()
         .filter { file -> file.isFile }
         .map { file -> file.name }
         .toSet()
-
-    // The converter is generated, so its generic types are known only at runtime.
-    @Suppress("UNCHECKED_CAST")
-    private fun convertToEntityAttribute(converterClass: Class<*>, value: Any) = converterClass
-        .getDeclaredConstructor()
-        .newInstance()
-        .let { converter -> converter as AttributeConverter<Any, Any> }
-        .convertToEntityAttribute(value)
 }

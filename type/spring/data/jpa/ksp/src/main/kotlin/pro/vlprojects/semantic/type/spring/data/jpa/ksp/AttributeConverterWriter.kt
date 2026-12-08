@@ -2,6 +2,7 @@ package pro.vlprojects.semantic.type.spring.data.jpa.ksp
 
 import com.google.devtools.ksp.processing.CodeGenerator
 import com.squareup.kotlinpoet.AnnotationSpec
+import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.FileSpec
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.TypeSpec
@@ -11,10 +12,10 @@ import com.squareup.kotlinpoet.ksp.writeTo
 import pro.vlprojects.semantic.type.spring.data.jpa.TypedAttributeConverter
 import jakarta.persistence.Converter
 
-internal class TypedAttributeConverterWriter(private val generator: CodeGenerator) {
+internal class AttributeConverterWriter(private val generator: CodeGenerator) {
 
-    fun write(definition: TypedAttributeConverterDefinition) {
-        val converterName = definition.wrapperClass.simpleNames.joinToString(separator = "", postfix = CONVERTER_SUFFIX)
+    fun write(definition: AttributeConverterDefinition) {
+        val converterName = resolveConverterName(definition.wrapperClass)
         val converterSupertype = TYPED_ATTRIBUTE_CONVERTER.parameterizedBy(
             definition.wrapperClass,
             definition.valueType,
@@ -25,16 +26,20 @@ internal class TypedAttributeConverterWriter(private val generator: CodeGenerato
             .addModifiers(definition.visibility)
             .addAnnotation(AUTO_APPLIED_CONVERTER)
             .superclass(converterSupertype)
-            .addSuperclassConstructorParameter(definition.factory)
+            .addSuperclassConstructorParameter(definition.factoryExpression)
             .addOriginatingKSFile(definition.source)
             .build()
 
         FileSpec
-            .builder(definition.wrapperClass.packageName, converterName)
-            .addType(converter)
-            .build()
+            .get(definition.wrapperClass.packageName, converter)
             .writeTo(this.generator, aggregating = false)
     }
+
+    private fun resolveConverterSupertype(definition: AttributeConverterDefinition) =
+        TYPED_ATTRIBUTE_CONVERTER.parameterizedBy(definition.wrapperClass, definition.valueType)
+
+    private fun resolveConverterName(wrapperClass: ClassName) =
+        wrapperClass.simpleNames.joinToString(separator = "", postfix = CONVERTER_SUFFIX)
 
     private companion object {
 

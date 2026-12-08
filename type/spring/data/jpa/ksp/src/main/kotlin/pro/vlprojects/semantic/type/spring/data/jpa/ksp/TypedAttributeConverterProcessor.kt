@@ -8,8 +8,8 @@ import com.google.devtools.ksp.symbol.KSDeclaration
 import com.google.devtools.ksp.symbol.KSFile
 
 internal class TypedAttributeConverterProcessor(
-    private val resolver: TypedAttributeConverterResolver,
-    private val writer: TypedAttributeConverterWriter,
+    private val definitionResolver: AttributeConverterDefinitionResolver,
+    private val writer: AttributeConverterWriter,
 ) : SymbolProcessor {
 
     override fun process(resolver: Resolver): List<KSAnnotated> {
@@ -17,22 +17,14 @@ internal class TypedAttributeConverterProcessor(
             .getNewFiles()
             .flatMap(KSFile::declarations)
             .flatMap(::collectClasses)
-            .mapNotNull(this.resolver::resolve)
+            .mapNotNull(this.definitionResolver::resolve)
             .forEach(this.writer::write)
 
         return emptyList()
     }
 
     private fun collectClasses(declaration: KSDeclaration): Sequence<KSClassDeclaration> = when (declaration) {
-        is KSClassDeclaration -> {
-            declaration
-                .declarations
-                .flatMap(::collectClasses)
-                .plus(declaration)
-        }
-
-        else -> {
-            emptySequence()
-        }
+        is KSClassDeclaration -> sequenceOf(declaration) + declaration.declarations.flatMap(::collectClasses)
+        else -> emptySequence()
     }
 }
