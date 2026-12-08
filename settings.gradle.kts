@@ -35,7 +35,7 @@ module("semantic-type-jackson", "type/jackson")
 module("semantic-type-spring", "type/spring/core")
 module("semantic-type-spring-data", "type/spring/data/core")
 module("semantic-type-spring-data-jdbc", "type/spring/data/jdbc")
-module("semantic-type-spring-data-jpa", "type/spring/data/jpa")
+module("semantic-type-spring-data-jpa", "type/spring/data/jpa/core")
 module("semantic-type-version", "type/version")
 
 module("semantic-math", "math/core")
