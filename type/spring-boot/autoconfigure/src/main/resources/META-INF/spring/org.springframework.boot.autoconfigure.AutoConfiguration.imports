@@ -1,3 +1,4 @@
 pro.vlprojects.semantic.type.spring.boot.convert.TypedConversionAutoConfiguration
 pro.vlprojects.semantic.type.spring.boot.data.jdbc.TypedDataJdbcAutoConfiguration
+pro.vlprojects.semantic.type.spring.boot.data.mongodb.TypedDataMongoAutoConfiguration
 pro.vlprojects.semantic.type.spring.boot.jackson.TypedJacksonAutoConfiguration

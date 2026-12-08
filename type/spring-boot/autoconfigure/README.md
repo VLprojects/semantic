@@ -9,6 +9,7 @@ and the service has not declared a bean of its own.
 | `convert.TypedConversionAutoConfiguration` | `semantic-type-spring` is present | `TypedBoxingConverter` and `TypedUnboxingConverter`, marked `@ConfigurationPropertiesBinding` |
 | `jackson.TypedJacksonAutoConfiguration` | `semantic-type-jackson` is present | `SemanticTypeModule` |
 | `data.jdbc.TypedDataJdbcAutoConfiguration` | `semantic-type-spring-data-jdbc` is present and Spring Boot configures Spring Data JDBC | `JdbcCustomConversions` with `TypedJdbcReadingConverter` and `TypedJdbcWritingConverter` |
+| `data.mongodb.TypedDataMongoAutoConfiguration` | `semantic-type-spring-data-mongodb` and `spring-boot-data-mongodb` are present | `MongoCustomConversions` with `TypedMongoReadingConverter` and `TypedMongoWritingConverter` |
 
 Spring Boot takes the beans from there itself: Spring MVC and WebFlux add every converter bean
 to the conversion service of the requests, `@ConfigurationProperties` binds with the converter
@@ -54,10 +55,22 @@ A service that declares `JdbcCustomConversions` or a configuration of its own ex
 `AbstractJdbcConfiguration` turns it off and adds both converters there itself, as the README of
 `semantic-type-spring-data-jdbc` shows.
 
+## Spring Data MongoDB
+
+Spring Boot builds `MongoCustomConversions` with no converters of a service, so
+`TypedDataMongoAutoConfiguration` declares the bean in its place, before `DataMongoAutoConfiguration`
+and `DataMongoReactiveAutoConfiguration`, and builds it the same way:
+`MongoCustomConversions.create` with `spring.data.mongodb.representation.big-decimal`. The
+converters take the `MappingMongoConverter`, which is built from these conversions, on the first
+conversion.
+
+A service that declares `MongoCustomConversions` of its own turns it off and adds both converters
+there itself, as the README of `semantic-type-spring-data-mongodb` shows.
+
 ## Turning it off
 
-- A bean of the service, `TypedBoxingConverter`, `TypedUnboxingConverter`, `SemanticTypeModule`
-  or `JdbcCustomConversions`, takes the place of the one registered here.
+- A bean of the service, `TypedBoxingConverter`, `TypedUnboxingConverter`, `SemanticTypeModule`,
+  `JdbcCustomConversions` or `MongoCustomConversions`, takes the place of the one registered here.
 - `spring.autoconfigure.exclude` turns an auto-configuration off as a whole.
 
 ## Not here yet
@@ -65,7 +78,7 @@ A service that declares `JdbcCustomConversions` or a configuration of its own ex
 - `@Value` placeholders: they convert with the conversion service of the bean factory, and
   Spring Boot adds no converter beans to it.
 - Headers of `@RabbitListener` and clients of `@HttpExchange`.
-- The converters of MongoDB in `MongoCustomConversions`, and the starters of the stores.
+- The starters of the stores.
 
 The modules it configures are `compileOnly`: an auto-configuration turns on when the service has
 the module, and the auto-configuration never brings one.

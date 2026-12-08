@@ -59,5 +59,6 @@ typed key has to wrap a `String`. A key in `@Id` assigned up front needs no `@Ve
 MongoDB saves the entity with an upsert. A value the type rejects fails the reading with
 `ConversionFailedException`.
 
-Not here: auto-configuration of Spring Boot, which registers the converters in
-`MongoCustomConversions`.
+With Spring Boot nothing to configure: `TypedDataMongoAutoConfiguration` of
+`semantic-type-spring-boot` registers both converters in `MongoCustomConversions`. The configuration
+above is for a service without Spring Boot.
