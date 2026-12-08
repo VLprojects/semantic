@@ -18,6 +18,7 @@ db-util = "1.0.7"
 testcontainers = "2.0.5"
 junit = "6.0.3"
 slf4j = "2.0.18"
+archunit = "1.4.1"
 # The KSP that kotlin-compile-testing is built with, so the tests run the processor on the same KSP.
 ksp = "2.3.12"
 kotlin-compile-testing = "0.14.0"
@@ -52,6 +53,7 @@ spring-boot-starter-data-jpa = { module = "org.springframework.boot:spring-boot-
 spring-boot-starter-data-mongodb = { module = "org.springframework.boot:spring-boot-starter-data-mongodb", version.ref = "spring-boot" }
 jackson-databind = { module = "tools.jackson.core:jackson-databind", version.ref = "jackson" }
 jackson-module-kotlin = { module = "tools.jackson.module:jackson-module-kotlin", version.ref = "jackson" }
+archunit = { module = "com.tngtech.archunit:archunit", version.ref = "archunit" }
 slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 ksp-symbol-processing-api = { module = "com.google.devtools.ksp:symbol-processing-api", version.ref = "ksp" }
 
