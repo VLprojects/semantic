@@ -4,11 +4,9 @@ import org.springframework.core.convert.ConversionService
 import org.springframework.core.convert.TypeDescriptor
 import org.springframework.core.convert.converter.ConditionalGenericConverter
 import org.springframework.core.convert.converter.GenericConverter.ConvertiblePair
-import org.springframework.util.ConcurrentReferenceHashMap
 import pro.vlprojects.semantic.type.Typed
 import pro.vlprojects.semantic.type.factory.DeclaredFactory
-import pro.vlprojects.semantic.type.factory.DeclaredFactoryResolver
-import pro.vlprojects.semantic.type.factory.TypedFactory
+import pro.vlprojects.semantic.type.factory.TypedFactoryResolver
 
 public class TypedBoxingConverter(
     supplier: () -> ConversionService,
@@ -17,11 +15,7 @@ public class TypedBoxingConverter(
     // Lazy: the converter is added to the very conversion service it delegates to.
     private val conversionService by lazy(supplier)
 
-    private val factoryResolver = DeclaredFactoryResolver()
-
-    private val factories = ConcurrentReferenceHashMap<Class<*>, TypedFactory<Typed<Any>, Any>>()
-
-    private val internalClasses = ConcurrentReferenceHashMap<Class<*>, Class<*>>()
+    private val factoryResolver = TypedFactoryResolver()
 
     override fun getConvertibleTypes(): Set<ConvertiblePair> = setOf(
         ConvertiblePair(Any::class.java, Typed::class.java),
@@ -35,7 +29,7 @@ public class TypedBoxingConverter(
 
     // A rejected value needs no catch: the conversion service wraps it in ConversionFailedException.
     override fun convert(source: Any?, sourceType: TypeDescriptor, targetType: TypeDescriptor): Any? {
-        val factory = resolveFactory(targetType.type)
+        val factory = factoryResolver.resolveFactory(targetType.type)
         val internalType = resolveInternalType(targetType)
         val internalValue = conversionService.convert(source, sourceType, internalType)
 
@@ -48,17 +42,9 @@ public class TypedBoxingConverter(
         return conversionService.canConvert(sourceType, internalType)
     }
 
-    private fun resolveFactory(externalType: Class<*>) = factories.getOrPut(externalType) {
-        factoryResolver.resolve(externalType)
-    }
-
     private fun resolveInternalType(externalType: TypeDescriptor): TypeDescriptor {
-        val internalClass = resolveInternalClass(externalType.type)
+        val internalClass = factoryResolver.resolveValueClass(externalType.type)
 
         return externalType.toInternalType(internalClass)
-    }
-
-    private fun resolveInternalClass(externalType: Class<*>) = internalClasses.getOrPut(externalType) {
-        factoryResolver.resolveInternalClass(externalType)
     }
 }

@@ -18,13 +18,13 @@ public class TypedWritingConverter : ConditionalGenericConverter {
     // Object is the value of the store as it is; another target is left to the converters of the store.
     override fun matches(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean = when (targetType.type) {
         Any::class.java -> true
-        else -> ClassUtils.isAssignable(targetType.type, resolveInternalClass(sourceType))
+        else -> ClassUtils.isAssignable(targetType.type, resolveValueClass(sourceType))
     }
 
     override fun convert(source: Any?, sourceType: TypeDescriptor, targetType: TypeDescriptor): Any? =
         (source as Typed<*>?)?.value
 
-    private fun resolveInternalClass(externalType: TypeDescriptor) = externalType
+    private fun resolveValueClass(externalType: TypeDescriptor) = externalType
         .resolvableType
         .`as`(Typed::class.java)
         .generics

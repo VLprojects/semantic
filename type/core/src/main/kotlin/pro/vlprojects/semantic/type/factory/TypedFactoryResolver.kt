@@ -6,24 +6,26 @@ import kotlin.reflect.KClassifier
 import kotlin.reflect.full.allSupertypes
 import kotlin.reflect.full.createInstance
 
-public class DeclaredFactoryResolver {
+public class TypedFactoryResolver {
 
-    public fun resolve(type: Class<*>): TypedFactory<Typed<Any>, Any> = type
-        .let(::resolveFactoryClass)
-        .let(::resolveInstance)
-        .let(::cast)
+    private val factories = object : ClassValue<TypedFactory<Typed<Any>, Any>>() {
 
-    public fun resolveInternalClass(type: Class<*>): Class<*> {
-        val factoryClass = resolveFactoryClass(type)
-        val factorySupertype = resolveFactorySupertype(factoryClass)
-        val internalClass = factorySupertype.arguments.last().type?.classifier as? KClass<*>
-
-        require(internalClass != null) {
-            "Declared factory takes a value of no class, [factory: ${factoryClass.java.name}]"
-        }
-
-        return internalClass.javaObjectType
+        override fun computeValue(type: Class<*>) = type
+            .let(::resolveFactoryClass)
+            .let(::resolveInstance)
+            .let(::cast)
     }
+
+    private val valueClasses = object : ClassValue<Class<*>>() {
+
+        override fun computeValue(type: Class<*>) = type
+            .let(::resolveFactoryClass)
+            .let(::resolveFactoryValueClass)
+    }
+
+    public fun resolveFactory(type: Class<*>): TypedFactory<Typed<Any>, Any> = factories.get(type)
+
+    public fun resolveValueClass(type: Class<*>): Class<*> = valueClasses.get(type)
 
     private fun resolveFactoryClass(type: Class<*>): KClass<out TypedFactory<*, *>> {
         checkDeclaredFactory(type)
@@ -48,6 +50,17 @@ public class DeclaredFactoryResolver {
         require(externalType == type.kotlin) {
             "Declared factory creates another type, [type: ${type.name}, factory: ${factoryClass.java.name}]"
         }
+    }
+
+    private fun resolveFactoryValueClass(factoryClass: KClass<out TypedFactory<*, *>>): Class<*> {
+        val factorySupertype = resolveFactorySupertype(factoryClass)
+        val valueClass = factorySupertype.arguments.last().type?.classifier as? KClass<*>
+
+        require(valueClass != null) {
+            "Typed factory takes a value of no class, [factory: ${factoryClass.java.name}]"
+        }
+
+        return valueClass.javaObjectType
     }
 
     private fun resolveExternalType(factoryClass: KClass<out TypedFactory<*, *>>): KClassifier? {

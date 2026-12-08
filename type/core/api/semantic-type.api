@@ -31,12 +31,6 @@ public abstract interface annotation class pro/vlprojects/semantic/type/factory/
 	public abstract fun value ()Ljava/lang/Class;
 }
 
-public final class pro/vlprojects/semantic/type/factory/DeclaredFactoryResolver {
-	public fun <init> ()V
-	public final fun resolve (Ljava/lang/Class;)Lpro/vlprojects/semantic/type/factory/TypedFactory;
-	public final fun resolveInternalClass (Ljava/lang/Class;)Ljava/lang/Class;
-}
-
 public abstract class pro/vlprojects/semantic/type/factory/TypedBigDecimalFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
@@ -65,6 +59,12 @@ public abstract class pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
 	public final fun of (Ljava/lang/Object;)Lpro/vlprojects/semantic/type/Typed;
 	public final fun parse (Ljava/lang/String;)Lpro/vlprojects/semantic/type/Typed;
+}
+
+public final class pro/vlprojects/semantic/type/factory/TypedFactoryResolver {
+	public fun <init> ()V
+	public final fun resolveFactory (Ljava/lang/Class;)Lpro/vlprojects/semantic/type/factory/TypedFactory;
+	public final fun resolveValueClass (Ljava/lang/Class;)Ljava/lang/Class;
 }
 
 public abstract class pro/vlprojects/semantic/type/factory/TypedFloatFactory : pro/vlprojects/semantic/type/factory/TypedFactory {

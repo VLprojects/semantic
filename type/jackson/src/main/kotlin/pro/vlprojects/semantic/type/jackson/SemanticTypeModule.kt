@@ -1,12 +1,12 @@
 package pro.vlprojects.semantic.type.jackson
 
-import pro.vlprojects.semantic.type.factory.DeclaredFactoryResolver
+import pro.vlprojects.semantic.type.factory.TypedFactoryResolver
 import tools.jackson.core.Version
 import tools.jackson.databind.JacksonModule
 
 public class SemanticTypeModule : JacksonModule() {
 
-    private val factoryResolver = DeclaredFactoryResolver()
+    private val factoryResolver = TypedFactoryResolver()
 
     override fun getModuleName(): String = "semantic-type-jackson"
 
