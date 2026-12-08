@@ -1,0 +1,2 @@
+pro.vlprojects.semantic.type.spring.boot.convert.TypedConversionAutoConfiguration
+pro.vlprojects.semantic.type.spring.boot.jackson.TypedJacksonAutoConfiguration

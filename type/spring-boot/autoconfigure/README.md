@@ -1,0 +1,56 @@
+# semantic-type-spring-boot
+
+The auto-configuration of the type family for Spring Boot 4. It holds no logic of its own: it
+registers as beans the classes of the other modules, each when its module is on the classpath
+and the service has not declared a bean of its own.
+
+| Auto-configuration | When | What it registers |
+| --- | --- | --- |
+| `convert.TypedConversionAutoConfiguration` | `semantic-type-spring` is present | `TypedBoxingConverter` and `TypedUnboxingConverter`, marked `@ConfigurationPropertiesBinding` |
+| `jackson.TypedJacksonAutoConfiguration` | `semantic-type-jackson` and Jackson are present | `SemanticTypeModule` |
+
+Spring Boot takes the beans from there itself: Spring MVC and WebFlux add every converter bean
+to the conversion service of the requests, `@ConfigurationProperties` binds with the converter
+beans marked `@ConfigurationPropertiesBinding`, and the `JsonMapper` adds every `JacksonModule`
+bean. Without the bean the module still comes through the service loader, but not with
+`spring.jackson.find-and-add-modules=false`.
+
+## What a service gets
+
+Nothing to configure: with the modules on the classpath a typed value works in a request, in
+configuration properties and in JSON.
+
+```kotlin
+@RestController
+class CartController {
+
+    @GetMapping("/carts/{cartId}")
+    fun get(@PathVariable cartId: CartId, @RequestParam quantity: Quantity): Cart = ...
+}
+
+@ConfigurationProperties("shop")
+class ShopProperties(val defaultCartId: CartId, val limits: Map<CartId, Quantity>)
+
+class Cart(val id: CartId) // {"id":"0192f0c1-7a3e-7c2d-9b1a-3f4e5d6c7b8a"}
+```
+
+A converter bean cannot tell which conversion service Spring Boot adds it to, so it converts the
+value inside a typed value with `ApplicationConversionService.getSharedInstance()`: the standard
+converters and `@DateTimeFormat` and `@NumberFormat` apply, the formatters of the service and
+`spring.mvc.format.*` do not.
+
+## Turning it off
+
+- A bean of the service, `TypedBoxingConverter`, `TypedUnboxingConverter` or
+  `SemanticTypeModule`, takes the place of the one registered here.
+- `spring.autoconfigure.exclude` turns an auto-configuration off as a whole.
+
+## Not here yet
+
+- `@Value` placeholders: they convert with the conversion service of the bean factory, and
+  Spring Boot adds no converter beans to it.
+- Headers of `@RabbitListener` and clients of `@HttpExchange`.
+- Conversions of Spring Data for JPA, MongoDB and JDBC, and the starters of the stores.
+
+The modules it configures are `compileOnly`: an auto-configuration turns on when the service has
+the module, and the auto-configuration never brings one.
