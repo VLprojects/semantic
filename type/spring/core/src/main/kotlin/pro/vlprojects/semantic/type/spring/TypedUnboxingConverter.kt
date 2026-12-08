@@ -29,7 +29,7 @@ public class TypedUnboxingConverter(
 
     override fun convert(source: Any?, sourceType: TypeDescriptor, targetType: TypeDescriptor): Any? {
         val internalValue = (source as Typed<*>?)?.value
-        val internalType = TypeDescriptor.forObject(internalValue)
+        val internalType = internalValue?.javaClass?.let(sourceType::toInternalType)
 
         return conversionService.convert(internalValue, internalType, targetType)
     }
@@ -38,6 +38,6 @@ public class TypedUnboxingConverter(
         val typedSupertype = externalType.resolvableType.`as`(Typed::class.java)
         val internalClass = typedSupertype.generics.first().toClass()
 
-        return TypeDescriptor.valueOf(internalClass)
+        return externalType.toInternalType(internalClass)
     }
 }

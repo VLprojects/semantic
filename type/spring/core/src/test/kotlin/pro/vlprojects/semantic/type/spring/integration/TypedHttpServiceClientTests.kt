@@ -12,6 +12,7 @@ import org.springframework.web.client.RestClient
 import org.springframework.web.client.support.RestClientAdapter
 import org.springframework.web.service.invoker.HttpServiceProxyFactory
 import pro.vlprojects.semantic.type.spring.TypedUnboxingConverter
+import java.time.LocalDate
 import java.util.UUID
 
 class TypedHttpServiceClientTests {
@@ -78,6 +79,36 @@ class TypedHttpServiceClientTests {
         val carts = client.getCarts(Nickname("neo"))
 
         assertEquals("carts", carts)
+        server.verify()
+    }
+
+    @Test
+    fun `writes a list of typed request parameters as their values`() {
+        val otherUuid = UUID.fromString("0192f0c1-7a3e-7c2d-9b1a-3f4e5d6c7b8b")
+
+        server
+            .expect(requestTo("http://localhost/carts/list?ids=$uuid&ids=$otherUuid"))
+            .andRespond(withSuccess("carts", MediaType.TEXT_PLAIN))
+
+        val carts = client.getCartList(listOf(CartId.of(uuid), CartId.of(otherUuid)))
+
+        assertEquals("carts", carts)
+        server.verify()
+    }
+
+    @Test
+    fun `writes a typed request parameter in the annotated format`() {
+        server
+            .expect(requestTo("http://localhost/birthdays?birthday=08.12.2026"))
+            .andRespond(withSuccess("birthday", MediaType.TEXT_PLAIN))
+
+        val birthday = LocalDate
+            .of(2026, 12, 8)
+            .let(Birthday::of)
+
+        val result = client.getBirthday(birthday)
+
+        assertEquals("birthday", result)
         server.verify()
     }
 }

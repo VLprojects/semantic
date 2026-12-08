@@ -1,5 +1,6 @@
 package pro.vlprojects.semantic.type.spring.integration
 
+import org.springframework.format.annotation.DateTimeFormat
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestHeader
 import org.springframework.web.bind.annotation.RequestParam
@@ -15,4 +16,10 @@ interface CartClient {
 
     @GetExchange("/carts/current")
     fun getCurrentCart(@RequestHeader("X-Cart-Id") cartId: CartId): String
+
+    @GetExchange("/carts/list")
+    fun getCartList(@RequestParam("ids") ids: List<CartId>): String
+
+    @GetExchange("/birthdays")
+    fun getBirthday(@RequestParam("birthday") @DateTimeFormat(pattern = "dd.MM.yyyy") birthday: Birthday): String
 }

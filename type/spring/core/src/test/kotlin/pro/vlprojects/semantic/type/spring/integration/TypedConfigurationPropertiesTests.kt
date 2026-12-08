@@ -55,4 +55,14 @@ class TypedConfigurationPropertiesTests {
 
         assertEquals(CartId.of(uuid), settings.cartId)
     }
+
+    @Test
+    fun `binds a map with typed keys and values`() {
+        val source = MapConfigurationPropertySource(mapOf("quota.quantities[$uuid]" to "3"))
+        val binder = Binder(listOf(source), null, conversionService)
+
+        val properties = binder.bind("quota", QuotaProperties::class.java).get()
+
+        assertEquals(mapOf(CartId.of(uuid) to Quantity.of(3)), properties.quantities)
+    }
 }
