@@ -8,24 +8,24 @@ import kotlin.reflect.full.createInstance
 
 public class TypedFactoryResolver {
 
-    private val factories = ClassValueCache { type ->
-        type
-            .let(::resolveFactoryClass)
-            .let(::resolveInstance)
-            .let(::cast)
-    }
+    private val factories = ClassValueCache(::resolveDeclaredFactory)
 
-    private val valueClasses = ClassValueCache { type ->
-        type
-            .let(::resolveFactoryClass)
-            .let(::resolveFactoryValueClass)
-    }
+    private val valueClasses = ClassValueCache(::resolveDeclaredValueClass)
 
     public fun resolveFactory(type: Class<*>): TypedFactory<Typed<Any>, Any> = factories.get(type)
 
     public fun resolveValueClass(type: Class<*>): Class<*> = valueClasses.get(type)
 
-    private fun resolveFactoryClass(type: Class<*>): KClass<out TypedFactory<*, *>> {
+    private fun resolveDeclaredFactory(type: Class<*>) = type
+        .let(::resolveDeclaredFactoryClass)
+        .let(::resolveInstance)
+        .let(::cast)
+
+    private fun resolveDeclaredValueClass(type: Class<*>) = type
+        .let(::resolveDeclaredFactoryClass)
+        .let(::resolveFactoryValueClass)
+
+    private fun resolveDeclaredFactoryClass(type: Class<*>): KClass<out TypedFactory<*, *>> {
         checkDeclaredFactory(type)
 
         val annotation = type.getAnnotation(DeclaredFactory::class.java)
