@@ -17,8 +17,6 @@ public class TypedReadingConverter(
     // Lazy: the converter is added to the very conversion service of the store it delegates to.
     private val conversionService by lazy(supplier)
 
-    private val factoryResolver = TypedFactoryResolver()
-
     override fun getConvertibleTypes(): Set<ConvertiblePair> = setOf(
         ConvertiblePair(Any::class.java, Typed::class.java),
     )
@@ -31,7 +29,7 @@ public class TypedReadingConverter(
 
     // A rejected value needs no catch: the conversion service wraps it in ConversionFailedException.
     override fun convert(source: Any?, sourceType: TypeDescriptor, targetType: TypeDescriptor): Any? {
-        val factory = factoryResolver.resolveFactory(targetType.type)
+        val factory = TypedFactoryResolver.resolveFactory(targetType.type)
         val valueType = resolveValueType(targetType.type)
         val value = conversionService.convert(source, sourceType, valueType)
 
@@ -39,6 +37,6 @@ public class TypedReadingConverter(
     }
 
     private fun resolveValueType(wrapperClass: Class<*>) = wrapperClass
-        .let(factoryResolver::resolveValueClass)
+        .let(TypedFactoryResolver::resolveValueClass)
         .let(TypeDescriptor::valueOf)
 }

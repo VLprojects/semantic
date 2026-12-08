@@ -7,9 +7,7 @@ import tools.jackson.databind.DeserializationConfig
 import tools.jackson.databind.JavaType
 import tools.jackson.databind.deser.Deserializers
 
-internal class TypedDeserializers(
-    private val factoryResolver: TypedFactoryResolver,
-) : Deserializers.Base() {
+internal object TypedDeserializers : Deserializers.Base() {
 
     override fun findBeanDeserializer(
         type: JavaType,
@@ -23,7 +21,7 @@ internal class TypedDeserializers(
     override fun hasDeserializerFor(config: DeserializationConfig, type: Class<*>) = type.isTyped()
 
     private fun createTypedDeserializer(wrapperType: JavaType, config: DeserializationConfig): TypedDeserializer {
-        val factory = factoryResolver.resolveFactory(wrapperType.rawClass)
+        val factory = TypedFactoryResolver.resolveFactory(wrapperType.rawClass)
         val valueType = resolveValueType(factory, config)
 
         return TypedDeserializer(wrapperType, factory, valueType)

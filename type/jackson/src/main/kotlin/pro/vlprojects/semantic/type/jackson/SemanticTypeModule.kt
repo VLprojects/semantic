@@ -1,12 +1,9 @@
 package pro.vlprojects.semantic.type.jackson
 
-import pro.vlprojects.semantic.type.factory.TypedFactoryResolver
 import tools.jackson.core.Version
 import tools.jackson.databind.JacksonModule
 
 public class SemanticTypeModule : JacksonModule() {
-
-    private val factoryResolver = TypedFactoryResolver()
 
     override fun getModuleName(): String = "semantic-type-jackson"
 
@@ -16,7 +13,7 @@ public class SemanticTypeModule : JacksonModule() {
         context
             .addSerializers(TypedSerializers)
             .addKeySerializers(TypedKeySerializers)
-            .addDeserializers(TypedDeserializers(factoryResolver))
-            .addKeyDeserializers(TypedKeyDeserializers(factoryResolver))
+            .addDeserializers(TypedDeserializers)
+            .addKeyDeserializers(TypedKeyDeserializers)
     }
 }

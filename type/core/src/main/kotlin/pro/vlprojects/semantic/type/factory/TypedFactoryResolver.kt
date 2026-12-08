@@ -6,7 +6,7 @@ import kotlin.reflect.KClassifier
 import kotlin.reflect.full.allSupertypes
 import kotlin.reflect.full.createInstance
 
-public class TypedFactoryResolver {
+public object TypedFactoryResolver {
 
     private val factories = Cache(::resolveDeclaredFactory)
 

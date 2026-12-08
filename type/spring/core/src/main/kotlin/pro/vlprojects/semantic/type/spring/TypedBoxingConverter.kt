@@ -15,8 +15,6 @@ public class TypedBoxingConverter(
     // Lazy: the converter is added to the very conversion service it delegates to.
     private val conversionService by lazy(supplier)
 
-    private val factoryResolver = TypedFactoryResolver()
-
     override fun getConvertibleTypes(): Set<ConvertiblePair> = setOf(
         ConvertiblePair(Any::class.java, Typed::class.java),
     )
@@ -29,7 +27,7 @@ public class TypedBoxingConverter(
 
     // A rejected value needs no catch: the conversion service wraps it in ConversionFailedException.
     override fun convert(source: Any?, sourceType: TypeDescriptor, targetType: TypeDescriptor): Any? {
-        val factory = factoryResolver.resolveFactory(targetType.type)
+        val factory = TypedFactoryResolver.resolveFactory(targetType.type)
         val valueType = resolveValueType(targetType)
         val value = conversionService.convert(source, sourceType, valueType)
 
@@ -43,7 +41,7 @@ public class TypedBoxingConverter(
     }
 
     private fun resolveValueType(wrapperType: TypeDescriptor): TypeDescriptor {
-        val valueClass = factoryResolver.resolveValueClass(wrapperType.type)
+        val valueClass = TypedFactoryResolver.resolveValueClass(wrapperType.type)
 
         return wrapperType.toValueType(valueClass)
     }

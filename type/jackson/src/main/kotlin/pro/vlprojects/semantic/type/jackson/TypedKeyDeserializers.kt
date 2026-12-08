@@ -6,9 +6,7 @@ import tools.jackson.databind.DeserializationConfig
 import tools.jackson.databind.JavaType
 import tools.jackson.databind.deser.KeyDeserializers
 
-internal class TypedKeyDeserializers(
-    private val factoryResolver: TypedFactoryResolver,
-) : KeyDeserializers {
+internal object TypedKeyDeserializers : KeyDeserializers {
 
     override fun findKeyDeserializer(
         type: JavaType,
@@ -20,7 +18,7 @@ internal class TypedKeyDeserializers(
     }
 
     private fun createTypedKeyDeserializer(wrapperType: JavaType): TypedKeyDeserializer {
-        val factory = factoryResolver.resolveFactory(wrapperType.rawClass)
+        val factory = TypedFactoryResolver.resolveFactory(wrapperType.rawClass)
 
         return TypedKeyDeserializer(wrapperType.rawClass, factory)
     }
