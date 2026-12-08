@@ -99,7 +99,7 @@ Depends on nothing: `ddd` and the architecture styles build on it.
 | --- | --- | --- | --- |
 | [`algebra`](design/algebra/core) | orders and algebraic structures with their laws, the vocabulary of Algebra-Driven Design | `relation`, `structure` | planned |
 | [`dbc`](design/dbc/core) | design by contract: conditions of a call and invariants of a type, checked at run time | `condition`, `invariant` | planned |
-| [`ddd`](#ddd) | domain-driven design with Jackson, Spring Data and Spring Boot adapters | core, jackson, spring-boot, spring/data | |
+| [`ddd`](#ddd) | domain-driven design with Spring Data and Spring Boot adapters | core, spring-boot, spring/data | |
 | [`pattern`](design/pattern/README.md) | classic patterns of objects grouped as the Gang of Four groups them, and enterprise patterns of Fowler; a registry, its registrar, a factory, a resolver and Plugin first | `creational.registry`, `creational.factory`, `behavioral.resolver`, `enterprise.configuration` | design |
 
 #### DDD
@@ -109,7 +109,6 @@ Depends on nothing: `ddd` and the architecture styles build on it.
 | Directory | What it is | Contents | Status |
 | --- | --- | --- | --- |
 | [`core`](design/ddd/README.md) | tactical DDD without a framework: identifiers, entities, aggregate roots with events, specifications, domain errors | `tactical`, `dsl`, `support` | design, v1 |
-| [`jackson`](design/ddd/jackson) | an identifier in JSON as the value it boxes; no Spring | | design, v1 |
 | [`spring-boot`](#spring-boot) | auto-configuration of the modules and the starters of a service | autoconfigure, starter | |
 | [`spring/data`](#spring-data) | bases of aggregates a Spring Data repository saves, and their mapping | core, jpa, mongodb | |
 

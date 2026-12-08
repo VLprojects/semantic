@@ -1,6 +1,0 @@
-package pro.vlprojects.semantic.ddd.jackson.unit
-
-import pro.vlprojects.semantic.ddd.tactical.id.AbstractId
-import java.util.UUID
-
-class OrderId(value: UUID) : AbstractId<UUID>(value)

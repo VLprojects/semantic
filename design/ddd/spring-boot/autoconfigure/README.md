@@ -30,10 +30,9 @@ service adds itself.
 
 ## What it does not hold
 
-- The converters, the Jackson module and the callbacks themselves: they live
-  in the modules of their technology, `semantic-ddd-spring-web`,
-  `semantic-ddd-jackson`, `semantic-ddd-spring-data-mongodb`, and work without
-  Spring Boot.
+- The converters and the callbacks themselves: they live in the modules of
+  their technology, `semantic-ddd-spring-web`, `semantic-ddd-spring-data-mongodb`,
+  and work without Spring Boot.
 - A bean the service cannot replace: every one is `@ConditionalOnMissingBean`.
 - `@ComponentScan` or an `@Enable…` annotation, which would take over the
   configuration of the service.
