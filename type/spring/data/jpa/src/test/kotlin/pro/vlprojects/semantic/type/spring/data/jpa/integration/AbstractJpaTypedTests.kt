@@ -26,8 +26,8 @@ class AbstractJpaTypedTests {
         assertEquals(setOf("cart_id", "value"), selectColumns("cart_recipients"))
         assertEquals(setOf("purchase_id", "value"), selectColumns("purchase_related_cart_ids"))
         assertEquals(setOf("id", "cart_id"), selectColumns("cart_item"))
-        assertEquals(setOf("wishlist_id", "carts_id"), selectColumns("wishlist_carts"))
-        assertEquals(setOf("coupon_id", "carts_id"), selectColumns("coupon_carts"))
+        assertEquals(setOf("wishlist_id", "carts_id"), selectColumns("wishlist_cart"))
+        assertEquals(setOf("coupon_id", "carts_id"), selectColumns("coupon_cart"))
         assertEquals(setOf("id", "cart_id"), selectColumns("invoice"))
     }
 
