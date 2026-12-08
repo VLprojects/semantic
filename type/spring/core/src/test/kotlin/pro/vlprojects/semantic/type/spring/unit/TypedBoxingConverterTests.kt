@@ -88,7 +88,7 @@ class TypedBoxingConverterTests {
     }
 
     @Test
-    fun `rejects a declared factory of another type`() {
-        assertThrows<IllegalArgumentException> { conversionService.canConvert(String::class.java, Login::class.java) }
+    fun `fails to convert to a typed value through a declared factory of another type`() {
+        assertThrows<ConversionFailedException> { conversionService.convert("user@example.com", Login::class.java) }
     }
 }

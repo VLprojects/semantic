@@ -1,15 +1,13 @@
 package pro.vlprojects.semantic.type.jackson
 
-import pro.vlprojects.semantic.type.factory.DeclaredFactoryResolver
 import pro.vlprojects.semantic.type.factory.TypedFactory
+import pro.vlprojects.semantic.type.resolver.TypedResolver
 import tools.jackson.databind.BeanDescription
 import tools.jackson.databind.DeserializationConfig
 import tools.jackson.databind.JavaType
 import tools.jackson.databind.deser.Deserializers
 
-internal class TypedDeserializers(
-    private val factoryResolver: DeclaredFactoryResolver,
-) : Deserializers.Base() {
+internal object TypedDeserializers : Deserializers.Base() {
 
     override fun findBeanDeserializer(
         type: JavaType,
@@ -22,14 +20,14 @@ internal class TypedDeserializers(
 
     override fun hasDeserializerFor(config: DeserializationConfig, type: Class<*>) = type.isTyped()
 
-    private fun createTypedDeserializer(externalType: JavaType, config: DeserializationConfig): TypedDeserializer {
-        val factory = factoryResolver.resolve(externalType.rawClass)
-        val internalType = resolveInternalType(factory, config)
+    private fun createTypedDeserializer(wrapperType: JavaType, config: DeserializationConfig): TypedDeserializer {
+        val factory = TypedResolver.resolveFactory(wrapperType.rawClass)
+        val valueType = resolveValueType(factory, config)
 
-        return TypedDeserializer(externalType, factory, internalType)
+        return TypedDeserializer(wrapperType, factory, valueType)
     }
 
-    private fun resolveInternalType(factory: TypedFactory<*, *>, config: DeserializationConfig): JavaType {
+    private fun resolveValueType(factory: TypedFactory<*, *>, config: DeserializationConfig): JavaType {
         val factoryType = config.constructType(factory.javaClass)
         val factoryGenericParameters = config.typeFactory.findTypeParameters(factoryType, TypedFactory::class.java)
 

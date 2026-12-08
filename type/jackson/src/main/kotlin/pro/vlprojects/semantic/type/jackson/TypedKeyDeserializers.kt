@@ -1,14 +1,12 @@
 package pro.vlprojects.semantic.type.jackson
 
-import pro.vlprojects.semantic.type.factory.DeclaredFactoryResolver
+import pro.vlprojects.semantic.type.resolver.TypedResolver
 import tools.jackson.databind.BeanDescription
 import tools.jackson.databind.DeserializationConfig
 import tools.jackson.databind.JavaType
 import tools.jackson.databind.deser.KeyDeserializers
 
-internal class TypedKeyDeserializers(
-    private val factoryResolver: DeclaredFactoryResolver,
-) : KeyDeserializers {
+internal object TypedKeyDeserializers : KeyDeserializers {
 
     override fun findKeyDeserializer(
         type: JavaType,
@@ -19,9 +17,9 @@ internal class TypedKeyDeserializers(
         else -> null
     }
 
-    private fun createTypedKeyDeserializer(externalType: JavaType): TypedKeyDeserializer {
-        val factory = factoryResolver.resolve(externalType.rawClass)
+    private fun createTypedKeyDeserializer(wrapperType: JavaType): TypedKeyDeserializer {
+        val factory = TypedResolver.resolveFactory(wrapperType.rawClass)
 
-        return TypedKeyDeserializer(externalType.rawClass, factory)
+        return TypedKeyDeserializer(wrapperType.rawClass, factory)
     }
 }

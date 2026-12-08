@@ -5,6 +5,7 @@ import org.springframework.core.convert.TypeDescriptor
 import org.springframework.core.convert.converter.ConditionalGenericConverter
 import org.springframework.core.convert.converter.GenericConverter.ConvertiblePair
 import pro.vlprojects.semantic.type.Typed
+import pro.vlprojects.semantic.type.resolver.TypedResolver
 
 public class TypedUnboxingConverter(
     supplier: () -> ConversionService,
@@ -18,26 +19,25 @@ public class TypedUnboxingConverter(
     )
 
     override fun matches(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean {
-        val internalType = resolveInternalType(sourceType)
+        val valueType = resolveValueType(sourceType)
 
         return when {
             targetType.type.isAssignableFrom(sourceType.type) -> false
             targetType.isTyped() -> false
-            else -> conversionService.canConvert(internalType, targetType)
+            else -> conversionService.canConvert(valueType, targetType)
         }
     }
 
     override fun convert(source: Any?, sourceType: TypeDescriptor, targetType: TypeDescriptor): Any? {
-        val internalValue = (source as Typed<*>?)?.value
-        val internalType = internalValue?.javaClass?.let(sourceType::toInternalType)
+        val value = (source as Typed<*>?)?.value
+        val valueType = value?.javaClass?.let(sourceType::toValueType)
 
-        return conversionService.convert(internalValue, internalType, targetType)
+        return conversionService.convert(value, valueType, targetType)
     }
 
-    private fun resolveInternalType(externalType: TypeDescriptor): TypeDescriptor {
-        val typedSupertype = externalType.resolvableType.`as`(Typed::class.java)
-        val internalClass = typedSupertype.generics.first().toClass()
+    private fun resolveValueType(wrapperType: TypeDescriptor): TypeDescriptor {
+        val valueClass = TypedResolver.resolveValueClass(wrapperType.type)
 
-        return externalType.toInternalType(internalClass)
+        return wrapperType.toValueType(valueClass)
     }
 }

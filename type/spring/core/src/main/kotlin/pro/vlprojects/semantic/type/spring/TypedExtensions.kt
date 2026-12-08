@@ -7,8 +7,8 @@ import pro.vlprojects.semantic.type.Typed
 internal fun TypeDescriptor.isTyped() = Typed::class.java.isAssignableFrom(this.type)
 
 // Keeps the annotations of the typed value, so @DateTimeFormat and @NumberFormat reach its value.
-internal fun TypeDescriptor.toInternalType(internalClass: Class<*>): TypeDescriptor {
-    val internalType = ResolvableType.forClass(internalClass)
+internal fun TypeDescriptor.toValueType(valueClass: Class<*>): TypeDescriptor {
+    val valueType = ResolvableType.forClass(valueClass)
 
-    return TypeDescriptor(internalType, internalClass, this.annotations)
+    return TypeDescriptor(valueType, valueClass, this.annotations)
 }
