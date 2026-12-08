@@ -1,9 +1,3 @@
-public final class pro/vlprojects/semantic/type/spring/data/jdbc/TypedJdbcConverters {
-	public static final field INSTANCE Lpro/vlprojects/semantic/type/spring/data/jdbc/TypedJdbcConverters;
-	public final fun getConvertersToRegister ()Ljava/util/List;
-	public final fun getConvertersToRegister (Lkotlin/jvm/functions/Function0;)Ljava/util/List;
-}
-
 public final class pro/vlprojects/semantic/type/spring/data/jdbc/TypedJdbcReadingConverter : org/springframework/core/convert/converter/ConditionalGenericConverter {
 	public fun <init> (Lkotlin/jvm/functions/Function0;)V
 	public fun convert (Ljava/lang/Object;Lorg/springframework/core/convert/TypeDescriptor;Lorg/springframework/core/convert/TypeDescriptor;)Ljava/lang/Object;

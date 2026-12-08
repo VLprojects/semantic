@@ -3,15 +3,20 @@ package pro.vlprojects.semantic.type.spring.data.jdbc.unit
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import org.springframework.core.convert.support.DefaultConversionService
 import org.springframework.data.jdbc.core.convert.JdbcCustomConversions
-import pro.vlprojects.semantic.type.spring.data.jdbc.TypedJdbcConverters
+import pro.vlprojects.semantic.type.spring.data.jdbc.TypedJdbcReadingConverter
+import pro.vlprojects.semantic.type.spring.data.jdbc.TypedJdbcWritingConverter
 import java.util.UUID
 
-class TypedJdbcConvertersTests {
+class TypedJdbcCustomConversionsTests {
 
-    private val conversions = TypedJdbcConverters
-        .getConvertersToRegister()
-        .let(::JdbcCustomConversions)
+    private val conversionService = DefaultConversionService()
+
+    private val conversions = listOf(
+        TypedJdbcReadingConverter { conversionService },
+        TypedJdbcWritingConverter { conversionService },
+    ).let(::JdbcCustomConversions)
 
     @Test
     fun `reads a typed value from a value of a column`() {

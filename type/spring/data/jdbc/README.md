@@ -26,11 +26,20 @@ interface PurchaseRepository : CrudRepository<Purchase, PurchaseId> {
     fun findAllByCartId(cartId: CartId): List<Purchase>
 }
 
-@Configuration
+@Configuration(proxyBeanMethods = false)
 @EnableJdbcRepositories
-class JdbcConfiguration : AbstractJdbcConfiguration() {
+class JdbcConfiguration(
+    private val jdbcConverter: ObjectProvider<JdbcConverter>,
+) : AbstractJdbcConfiguration() {
 
-    override fun userConverters() = TypedJdbcConverters.getConvertersToRegister()
+    override fun userConverters() = listOf(
+        TypedJdbcReadingConverter(::resolveConversionService),
+        TypedJdbcWritingConverter(::resolveConversionService),
+    )
+
+    private fun resolveConversionService() = jdbcConverter
+        .getObject()
+        .conversionService
 }
 ```
 
@@ -44,9 +53,9 @@ is, so the writing converter of `semantic-type-spring-data` alone would leave th
 column unknown. `TypedJdbcWritingConverter` resolves it as Spring Data JDBC does for a field:
 `JdbcColumnTypes` and `JdbcUtil.targetSqlTypeFor`.
 
-Both converters take the value to the column and back with the converters of Spring Data JDBC for
-the values of a column. To use other ones, pass the conversion service:
-`TypedJdbcConverters.getConvertersToRegister { conversionService }`.
+Both converters take the value to the column and back with the conversion service of the
+`JdbcConverter`: the converters of Spring Data JDBC and of the dialect. The `JdbcConverter` is built
+from these converters, so they take its conversion service lazily, on the first conversion.
 
 A key assigned up front makes Spring Data JDBC take a new entity for a saved one, so an entity with
 a typed `@Id` needs `@Version` or `Persistable`. A value the type rejects fails the reading with
