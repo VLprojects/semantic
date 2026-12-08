@@ -19,7 +19,7 @@ internal class AttributeConverterDefinitionResolver(
 ) {
 
     fun resolve(wrapper: KSClassDeclaration): AttributeConverterDefinition? {
-        if (!isConvertible(wrapper)) {
+        if (!isAutoApplicable(wrapper)) {
             return null
         }
 
@@ -35,7 +35,7 @@ internal class AttributeConverterDefinitionResolver(
 
     // An open class would convert a subclass back to itself, an embeddable is mapped without a converter.
     @OptIn(KspExperimental::class)
-    private fun isConvertible(wrapper: KSClassDeclaration) = when {
+    private fun isAutoApplicable(wrapper: KSClassDeclaration) = when {
         wrapper.classKind != ClassKind.CLASS -> false
         wrapper.isOpen() -> false
         wrapper.typeParameters.isNotEmpty() -> false
