@@ -22,6 +22,7 @@ object Database {
 
     private val entityManagerFactory = PersistenceConfiguration("semantic-type-acceptance")
         .managedClass(Ticket::class.java)
+        .managedClass(SeatConverter::class.java)
         .property("jakarta.persistence.nonJtaDataSource", dataSource)
         .property(MappingSettings.PHYSICAL_NAMING_STRATEGY, PhysicalNamingStrategySnakeCaseImpl::class.java.name)
         .property(PersistenceConfiguration.SCHEMAGEN_DATABASE_ACTION, "drop-and-create")
