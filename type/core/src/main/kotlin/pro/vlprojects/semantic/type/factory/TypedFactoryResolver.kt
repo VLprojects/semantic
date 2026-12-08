@@ -8,20 +8,20 @@ import kotlin.reflect.full.createInstance
 
 public class TypedFactoryResolver {
 
-    private val factories = ClassValueCache(::createFactory)
+    private val factories = ClassValueCache(::computeFactory)
 
-    private val valueClasses = ClassValueCache(::createValueClass)
+    private val valueClasses = ClassValueCache(::computeValueClass)
 
     public fun resolveFactory(type: Class<*>): TypedFactory<Typed<Any>, Any> = factories.get(type)
 
     public fun resolveValueClass(type: Class<*>): Class<*> = valueClasses.get(type)
 
-    private fun createFactory(type: Class<*>) = type
+    private fun computeFactory(type: Class<*>) = type
         .let(::resolveFactoryClass)
         .let(::resolveInstance)
         .let(::cast)
 
-    private fun createValueClass(type: Class<*>) = type
+    private fun computeValueClass(type: Class<*>) = type
         .let(::resolveFactoryClass)
         .let(::resolveFactoryValueClass)
 
