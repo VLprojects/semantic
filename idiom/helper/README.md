@@ -100,8 +100,8 @@ Two collections are the same when they hold the same elements as many times,
 in any order. A hash code made the same way agrees with that comparison.
 
 ```kotlin
-listOf(1, 2, 2).isEqualCollectionTo(listOf(2, 1, 2)) // true
-listOf(1, 1, 2).isEqualCollectionTo(listOf(1, 2, 2)) // false
+listOf(1, 2, 2).isEqualByElementsTo(listOf(2, 1, 2)) // true
+listOf(1, 1, 2).isEqualByElementsTo(listOf(1, 2, 2)) // false
 listOf("a", "b", "a").toCardinalityMap()    // {a=2, b=1}
 listOf("a", "b").unorderedHashCode() == listOf("b", "a").unorderedHashCode() // true
 ```
