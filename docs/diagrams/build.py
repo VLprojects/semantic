@@ -298,7 +298,7 @@ TREE = [
 			]))],
 		]),
 		("dbc", "design by contract: what a call and a type guarantee", [
-			[(1, ("blue", "design/dbc/core", "semantic-dbc", "contracts checked at run time", [
+			[(1, ("blue", "design/dbc/core", "semantic-design-dbc", "contracts checked at run time", [
 				("condition", "pre, postconditions"), ("invariant", "type invariants"),
 			]))],
 		]),
