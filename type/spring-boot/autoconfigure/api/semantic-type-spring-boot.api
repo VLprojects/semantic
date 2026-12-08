@@ -4,6 +4,11 @@ public final class pro/vlprojects/semantic/type/spring/boot/convert/TypedConvers
 	public final fun typedUnboxingConverter ()Lpro/vlprojects/semantic/type/spring/TypedUnboxingConverter;
 }
 
+public final class pro/vlprojects/semantic/type/spring/boot/data/jdbc/TypedDataJdbcAutoConfiguration {
+	public fun <init> ()V
+	public final fun jdbcCustomConversions (Lorg/springframework/data/jdbc/core/dialect/JdbcDialect;Lorg/springframework/beans/factory/ObjectProvider;)Lorg/springframework/data/jdbc/core/convert/JdbcCustomConversions;
+}
+
 public final class pro/vlprojects/semantic/type/spring/boot/jackson/TypedJacksonAutoConfiguration {
 	public fun <init> ()V
 	public final fun semanticTypeModule ()Lpro/vlprojects/semantic/type/jackson/SemanticTypeModule;
