@@ -35,8 +35,8 @@ class TypedFormatAnnotationsTests {
     }
 
     @Test
-    fun `fails to convert text in a format other than the annotated one`() {
-        assertThrows<ConversionFailedException> { conversionService.convert("2026-12-08", textType, birthdayType) }
+    fun `fails to convert text in the annotated format to a typed value without the annotation`() {
+        assertThrows<ConversionFailedException> { conversionService.convert("08.12.2026", Birthday::class.java) }
     }
 
     @Test
