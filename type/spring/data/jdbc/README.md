@@ -36,7 +36,7 @@ class JdbcConfiguration : AbstractJdbcConfiguration() {
 
 | Converter | Direction | How |
 | --- | --- | --- |
-| `TypedReadingConverter` of `semantic-type-spring-data` | a value of a column → a typed value | converts the value to the type the factory takes (`Timestamp → Instant`, `Integer → Long`), then calls the factory |
+| `TypedJdbcReadingConverter` | a value of a column → a typed value | delegates to `TypedReadingConverter` of `semantic-type-spring-data`: converts the value to the type the factory takes (`Timestamp → Instant`, `Integer → Long`), then calls the factory |
 | `TypedJdbcWritingConverter` | a typed value → a value of a column | takes `value` and gives it the column type of a field of its own class: `Instant` goes as a `Timestamp` |
 
 Spring Data JDBC asks a converter of a typed value for any object and binds a `JdbcValue` as it
