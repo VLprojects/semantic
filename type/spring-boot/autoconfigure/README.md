@@ -8,6 +8,7 @@ and the service has not declared a bean of its own.
 | --- | --- | --- |
 | `convert.TypedConversionAutoConfiguration` | `semantic-type-spring` is present | `TypedBoxingConverter` and `TypedUnboxingConverter`, marked `@ConfigurationPropertiesBinding` |
 | `jackson.TypedJacksonAutoConfiguration` | `semantic-type-jackson` is present | `SemanticTypeModule` |
+| `data.jdbc.TypedDataJdbcAutoConfiguration` | `semantic-type-spring-data-jdbc` is present and Spring Boot configures Spring Data JDBC | `JdbcCustomConversions` with `TypedJdbcReadingConverter` and `TypedJdbcWritingConverter` |
 
 Spring Boot takes the beans from there itself: Spring MVC and WebFlux add every converter bean
 to the conversion service of the requests, `@ConfigurationProperties` binds with the converter
@@ -39,10 +40,24 @@ value inside a typed value with `ApplicationConversionService.getSharedInstance(
 converters and `@DateTimeFormat` and `@NumberFormat` apply, the formatters of the service and
 `spring.mvc.format.*` do not.
 
+## Spring Data JDBC
+
+Spring Boot builds `JdbcCustomConversions` with no converters of a service, so
+`TypedDataJdbcAutoConfiguration` declares the bean in its place, on the same conditions as
+`DataJdbcRepositoriesAutoConfiguration`, and builds it the same way:
+`JdbcConfiguration.createCustomConversions` with the dialect of the service. The converters take
+the conversion service of the `JdbcConverter`, which is built from these conversions, on the first
+conversion. The converters of the stores stay apart from the ones of requests: a store expects the
+value where it expects any object, a request keeps the typed value.
+
+A service that declares `JdbcCustomConversions` or a configuration of its own extending
+`AbstractJdbcConfiguration` turns it off and adds both converters there itself, as the README of
+`semantic-type-spring-data-jdbc` shows.
+
 ## Turning it off
 
-- A bean of the service, `TypedBoxingConverter`, `TypedUnboxingConverter` or
-  `SemanticTypeModule`, takes the place of the one registered here.
+- A bean of the service, `TypedBoxingConverter`, `TypedUnboxingConverter`, `SemanticTypeModule`
+  or `JdbcCustomConversions`, takes the place of the one registered here.
 - `spring.autoconfigure.exclude` turns an auto-configuration off as a whole.
 
 ## Not here yet
@@ -50,10 +65,7 @@ converters and `@DateTimeFormat` and `@NumberFormat` apply, the formatters of th
 - `@Value` placeholders: they convert with the conversion service of the bean factory, and
   Spring Boot adds no converter beans to it.
 - Headers of `@RabbitListener` and clients of `@HttpExchange`.
-- The converters of the stores and their starters: `TypedJdbcReadingConverter` and
-  `TypedJdbcWritingConverter` of `semantic-type-spring-data-jdbc` in `JdbcCustomConversions`, and
-  so on for MongoDB. They stay apart from the converters above: a store expects the value where
-  it expects any object, a request keeps the typed value.
+- The converters of MongoDB in `MongoCustomConversions`, and the starters of the stores.
 
 The modules it configures are `compileOnly`: an auto-configuration turns on when the service has
 the module, and the auto-configuration never brings one.

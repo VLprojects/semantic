@@ -61,5 +61,6 @@ A key assigned up front makes Spring Data JDBC take a new entity for a saved one
 a typed `@Id` needs `@Version` or `Persistable`. A value the type rejects fails the reading with
 `ConversionFailedException`.
 
-Not here: auto-configuration of Spring Boot, which registers the converters in
-`JdbcCustomConversions`.
+With Spring Boot nothing to configure: `TypedDataJdbcAutoConfiguration` of
+`semantic-type-spring-boot` registers both converters in `JdbcCustomConversions`. The configuration
+above is for a service without Spring Boot or with an `AbstractJdbcConfiguration` of its own.
