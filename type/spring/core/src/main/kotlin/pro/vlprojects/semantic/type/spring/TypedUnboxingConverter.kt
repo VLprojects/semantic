@@ -5,7 +5,7 @@ import org.springframework.core.convert.TypeDescriptor
 import org.springframework.core.convert.converter.ConditionalGenericConverter
 import org.springframework.core.convert.converter.GenericConverter.ConvertiblePair
 import pro.vlprojects.semantic.type.Typed
-import pro.vlprojects.semantic.type.TypedResolver
+import pro.vlprojects.semantic.type.factory.TypedResolver
 
 public class TypedUnboxingConverter(
     supplier: () -> ConversionService,
