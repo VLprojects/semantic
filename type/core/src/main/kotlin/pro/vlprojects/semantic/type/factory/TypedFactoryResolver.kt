@@ -8,24 +8,22 @@ import kotlin.reflect.full.createInstance
 
 public class TypedFactoryResolver {
 
-    private val factories = object : ClassValue<TypedFactory<Typed<Any>, Any>>() {
+    private val factories = ClassValueCache(::createFactory)
 
-        override fun computeValue(type: Class<*>) = type
-            .let(::resolveFactoryClass)
-            .let(::resolveInstance)
-            .let(::cast)
-    }
-
-    private val valueClasses = object : ClassValue<Class<*>>() {
-
-        override fun computeValue(type: Class<*>) = type
-            .let(::resolveFactoryClass)
-            .let(::resolveFactoryValueClass)
-    }
+    private val valueClasses = ClassValueCache(::createValueClass)
 
     public fun resolveFactory(type: Class<*>): TypedFactory<Typed<Any>, Any> = factories.get(type)
 
     public fun resolveValueClass(type: Class<*>): Class<*> = valueClasses.get(type)
+
+    private fun createFactory(type: Class<*>) = type
+        .let(::resolveFactoryClass)
+        .let(::resolveInstance)
+        .let(::cast)
+
+    private fun createValueClass(type: Class<*>) = type
+        .let(::resolveFactoryClass)
+        .let(::resolveFactoryValueClass)
 
     private fun resolveFactoryClass(type: Class<*>): KClass<out TypedFactory<*, *>> {
         checkDeclaredFactory(type)
