@@ -1,7 +1,9 @@
 package pro.vlprojects.semantic.type.spring.data.jdbc.unit
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.springframework.core.convert.TypeDescriptor
 import org.springframework.core.convert.support.DefaultConversionService
@@ -37,6 +39,40 @@ class TypedJdbcWritingConverterTests {
         val written = convert(PaymentTime.of(value), Any::class.java)
 
         assertEquals(JdbcValue.of(Timestamp.from(value), JDBCType.TIMESTAMP), written)
+    }
+
+    @Test
+    fun `writes a typed text with the column type of text`() {
+        val written = convert(Email.of("buyer@example.com"), Any::class.java)
+
+        assertEquals(JdbcValue.of("buyer@example.com", JdbcUtil.targetSqlTypeFor(String::class.java)), written)
+    }
+
+    @Test
+    fun `writes a typed long with the column type of a long`() {
+        val written = convert(PurchaseId.of(42), Any::class.java)
+
+        assertEquals(JdbcValue.of(42L, JdbcUtil.targetSqlTypeFor(Long::class.javaObjectType)), written)
+    }
+
+    @Test
+    fun `writes a typed value where any object is asked`() {
+        val matches = converter.matches(
+            TypeDescriptor.valueOf(CartId::class.java),
+            TypeDescriptor.valueOf(Any::class.java),
+        )
+
+        assertTrue(matches)
+    }
+
+    @Test
+    fun `leaves a target of another type to the converters of the store`() {
+        val matches = converter.matches(
+            TypeDescriptor.valueOf(CartId::class.java),
+            TypeDescriptor.valueOf(String::class.java),
+        )
+
+        assertFalse(matches)
     }
 
     @Test
