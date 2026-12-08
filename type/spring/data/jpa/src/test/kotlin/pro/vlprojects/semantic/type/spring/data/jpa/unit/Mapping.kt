@@ -17,6 +17,9 @@ object Mapping {
     private val entities = arrayOf(
         Cart::class.java,
         CartItem::class.java,
+        Wishlist::class.java,
+        Coupon::class.java,
+        Invoice::class.java,
         Purchase::class.java,
         Refund::class.java,
         Customer::class.java,

@@ -54,6 +54,27 @@ class TypedColumnBinderTests {
     }
 
     @Test
+    fun `the inverse side of a relation adds no column to the table of a typed key`() {
+        assertEquals(setOf("id", "email", "value", "unit"), listColumns(Cart::class))
+        assertEquals(setOf("id", "cart_id"), listColumns(CartItem::class))
+    }
+
+    @Test
+    fun `a join table of a one to many relation refers to typed keys by the names of their fields`() {
+        assertEquals(setOf("wishlist_id", "carts_id"), listCollectionColumns(Wishlist::class, "carts"))
+    }
+
+    @Test
+    fun `a join table of a many to many relation refers to typed keys by the names of their fields`() {
+        assertEquals(setOf("coupon_id", "carts_id"), listCollectionColumns(Coupon::class, "carts"))
+    }
+
+    @Test
+    fun `a one to one relation refers to a typed key by the name of its field`() {
+        assertEquals(setOf("id", "cart_id"), listColumns(Invoice::class))
+    }
+
+    @Test
     fun `the column takes the name of its field as the physical naming strategy gives it`() {
         assertEquals(
             setOf("id", "cartId", "previousCartId", "source_cart"),

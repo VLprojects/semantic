@@ -3,6 +3,7 @@ package pro.vlprojects.semantic.type.spring.data.jpa.unit
 import jakarta.persistence.ElementCollection
 import jakarta.persistence.EmbeddedId
 import jakarta.persistence.Entity
+import jakarta.persistence.OneToMany
 
 @Entity
 class Cart(
@@ -12,4 +13,6 @@ class Cart(
     val weight: Measure,
     @ElementCollection
     val recipients: Set<Email>,
+    @OneToMany(mappedBy = "cart")
+    val items: List<CartItem> = emptyList(),
 )
