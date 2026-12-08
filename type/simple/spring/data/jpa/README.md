@@ -1,4 +1,4 @@
-# type/spring/data/jpa
+# type/simple/spring/data/jpa
 
 Typed values in JPA entities, in two ways:
 

@@ -1,4 +1,4 @@
-# stereotype
+# type/stereo
 
 The roles of the classes of a service, in a catalog that tools read: a layer,
 an aggregate, an exception of a layer. A role is marked with `@Stereotype`,

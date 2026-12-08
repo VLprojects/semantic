@@ -342,7 +342,7 @@ TREE = [
 			]))],
 		])]),
 		("type", "rich value objects", [(None, None, [
-			[(1, ("blue", "type/version", "semantic-type-version", "a module per category", [
+			[(1, ("blue", "type/rich/version", "semantic-type-version", "a module per category", [
 				("version", "version schemes"),
 			]))],
 		])]),
