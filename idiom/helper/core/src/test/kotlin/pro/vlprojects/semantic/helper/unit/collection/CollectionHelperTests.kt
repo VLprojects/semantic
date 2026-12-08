@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import pro.vlprojects.semantic.helper.collection.isEqualByElements
+import pro.vlprojects.semantic.helper.collection.isEqualUnordered
 import pro.vlprojects.semantic.helper.collection.toCardinalityMap
 import pro.vlprojects.semantic.helper.collection.unorderedHashCode
 
@@ -12,34 +12,34 @@ class CollectionHelperTests {
 
     @Test
     fun `the same elements in another order are the same`() {
-        assertTrue(listOf(1, 2, 2).isEqualByElements(listOf(2, 1, 2)))
+        assertTrue(listOf(1, 2, 2).isEqualUnordered(listOf(2, 1, 2)))
     }
 
     @Test
     fun `a list and a set of the same elements are the same`() {
-        assertTrue(listOf(1, 2).isEqualByElements(setOf(2, 1)))
+        assertTrue(listOf(1, 2).isEqualUnordered(setOf(2, 1)))
     }
 
     @Test
     fun `a repeated element is counted`() {
-        assertFalse(listOf(1, 1, 2).isEqualByElements(listOf(1, 2, 2)))
+        assertFalse(listOf(1, 1, 2).isEqualUnordered(listOf(1, 2, 2)))
     }
 
     @Test
     fun `a missing element makes them differ`() {
-        assertFalse(listOf(1, 2).isEqualByElements(listOf(1, 3)))
-        assertFalse(listOf(1, 2).isEqualByElements(listOf(1, 2, 3)))
+        assertFalse(listOf(1, 2).isEqualUnordered(listOf(1, 3)))
+        assertFalse(listOf(1, 2).isEqualUnordered(listOf(1, 2, 3)))
     }
 
     @Test
     fun `empty collections are the same`() {
-        assertTrue(emptyList<Int>().isEqualByElements(emptySet()))
+        assertTrue(emptyList<Int>().isEqualUnordered(emptySet()))
     }
 
     @Test
     fun `a null element is an element`() {
-        assertTrue(listOf("a", null).isEqualByElements(listOf(null, "a")))
-        assertFalse(listOf("a", null).isEqualByElements(listOf("a", "b")))
+        assertTrue(listOf("a", null).isEqualUnordered(listOf(null, "a")))
+        assertFalse(listOf("a", null).isEqualUnordered(listOf("a", "b")))
     }
 
     @Test
