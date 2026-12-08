@@ -1,3 +1,9 @@
+public final class pro/vlprojects/semantic/helper/collection/CollectionHelperKt {
+	public static final fun isEqualUnordered (Ljava/util/Collection;Ljava/util/Collection;)Z
+	public static final fun toCardinalityMap (Ljava/util/Collection;)Ljava/util/Map;
+	public static final fun unorderedHashCode (Ljava/util/Collection;)I
+}
+
 public final class pro/vlprojects/semantic/helper/number/BigDecimalHelperKt {
 	public static final fun isNegative (Ljava/math/BigDecimal;)Z
 	public static final fun isNonNegative (Ljava/math/BigDecimal;)Z
