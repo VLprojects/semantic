@@ -6,8 +6,13 @@ wraps and reads it back through the factory the type declares with `@DeclaredFac
 
 | Converter | Direction | How |
 | --- | --- | --- |
-| `TypedReadingConverter` | a value of the store → a typed value | converts the value to the type the factory takes with the conversion service of the store (`Timestamp → Instant`, `Integer → Long`), then calls the factory; the same as `TypedBoxingConverter` of `semantic-type-spring` |
-| `TypedWritingConverter` | a typed value → a value of the store | takes `value`; the store writes it as it writes that value |
+| `TypedReadingConverter` | a value of the store → a typed value | converts the value to the type the factory takes with the conversion service of the store (`Timestamp → Instant`, `Integer → Long`), then calls the factory |
+| `TypedWritingConverter` | a typed value → a value of the store | takes `value` where the store asks for any value or for the type of the value; another target, such as `String` for a `UUID`, is left to the converters of the store |
+
+Both stay apart from the converters of `semantic-type-spring` for Spring MVC and messages: there
+a typed value stays itself where any object is expected, while a store asks for any object to get
+the value it writes. Only the factory and the type it takes come from one place,
+`DeclaredFactoryResolver` of `semantic-type`.
 
 One pair covers every typed value: no list of types to keep. `CustomConversions` takes a typed
 value for a simple type, as it takes the source of any writing converter, so a store maps it to a

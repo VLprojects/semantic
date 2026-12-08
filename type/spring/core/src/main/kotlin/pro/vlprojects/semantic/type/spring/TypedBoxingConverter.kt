@@ -1,6 +1,5 @@
 package pro.vlprojects.semantic.type.spring
 
-import org.springframework.core.ResolvableType
 import org.springframework.core.convert.ConversionService
 import org.springframework.core.convert.TypeDescriptor
 import org.springframework.core.convert.converter.ConditionalGenericConverter
@@ -60,14 +59,6 @@ public class TypedBoxingConverter(
     }
 
     private fun resolveInternalClass(externalType: Class<*>) = internalClasses.getOrPut(externalType) {
-        val factory = resolveFactory(externalType)
-
-        resolveFactoryInternalClass(factory)
-    }
-
-    private fun resolveFactoryInternalClass(factory: TypedFactory<*, *>): Class<*> {
-        val factorySupertype = ResolvableType.forClass(factory.javaClass).`as`(TypedFactory::class.java)
-
-        return factorySupertype.generics.last().toClass()
+        factoryResolver.resolveInternalClass(externalType)
     }
 }

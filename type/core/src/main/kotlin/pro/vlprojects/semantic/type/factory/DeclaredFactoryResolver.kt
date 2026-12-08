@@ -8,7 +8,24 @@ import kotlin.reflect.full.createInstance
 
 public class DeclaredFactoryResolver {
 
-    public fun resolve(type: Class<*>): TypedFactory<Typed<Any>, Any> {
+    public fun resolve(type: Class<*>): TypedFactory<Typed<Any>, Any> = type
+        .let(::resolveFactoryClass)
+        .let(::resolveInstance)
+        .let(::cast)
+
+    public fun resolveInternalClass(type: Class<*>): Class<*> {
+        val factoryClass = resolveFactoryClass(type)
+        val factorySupertype = resolveFactorySupertype(factoryClass)
+        val internalClass = factorySupertype.arguments.last().type?.classifier as? KClass<*>
+
+        require(internalClass != null) {
+            "Declared factory takes a value of no class, [factory: ${factoryClass.java.name}]"
+        }
+
+        return internalClass.javaObjectType
+    }
+
+    private fun resolveFactoryClass(type: Class<*>): KClass<out TypedFactory<*, *>> {
         checkDeclaredFactory(type)
 
         val annotation = type.getAnnotation(DeclaredFactory::class.java)
@@ -17,8 +34,6 @@ public class DeclaredFactoryResolver {
         checkExternalType(type, factoryClass)
 
         return factoryClass
-            .let(::resolveInstance)
-            .let(::cast)
     }
 
     private fun checkDeclaredFactory(type: Class<*>) {
@@ -36,12 +51,15 @@ public class DeclaredFactoryResolver {
     }
 
     private fun resolveExternalType(factoryClass: KClass<out TypedFactory<*, *>>): KClassifier? {
-        val supertypes = factoryClass.allSupertypes
-        val factorySupertype = supertypes.single { supertype -> supertype.classifier == TypedFactory::class }
+        val factorySupertype = resolveFactorySupertype(factoryClass)
         val externalTypeArgument = factorySupertype.arguments.first()
 
         return externalTypeArgument.type?.classifier
     }
+
+    private fun resolveFactorySupertype(factoryClass: KClass<out TypedFactory<*, *>>) = factoryClass
+        .allSupertypes
+        .single { supertype -> supertype.classifier == TypedFactory::class }
 
     private fun resolveInstance(factoryClass: KClass<out TypedFactory<*, *>>) = factoryClass.objectInstance
         ?: instantiate(factoryClass)

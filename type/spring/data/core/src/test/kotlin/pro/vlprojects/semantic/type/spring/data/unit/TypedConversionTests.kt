@@ -1,6 +1,7 @@
 package pro.vlprojects.semantic.type.spring.data.unit
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
@@ -49,6 +50,30 @@ class TypedConversionTests {
         val value = conversionService.convert(CartId.of(uuid), UUID::class.java)
 
         assertEquals(uuid, value)
+    }
+
+    @Test
+    fun `writes a typed value as its value where the store takes any value`() {
+        val value = conversionService.convert(CartId.of(uuid), Any::class.java)
+
+        assertEquals(uuid, value)
+    }
+
+    @Test
+    fun `writes a typed value as its value of another type`() {
+        val value = conversionService.convert(Quantity.of(3L), Long::class.javaObjectType)
+
+        assertEquals(3L, value)
+    }
+
+    @Test
+    fun `does not read a typed value without a declared factory`() {
+        assertFalse(conversionService.canConvert(String::class.java, Title::class.java))
+    }
+
+    @Test
+    fun `does not convert a typed value to another typed value`() {
+        assertFalse(conversionService.canConvert(CartId::class.java, OrderId::class.java))
     }
 
     @Test

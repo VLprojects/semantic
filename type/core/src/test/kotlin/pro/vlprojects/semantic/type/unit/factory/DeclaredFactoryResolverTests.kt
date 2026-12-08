@@ -34,6 +34,25 @@ class DeclaredFactoryResolverTests {
     }
 
     @Test
+    fun `resolves the class of the value the declared factory takes`() {
+        val internalClass = factoryResolver.resolveInternalClass(Sku::class.java)
+
+        assertEquals(String::class.java, internalClass)
+    }
+
+    @Test
+    fun `resolves the object class of a primitive value the declared factory takes`() {
+        val internalClass = factoryResolver.resolveInternalClass(Barcode::class.java)
+
+        assertEquals(Long::class.javaObjectType, internalClass)
+    }
+
+    @Test
+    fun `refuses the internal class of a type that declares no factory`() {
+        assertThrows<IllegalArgumentException> { factoryResolver.resolveInternalClass(Quantity::class.java) }
+    }
+
+    @Test
     fun `refuses a type that declares no factory`() {
         val failure = assertThrows<IllegalArgumentException> {
             factoryResolver.resolve(Quantity::class.java)
