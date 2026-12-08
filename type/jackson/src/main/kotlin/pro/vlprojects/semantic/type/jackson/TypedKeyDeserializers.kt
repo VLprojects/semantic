@@ -19,9 +19,9 @@ internal class TypedKeyDeserializers(
         else -> null
     }
 
-    private fun createTypedKeyDeserializer(externalType: JavaType): TypedKeyDeserializer {
-        val factory = factoryResolver.resolveFactory(externalType.rawClass)
+    private fun createTypedKeyDeserializer(wrapperType: JavaType): TypedKeyDeserializer {
+        val factory = factoryResolver.resolveFactory(wrapperType.rawClass)
 
-        return TypedKeyDeserializer(externalType.rawClass, factory)
+        return TypedKeyDeserializer(wrapperType.rawClass, factory)
     }
 }

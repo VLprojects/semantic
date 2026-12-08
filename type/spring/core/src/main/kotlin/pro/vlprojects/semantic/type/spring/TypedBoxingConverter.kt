@@ -24,27 +24,27 @@ public class TypedBoxingConverter(
     override fun matches(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean = when {
         sourceType.isTyped() -> false
         !targetType.type.isAnnotationPresent(DeclaredFactory::class.java) -> false
-        else -> isConvertibleToInternalType(sourceType, targetType)
+        else -> isConvertibleToValueType(sourceType, targetType)
     }
 
     // A rejected value needs no catch: the conversion service wraps it in ConversionFailedException.
     override fun convert(source: Any?, sourceType: TypeDescriptor, targetType: TypeDescriptor): Any? {
         val factory = factoryResolver.resolveFactory(targetType.type)
-        val internalType = resolveInternalType(targetType)
-        val internalValue = conversionService.convert(source, sourceType, internalType)
+        val valueType = resolveValueType(targetType)
+        val value = conversionService.convert(source, sourceType, valueType)
 
-        return internalValue?.let(factory::of)
+        return value?.let(factory::of)
     }
 
-    private fun isConvertibleToInternalType(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean {
-        val internalType = resolveInternalType(targetType)
+    private fun isConvertibleToValueType(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean {
+        val valueType = resolveValueType(targetType)
 
-        return conversionService.canConvert(sourceType, internalType)
+        return conversionService.canConvert(sourceType, valueType)
     }
 
-    private fun resolveInternalType(externalType: TypeDescriptor): TypeDescriptor {
-        val internalClass = factoryResolver.resolveValueClass(externalType.type)
+    private fun resolveValueType(wrapperType: TypeDescriptor): TypeDescriptor {
+        val valueClass = factoryResolver.resolveValueClass(wrapperType.type)
 
-        return externalType.toInternalType(internalClass)
+        return wrapperType.toValueType(valueClass)
     }
 }

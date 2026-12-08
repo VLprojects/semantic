@@ -24,7 +24,7 @@ public class TypedWritingConverter : ConditionalGenericConverter {
     override fun convert(source: Any?, sourceType: TypeDescriptor, targetType: TypeDescriptor): Any? =
         (source as Typed<*>?)?.value
 
-    private fun resolveValueClass(externalType: TypeDescriptor) = externalType
+    private fun resolveValueClass(wrapperType: TypeDescriptor) = wrapperType
         .resolvableType
         .`as`(Typed::class.java)
         .generics

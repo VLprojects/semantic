@@ -8,22 +8,22 @@ import kotlin.reflect.full.createInstance
 
 public class TypedFactoryResolver {
 
-    private val factories = ClassValueCache(::loadFactory)
+    private val factories = ClassValueCache { type ->
+        type
+            .let(::resolveFactoryClass)
+            .let(::resolveInstance)
+            .let(::cast)
+    }
 
-    private val valueClasses = ClassValueCache(::loadValueClass)
+    private val valueClasses = ClassValueCache { type ->
+        type
+            .let(::resolveFactoryClass)
+            .let(::resolveFactoryValueClass)
+    }
 
     public fun resolveFactory(type: Class<*>): TypedFactory<Typed<Any>, Any> = factories.get(type)
 
     public fun resolveValueClass(type: Class<*>): Class<*> = valueClasses.get(type)
-
-    private fun loadFactory(type: Class<*>) = type
-        .let(::resolveFactoryClass)
-        .let(::resolveInstance)
-        .let(::cast)
-
-    private fun loadValueClass(type: Class<*>) = type
-        .let(::resolveFactoryClass)
-        .let(::resolveFactoryValueClass)
 
     private fun resolveFactoryClass(type: Class<*>): KClass<out TypedFactory<*, *>> {
         checkDeclaredFactory(type)
@@ -31,7 +31,7 @@ public class TypedFactoryResolver {
         val annotation = type.getAnnotation(DeclaredFactory::class.java)
         val factoryClass = annotation.value
 
-        checkExternalType(type, factoryClass)
+        checkWrapperClass(type, factoryClass)
 
         return factoryClass
     }
@@ -42,10 +42,10 @@ public class TypedFactoryResolver {
         }
     }
 
-    private fun checkExternalType(type: Class<*>, factoryClass: KClass<out TypedFactory<*, *>>) {
-        val externalType = resolveExternalType(factoryClass)
+    private fun checkWrapperClass(type: Class<*>, factoryClass: KClass<out TypedFactory<*, *>>) {
+        val wrapperClass = resolveWrapperClass(factoryClass)
 
-        require(externalType == type.kotlin) {
+        require(wrapperClass == type.kotlin) {
             "Declared factory creates another type, [type: ${type.name}, factory: ${factoryClass.java.name}]"
         }
     }
@@ -61,11 +61,11 @@ public class TypedFactoryResolver {
         return valueClass.javaObjectType
     }
 
-    private fun resolveExternalType(factoryClass: KClass<out TypedFactory<*, *>>): KClassifier? {
+    private fun resolveWrapperClass(factoryClass: KClass<out TypedFactory<*, *>>): KClassifier? {
         val factorySupertype = resolveFactorySupertype(factoryClass)
-        val externalTypeArgument = factorySupertype.arguments.first()
+        val wrapperTypeArgument = factorySupertype.arguments.first()
 
-        return externalTypeArgument.type?.classifier
+        return wrapperTypeArgument.type?.classifier
     }
 
     private fun resolveFactorySupertype(factoryClass: KClass<out TypedFactory<*, *>>) = factoryClass

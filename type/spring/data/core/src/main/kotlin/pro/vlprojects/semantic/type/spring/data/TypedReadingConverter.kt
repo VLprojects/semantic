@@ -38,7 +38,7 @@ public class TypedReadingConverter(
         return value?.let(factory::of)
     }
 
-    private fun resolveValueType(externalType: Class<*>) = externalType
+    private fun resolveValueType(wrapperClass: Class<*>) = wrapperClass
         .let(factoryResolver::resolveValueClass)
         .let(TypeDescriptor::valueOf)
 }
