@@ -50,7 +50,10 @@ converters and `@DateTimeFormat` and `@NumberFormat` apply, the formatters of th
 - `@Value` placeholders: they convert with the conversion service of the bean factory, and
   Spring Boot adds no converter beans to it.
 - Headers of `@RabbitListener` and clients of `@HttpExchange`.
-- Conversions of Spring Data for JPA, MongoDB and JDBC, and the starters of the stores.
+- The converters of `semantic-type-spring-data` for `CustomConversions`, and the starters of
+  the stores: each store registers them in a module of its own. They stay apart from the
+  converters above: a store expects the value where it expects any object, a request keeps the
+  typed value.
 
 The modules it configures are `compileOnly`: an auto-configuration turns on when the service has
 the module, and the auto-configuration never brings one.
