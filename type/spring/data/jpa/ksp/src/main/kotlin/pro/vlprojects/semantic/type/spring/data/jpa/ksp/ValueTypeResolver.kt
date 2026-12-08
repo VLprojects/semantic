@@ -1,74 +1,35 @@
 package pro.vlprojects.semantic.type.spring.data.jpa.ksp
 
+import com.google.devtools.ksp.getAllSuperTypes
 import com.google.devtools.ksp.symbol.KSClassDeclaration
+import com.google.devtools.ksp.symbol.KSPropertyDeclaration
 import com.google.devtools.ksp.symbol.KSType
-import com.google.devtools.ksp.symbol.KSTypeAlias
-import com.google.devtools.ksp.symbol.KSTypeArgument
-import com.google.devtools.ksp.symbol.KSTypeParameter
-import com.google.devtools.ksp.symbol.KSTypeReference
 import pro.vlprojects.semantic.type.Typed
 
-// KSP keeps the type parameters of an indirect supertype and of a type alias unsubstituted,
-// so the resolver binds them on its way up: O(supertypes) time, O(depth of the hierarchy) memory.
 internal class ValueTypeResolver {
 
+    // The compiler binds the type parameters of the supertypes and type aliases of the wrapper to the value property.
     fun resolve(wrapper: KSClassDeclaration): KSType? {
+        if (!isTyped(wrapper)) {
+            return null
+        }
+
         val wrapperType = wrapper.asStarProjectedType()
-        val typedSupertype = resolveTypedSupertype(wrapperType)
-        val valueArgument = typedSupertype?.arguments?.single()
+        val valueProperty = wrapper.getAllProperties().single(::isValueProperty)
 
-        return valueArgument?.type?.resolve()
+        return valueProperty.asMemberOf(wrapperType)
     }
 
-    private fun resolveTypedSupertype(type: KSType): KSType? {
-        val declaration = type.declaration
+    private fun isTyped(wrapper: KSClassDeclaration) = wrapper
+        .getAllSuperTypes()
+        .any { supertype -> supertype.declaration.qualifiedName?.asString() == TYPED }
 
-        return when {
-            declaration is KSTypeAlias -> {
-                val unboundType = declaration.type.resolve()
-                val aliasedType = bindTypeArguments(unboundType, type)
-
-                resolveTypedSupertype(aliasedType)
-            }
-
-            declaration !is KSClassDeclaration -> {
-                null
-            }
-
-            declaration.qualifiedName?.asString() == TYPED -> {
-                type
-            }
-
-            else -> {
-                declaration
-                    .superTypes
-                    .map(KSTypeReference::resolve)
-                    .map { supertype -> bindTypeArguments(supertype, type) }
-                    .firstNotNullOfOrNull(::resolveTypedSupertype)
-            }
-        }
-    }
-
-    private fun bindTypeArguments(supertype: KSType, subtype: KSType): KSType {
-        val parameterNames = subtype.declaration.typeParameters.map { parameter -> parameter.name.asString() }
-        val argumentsByParameterName = parameterNames.zip(subtype.arguments).toMap()
-        val boundArguments = supertype.arguments.map { argument ->
-            val parameterName = resolveParameterName(argument)
-
-            argumentsByParameterName[parameterName] ?: argument
-        }
-
-        return supertype.replace(boundArguments)
-    }
-
-    private fun resolveParameterName(argument: KSTypeArgument): String? {
-        val parameter = argument.type?.resolve()?.declaration as? KSTypeParameter
-
-        return parameter?.name?.asString()
-    }
+    private fun isValueProperty(property: KSPropertyDeclaration) = property.simpleName.asString() == VALUE_PROPERTY
 
     private companion object {
 
         val TYPED = Typed::class.java.name
+
+        val VALUE_PROPERTY = Typed<*>::value.name
     }
 }
