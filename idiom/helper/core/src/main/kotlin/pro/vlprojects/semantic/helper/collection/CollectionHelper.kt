@@ -9,6 +9,7 @@ public fun <T> Collection<T>.isEqualCollectionTo(other: Collection<T>): Boolean 
 // O(n) time, O(1) memory; a sum does not depend on the order of the elements.
 public fun <T> Collection<T>.unorderedHashCode(): Int = this.sumOf { element -> element.hashCode() }
 
-private fun <T> Collection<T>.toCardinalityMap() = this
+// O(n) expected time, O(k) memory for k distinct elements.
+public fun <T> Collection<T>.toCardinalityMap(): Map<T, Int> = this
     .groupingBy { element -> element }
     .eachCount()

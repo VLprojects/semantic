@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import pro.vlprojects.semantic.helper.collection.isEqualCollectionTo
+import pro.vlprojects.semantic.helper.collection.toCardinalityMap
 import pro.vlprojects.semantic.helper.collection.unorderedHashCode
 
 class CollectionHelperTests {
@@ -49,5 +50,15 @@ class CollectionHelperTests {
     @Test
     fun `the hash code of an empty collection is zero`() {
         assertEquals(0, emptyList<String>().unorderedHashCode())
+    }
+
+    @Test
+    fun `every element is counted as many times as it occurs`() {
+        assertEquals(mapOf("a" to 2, "b" to 1, null to 1), listOf("a", "b", "a", null).toCardinalityMap())
+    }
+
+    @Test
+    fun `an empty collection has an empty map`() {
+        assertEquals(emptyMap<String, Int>(), emptyList<String>().toCardinalityMap())
     }
 }
