@@ -7,12 +7,14 @@ import pro.vlprojects.semantic.ddd.tactical.aggregate.Revision
 import pro.vlprojects.semantic.ddd.tactical.entity.AbstractEntity
 import pro.vlprojects.semantic.ddd.tactical.event.AbstractEvent
 import pro.vlprojects.semantic.ddd.tactical.event.EventMeta
-import pro.vlprojects.semantic.ddd.tactical.id.AbstractId
+import pro.vlprojects.semantic.ddd.tactical.id.Identifier
+import pro.vlprojects.semantic.type.AbstractTyped
 import java.time.Instant
 
 class CartId(
     value: Long,
-) : AbstractId<Long>(value)
+) : AbstractTyped<Long>(value),
+    Identifier
 
 class ItemAdded(
     meta: EventMeta,
@@ -22,7 +24,7 @@ class ItemAdded(
 
     companion object Factory {
 
-        fun of(cart: Cart, sku: String, meta: EventMeta = EventMeta.of<ItemAdded>()) =
+        fun of(cart: Cart, sku: String, meta: EventMeta = EventMeta.of<ItemAdded>(UuidEventId.new())) =
             ItemAdded(meta, BaseRevision.of(cart), sku)
     }
 }
@@ -43,7 +45,7 @@ class Cart(
 
     fun add(sku: String) = change {
         items += sku
-        register(ItemAdded.of(this, sku, EventMeta.of<ItemAdded>(eventOccurredAt = NOW)))
+        register(ItemAdded.of(this, sku, EventMeta.of<ItemAdded>(UuidEventId.new(), NOW)))
     }
 
     fun released() = events

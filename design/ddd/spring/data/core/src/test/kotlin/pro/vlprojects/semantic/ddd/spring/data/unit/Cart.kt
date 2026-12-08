@@ -6,11 +6,13 @@ import pro.vlprojects.semantic.ddd.tactical.aggregate.BaseRevision
 import pro.vlprojects.semantic.ddd.tactical.aggregate.Revision
 import pro.vlprojects.semantic.ddd.tactical.event.AbstractEvent
 import pro.vlprojects.semantic.ddd.tactical.event.EventMeta
-import pro.vlprojects.semantic.ddd.tactical.id.AbstractId
+import pro.vlprojects.semantic.ddd.tactical.id.Identifier
+import pro.vlprojects.semantic.type.AbstractTyped
 
 class CartId(
     value: Long,
-) : AbstractId<Long>(value)
+) : AbstractTyped<Long>(value),
+    Identifier
 
 class ItemAdded(
     meta: EventMeta,
@@ -20,7 +22,11 @@ class ItemAdded(
 
     companion object Factory {
 
-        fun of(cart: Cart, sku: String) = ItemAdded(EventMeta.of<ItemAdded>(), BaseRevision.of(cart), sku)
+        fun of(cart: Cart, sku: String) = ItemAdded(
+            EventMeta.of<ItemAdded>(UuidEventId.new()),
+            BaseRevision.of(cart),
+            sku,
+        )
     }
 }
 

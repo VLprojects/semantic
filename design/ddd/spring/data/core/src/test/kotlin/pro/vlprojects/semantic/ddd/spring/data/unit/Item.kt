@@ -1,11 +1,13 @@
 package pro.vlprojects.semantic.ddd.spring.data.unit
 
 import pro.vlprojects.semantic.ddd.spring.data.AbstractSpringDataEntity
-import pro.vlprojects.semantic.ddd.tactical.id.AbstractId
+import pro.vlprojects.semantic.ddd.tactical.id.Identifier
+import pro.vlprojects.semantic.type.AbstractTyped
 
 class ItemId(
     value: Long,
-) : AbstractId<Long>(value)
+) : AbstractTyped<Long>(value),
+    Identifier
 
 open class Item(
     identifier: ItemId,

@@ -4,11 +4,11 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Test
 import pro.vlprojects.semantic.ddd.tactical.aggregate.BaseRevision
-import pro.vlprojects.semantic.ddd.tactical.event.EventId
 import pro.vlprojects.semantic.ddd.tactical.event.EventMeta
 import pro.vlprojects.semantic.ddd.unit.tactical.Cart
 import pro.vlprojects.semantic.ddd.unit.tactical.CartId
 import pro.vlprojects.semantic.ddd.unit.tactical.ItemAdded
+import pro.vlprojects.semantic.ddd.unit.tactical.UuidEventId
 import java.util.UUID
 
 class AbstractEventTests {
@@ -16,7 +16,7 @@ class AbstractEventTests {
     private val cart = Cart(CartId(1))
     private val meta = UUID
         .fromString("00000000-0000-0000-0000-000000000001")
-        .let(::EventId)
+        .let(UuidEventId::of)
         .let { EventMeta.of<ItemAdded>(it, Cart.NOW) }
 
     @Test
