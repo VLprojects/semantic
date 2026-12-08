@@ -7,7 +7,7 @@ and the service has not declared a bean of its own.
 | Auto-configuration | When | What it registers |
 | --- | --- | --- |
 | `convert.TypedConversionAutoConfiguration` | `semantic-type-spring` is present | `TypedBoxingConverter` and `TypedUnboxingConverter`, marked `@ConfigurationPropertiesBinding` |
-| `jackson.TypedJacksonAutoConfiguration` | `semantic-type-jackson` and Jackson are present | `SemanticTypeModule` |
+| `jackson.TypedJacksonAutoConfiguration` | `semantic-type-jackson` is present | `SemanticTypeModule` |
 
 Spring Boot takes the beans from there itself: Spring MVC and WebFlux add every converter bean
 to the conversion service of the requests, `@ConfigurationProperties` binds with the converter
