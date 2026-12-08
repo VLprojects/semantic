@@ -11,7 +11,7 @@ class TypedAttributeConverterTests {
 
     private val subscriberId = PurchaseId.of(sequence.incrementAndGet())
 
-    private val phone = Phone.of("+70000000000")
+    private val phone = Phone.of("+7${subscriberId.value}")
 
     private val bonus = BonusFactory().of(100)
 
