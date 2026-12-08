@@ -202,28 +202,32 @@ root, since a class has one superclass.
 
 ```kotlin
 @Embeddable
-class CartId(override val value: Long) : BoxedIdentifier<Long>
+class CartId private constructor(value: Long) : AbstractJpaTyped<Long>(value), Identifier {
+
+    companion object Factory : TypedLongFactory<CartId>(::CartId)
+}
 
 @Entity
-class Cart(identifier: CartId) : AbstractJpaAggregateRoot<Cart, CartId>() {
+class Cart : AbstractJpaAggregateRoot<Cart, CartId>() {
 
-    init {
-        this.identifier = identifier
+    companion object Factory {
+
+        fun of(identifier: CartId) = Cart().apply { this.identifier = identifier }
     }
 }
 ```
 
 The Spring Data bases know nothing of JPA, so the JPA bases override their
-members with the mapping: `identifier` is the `@EmbeddedId`, its `value`
-stored in the column `id`, neither null nor updated; `version` is the
+members with the mapping: `identifier` is the `@EmbeddedId`; `version` is the
 `@Version`; `markPersisted()` runs on `@PostPersist` and `@PostLoad`, so
-`isNew()` turns false once the entity is persisted or loaded. The key of a
-JPA base is a `BoxedIdentifier`, so the value it boxes is always there to map; a
-composite key needs a base of its own.
+`isNew()` turns false once the entity is persisted or loaded.
 
-The class of the key does not extend `AbstractId` of the core: JPA builds it by
-a constructor with no arguments, and `AbstractId` has none. It implements
-`BoxedIdentifier` and its own equality.
+The key of a JPA base is any `Identifier` that JPA embeds: the base does not
+know its fields and does not name its columns. A key on `AbstractJpaTyped` of
+`semantic-type-spring-data-jpa` is stored in one column named after the field
+of the entity, `identifier`; a service that wants `id` overrides the column in
+its entity. A key of its own maps its fields itself, and a composite key is
+one of them.
 
 `identifier` and `version` are open, so a lazy proxy of Hibernate answers
 with the key it holds, not with its own empty field, and an entity equals its
