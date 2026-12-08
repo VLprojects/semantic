@@ -35,6 +35,6 @@ class Cart(
 
     fun add() = change {
         items += 1
-        register(ItemAdded(EventMeta.of<ItemAdded>(), BaseRevision.of(this)))
+        register(ItemAdded(EventMeta.of<ItemAdded>(UuidEventId.new()), BaseRevision.of(this)))
     }
 }

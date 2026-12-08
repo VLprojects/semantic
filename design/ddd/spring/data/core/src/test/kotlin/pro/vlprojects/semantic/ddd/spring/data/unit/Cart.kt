@@ -22,7 +22,11 @@ class ItemAdded(
 
     companion object Factory {
 
-        fun of(cart: Cart, sku: String) = ItemAdded(EventMeta.of<ItemAdded>(), BaseRevision.of(cart), sku)
+        fun of(cart: Cart, sku: String) = ItemAdded(
+            EventMeta.of<ItemAdded>(UuidEventId.new()),
+            BaseRevision.of(cart),
+            sku,
+        )
     }
 }
 

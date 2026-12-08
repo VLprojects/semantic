@@ -20,7 +20,7 @@ Packages of `semantic-ddd`, under `pro.vlprojects.semantic.ddd`:
 | `tactical.entity` | `Entity` with its version, `Versioned`, and `AbstractEntity` to extend, equal by identifier, with the version set by `assignVersion` |
 | `tactical.aggregate` | `AggregateRoot`, `Revision` of an aggregate, `AbstractAggregateRoot` that registers events and `BaseRevision` built of any aggregate |
 | `tactical.vo` | `ValueObject` |
-| `tactical.event` | `Event` with its `EventMeta`, built by `EventMeta.of<ItemAdded>()` with a new `EventId`, the current time and the class name in kebab case by default; `EventId` on a `UUID`, the default id of an event, and `AbstractEvent` to extend, equal by id |
+| `tactical.event` | `Event` with its `EventMeta`, built by `EventMeta.of<ItemAdded>(eventId)` with the current time and the class name in kebab case by default; `EventId`, the marker of the id of an event, which the service implements as it likes, and `AbstractEvent` to extend, equal by id |
 | `tactical.rule` | `BusinessRule` |
 | `tactical.specification` | `Specification` |
 | `tactical.specification.composite` | The parts a specification is composed of: `AllOf`, `AnyOf` and `Not` hold other specifications, `Always` and `Never` hold for every candidate and for none, `allOf` and `anyOf` combine any number of specifications |
@@ -49,7 +49,10 @@ An event carries its meta, the revision of its aggregate and fields of its own. 
 meta, `EventMeta`, holds the id of the event, its name and the time it
 happened; the revision, `Revision`, built by `BaseRevision.of(aggregate)`, holds the
 name, the identifier and the version of the aggregate. Both are set once when the event
-is raised. The name of an event and of an aggregate is its class in kebab case, `ItemAdded` is
+is raised. The id of an event is an `EventId`, a marker over `Identifier` with no value
+of its own: a `UUID` or anything else is the choice of the service, which
+implements it, for example on `AbstractTyped` of `semantic-type`, and hands a new
+one to `EventMeta.of`. The name of an event and of an aggregate is its class in kebab case, `ItemAdded` is
 `item-added` and `ShoppingCart` is `shopping-cart`, so renaming a class
 renames it for the receivers. An event is typed by its aggregate and the identifier of
 it, `Event<Cart, CartId>`, so an event cannot name an aggregate of another

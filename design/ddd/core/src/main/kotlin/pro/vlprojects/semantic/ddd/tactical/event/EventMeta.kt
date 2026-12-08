@@ -1,12 +1,11 @@
 package pro.vlprojects.semantic.ddd.tactical.event
 
 import pro.vlprojects.semantic.ddd.support.toTypeName
-import pro.vlprojects.semantic.ddd.tactical.id.Identifier
 import pro.vlprojects.semantic.format.abbreviation.abbreviated
 import java.time.Instant
 
 public class EventMeta(
-    public val eventId: Identifier,
+    public val eventId: EventId,
     public val eventName: String,
     public val eventOccurredAt: Instant,
 ) {
@@ -25,7 +24,7 @@ public class EventMeta(
     public companion object Factory {
 
         public inline fun <reified E : Event<*, *>> of(
-            eventId: Identifier = EventId.new(),
+            eventId: EventId,
             eventOccurredAt: Instant = Instant.now(),
         ): EventMeta = EventMeta(
             eventId = eventId,

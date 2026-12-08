@@ -74,24 +74,14 @@ public abstract interface class pro/vlprojects/semantic/ddd/tactical/event/Event
 	public abstract fun getMeta ()Lpro/vlprojects/semantic/ddd/tactical/event/EventMeta;
 }
 
-public final class pro/vlprojects/semantic/ddd/tactical/event/EventId : pro/vlprojects/semantic/ddd/tactical/id/Identifier {
-	public static final field Factory Lpro/vlprojects/semantic/ddd/tactical/event/EventId$Factory;
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getValue ()Ljava/util/UUID;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class pro/vlprojects/semantic/ddd/tactical/event/EventId$Factory {
-	public final fun new ()Lpro/vlprojects/semantic/ddd/tactical/event/EventId;
-	public final fun of (Ljava/util/UUID;)Lpro/vlprojects/semantic/ddd/tactical/event/EventId;
+public abstract interface class pro/vlprojects/semantic/ddd/tactical/event/EventId : pro/vlprojects/semantic/ddd/tactical/id/Identifier {
 }
 
 public final class pro/vlprojects/semantic/ddd/tactical/event/EventMeta {
 	public static final field Factory Lpro/vlprojects/semantic/ddd/tactical/event/EventMeta$Factory;
-	public fun <init> (Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;Ljava/lang/String;Ljava/time/Instant;)V
+	public fun <init> (Lpro/vlprojects/semantic/ddd/tactical/event/EventId;Ljava/lang/String;Ljava/time/Instant;)V
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getEventId ()Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;
+	public final fun getEventId ()Lpro/vlprojects/semantic/ddd/tactical/event/EventId;
 	public final fun getEventName ()Ljava/lang/String;
 	public final fun getEventOccurredAt ()Ljava/time/Instant;
 	public fun hashCode ()I
