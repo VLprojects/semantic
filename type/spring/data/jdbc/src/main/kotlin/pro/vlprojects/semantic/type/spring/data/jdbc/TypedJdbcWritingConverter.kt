@@ -8,7 +8,9 @@ import org.springframework.data.convert.WritingConverter
 import org.springframework.data.jdbc.core.convert.JdbcColumnTypes
 import org.springframework.data.jdbc.core.mapping.JdbcValue
 import org.springframework.data.jdbc.support.JdbcUtil
-import pro.vlprojects.semantic.type.spring.data.TypedWritingConverter
+import org.springframework.util.ClassUtils
+import pro.vlprojects.semantic.type.Typed
+import pro.vlprojects.semantic.type.resolver.TypedResolver
 
 @WritingConverter
 public class TypedJdbcWritingConverter(
@@ -18,22 +20,29 @@ public class TypedJdbcWritingConverter(
     // Lazy: the converter may be added to the very conversion service it delegates to.
     private val conversionService by lazy(supplier)
 
-    private val writingConverter = TypedWritingConverter()
+    override fun getConvertibleTypes(): Set<ConvertiblePair> = setOf(
+        ConvertiblePair(Typed::class.java, Any::class.java),
+    )
 
-    override fun getConvertibleTypes(): Set<ConvertiblePair> = writingConverter.convertibleTypes
+    override fun matches(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean = when (targetType.type) {
+        Any::class.java -> true
+        else -> isAssignableFromValueClass(targetType, sourceType)
+    }
 
-    override fun matches(sourceType: TypeDescriptor, targetType: TypeDescriptor): Boolean =
-        writingConverter.matches(sourceType, targetType)
-
-    // Spring Data JDBC asks for any object and binds a JdbcValue as it is, so the value gets the column type of a field of its own class.
+    // Spring Data JDBC asks for Object and binds a JdbcValue as it is, so the value takes the column type of its class.
     override fun convert(source: Any?, sourceType: TypeDescriptor, targetType: TypeDescriptor): Any? {
-        val value = writingConverter.convert(source, sourceType, targetType)
+        val value = (source as Typed<*>?)?.value
 
-        return when {
-            value == null -> null
-            targetType.type.isAssignableFrom(JdbcValue::class.java) -> toJdbcValue(value)
+        return when (targetType.type) {
+            Any::class.java -> value?.let(::toJdbcValue)
             else -> value
         }
+    }
+
+    private fun isAssignableFromValueClass(targetType: TypeDescriptor, wrapperType: TypeDescriptor): Boolean {
+        val valueClass = TypedResolver.resolveValueClass(wrapperType.type)
+
+        return ClassUtils.isAssignable(targetType.type, valueClass)
     }
 
     private fun toJdbcValue(value: Any): JdbcValue {
