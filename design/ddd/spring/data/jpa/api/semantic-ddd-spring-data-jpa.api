@@ -7,14 +7,12 @@ public abstract class pro/vlprojects/semantic/ddd/spring/data/jpa/AbstractJpaAgg
 }
 
 public abstract class pro/vlprojects/semantic/ddd/spring/data/jpa/AbstractJpaEntity : pro/vlprojects/semantic/ddd/spring/data/AbstractSpringDataEntity {
-	protected field identifier Lpro/vlprojects/semantic/ddd/tactical/id/BoxedIdentifier;
+	protected field identifier Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;
 	public fun <init> ()V
-	public fun getIdentifier ()Lpro/vlprojects/semantic/ddd/tactical/id/BoxedIdentifier;
-	public synthetic fun getIdentifier ()Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;
+	public fun getIdentifier ()Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;
 	public fun getVersion ()J
 	protected fun markPersisted ()V
-	protected fun setIdentifier (Lpro/vlprojects/semantic/ddd/tactical/id/BoxedIdentifier;)V
-	public synthetic fun setIdentifier (Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;)V
+	protected fun setIdentifier (Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;)V
 	protected fun setVersion (J)V
 }
 

@@ -4,12 +4,12 @@ import org.springframework.data.domain.AfterDomainEventPublication
 import org.springframework.data.domain.DomainEvents
 import pro.vlprojects.semantic.ddd.tactical.aggregate.AggregateRoot
 import pro.vlprojects.semantic.ddd.tactical.event.Event
-import pro.vlprojects.semantic.ddd.tactical.id.BoxedIdentifier
+import pro.vlprojects.semantic.ddd.tactical.id.Identifier
 import pro.vlprojects.semantic.format.abbreviation.abbreviated
 import jakarta.persistence.MappedSuperclass
 
 @MappedSuperclass
-public abstract class AbstractJpaAggregateRoot<A : AggregateRoot<A, I>, I : BoxedIdentifier<*>> :
+public abstract class AbstractJpaAggregateRoot<A : AggregateRoot<A, I>, I : Identifier> :
     AbstractJpaEntity<A, I>(),
     AggregateRoot<A, I> {
 

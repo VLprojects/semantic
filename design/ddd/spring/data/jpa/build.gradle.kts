@@ -9,6 +9,7 @@ dependencies {
     api(libs.spring.data.jpa)
     implementation(project(":semantic-format"))
 
+    testImplementation(project(":semantic-type-spring-data-jpa"))
     testImplementation(libs.hibernate.core)
     testImplementation(platform(libs.testcontainers.bom))
     testImplementation(libs.testcontainers.postgresql)
