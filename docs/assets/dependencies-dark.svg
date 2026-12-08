@@ -27,11 +27,6 @@
     <text x="292.0" y="137.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">design/ddd/core</text>
     <text x="284.0" y="161.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#06173D" text-anchor="start">semantic-ddd</text>
     <text x="284.0" y="193.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1B3A80" text-anchor="start">entities, aggregates, events; no framework</text>
-    <rect x="844.0" y="113.0" width="340.0" height="92.0" rx="6" fill="#6E9BFF"/>
-    <rect x="856.0" y="125.0" width="134.8" height="18" rx="4" fill="#1B3A80" fill-opacity="0.2"/>
-    <text x="864.0" y="137.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">design/ddd/jackson</text>
-    <text x="856.0" y="161.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#06173D" text-anchor="start">semantic-ddd-jackson</text>
-    <text x="856.0" y="193.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1B3A80" text-anchor="start">identifiers in JSON as the value they box</text>
     <rect x="272.0" y="285.0" width="912.0" height="92.0" rx="6" fill="#5BF08A"/>
     <rect x="284.0" y="297.0" width="194.2" height="18" rx="4" fill="#0D5A26" fill-opacity="0.2"/>
     <text x="292.0" y="309.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#0D5A26" text-anchor="start">design/ddd/spring/data/core</text>
@@ -101,10 +96,6 @@
     <circle cx="1189" cy="847.0" r="2" fill="#A78BFA"/>
     <path d="M1187,503.0 L1192.0,500.5 L1192.0,505.5 Z" fill="#A78BFA" stroke="#A78BFA" stroke-width="0.5" stroke-linejoin="round"/>
     <path d="M1189,847.0 L1232,847.0 Q1240,847.0 1240,839.0 L1240,511.0 Q1240,503.0 1232,503.0 L1192,503.0" stroke="#A78BFA" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
-    <circle cx="839.0" cy="159.0" r="2" fill="#A78BFA"/>
-    <path d="M615.0,159.0 L620.0,156.5 L620.0,161.5 Z" fill="#A78BFA" stroke="#A78BFA" stroke-width="0.5" stroke-linejoin="round"/>
-    <path d="M839.0,159.0 L620.0,159.0" stroke="#A78BFA" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
-    <text x="728.0" y="147.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9198A1" text-anchor="middle">api dependency: identifiers</text>
     <text x="405.3" y="249.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9198A1" text-anchor="start">extends base classes, implements interfaces</text>
     <text x="405.3" y="421.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9198A1" text-anchor="start">extends Spring Data base classes</text>
     <text x="977.3" y="421.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9198A1" text-anchor="start">extends Spring Data base classes</text>

@@ -55,7 +55,6 @@ module("semantic-validation", "correctness/validation/core")
 module("semantic-error", "correctness/error/core")
 
 module("semantic-ddd", "design/ddd/core")
-module("semantic-ddd-jackson", "design/ddd/jackson")
 module("semantic-ddd-spring-data", "design/ddd/spring/data/core")
 module("semantic-ddd-spring-data-jpa", "design/ddd/spring/data/jpa")
 module("semantic-ddd-spring-data-mongodb", "design/ddd/spring/data/mongodb")

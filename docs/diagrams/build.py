@@ -308,7 +308,6 @@ TREE = [
 				("dsl", "business rule DSL"), ("architecture", "domain errors", ["error"]),
 				("support", "collection helpers"),
 			]))],
-			[(1, ("blue", "design/ddd/jackson", "semantic-ddd-jackson", "identifiers in JSON as the value they box"))],
 			[(1, ("green", "design/ddd/spring-boot/autoconfigure", "semantic-ddd-spring-boot", "auto-configuration of the modules on the classpath", [
 				("events", "after-commit events"), ("repository", "aggregate stores"), ("mongodb", "MongoDB setup"),
 				("verification", "startup checks"), ("web", "errors as HTTP"),
@@ -560,14 +559,6 @@ def link(a, x, y1, y2, dash):
 	line(a, f"M{x},{start} L{x},{by}", dash)
 
 
-def across(a, x1, x2, y, dash):
-	d = 1 if x2 > x1 else -1
-	start = x1 + d * (AIR + DOT)
-	dot(a, start, y)
-	bx, _ = arrowhead(a, x2 - d * AIR, y, d, 0)
-	line(a, f"M{start},{y} L{bx},{y}", dash)
-
-
 def bypass(a, edge, lane, y1, y2, dash):
 	"""From a dot beside the edge at y1 out to the lane, up it and back in, to a head beside the edge at y2."""
 	d = 1 if lane > edge else -1
@@ -633,7 +624,6 @@ def dependencies(pal):
 		caption(a, edge + FRAME, top + FRAME, name)
 	for x, top, width, hue, directory, artifact, note in (
 		(left, core, w, "blue", "design/ddd/core", "semantic-ddd", "entities, aggregates, events; no framework"),
-		(right, core, w, "blue", "design/ddd/jackson", "semantic-ddd-jackson", "identifiers in JSON as the value they box"),
 		(left, data, bw, "green", "design/ddd/spring/data/core", "semantic-ddd-spring-data", "aggregates saved by a Spring Data repository"),
 		(left, stores, w, "green", "design/ddd/spring/data/jpa", "semantic-ddd-spring-data-jpa", "base classes with JPA mapping"),
 		(right, stores, w, "green", "design/ddd/spring/data/mongodb", "semantic-ddd-spring-data-mongodb",
@@ -658,9 +648,6 @@ def dependencies(pal):
 	lane_left, lane_right = start - RUN, end + RUN
 	bypass(a, start, lane_left, starters + BLOCK / 2, stores + BLOCK / 2, DECLARES)
 	bypass(a, end, lane_right, starters + BLOCK / 2, stores + BLOCK / 2, DECLARES)
-	# Jackson stands beside the core it depends on, so its arrow runs across the column between them
-	across(a, right, left + w, core + BLOCK / 2, DECLARES)
-	a.t((left + w + right) / 2, core + BLOCK / 2 - 12, "api dependency: identifiers", anchor="middle")
 	# a note stands 8 off its arrow, on its middle, and says what the module takes
 	for x, source, target, note in (
 		(jpa, data, core, "extends base classes, implements interfaces"),
