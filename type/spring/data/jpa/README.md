@@ -99,8 +99,9 @@ interface SubscriberRepository : JpaRepository<Subscriber, SubscriberId> {
 
 The processor writes a converter for every class of the module that implements `Typed` and has a
 factory: the one in `@DeclaredFactory`, an object as it is and a class through its constructor, or
-else a companion that extends `TypedFactory`. It skips an `@Embeddable`, an abstract or open class, a
-generic class and a private one; an internal typed value gets an internal converter. A nested type
+else a companion that extends `TypedFactory`. It skips an object, an enum, an interface, an
+`@Embeddable`, an abstract or open class, a generic class, and a private or protected one; a typed
+value that is internal, or lies in an internal class, gets an internal converter. A nested type
 gets the names of its outer classes: `Order.Number` → `OrderNumberConverter`.
 
 Spring Boot finds a `@Converter` in the packages of its entities. A typed value in another package

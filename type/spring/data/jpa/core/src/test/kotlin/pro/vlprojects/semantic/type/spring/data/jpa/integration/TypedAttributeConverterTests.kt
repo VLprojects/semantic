@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import pro.vlprojects.semantic.type.spring.data.jpa.integration.Database.runInTransaction
+import java.util.UUID
 import java.util.concurrent.atomic.AtomicLong
 
 class TypedAttributeConverterTests {
@@ -26,6 +27,16 @@ class TypedAttributeConverterTests {
             mapOf("subscriber_id" to "bigint", "topics" to "character varying"),
             selectColumnTypes("subscriber_topics"),
         )
+        assertEquals(
+            mapOf(
+                "id" to "bigint",
+                "campaign_id" to "uuid",
+                "topic" to "character varying",
+                "hour" to "integer",
+                "sender" to "character varying",
+            ),
+            selectColumnTypes("newsletter"),
+        )
     }
 
     @Test
@@ -37,6 +48,18 @@ class TypedAttributeConverterTests {
         assertEquals(phone, found.phone)
         assertEquals(bonus, found.bonus)
         assertEquals(setOf(topic), found.topics)
+    }
+
+    @Test
+    fun `an entity keeps the typed fields of its embeddable and mapped superclass`() {
+        val campaignId = CampaignId.of(UUID.randomUUID())
+        runInTransaction { persist(Newsletter(subscriberId, campaignId, Schedule(topic, 9), phone)) }
+
+        val found = runInTransaction { find(Newsletter::class.java, subscriberId) }
+
+        assertEquals(campaignId, found.campaignId)
+        assertEquals(topic, found.schedule.topic)
+        assertEquals(phone, found.sender)
     }
 
     @Test

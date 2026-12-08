@@ -8,4 +8,5 @@ class Ticket(
     @EmbeddedId
     val id: TicketId,
     val concertId: ConcertId,
+    val seat: Seat,
 )

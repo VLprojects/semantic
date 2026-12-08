@@ -90,6 +90,58 @@ class TypedAttributeConverterProcessorTests {
     }
 
     @Test
+    fun `a wrapper prefers its declared factory to its companion`() {
+        val compilation = this.prepare(
+            """
+            package com.example
+
+            import pro.vlprojects.semantic.type.TypedString
+            import pro.vlprojects.semantic.type.factory.DeclaredFactory
+            import pro.vlprojects.semantic.type.factory.TypedStringFactory
+
+            @DeclaredFactory(UppercaseCodeFactory::class)
+            class Code internal constructor(value: String) : TypedString(value) {
+
+                companion object Factory : TypedStringFactory<Code>(::Code)
+            }
+
+            object UppercaseCodeFactory : TypedStringFactory<Code>({ value -> Code(value.uppercase()) })
+            """,
+        )
+
+        val result = this.compile(compilation)
+        val converter = this.createConverter(result, "com.example.CodeConverter")
+
+        assertEquals("AB", converter.convertToEntityAttribute("ab").toString())
+    }
+
+    @Test
+    fun `a wrapper that implements Typed itself gets a converter`() {
+        val compilation = this.prepare(
+            """
+            package com.example
+
+            import pro.vlprojects.semantic.type.Typed
+            import pro.vlprojects.semantic.type.factory.TypedLongFactory
+
+            class Points private constructor(override val value: Long) : Typed<Long> {
+
+                override fun toString() = value.toString()
+
+                companion object Factory : TypedLongFactory<Points>(::Points)
+            }
+            """,
+        )
+
+        val result = this.compile(compilation)
+        val converter = this.createConverter(result, "com.example.PointsConverter")
+        val converterSupertype = converter.javaClass.genericSuperclass as ParameterizedType
+
+        assertEquals("5", converter.convertToEntityAttribute(5L).toString())
+        assertEquals(Long::class.javaObjectType, converterSupertype.actualTypeArguments.last())
+    }
+
+    @Test
     fun `a converter takes the value type bound through the supertypes of the wrapper`() {
         val compilation = this.prepare(
             """
@@ -165,6 +217,34 @@ class TypedAttributeConverterProcessorTests {
     }
 
     @Test
+    fun `a public wrapper inside an internal class gets an internal converter`() {
+        val compilation = this.prepare(
+            """
+            package com.example
+
+            import pro.vlprojects.semantic.type.TypedString
+            import pro.vlprojects.semantic.type.factory.TypedStringFactory
+
+            internal class Warehouse {
+
+                class Slot private constructor(value: String) : TypedString(value) {
+
+                    companion object Factory : TypedStringFactory<Slot>(::Slot)
+                }
+            }
+            """,
+        )
+
+        this.compile(compilation)
+
+        val converterSource = compilation.kspSourcesDir
+            .resolve("kotlin/com/example/WarehouseSlotConverter.kt")
+            .readText()
+
+        assertTrue("internal class WarehouseSlotConverter" in converterSource)
+    }
+
+    @Test
     fun `a class that a converter cannot map gets none`() {
         val compilation = this.prepare(
             """
@@ -172,7 +252,9 @@ class TypedAttributeConverterProcessorTests {
 
             import jakarta.persistence.Embeddable
             import pro.vlprojects.semantic.type.AbstractTyped
+            import pro.vlprojects.semantic.type.Typed
             import pro.vlprojects.semantic.type.TypedString
+            import pro.vlprojects.semantic.type.factory.DeclaredFactory
             import pro.vlprojects.semantic.type.factory.TypedStringFactory
 
             @Embeddable
@@ -199,6 +281,33 @@ class TypedAttributeConverterProcessorTests {
                     companion object Factory : TypedStringFactory<Entry>(::Entry)
                 }
             }
+
+            abstract class Shelf {
+
+                protected class Place private constructor(value: String) : TypedString(value) {
+
+                    companion object Factory : TypedStringFactory<Place>(::Place)
+                }
+            }
+
+            class Label private constructor(value: String) : TypedString(value) {
+
+                companion object Limits {
+
+                    const val MAX_LENGTH = 32
+                }
+            }
+
+            @DeclaredFactory(StatusFactory::class)
+            object Status : TypedString("active")
+
+            class StatusFactory : TypedStringFactory<Status>({ Status })
+
+            enum class Color(override val value: String) : Typed<String> {
+                RED("red"),
+            }
+
+            interface Named : Typed<String>
             """,
         )
 

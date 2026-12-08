@@ -15,9 +15,11 @@ class TicketRepositoryTests {
 
     private val concertId = ConcertId.of(UUID.randomUUID())
 
+    private val seat = Seat.of(UUID.randomUUID().toString())
+
     @Test
     fun `a saved ticket is found by an identifier parsed from text`() {
-        runInTransaction { createTickets().save(Ticket(ticketId, concertId)) }
+        runInTransaction { createTickets().save(Ticket(ticketId, concertId, seat)) }
 
         val found = runInTransaction { createTickets().findById(TicketId.parse(ticketId.toString())) }
 
@@ -28,13 +30,30 @@ class TicketRepositoryTests {
     fun `tickets are found by the concert they refer to`() {
         val otherTicketId = TicketId.of(sequence.incrementAndGet())
         runInTransaction {
-            createTickets().save(Ticket(ticketId, concertId))
-            createTickets().save(Ticket(otherTicketId, ConcertId.of(UUID.randomUUID())))
+            createTickets().save(Ticket(ticketId, concertId, seat))
+            createTickets().save(Ticket(otherTicketId, ConcertId.of(UUID.randomUUID()), Seat.of("B2")))
         }
 
         val found = runInTransaction {
             createTickets()
                 .findAllByConcertId(concertId)
+                .map(Ticket::id)
+        }
+
+        assertEquals(listOf(ticketId), found)
+    }
+
+    @Test
+    fun `tickets are found by a typed field stored through a converter`() {
+        val otherTicketId = TicketId.of(sequence.incrementAndGet())
+        runInTransaction {
+            createTickets().save(Ticket(ticketId, concertId, seat))
+            createTickets().save(Ticket(otherTicketId, concertId, Seat.of("B2")))
+        }
+
+        val found = runInTransaction {
+            createTickets()
+                .findAllBySeat(seat)
                 .map(Ticket::id)
         }
 
