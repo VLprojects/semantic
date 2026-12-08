@@ -7,6 +7,14 @@ public abstract class pro/vlprojects/semantic/type/spring/data/jpa/AbstractJpaTy
 	public fun toString ()Ljava/lang/String;
 }
 
+public abstract class pro/vlprojects/semantic/type/spring/data/jpa/TypedAttributeConverter : jakarta/persistence/AttributeConverter {
+	public fun <init> (Lpro/vlprojects/semantic/type/factory/TypedFactory;)V
+	public synthetic fun convertToDatabaseColumn (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun convertToDatabaseColumn (Lpro/vlprojects/semantic/type/Typed;)Ljava/lang/Object;
+	public synthetic fun convertToEntityAttribute (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun convertToEntityAttribute (Ljava/lang/Object;)Lpro/vlprojects/semantic/type/Typed;
+}
+
 public abstract interface annotation class pro/vlprojects/semantic/type/spring/data/jpa/TypedColumn : java/lang/annotation/Annotation {
 }
 
