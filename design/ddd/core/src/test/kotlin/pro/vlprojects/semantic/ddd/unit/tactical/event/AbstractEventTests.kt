@@ -16,7 +16,7 @@ class AbstractEventTests {
     private val cart = Cart(CartId(1))
     private val meta = UUID
         .fromString("00000000-0000-0000-0000-000000000001")
-        .let(::EventId)
+        .let(EventId::of)
         .let { EventMeta.of<ItemAdded>(it, Cart.NOW) }
 
     @Test

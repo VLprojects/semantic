@@ -74,13 +74,17 @@ public abstract interface class pro/vlprojects/semantic/ddd/tactical/event/Event
 	public abstract fun getMeta ()Lpro/vlprojects/semantic/ddd/tactical/event/EventMeta;
 }
 
-public final class pro/vlprojects/semantic/ddd/tactical/event/EventId : pro/vlprojects/semantic/ddd/tactical/id/AbstractId {
+public final class pro/vlprojects/semantic/ddd/tactical/event/EventId : pro/vlprojects/semantic/ddd/tactical/id/Identifier {
 	public static final field Factory Lpro/vlprojects/semantic/ddd/tactical/event/EventId$Factory;
-	public fun <init> (Ljava/util/UUID;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/util/UUID;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public final class pro/vlprojects/semantic/ddd/tactical/event/EventId$Factory {
 	public final fun new ()Lpro/vlprojects/semantic/ddd/tactical/event/EventId;
+	public final fun of (Ljava/util/UUID;)Lpro/vlprojects/semantic/ddd/tactical/event/EventId;
 }
 
 public final class pro/vlprojects/semantic/ddd/tactical/event/EventMeta {
@@ -118,18 +122,6 @@ public class pro/vlprojects/semantic/ddd/tactical/exception/EntityNotFoundExcept
 	public synthetic fun <init> (Lkotlin/reflect/KClass;Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getEntityClass ()Lkotlin/reflect/KClass;
 	public fun getIdentifier ()Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;
-}
-
-public abstract class pro/vlprojects/semantic/ddd/tactical/id/AbstractId : pro/vlprojects/semantic/ddd/tactical/id/BoxedIdentifier {
-	public fun <init> (Ljava/io/Serializable;)V
-	public fun equals (Ljava/lang/Object;)Z
-	public fun getValue ()Ljava/io/Serializable;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public abstract interface class pro/vlprojects/semantic/ddd/tactical/id/BoxedIdentifier : pro/vlprojects/semantic/ddd/tactical/id/Identifier {
-	public abstract fun getValue ()Ljava/io/Serializable;
 }
 
 public abstract interface class pro/vlprojects/semantic/ddd/tactical/id/Identifiable {

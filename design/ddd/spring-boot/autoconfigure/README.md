@@ -15,7 +15,7 @@ entity by itself. The packages below are laid out for what is to come.
 | Package | Auto-configuration | When | What it registers |
 | --- | --- | --- | --- |
 | `repository` | `SpecificationRepositoryAutoConfiguration` | `semantic-ddd-spring-data` and Querydsl are present | what a repository needs to find entities by a `Specification`: the metadata of the repository exposed to its fragments |
-| `web` | `IdentifierConversionAutoConfiguration` | `semantic-ddd-spring-web` is present | the converter of a `String` to a `BoxedIdentifier`, so `@PathVariable id: CartId` and `@PathVariable cart: Cart` work |
+| `web` | `IdentifierConversionAutoConfiguration` | `semantic-ddd-spring-web` is present | the converter of a `String` to an aggregate by its identifier, so `@PathVariable cart: Cart` works; the key itself, `@PathVariable id: CartId`, `semantic-type-spring` converts |
 | `mongodb` | `MongoAutoConfiguration` | `semantic-ddd-spring-data-mongodb` is present | the callbacks that mark an aggregate persisted on load and after save, the conversions of a key |
 | `events` | `EventMetricsAutoConfiguration` | a `MeterRegistry` is present | a counter of the published events, tagged by the event and the aggregate |
 | `verification` | `ModelVerificationAutoConfiguration` | `semantic.ddd.verify` is on | a check on start: a repository of an entity that is not a root, a key with no constructor JPA can call |
