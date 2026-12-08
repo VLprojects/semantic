@@ -26,8 +26,11 @@ val conversions = CustomConversions(
 )
 ```
 
-The modules of the stores, `jdbc` and `mongodb`, put both converters into the set for their own
-`CustomConversions` and pass the conversion service of the store to the reading one.
+A store hands the written value to its driver as it is, with no second pass through its converters,
+so `TypedWritingConverter` suits a store whose driver takes the value itself. The modules of the
+stores, `jdbc` and `mongodb`, read through `TypedReadingConverter` and write the value as a field of its own
+class is written: `Instant` goes to JDBC as a `Timestamp`, `LocalDate` to MongoDB as the `Date` of
+Spring Data.
 
 JPA does not use this module: there the provider of JPA maps the columns, not `CustomConversions`,
 and a typed value extends `AbstractJpaTyped` of `semantic-type-spring-data-jpa`.
