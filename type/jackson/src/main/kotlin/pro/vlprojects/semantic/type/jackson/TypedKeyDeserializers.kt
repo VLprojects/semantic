@@ -1,6 +1,6 @@
 package pro.vlprojects.semantic.type.jackson
 
-import pro.vlprojects.semantic.type.factory.TypedResolver
+import pro.vlprojects.semantic.type.TypedResolver
 import tools.jackson.databind.BeanDescription
 import tools.jackson.databind.DeserializationConfig
 import tools.jackson.databind.JavaType

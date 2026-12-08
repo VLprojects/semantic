@@ -10,6 +10,12 @@ public abstract interface class pro/vlprojects/semantic/type/Typed {
 	public abstract fun getValue ()Ljava/lang/Object;
 }
 
+public final class pro/vlprojects/semantic/type/TypedResolver {
+	public static final field INSTANCE Lpro/vlprojects/semantic/type/TypedResolver;
+	public final fun resolveFactory (Ljava/lang/Class;)Lpro/vlprojects/semantic/type/factory/TypedFactory;
+	public final fun resolveValueClass (Ljava/lang/Class;)Ljava/lang/Class;
+}
+
 public abstract interface class pro/vlprojects/semantic/type/comparison/TypedComparable : java/lang/Comparable {
 	public synthetic fun compareTo (Ljava/lang/Object;)I
 	public fun compareTo (Lpro/vlprojects/semantic/type/comparison/TypedComparable;)I
@@ -103,12 +109,6 @@ public abstract class pro/vlprojects/semantic/type/factory/TypedOffsetTimeFactor
 
 public abstract class pro/vlprojects/semantic/type/factory/TypedPeriodFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
-}
-
-public final class pro/vlprojects/semantic/type/factory/TypedResolver {
-	public static final field INSTANCE Lpro/vlprojects/semantic/type/factory/TypedResolver;
-	public final fun resolveFactory (Ljava/lang/Class;)Lpro/vlprojects/semantic/type/factory/TypedFactory;
-	public final fun resolveValueClass (Ljava/lang/Class;)Ljava/lang/Class;
 }
 
 public abstract class pro/vlprojects/semantic/type/factory/TypedStringFactory : pro/vlprojects/semantic/type/factory/TypedFactory {

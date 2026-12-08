@@ -1,12 +1,19 @@
-package pro.vlprojects.semantic.type.unit.factory
+package pro.vlprojects.semantic.type.unit
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
-import pro.vlprojects.semantic.type.factory.TypedResolver
-import pro.vlprojects.semantic.type.unit.Quantity
+import pro.vlprojects.semantic.type.TypedResolver
+import pro.vlprojects.semantic.type.unit.factory.Barcode
+import pro.vlprojects.semantic.type.unit.factory.BarcodeFactory
+import pro.vlprojects.semantic.type.unit.factory.Coupon
+import pro.vlprojects.semantic.type.unit.factory.CouponFactory
+import pro.vlprojects.semantic.type.unit.factory.Ean
+import pro.vlprojects.semantic.type.unit.factory.Isbn
+import pro.vlprojects.semantic.type.unit.factory.IsbnFactory
+import pro.vlprojects.semantic.type.unit.factory.Sku
 
 class TypedResolverTests {
 

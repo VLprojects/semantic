@@ -6,8 +6,8 @@ import org.springframework.core.convert.converter.ConditionalGenericConverter
 import org.springframework.core.convert.converter.GenericConverter.ConvertiblePair
 import org.springframework.data.convert.ReadingConverter
 import pro.vlprojects.semantic.type.Typed
+import pro.vlprojects.semantic.type.TypedResolver
 import pro.vlprojects.semantic.type.factory.DeclaredFactory
-import pro.vlprojects.semantic.type.factory.TypedResolver
 
 @ReadingConverter
 public class TypedReadingConverter(
