@@ -59,6 +59,8 @@ class WebConfiguration(
 }
 ```
 
-Not here yet: auto-configuration of Spring Boot, which registers both converters for requests,
-configuration properties and messages, and conversions of Spring Data, which writes a typed
-value to a store and reads it back with converters of its own.
+With Spring Boot, `semantic-type-spring-boot` registers both converters for requests and
+configuration properties.
+
+Not here yet: conversions of Spring Data, which writes a typed value to a store and reads it back
+with converters of its own.

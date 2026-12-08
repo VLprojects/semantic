@@ -1,0 +1,19 @@
+plugins {
+    id("semantic.kotlin-library")
+}
+
+dependencies {
+    api(libs.spring.boot.autoconfigure)
+    // An auto-configuration turns on only when the service has the module, so it never brings the module in.
+    compileOnly(project(":semantic-type-spring"))
+    compileOnly(project(":semantic-type-jackson"))
+
+    testImplementation(project(":semantic-type-spring"))
+    testImplementation(project(":semantic-type-jackson"))
+    testImplementation(libs.spring.boot.test)
+    testImplementation(libs.spring.boot.webmvc)
+    testImplementation(libs.spring.boot.http.converter)
+    testImplementation(libs.spring.boot.jackson)
+    testImplementation(libs.jakarta.servlet.api)
+    testImplementation(libs.assertj.core)
+}

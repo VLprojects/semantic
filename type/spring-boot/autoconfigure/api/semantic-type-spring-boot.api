@@ -1,0 +1,11 @@
+public final class pro/vlprojects/semantic/type/spring/boot/convert/TypedConversionAutoConfiguration {
+	public fun <init> ()V
+	public final fun typedBoxingConverter ()Lpro/vlprojects/semantic/type/spring/TypedBoxingConverter;
+	public final fun typedUnboxingConverter ()Lpro/vlprojects/semantic/type/spring/TypedUnboxingConverter;
+}
+
+public final class pro/vlprojects/semantic/type/spring/boot/jackson/TypedJacksonAutoConfiguration {
+	public fun <init> ()V
+	public final fun semanticTypeModule ()Lpro/vlprojects/semantic/type/jackson/SemanticTypeModule;
+}
+

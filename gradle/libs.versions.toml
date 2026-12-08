@@ -24,6 +24,7 @@ ksp = "2.3.12"
 kotlin-compile-testing = "0.14.0"
 jmolecules-integrations = "0.34.0"
 json-path = "2.10.0"
+assertj = "3.27.7"
 
 [libraries]
 # Gradle plugins, for the convention plugins in gradle/build-logic
@@ -50,6 +51,10 @@ spring-data-mongodb = { module = "org.springframework.data:spring-data-mongodb",
 spring-rabbit = { module = "org.springframework.amqp:spring-rabbit", version.ref = "spring-amqp" }
 spring-boot = { module = "org.springframework.boot:spring-boot", version.ref = "spring-boot" }
 spring-boot-autoconfigure = { module = "org.springframework.boot:spring-boot-autoconfigure", version.ref = "spring-boot" }
+spring-boot-test = { module = "org.springframework.boot:spring-boot-test", version.ref = "spring-boot" }
+spring-boot-webmvc = { module = "org.springframework.boot:spring-boot-webmvc", version.ref = "spring-boot" }
+spring-boot-http-converter = { module = "org.springframework.boot:spring-boot-http-converter", version.ref = "spring-boot" }
+spring-boot-jackson = { module = "org.springframework.boot:spring-boot-jackson", version.ref = "spring-boot" }
 spring-boot-starter-data-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa", version.ref = "spring-boot" }
 spring-boot-starter-data-mongodb = { module = "org.springframework.boot:spring-boot-starter-data-mongodb", version.ref = "spring-boot" }
 jackson-databind = { module = "tools.jackson.core:jackson-databind", version.ref = "jackson" }
@@ -69,3 +74,4 @@ kotlin-compile-testing = { module = "dev.zacsweers.kctfork:core", version.ref = 
 kotlin-compile-testing-ksp = { module = "dev.zacsweers.kctfork:ksp", version.ref = "kotlin-compile-testing" }
 jmolecules-stereotype = { module = "org.jmolecules.integrations:jmolecules-stereotype", version.ref = "jmolecules-integrations" }
 json-path = { module = "com.jayway.jsonpath:json-path", version.ref = "json-path" }
+assertj-core = { module = "org.assertj:assertj-core", version.ref = "assertj" }

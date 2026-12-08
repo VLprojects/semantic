@@ -36,6 +36,7 @@ module("semantic-type-spring", "type/spring/core")
 module("semantic-type-spring-data", "type/spring/data/core")
 module("semantic-type-spring-data-jdbc", "type/spring/data/jdbc")
 module("semantic-type-spring-data-jpa", "type/spring/data/jpa/core")
+module("semantic-type-spring-boot", "type/spring-boot/autoconfigure")
 module("semantic-type-version", "type/version")
 
 module("semantic-math", "math/core")
