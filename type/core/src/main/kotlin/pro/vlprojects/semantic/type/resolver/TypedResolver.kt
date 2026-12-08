@@ -1,6 +1,8 @@
-package pro.vlprojects.semantic.type.factory
+package pro.vlprojects.semantic.type.resolver
 
 import pro.vlprojects.semantic.type.Typed
+import pro.vlprojects.semantic.type.factory.DeclaredFactory
+import pro.vlprojects.semantic.type.factory.TypedFactory
 import kotlin.reflect.KClass
 import kotlin.reflect.KClassifier
 import kotlin.reflect.full.allSupertypes

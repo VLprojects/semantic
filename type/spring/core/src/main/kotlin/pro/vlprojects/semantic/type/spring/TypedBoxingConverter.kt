@@ -6,7 +6,7 @@ import org.springframework.core.convert.converter.ConditionalGenericConverter
 import org.springframework.core.convert.converter.GenericConverter.ConvertiblePair
 import pro.vlprojects.semantic.type.Typed
 import pro.vlprojects.semantic.type.factory.DeclaredFactory
-import pro.vlprojects.semantic.type.factory.TypedResolver
+import pro.vlprojects.semantic.type.resolver.TypedResolver
 
 public class TypedBoxingConverter(
     supplier: () -> ConversionService,

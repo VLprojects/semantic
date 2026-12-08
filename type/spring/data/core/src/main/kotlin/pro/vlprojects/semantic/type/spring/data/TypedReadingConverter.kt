@@ -7,7 +7,7 @@ import org.springframework.core.convert.converter.GenericConverter.ConvertiblePa
 import org.springframework.data.convert.ReadingConverter
 import pro.vlprojects.semantic.type.Typed
 import pro.vlprojects.semantic.type.factory.DeclaredFactory
-import pro.vlprojects.semantic.type.factory.TypedResolver
+import pro.vlprojects.semantic.type.resolver.TypedResolver
 
 @ReadingConverter
 public class TypedReadingConverter(

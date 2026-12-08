@@ -1,4 +1,4 @@
-package pro.vlprojects.semantic.type.factory
+package pro.vlprojects.semantic.type.resolver
 
 internal class Cache<V>(
     private val resolve: (Class<*>) -> V,

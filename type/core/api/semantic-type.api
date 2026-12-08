@@ -105,12 +105,6 @@ public abstract class pro/vlprojects/semantic/type/factory/TypedPeriodFactory : 
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
 
-public final class pro/vlprojects/semantic/type/factory/TypedResolver {
-	public static final field INSTANCE Lpro/vlprojects/semantic/type/factory/TypedResolver;
-	public final fun resolveFactory (Ljava/lang/Class;)Lpro/vlprojects/semantic/type/factory/TypedFactory;
-	public final fun resolveValueClass (Ljava/lang/Class;)Ljava/lang/Class;
-}
-
 public abstract class pro/vlprojects/semantic/type/factory/TypedStringFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
 }
@@ -129,5 +123,11 @@ public abstract class pro/vlprojects/semantic/type/factory/TypedYearMonthFactory
 
 public abstract class pro/vlprojects/semantic/type/factory/TypedZonedDateTimeFactory : pro/vlprojects/semantic/type/factory/TypedFactory {
 	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class pro/vlprojects/semantic/type/resolver/TypedResolver {
+	public static final field INSTANCE Lpro/vlprojects/semantic/type/resolver/TypedResolver;
+	public final fun resolveFactory (Ljava/lang/Class;)Lpro/vlprojects/semantic/type/factory/TypedFactory;
+	public final fun resolveValueClass (Ljava/lang/Class;)Ljava/lang/Class;
 }
 

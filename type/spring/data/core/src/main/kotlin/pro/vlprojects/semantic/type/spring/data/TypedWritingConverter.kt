@@ -6,7 +6,7 @@ import org.springframework.core.convert.converter.GenericConverter.ConvertiblePa
 import org.springframework.data.convert.WritingConverter
 import org.springframework.util.ClassUtils
 import pro.vlprojects.semantic.type.Typed
-import pro.vlprojects.semantic.type.factory.TypedResolver
+import pro.vlprojects.semantic.type.resolver.TypedResolver
 
 @WritingConverter
 public class TypedWritingConverter : ConditionalGenericConverter {
