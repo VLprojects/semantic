@@ -1,8 +1,8 @@
 package pro.vlprojects.semantic.type.factory
 
 internal class ClassValueCache<V>(
-    private val compute: (Class<*>) -> V,
+    private val loader: (Class<*>) -> V,
 ) : ClassValue<V>() {
 
-    override fun computeValue(type: Class<*>) = compute(type)
+    override fun computeValue(type: Class<*>) = loader(type)
 }
