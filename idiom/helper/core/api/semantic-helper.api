@@ -1,5 +1,5 @@
 public final class pro/vlprojects/semantic/helper/collection/CollectionHelperKt {
-	public static final fun isPermutationOf (Ljava/util/Collection;Ljava/util/Collection;)Z
+	public static final fun isEqualCollectionTo (Ljava/util/Collection;Ljava/util/Collection;)Z
 	public static final fun unorderedHashCode (Ljava/util/Collection;)I
 }
 
