@@ -15,6 +15,7 @@ jakarta-servlet = "6.1.0"
 hibernate = "7.4.5.Final"
 jackson = "3.1.5"
 postgresql = "42.7.13"
+mongodb = "5.8.1"
 db-util = "1.0.7"
 testcontainers = "2.0.5"
 junit = "6.0.3"
@@ -70,8 +71,10 @@ junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+mongodb-driver-sync = { module = "org.mongodb:mongodb-driver-sync", version.ref = "mongodb" }
 db-util = { module = "com.vladmihalcea:db-util", version.ref = "db-util" }
 testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version.ref = "testcontainers" }
+testcontainers-mongodb = { module = "org.testcontainers:testcontainers-mongodb" }
 testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgresql" }
 testcontainers-rabbitmq = { module = "org.testcontainers:testcontainers-rabbitmq" }
 kotlin-compile-testing = { module = "dev.zacsweers.kctfork:core", version.ref = "kotlin-compile-testing" }
