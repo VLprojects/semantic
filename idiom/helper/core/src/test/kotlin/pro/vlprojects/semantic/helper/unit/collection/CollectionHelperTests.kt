@@ -4,41 +4,41 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import pro.vlprojects.semantic.helper.collection.hasSameElementsAs
+import pro.vlprojects.semantic.helper.collection.isPermutationOf
 import pro.vlprojects.semantic.helper.collection.unorderedHashCode
 
 class CollectionHelperTests {
 
     @Test
     fun `the same elements in another order are the same`() {
-        assertTrue(listOf(1, 2, 2).hasSameElementsAs(listOf(2, 1, 2)))
+        assertTrue(listOf(1, 2, 2).isPermutationOf(listOf(2, 1, 2)))
     }
 
     @Test
     fun `a list and a set of the same elements are the same`() {
-        assertTrue(listOf(1, 2).hasSameElementsAs(setOf(2, 1)))
+        assertTrue(listOf(1, 2).isPermutationOf(setOf(2, 1)))
     }
 
     @Test
     fun `a repeated element is counted`() {
-        assertFalse(listOf(1, 1, 2).hasSameElementsAs(listOf(1, 2, 2)))
+        assertFalse(listOf(1, 1, 2).isPermutationOf(listOf(1, 2, 2)))
     }
 
     @Test
     fun `a missing element makes them differ`() {
-        assertFalse(listOf(1, 2).hasSameElementsAs(listOf(1, 3)))
-        assertFalse(listOf(1, 2).hasSameElementsAs(listOf(1, 2, 3)))
+        assertFalse(listOf(1, 2).isPermutationOf(listOf(1, 3)))
+        assertFalse(listOf(1, 2).isPermutationOf(listOf(1, 2, 3)))
     }
 
     @Test
     fun `empty collections are the same`() {
-        assertTrue(emptyList<Int>().hasSameElementsAs(emptySet()))
+        assertTrue(emptyList<Int>().isPermutationOf(emptySet()))
     }
 
     @Test
     fun `a null element is an element`() {
-        assertTrue(listOf("a", null).hasSameElementsAs(listOf(null, "a")))
-        assertFalse(listOf("a", null).hasSameElementsAs(listOf("a", "b")))
+        assertTrue(listOf("a", null).isPermutationOf(listOf(null, "a")))
+        assertFalse(listOf("a", null).isPermutationOf(listOf("a", "b")))
     }
 
     @Test
