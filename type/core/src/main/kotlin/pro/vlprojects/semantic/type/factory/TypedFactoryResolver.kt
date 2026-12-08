@@ -8,9 +8,9 @@ import kotlin.reflect.full.createInstance
 
 public class TypedFactoryResolver {
 
-    private val factories = ClassValueCache(::resolveDeclaredFactory)
+    private val factories = CacheByClass(::resolveDeclaredFactory)
 
-    private val valueClasses = ClassValueCache(::resolveDeclaredValueClass)
+    private val valueClasses = CacheByClass(::resolveDeclaredValueClass)
 
     public fun resolveFactory(type: Class<*>): TypedFactory<Typed<Any>, Any> = factories.get(type)
 
