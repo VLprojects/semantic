@@ -5,6 +5,7 @@ import org.springframework.core.convert.TypeDescriptor
 import org.springframework.core.convert.converter.ConditionalGenericConverter
 import org.springframework.core.convert.converter.GenericConverter.ConvertiblePair
 import pro.vlprojects.semantic.type.Typed
+import pro.vlprojects.semantic.type.factory.TypedResolver
 
 public class TypedUnboxingConverter(
     supplier: () -> ConversionService,
@@ -35,8 +36,7 @@ public class TypedUnboxingConverter(
     }
 
     private fun resolveValueType(wrapperType: TypeDescriptor): TypeDescriptor {
-        val typedSupertype = wrapperType.resolvableType.`as`(Typed::class.java)
-        val valueClass = typedSupertype.generics.first().toClass()
+        val valueClass = TypedResolver.resolveValueClass(wrapperType.type)
 
         return wrapperType.toValueType(valueClass)
     }

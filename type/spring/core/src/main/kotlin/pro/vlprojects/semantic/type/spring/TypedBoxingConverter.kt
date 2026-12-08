@@ -6,7 +6,7 @@ import org.springframework.core.convert.converter.ConditionalGenericConverter
 import org.springframework.core.convert.converter.GenericConverter.ConvertiblePair
 import pro.vlprojects.semantic.type.Typed
 import pro.vlprojects.semantic.type.factory.DeclaredFactory
-import pro.vlprojects.semantic.type.factory.TypedFactoryResolver
+import pro.vlprojects.semantic.type.factory.TypedResolver
 
 public class TypedBoxingConverter(
     supplier: () -> ConversionService,
@@ -27,7 +27,7 @@ public class TypedBoxingConverter(
 
     // A rejected value needs no catch: the conversion service wraps it in ConversionFailedException.
     override fun convert(source: Any?, sourceType: TypeDescriptor, targetType: TypeDescriptor): Any? {
-        val factory = TypedFactoryResolver.resolveFactory(targetType.type)
+        val factory = TypedResolver.resolveFactory(targetType.type)
         val valueType = resolveValueType(targetType)
         val value = conversionService.convert(source, sourceType, valueType)
 
@@ -41,7 +41,7 @@ public class TypedBoxingConverter(
     }
 
     private fun resolveValueType(wrapperType: TypeDescriptor): TypeDescriptor {
-        val valueClass = TypedFactoryResolver.resolveValueClass(wrapperType.type)
+        val valueClass = TypedResolver.resolveValueClass(wrapperType.type)
 
         return wrapperType.toValueType(valueClass)
     }

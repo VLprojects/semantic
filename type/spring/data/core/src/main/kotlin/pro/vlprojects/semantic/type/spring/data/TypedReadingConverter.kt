@@ -7,7 +7,7 @@ import org.springframework.core.convert.converter.GenericConverter.ConvertiblePa
 import org.springframework.data.convert.ReadingConverter
 import pro.vlprojects.semantic.type.Typed
 import pro.vlprojects.semantic.type.factory.DeclaredFactory
-import pro.vlprojects.semantic.type.factory.TypedFactoryResolver
+import pro.vlprojects.semantic.type.factory.TypedResolver
 
 @ReadingConverter
 public class TypedReadingConverter(
@@ -29,7 +29,7 @@ public class TypedReadingConverter(
 
     // A rejected value needs no catch: the conversion service wraps it in ConversionFailedException.
     override fun convert(source: Any?, sourceType: TypeDescriptor, targetType: TypeDescriptor): Any? {
-        val factory = TypedFactoryResolver.resolveFactory(targetType.type)
+        val factory = TypedResolver.resolveFactory(targetType.type)
         val valueType = resolveValueType(targetType.type)
         val value = conversionService.convert(source, sourceType, valueType)
 
@@ -37,6 +37,6 @@ public class TypedReadingConverter(
     }
 
     private fun resolveValueType(wrapperClass: Class<*>) = wrapperClass
-        .let(TypedFactoryResolver::resolveValueClass)
+        .let(TypedResolver::resolveValueClass)
         .let(TypeDescriptor::valueOf)
 }

@@ -1,7 +1,7 @@
 package pro.vlprojects.semantic.type.jackson
 
 import pro.vlprojects.semantic.type.factory.TypedFactory
-import pro.vlprojects.semantic.type.factory.TypedFactoryResolver
+import pro.vlprojects.semantic.type.factory.TypedResolver
 import tools.jackson.databind.BeanDescription
 import tools.jackson.databind.DeserializationConfig
 import tools.jackson.databind.JavaType
@@ -21,7 +21,7 @@ internal object TypedDeserializers : Deserializers.Base() {
     override fun hasDeserializerFor(config: DeserializationConfig, type: Class<*>) = type.isTyped()
 
     private fun createTypedDeserializer(wrapperType: JavaType, config: DeserializationConfig): TypedDeserializer {
-        val factory = TypedFactoryResolver.resolveFactory(wrapperType.rawClass)
+        val factory = TypedResolver.resolveFactory(wrapperType.rawClass)
         val valueType = resolveValueType(factory, config)
 
         return TypedDeserializer(wrapperType, factory, valueType)
