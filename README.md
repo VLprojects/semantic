@@ -171,6 +171,7 @@ Depends on nothing: `ddd` and the architecture styles build on it.
 | [`spring/data/jpa`](type/spring/data/jpa/README.md) | a typed value in a JPA entity: a key in `@EmbeddedId`, a reference to another aggregate, a value object; with Hibernate its column is named after the field (`cartId` → `cart_id`), `@AttributeOverride` names another. A typed value without JPA is stored in a column of its value by an `AttributeConverter` that KSP generates | `AbstractJpaTyped`, `TypedColumn`, `TypedAttributeConverter`, `TypedAttributeConverterProcessorProvider` | design |
 | [`spring-boot`](type/spring-boot/autoconfigure/README.md) | auto-configuration of Spring Boot 4: the converters of the conversion service for requests and configuration properties, the Jackson module, each when its module is on the classpath | `TypedConversionAutoConfiguration`, `TypedJacksonAutoConfiguration` | design |
 | [`spring-boot/starter/jpa`](type/spring-boot/starter/jpa/README.md) | one dependency for a JPA service: the auto-configuration, the JPA module and `spring-boot-starter-data-jpa`; the KSP processor of the converters is added by the service | | design |
+| [`spring-boot/starter/mongodb`](type/spring-boot/starter/mongodb) | one dependency for a MongoDB service: the auto-configuration, the MongoDB module and `spring-boot-starter-data-mongodb` | | design |
 | [`version`](type/version) | a version as a value: order, stages, compatibility, increment; sequential, semantic and calendar schemes | | design |
 
 Artifacts are named `semantic-<module>[-<adapter>]` and live in the group
