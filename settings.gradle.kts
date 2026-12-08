@@ -39,6 +39,7 @@ module("semantic-type-spring-data-jpa", "type/spring/data/jpa/core")
 module("semantic-type-spring-data-jpa-ksp", "type/spring/data/jpa/ksp")
 module("semantic-type-spring-data-mongodb", "type/spring/data/mongodb")
 module("semantic-type-spring-boot", "type/spring-boot/autoconfigure")
+module("semantic-type-spring-boot-starter-mongodb", "type/spring-boot/starter/mongodb")
 module("semantic-type-version", "type/version")
 
 module("semantic-math", "math/core")
