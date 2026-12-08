@@ -1,0 +1,20 @@
+public abstract class pro/vlprojects/semantic/type/spring/data/jpa/AbstractJpaTyped : java/io/Serializable, pro/vlprojects/semantic/type/Typed {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Object;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/type/spring/data/jpa/TypedColumn : java/lang/annotation/Annotation {
+}
+
+public final class pro/vlprojects/semantic/type/spring/data/jpa/TypedColumnBinder : org/hibernate/binder/TypeBinder {
+	public fun <init> ()V
+	public synthetic fun bind (Ljava/lang/annotation/Annotation;Lorg/hibernate/boot/spi/MetadataBuildingContext;Lorg/hibernate/mapping/Component;)V
+	public synthetic fun bind (Ljava/lang/annotation/Annotation;Lorg/hibernate/boot/spi/MetadataBuildingContext;Lorg/hibernate/mapping/PersistentClass;)V
+	public fun bind (Lpro/vlprojects/semantic/type/spring/data/jpa/TypedColumn;Lorg/hibernate/boot/spi/MetadataBuildingContext;Lorg/hibernate/mapping/Component;)V
+	public fun bind (Lpro/vlprojects/semantic/type/spring/data/jpa/TypedColumn;Lorg/hibernate/boot/spi/MetadataBuildingContext;Lorg/hibernate/mapping/PersistentClass;)V
+}
+
