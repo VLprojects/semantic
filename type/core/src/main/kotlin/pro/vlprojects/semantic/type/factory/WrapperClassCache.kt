@@ -1,6 +1,6 @@
 package pro.vlprojects.semantic.type.factory
 
-internal class TypedFactoryCache<V>(
+internal class WrapperClassCache<V>(
     private val resolve: (Class<*>) -> V,
 ) : ClassValue<V>() {
 
