@@ -1,6 +1,6 @@
 package pro.vlprojects.semantic.type.factory
 
-internal class ClassCache<V>(
+internal class Cache<V>(
     private val resolve: (Class<*>) -> V,
 ) : ClassValue<V>() {
 
