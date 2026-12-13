@@ -78,7 +78,6 @@ there itself, as the README of `semantic-type-spring-data-mongodb` shows.
 - `@Value` placeholders: they convert with the conversion service of the bean factory, and
   Spring Boot adds no converter beans to it.
 - Headers of `@RabbitListener` and clients of `@HttpExchange`.
-- The starters of the stores.
 
 The modules it configures are `compileOnly`: an auto-configuration turns on when the service has
 the module, and the auto-configuration never brings one.
