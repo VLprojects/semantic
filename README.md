@@ -30,6 +30,15 @@ divided further has a table of its own under it.
 | [`math`](#math) | computations over numbers | math |
 | [`type`](#type) | the types of a model: the role of a class, one plain value as a type, rich value objects | rich, simple, stereo |
 
+The status of a module says how far it is:
+
+| Status | What it means |
+| --- | --- |
+| planned | a directory in the plan, no code yet |
+| design | the API is being designed, the code may be partial |
+| in development, v1 | the first version is being written, pull requests still come |
+| design, v1 | the first version is in `master` with its tests, the API may still change |
+
 ### Architecture
 
 `architecture/` — how a service is put together: the style that decides which layer may call which, the boundary it shows to other systems, the patterns that keep it working under load and failure.
@@ -170,7 +179,7 @@ Depends on nothing: `ddd` and the architecture styles build on it.
 | [`simple/spring`](type/simple/spring/core/README.md) | converters of the Spring conversion service: text or a value to a typed value through the factory the type declares, and back | `TypedBoxingConverter`, `TypedUnboxingConverter` | design, v1 |
 | [`simple/spring/data`](type/simple/spring/data/core/README.md) | converters of `CustomConversions` of Spring Data, shared by JDBC and MongoDB: a typed value is written as its value and read back through the factory the type declares | `TypedReadingConverter`, `TypedWritingConverter` | design, v1 |
 | [`simple/spring/data/jpa`](type/simple/spring/data/jpa/README.md) | a typed value in a JPA entity: a key in `@EmbeddedId`, a reference to another aggregate, a value object; with Hibernate its column is named after the field (`cartId` → `cart_id`), `@AttributeOverride` names another. A typed value without JPA is stored in a column of its value by an `AttributeConverter` that KSP generates | `AbstractJpaTyped`, `TypedColumn`, `TypedAttributeConverter`, `TypedAttributeConverterProcessorProvider` | design, v1 |
-| [`simple/spring-boot`](type/simple/spring-boot/autoconfigure/README.md) | auto-configuration of Spring Boot 4: the converters of the conversion service for requests and configuration properties, the Jackson module, the converters of Spring Data JDBC and MongoDB, each when its module is on the classpath | `TypedConversionAutoConfiguration`, `TypedJacksonAutoConfiguration`, `TypedDataJdbcAutoConfiguration`, `TypedDataMongoAutoConfiguration` | design, v1 |
+| [`simple/spring-boot`](type/simple/spring-boot/autoconfigure/README.md) | auto-configuration of Spring Boot 4: the converters of the conversion service for requests, configuration properties, `@Value`, headers of `@RabbitListener` and clients of `@HttpExchange`, the Jackson module, the converters of Spring Data JDBC and MongoDB, each when its module is on the classpath | `TypedConversionAutoConfiguration`, `TypedRabbitAutoConfiguration`, `TypedHttpServiceAutoConfiguration`, `TypedJacksonAutoConfiguration`, `TypedDataJdbcAutoConfiguration`, `TypedDataMongoAutoConfiguration` | design, v1 |
 | [`simple/spring-boot/starter/jdbc`](type/simple/spring-boot/starter/jdbc/README.md) | one dependency for a Spring Data JDBC service: the auto-configuration, the JDBC module and `spring-boot-starter-data-jdbc` | | design, v1 |
 | [`simple/spring-boot/starter/jpa`](type/simple/spring-boot/starter/jpa/README.md) | one dependency for a JPA service: the auto-configuration, the JPA module and `spring-boot-starter-data-jpa`; the KSP processor of the converters is added by the service | | design, v1 |
 | [`simple/spring-boot/starter/mongodb`](type/simple/spring-boot/starter/mongodb/README.md) | one dependency for a MongoDB service: the auto-configuration, the MongoDB module and `spring-boot-starter-data-mongodb` | | design, v1 |

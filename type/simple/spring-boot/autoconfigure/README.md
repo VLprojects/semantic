@@ -6,7 +6,9 @@ and the service has not declared a bean of its own.
 
 | Auto-configuration | When | What it registers |
 | --- | --- | --- |
-| `convert.TypedConversionAutoConfiguration` | `semantic-type-simple-spring` is present | `TypedBoxingConverter` and `TypedUnboxingConverter`, marked `@ConfigurationPropertiesBinding` |
+| `convert.TypedConversionAutoConfiguration` | `semantic-type-simple-spring` is present | `TypedBoxingConverter` and `TypedUnboxingConverter`, marked `@ConfigurationPropertiesBinding`; `TypedBeanFactoryConversionPostProcessor` for `@Value` |
+| `amqp.TypedRabbitAutoConfiguration` | `semantic-type-simple-spring` and Spring AMQP are present | `TypedRabbitListenerConfigurer` for headers of `@RabbitListener` |
+| `http.TypedHttpServiceAutoConfiguration` | `semantic-type-simple-spring` and `spring-web` are present | `TypedHttpServiceGroupConfigurer` for clients of `@HttpExchange` on `RestClient` |
 | `jackson.TypedJacksonAutoConfiguration` | `semantic-type-simple-jackson` is present | `SemanticTypeModule` |
 | `data.jdbc.TypedDataJdbcAutoConfiguration` | `semantic-type-simple-spring-data-jdbc` is present and Spring Boot configures Spring Data JDBC | `JdbcCustomConversions` with `TypedJdbcReadingConverter` and `TypedJdbcWritingConverter` |
 | `data.mongodb.TypedDataMongoAutoConfiguration` | `semantic-type-simple-spring-data-mongodb` and `spring-boot-data-mongodb` are present | `MongoCustomConversions` with `TypedMongoReadingConverter` and `TypedMongoWritingConverter` |
@@ -35,6 +37,25 @@ class ShopProperties(val defaultCartId: CartId, val limits: Map<CartId, Quantity
 
 class Cart(val id: CartId) // {"id":"0192f0c1-7a3e-7c2d-9b1a-3f4e5d6c7b8a"}
 ```
+
+## Placeholders, messages and HTTP clients
+
+`@Value("${shop.default-cart-id}") cartId: CartId` converts with the conversion service of the bean
+factory, and Spring Boot adds no converter beans to it. `TypedBeanFactoryConversionPostProcessor`
+adds both converters there, when the bean factory has a conversion service: Spring Boot sets one
+unless `SpringApplication.setAddConversionService(false)`.
+
+Spring AMQP resolves `@Header("cartId") cartId: CartId` with a conversion service of its own.
+`TypedRabbitListenerConfigurer` sets the factory of listener methods Spring AMQP builds by default,
+with `TypedBoxingConverter` added. A `RabbitListenerConfigurer` of the service that sets a factory of
+its own takes its place, and the converter then goes there by hand.
+
+A client of `@HttpExchange` writes `@PathVariable cartId: CartId` with the conversion service of its
+proxy factory. `TypedHttpServiceGroupConfigurer` gives the proxy factories of every group of
+`RestClient` a `DefaultFormattingConversionService`, the one they take by default, with
+`TypedUnboxingConverter` added. Groups of `WebClient` are not configured.
+
+## Conversion inside a typed value
 
 A converter bean cannot tell which conversion service Spring Boot adds it to, so it converts the
 value inside a typed value with `ApplicationConversionService.getSharedInstance()`: the standard
@@ -70,14 +91,9 @@ there itself, as the README of `semantic-type-simple-spring-data-mongodb` shows.
 ## Turning it off
 
 - A bean of the service, `TypedBoxingConverter`, `TypedUnboxingConverter`, `SemanticTypeModule`,
-  `JdbcCustomConversions` or `MongoCustomConversions`, takes the place of the one registered here.
+  `JdbcCustomConversions`, `MongoCustomConversions` or any of the configurers above, takes the place
+  of the one registered here.
 - `spring.autoconfigure.exclude` turns an auto-configuration off as a whole.
-
-## Not here yet
-
-- `@Value` placeholders: they convert with the conversion service of the bean factory, and
-  Spring Boot adds no converter beans to it.
-- Headers of `@RabbitListener` and clients of `@HttpExchange`.
 
 The modules it configures are `compileOnly`: an auto-configuration turns on when the service has
 the module, and the auto-configuration never brings one.

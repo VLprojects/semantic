@@ -1,4 +1,6 @@
+pro.vlprojects.semantic.type.simple.spring.boot.amqp.TypedRabbitAutoConfiguration
 pro.vlprojects.semantic.type.simple.spring.boot.convert.TypedConversionAutoConfiguration
 pro.vlprojects.semantic.type.simple.spring.boot.data.jdbc.TypedDataJdbcAutoConfiguration
 pro.vlprojects.semantic.type.simple.spring.boot.data.mongodb.TypedDataMongoAutoConfiguration
+pro.vlprojects.semantic.type.simple.spring.boot.http.TypedHttpServiceAutoConfiguration
 pro.vlprojects.semantic.type.simple.spring.boot.jackson.TypedJacksonAutoConfiguration

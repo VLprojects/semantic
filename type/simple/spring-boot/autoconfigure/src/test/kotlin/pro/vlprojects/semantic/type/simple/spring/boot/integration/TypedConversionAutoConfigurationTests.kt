@@ -4,6 +4,7 @@ import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import org.springframework.boot.autoconfigure.AutoConfigurations
 import org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration
+import org.springframework.boot.convert.ApplicationConversionService
 import org.springframework.boot.http.converter.autoconfigure.HttpMessageConvertersAutoConfiguration
 import org.springframework.boot.test.context.FilteredClassLoader
 import org.springframework.boot.test.context.runner.ApplicationContextRunner
@@ -43,6 +44,19 @@ class TypedConversionAutoConfigurationTests {
 
                 assertThat(properties.cartId).isEqualTo(CartId.of(uuid))
                 assertThat(properties.quantities).isEqualTo(mapOf(CartId.of(uuid) to Quantity.of(3)))
+            }
+    }
+
+    @Test
+    fun `converts typed placeholders of a bean`() {
+        contextRunner
+            .withInitializer { context -> context.beanFactory.conversionService = ApplicationConversionService() }
+            .withUserConfiguration(ShopSettings::class.java)
+            .withPropertyValues("shop.default-cart-id=$uuid")
+            .run { context ->
+                val settings = context.getBean(ShopSettings::class.java)
+
+                assertThat(settings.defaultCartId).isEqualTo(CartId.of(uuid))
             }
     }
 

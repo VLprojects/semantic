@@ -25,4 +25,14 @@ public class TypedConversionAutoConfiguration {
     @ConfigurationPropertiesBinding
     public fun typedUnboxingConverter(): TypedUnboxingConverter =
         TypedUnboxingConverter(ApplicationConversionService::getSharedInstance)
+
+    public companion object {
+
+        // Static: a BeanFactoryPostProcessor runs before the configuration that declares it exists.
+        @Bean
+        @JvmStatic
+        @ConditionalOnMissingBean
+        public fun typedBeanFactoryConversionPostProcessor(): TypedBeanFactoryConversionPostProcessor =
+            TypedBeanFactoryConversionPostProcessor()
+    }
 }

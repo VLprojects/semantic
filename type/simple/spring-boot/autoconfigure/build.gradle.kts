@@ -11,6 +11,8 @@ dependencies {
     compileOnly(libs.spring.boot.data.jdbc)
     compileOnly(project(":semantic-type-simple-spring-data-mongodb"))
     compileOnly(libs.spring.boot.data.mongodb)
+    compileOnly(libs.spring.rabbit)
+    compileOnly(libs.spring.web)
 
     testImplementation(project(":semantic-type-simple-spring"))
     testImplementation(project(":semantic-type-simple-jackson"))
@@ -18,6 +20,9 @@ dependencies {
     testImplementation(libs.spring.boot.data.jdbc)
     testImplementation(project(":semantic-type-simple-spring-data-mongodb"))
     testImplementation(libs.spring.boot.starter.data.mongodb)
+    testImplementation(libs.spring.rabbit)
+    testImplementation(libs.spring.web)
+    testImplementation(libs.spring.test)
     testImplementation(libs.spring.boot.test)
     testImplementation(libs.spring.boot.webmvc)
     testImplementation(libs.spring.boot.http.converter)

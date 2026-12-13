@@ -59,8 +59,8 @@ class WebConfiguration(
 }
 ```
 
-With Spring Boot, `semantic-type-simple-spring-boot` registers both converters for requests and
-configuration properties.
+With Spring Boot, `semantic-type-simple-spring-boot` registers both converters for requests,
+configuration properties, `@Value`, headers of `@RabbitListener` and clients of `@HttpExchange`.
 
 Spring Data writes a typed value to a store and reads it back with converters of its own:
 [`semantic-type-simple-spring-data`](../data/core/README.md) for `CustomConversions`,
