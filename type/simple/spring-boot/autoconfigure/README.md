@@ -1,4 +1,4 @@
-# semantic-type-spring-boot
+# semantic-type-simple-spring-boot
 
 The auto-configuration of the type family for Spring Boot 4. It holds no logic of its own: it
 registers as beans the classes of the other modules, each when its module is on the classpath
@@ -6,10 +6,10 @@ and the service has not declared a bean of its own.
 
 | Auto-configuration | When | What it registers |
 | --- | --- | --- |
-| `convert.TypedConversionAutoConfiguration` | `semantic-type-spring` is present | `TypedBoxingConverter` and `TypedUnboxingConverter`, marked `@ConfigurationPropertiesBinding` |
-| `jackson.TypedJacksonAutoConfiguration` | `semantic-type-jackson` is present | `SemanticTypeModule` |
-| `data.jdbc.TypedDataJdbcAutoConfiguration` | `semantic-type-spring-data-jdbc` is present and Spring Boot configures Spring Data JDBC | `JdbcCustomConversions` with `TypedJdbcReadingConverter` and `TypedJdbcWritingConverter` |
-| `data.mongodb.TypedDataMongoAutoConfiguration` | `semantic-type-spring-data-mongodb` and `spring-boot-data-mongodb` are present | `MongoCustomConversions` with `TypedMongoReadingConverter` and `TypedMongoWritingConverter` |
+| `convert.TypedConversionAutoConfiguration` | `semantic-type-simple-spring` is present | `TypedBoxingConverter` and `TypedUnboxingConverter`, marked `@ConfigurationPropertiesBinding` |
+| `jackson.TypedJacksonAutoConfiguration` | `semantic-type-simple-jackson` is present | `SemanticTypeModule` |
+| `data.jdbc.TypedDataJdbcAutoConfiguration` | `semantic-type-simple-spring-data-jdbc` is present and Spring Boot configures Spring Data JDBC | `JdbcCustomConversions` with `TypedJdbcReadingConverter` and `TypedJdbcWritingConverter` |
+| `data.mongodb.TypedDataMongoAutoConfiguration` | `semantic-type-simple-spring-data-mongodb` and `spring-boot-data-mongodb` are present | `MongoCustomConversions` with `TypedMongoReadingConverter` and `TypedMongoWritingConverter` |
 
 Spring Boot takes the beans from there itself: Spring MVC and WebFlux add every converter bean
 to the conversion service of the requests, `@ConfigurationProperties` binds with the converter
@@ -53,7 +53,7 @@ value where it expects any object, a request keeps the typed value.
 
 A service that declares `JdbcCustomConversions` or a configuration of its own extending
 `AbstractJdbcConfiguration` turns it off and adds both converters there itself, as the README of
-`semantic-type-spring-data-jdbc` shows.
+`semantic-type-simple-spring-data-jdbc` shows.
 
 ## Spring Data MongoDB
 
@@ -65,7 +65,7 @@ converters take the `MappingMongoConverter`, which is built from these conversio
 conversion.
 
 A service that declares `MongoCustomConversions` of its own turns it off and adds both converters
-there itself, as the README of `semantic-type-spring-data-mongodb` shows.
+there itself, as the README of `semantic-type-simple-spring-data-mongodb` shows.
 
 ## Turning it off
 

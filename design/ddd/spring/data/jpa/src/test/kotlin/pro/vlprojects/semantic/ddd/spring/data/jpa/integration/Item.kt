@@ -2,7 +2,7 @@ package pro.vlprojects.semantic.ddd.spring.data.jpa.integration
 
 import pro.vlprojects.semantic.ddd.spring.data.jpa.AbstractJpaEntity
 import pro.vlprojects.semantic.ddd.tactical.id.Identifier
-import pro.vlprojects.semantic.type.spring.data.jpa.AbstractJpaTyped
+import pro.vlprojects.semantic.type.simple.spring.data.jpa.AbstractJpaTyped
 import jakarta.persistence.Embeddable
 import jakarta.persistence.Entity
 

@@ -7,7 +7,7 @@ import pro.vlprojects.semantic.ddd.tactical.aggregate.Revision
 import pro.vlprojects.semantic.ddd.tactical.event.AbstractEvent
 import pro.vlprojects.semantic.ddd.tactical.event.EventMeta
 import pro.vlprojects.semantic.ddd.tactical.id.Identifier
-import pro.vlprojects.semantic.type.AbstractTyped
+import pro.vlprojects.semantic.type.simple.AbstractTyped
 
 class CartId(
     value: Long,

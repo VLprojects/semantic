@@ -1,4 +1,4 @@
-# semantic-type-spring-data-mongodb
+# semantic-type-simple-spring-data-mongodb
 
 Typed values in documents of Spring Data MongoDB: a field, a key in `@Id`, an element of a
 collection, a key and a value of a map and a parameter of a query are written as the value they wrap
@@ -41,11 +41,11 @@ class MongoConfiguration {
 
 | Converter | Direction | How |
 | --- | --- | --- |
-| `TypedMongoReadingConverter` | a value of a document → a typed value | delegates to `TypedReadingConverter` of `semantic-type-spring-data`: converts the value to the type the factory takes (`Date → LocalDate`, `Long → Int`), then calls the factory |
+| `TypedMongoReadingConverter` | a value of a document → a typed value | delegates to `TypedReadingConverter` of `semantic-type-simple-spring-data`: converts the value to the type the factory takes (`Date → LocalDate`, `Long → Int`), then calls the factory |
 | `TypedMongoWritingConverter` | a typed value → a value of a document | takes `value` and writes it as a field of its own class: `LocalDate` goes as the `Date` of Spring Data, not of the driver |
 
 Spring Data MongoDB asks a converter of a typed value for any object and hands the result to the
-driver as it is, so the writing converter of `semantic-type-spring-data` alone would let the codecs
+driver as it is, so the writing converter of `semantic-type-simple-spring-data` alone would let the codecs
 of the driver write the value. The driver writes `LocalDate` at midnight in UTC, while Spring Data
 reads it in the time zone of the JVM: west of UTC the date moves a day back.
 `TypedMongoWritingConverter` passes the value to `MongoConverter.convertToMongoType`, so it is
@@ -60,5 +60,5 @@ MongoDB saves the entity with an upsert. A value the type rejects fails the read
 `ConversionFailedException`.
 
 With Spring Boot nothing to configure: `TypedDataMongoAutoConfiguration` of
-`semantic-type-spring-boot` registers both converters in `MongoCustomConversions`. The configuration
+`semantic-type-simple-spring-boot` registers both converters in `MongoCustomConversions`. The configuration
 above is for a service without Spring Boot.

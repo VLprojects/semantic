@@ -1,17 +1,17 @@
-# semantic-type-spring-boot-starter-mongodb
+# semantic-type-simple-spring-boot-starter-mongodb
 
 One dependency for a Spring Data MongoDB service with typed values. It holds no code, only
 dependencies:
 
 | Dependency | What it gives |
 | --- | --- |
-| `semantic-type-spring-boot` | the auto-configuration of the type family |
-| `semantic-type-spring-data-mongodb` | `TypedMongoReadingConverter` and `TypedMongoWritingConverter` for a field, a key in `@Id`, an element of a collection, a key and a value of a map and a parameter of a query |
+| `semantic-type-simple-spring-boot` | the auto-configuration of the type family |
+| `semantic-type-simple-spring-data-mongodb` | `TypedMongoReadingConverter` and `TypedMongoWritingConverter` for a field, a key in `@Id`, an element of a collection, a key and a value of a map and a parameter of a query |
 | `spring-boot-starter-data-mongodb` | Spring Data MongoDB and the driver |
 
 ```kotlin
 dependencies {
-    implementation("pro.vlprojects.semantic:semantic-type-spring-boot-starter-mongodb")
+    implementation("pro.vlprojects.semantic:semantic-type-simple-spring-boot-starter-mongodb")
 }
 ```
 
@@ -35,9 +35,9 @@ interface CartRepository : CrudRepository<Cart, CartId> {
 
 A typed key of a map has to wrap a `String`. A service with `MongoCustomConversions` of its own adds
 the converters there itself, as the
-[README of `semantic-type-spring-data-mongodb`](../../../spring/data/mongodb/README.md) shows.
+[README of `semantic-type-simple-spring-data-mongodb`](../../../spring/data/mongodb/README.md) shows.
 
 ## Not in the starter
 
-Typed values in requests, in configuration properties and in JSON need `semantic-type-spring` and
-`semantic-type-jackson`: the auto-configuration turns them on when the service adds them.
+Typed values in requests, in configuration properties and in JSON need `semantic-type-simple-spring` and
+`semantic-type-simple-jackson`: the auto-configuration turns them on when the service adds them.

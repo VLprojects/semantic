@@ -9,12 +9,12 @@ plugins {
 apply(plugin = "com.google.devtools.ksp")
 
 dependencies {
-    api(project(":semantic-type"))
+    api(project(":semantic-type-simple"))
     api(libs.jakarta.persistence.api)
     // The binder names the column only where Hibernate maps the entities; another provider skips the annotation.
     compileOnly(libs.hibernate.core)
 
-    "kspTest"(project(":semantic-type-spring-data-jpa-ksp"))
+    "kspTest"(project(":semantic-type-simple-spring-data-jpa-ksp"))
     testImplementation(libs.hibernate.core)
     testImplementation(platform(libs.testcontainers.bom))
     testImplementation(libs.testcontainers.postgresql)

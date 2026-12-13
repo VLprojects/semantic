@@ -1,0 +1,133 @@
+public abstract class pro/vlprojects/semantic/type/simple/AbstractTyped : java/io/Serializable, pro/vlprojects/semantic/type/simple/Typed {
+	public fun <init> (Ljava/lang/Object;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class pro/vlprojects/semantic/type/simple/Typed {
+	public abstract fun getValue ()Ljava/lang/Object;
+}
+
+public abstract interface class pro/vlprojects/semantic/type/simple/comparison/TypedComparable : java/lang/Comparable {
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo (Lpro/vlprojects/semantic/type/simple/comparison/TypedComparable;)I
+}
+
+public final class pro/vlprojects/semantic/type/simple/comparison/TypedComparator : java/util/Comparator {
+	public static final field Factory Lpro/vlprojects/semantic/type/simple/comparison/TypedComparator$Factory;
+	public synthetic fun compare (Ljava/lang/Object;Ljava/lang/Object;)I
+	public fun compare (Lpro/vlprojects/semantic/type/simple/Typed;Lpro/vlprojects/semantic/type/simple/Typed;)I
+}
+
+public final class pro/vlprojects/semantic/type/simple/comparison/TypedComparator$Factory {
+	public final fun naturalOrder ()Lpro/vlprojects/semantic/type/simple/comparison/TypedComparator;
+	public final fun of (Ljava/util/Comparator;)Lpro/vlprojects/semantic/type/simple/comparison/TypedComparator;
+	public final fun reverseOrder ()Lpro/vlprojects/semantic/type/simple/comparison/TypedComparator;
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/type/simple/factory/DeclaredFactory : java/lang/annotation/Annotation {
+	public abstract fun value ()Ljava/lang/Class;
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedBigDecimalFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedBigIntegerFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedBooleanFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedCharFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedDoubleFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedDurationFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
+	public final fun of (Ljava/lang/Object;)Lpro/vlprojects/semantic/type/simple/Typed;
+	public final fun parse (Ljava/lang/String;)Lpro/vlprojects/semantic/type/simple/Typed;
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedFloatFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedInstantFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedIntFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedLocalDateFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedLocalDateTimeFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedLocalTimeFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedLongFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedMonthFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedOffsetDateTimeFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedOffsetTimeFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedPeriodFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedStringFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedUuidFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedYearFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedYearMonthFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/factory/TypedZonedDateTimeFactory : pro/vlprojects/semantic/type/simple/factory/TypedFactory {
+	public fun <init> (Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class pro/vlprojects/semantic/type/simple/resolver/TypedResolver {
+	public static final field INSTANCE Lpro/vlprojects/semantic/type/simple/resolver/TypedResolver;
+	public final fun resolveFactory (Ljava/lang/Class;)Lpro/vlprojects/semantic/type/simple/factory/TypedFactory;
+	public final fun resolveValueClass (Ljava/lang/Class;)Ljava/lang/Class;
+}
+

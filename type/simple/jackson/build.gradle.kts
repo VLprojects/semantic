@@ -3,7 +3,7 @@ plugins {
 }
 
 dependencies {
-    api(project(":semantic-type"))
+    api(project(":semantic-type-simple"))
     api(libs.jackson.databind)
 
     testImplementation(libs.jackson.module.kotlin)
