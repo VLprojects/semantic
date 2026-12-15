@@ -7,12 +7,14 @@ import org.springframework.data.repository.NoRepositoryBean
 import pro.vlprojects.semantic.ddd.spring.data.repository.EntityRepository
 import pro.vlprojects.semantic.ddd.tactical.entity.Entity
 import pro.vlprojects.semantic.ddd.tactical.id.Identifier
+import java.io.Serializable
 import jakarta.persistence.LockModeType
 
 @NoRepositoryBean
-public interface JpaEntityRepository<E : Entity<E, I>, I : Identifier> :
+public interface JpaEntityRepository<E : Entity<E, I>, I> :
     JpaRepository<E, I>,
-    EntityRepository<E, I> {
+    EntityRepository<E, I>
+    where I : Identifier, I : Serializable {
 
     // A derived query would split the name at Or; Hibernate reads id as the identifier whatever the attribute is named.
     @Lock(LockModeType.PESSIMISTIC_WRITE)

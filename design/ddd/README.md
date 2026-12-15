@@ -195,8 +195,10 @@ know its fields and does not name its columns. A key on `AbstractJpaTyped` of
 `semantic-type-spring-data-jpa` is stored in one column named after the field
 of the entity, `identifier`; a service that wants `id` overrides the column in
 its entity. A key of its own maps its fields itself, and a composite key is
-one of them. JPA asks the class of a key to be `Serializable`:
-`AbstractJpaTyped` is, a key of its own declares it.
+one of them. JPA asks the class of a key to be `Serializable`, so the JPA
+bases and repositories take a key that is both an `Identifier` and
+`Serializable`, and a key that is not does not compile: `AbstractJpaTyped` is,
+a key of its own declares it.
 
 `identifier` and `version` are open, so a lazy proxy of Hibernate answers
 with the key it holds, not with its own empty field, and an entity equals its

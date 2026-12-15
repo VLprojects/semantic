@@ -3,6 +3,7 @@ package pro.vlprojects.semantic.ddd.spring.data.jpa
 import pro.vlprojects.semantic.ddd.spring.data.AbstractSpringDataEntity
 import pro.vlprojects.semantic.ddd.tactical.entity.Entity
 import pro.vlprojects.semantic.ddd.tactical.id.Identifier
+import java.io.Serializable
 import jakarta.persistence.EmbeddedId
 import jakarta.persistence.MappedSuperclass
 import jakarta.persistence.PostLoad
@@ -10,7 +11,8 @@ import jakarta.persistence.PostPersist
 import jakarta.persistence.Version
 
 @MappedSuperclass
-public abstract class AbstractJpaEntity<E : Entity<E, I>, I : Identifier> : AbstractSpringDataEntity<E, I>() {
+public abstract class AbstractJpaEntity<E : Entity<E, I>, I> : AbstractSpringDataEntity<E, I>()
+    where I : Identifier, I : Serializable {
 
     @EmbeddedId
     override lateinit var identifier: I

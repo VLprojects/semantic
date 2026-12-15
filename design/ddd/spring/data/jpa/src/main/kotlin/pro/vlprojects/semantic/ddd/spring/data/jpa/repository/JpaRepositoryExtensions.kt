@@ -5,14 +5,16 @@ import pro.vlprojects.semantic.ddd.tactical.entity.Entity
 import pro.vlprojects.semantic.ddd.tactical.exception.AggregateNotFoundException
 import pro.vlprojects.semantic.ddd.tactical.exception.EntityNotFoundException
 import pro.vlprojects.semantic.ddd.tactical.id.Identifier
+import java.io.Serializable
 
-public inline fun <reified E : Entity<E, I>, I : Identifier> JpaEntityRepository<E, I>.findForUpdateByIdOrThrow(
+public inline fun <reified E : Entity<E, I>, I> JpaEntityRepository<E, I>.findForUpdateByIdOrThrow(
     id: I,
-): E = this.findForUpdateByIdOrNull(id)
+): E where I : Identifier, I : Serializable = this.findForUpdateByIdOrNull(id)
     ?: throw EntityNotFoundException(E::class, id)
 
 public inline fun <
     reified A : AggregateRoot<A, I>,
-    I : Identifier,
-> JpaAggregateRepository<A, I>.findForUpdateByIdOrThrow(id: I): A = this.findForUpdateByIdOrNull(id)
-    ?: throw AggregateNotFoundException(A::class, id)
+    I,
+> JpaAggregateRepository<A, I>.findForUpdateByIdOrThrow(id: I): A where I : Identifier, I : Serializable =
+    this.findForUpdateByIdOrNull(id)
+        ?: throw AggregateNotFoundException(A::class, id)
