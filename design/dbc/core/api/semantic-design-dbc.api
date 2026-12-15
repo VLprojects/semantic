@@ -25,6 +25,7 @@ public final class pro/vlprojects/semantic/design/dbc/invariant/Invariant$Factor
 }
 
 public final class pro/vlprojects/semantic/design/dbc/invariant/InvariantExtensionsKt {
+	public static final fun change (Ljava/lang/Object;Ljava/lang/Iterable;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
 	public static final fun verify (Ljava/lang/Iterable;Ljava/lang/Object;)V
 }
 
