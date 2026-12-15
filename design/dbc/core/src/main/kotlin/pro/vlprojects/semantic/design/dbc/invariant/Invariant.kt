@@ -5,7 +5,7 @@ public class Invariant<in T> private constructor(
     private val message: T.() -> String,
 ) {
 
-    public fun verify(target: T) {
+    public fun check(target: T) {
         if (target.holds()) return
 
         throw target.message().let(::InvariantViolationException)

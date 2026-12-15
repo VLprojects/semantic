@@ -17,7 +17,7 @@ public class pro/vlprojects/semantic/design/dbc/condition/PreconditionViolationE
 
 public final class pro/vlprojects/semantic/design/dbc/invariant/Invariant {
 	public static final field Factory Lpro/vlprojects/semantic/design/dbc/invariant/Invariant$Factory;
-	public final fun verify (Ljava/lang/Object;)V
+	public final fun check (Ljava/lang/Object;)V
 }
 
 public final class pro/vlprojects/semantic/design/dbc/invariant/Invariant$Factory {
@@ -26,7 +26,7 @@ public final class pro/vlprojects/semantic/design/dbc/invariant/Invariant$Factor
 
 public final class pro/vlprojects/semantic/design/dbc/invariant/InvariantExtensionsKt {
 	public static final fun change (Ljava/lang/Object;Ljava/lang/Iterable;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
-	public static final fun verify (Ljava/lang/Iterable;Ljava/lang/Object;)V
+	public static final fun check (Ljava/lang/Iterable;Ljava/lang/Object;)V
 }
 
 public class pro/vlprojects/semantic/design/dbc/invariant/InvariantViolationException : pro/vlprojects/semantic/design/dbc/ContractViolationException {
