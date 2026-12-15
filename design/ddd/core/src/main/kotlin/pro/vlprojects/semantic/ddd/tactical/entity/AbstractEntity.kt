@@ -29,7 +29,7 @@ public abstract class AbstractEntity<E : Entity<E, I>, I : Identifier> : Entity<
         else -> identifier == (other as Entity<*, *>).identifier
     }
 
-    override fun hashCode(): Int = identifier.hashCode()
+    final override fun hashCode(): Int = identifier.hashCode()
 
     override fun toString(): String = "${this::class.simpleName} [entity][id: ${identifier.toString().abbreviated()}]"
 }
