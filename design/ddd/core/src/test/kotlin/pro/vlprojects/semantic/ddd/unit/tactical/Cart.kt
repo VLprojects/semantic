@@ -1,6 +1,5 @@
 package pro.vlprojects.semantic.ddd.unit.tactical
 
-import pro.vlprojects.semantic.ddd.dsl.rule
 import pro.vlprojects.semantic.ddd.tactical.aggregate.AbstractAggregateRoot
 import pro.vlprojects.semantic.ddd.tactical.aggregate.BaseRevision
 import pro.vlprojects.semantic.ddd.tactical.aggregate.Revision
@@ -41,9 +40,7 @@ class Cart(
 
     val items = mutableListOf<String>()
 
-    override val invariants get() = INVARIANTS
-
-    fun add(sku: String) = change {
+    fun add(sku: String) = apply {
         items += sku
         register(ItemAdded.of(this, sku, EventMeta.of<ItemAdded>(UuidEventId.new(), NOW)))
     }
@@ -55,7 +52,6 @@ class Cart(
     companion object {
 
         val NOW = Instant.parse("2026-10-23T10:00:00Z")
-        val INVARIANTS = listOf(rule<Cart>({ items.size <= 2 }) { "Cart $identifier holds more than 2 items" })
     }
 }
 

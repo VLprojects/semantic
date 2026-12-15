@@ -1,6 +1,5 @@
 package pro.vlprojects.semantic.ddd.spring.data.unit
 
-import pro.vlprojects.semantic.ddd.dsl.rule
 import pro.vlprojects.semantic.ddd.spring.data.AbstractSpringDataAggregateRoot
 import pro.vlprojects.semantic.ddd.tactical.aggregate.BaseRevision
 import pro.vlprojects.semantic.ddd.tactical.aggregate.Revision
@@ -42,15 +41,8 @@ class Cart(
 
     val items = mutableListOf<String>()
 
-    override val invariants get() = INVARIANTS
-
-    fun add(sku: String) = change {
+    fun add(sku: String) = apply {
         items += sku
         register(ItemAdded.of(this, sku))
-    }
-
-    companion object {
-
-        val INVARIANTS = listOf(rule<Cart>({ items.size <= 2 }) { "Cart $identifier holds more than 2 items" })
     }
 }
