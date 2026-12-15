@@ -6,7 +6,7 @@ import pro.vlprojects.semantic.ddd.tactical.id.Identifier
 import pro.vlprojects.semantic.format.abbreviation.abbreviated
 
 public abstract class AbstractAggregateRoot<A : AggregateRoot<A, I>, I : Identifier> :
-    AbstractEntity<A, I>(),
+    AbstractEntity<I>(),
     AggregateRoot<A, I> {
 
     protected val events: List<Event<A, I>>

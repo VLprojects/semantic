@@ -7,6 +7,6 @@ import pro.vlprojects.semantic.ddd.tactical.entity.Entity
 import pro.vlprojects.semantic.ddd.tactical.id.Identifier
 
 @NoRepositoryBean
-public interface EntityRepository<E : Entity<E, I>, I : Identifier> :
+public interface EntityRepository<E : Entity<I>, I : Identifier> :
     ListCrudRepository<E, I>,
     ListPagingAndSortingRepository<E, I>

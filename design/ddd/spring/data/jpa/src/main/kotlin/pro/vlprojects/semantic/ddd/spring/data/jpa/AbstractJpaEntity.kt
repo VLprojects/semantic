@@ -11,7 +11,7 @@ import jakarta.persistence.PostPersist
 import jakarta.persistence.Version
 
 @MappedSuperclass
-public abstract class AbstractJpaEntity<E : Entity<E, I>, I> : AbstractSpringDataEntity<E, I>()
+public abstract class AbstractJpaEntity<I> : AbstractSpringDataEntity<I>()
     where I : Identifier, I : Serializable {
 
     @EmbeddedId
