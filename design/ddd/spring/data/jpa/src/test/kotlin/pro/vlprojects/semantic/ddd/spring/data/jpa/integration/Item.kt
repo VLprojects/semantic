@@ -15,7 +15,7 @@ class ItemId(
 @Entity
 class Item(
     identifier: ItemId,
-) : AbstractJpaEntity<Item, ItemId>() {
+) : AbstractJpaEntity<ItemId>() {
 
     init {
         this.identifier = identifier

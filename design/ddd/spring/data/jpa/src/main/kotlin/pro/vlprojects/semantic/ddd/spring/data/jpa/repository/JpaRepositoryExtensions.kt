@@ -7,7 +7,7 @@ import pro.vlprojects.semantic.ddd.tactical.exception.EntityNotFoundException
 import pro.vlprojects.semantic.ddd.tactical.id.Identifier
 import java.io.Serializable
 
-public inline fun <reified E : Entity<E, I>, I> JpaEntityRepository<E, I>.findForUpdateByIdOrThrow(
+public inline fun <reified E : Entity<I>, I> JpaEntityRepository<E, I>.findForUpdateByIdOrThrow(
     id: I,
 ): E where I : Identifier, I : Serializable = this.findForUpdateByIdOrNull(id)
     ?: throw EntityNotFoundException(E::class, id)

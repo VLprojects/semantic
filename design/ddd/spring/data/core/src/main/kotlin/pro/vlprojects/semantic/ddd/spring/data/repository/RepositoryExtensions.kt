@@ -9,7 +9,7 @@ import pro.vlprojects.semantic.ddd.tactical.id.Identifier
 import pro.vlprojects.semantic.ddd.tactical.specification.Specification
 
 // Reified, since a repository of Spring Data does not tell the class of its entity.
-public inline fun <reified E : Entity<E, I>, I : Identifier> EntityRepository<E, I>.findByIdOrThrow(id: I): E =
+public inline fun <reified E : Entity<I>, I : Identifier> EntityRepository<E, I>.findByIdOrThrow(id: I): E =
     this.findByIdOrNull(id)
         ?: throw EntityNotFoundException(E::class, id)
 

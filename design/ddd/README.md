@@ -59,9 +59,10 @@ renames it for the receivers. An event is typed by its aggregate and the identif
 it, `Event<Cart, CartId>`, so an event cannot name an aggregate of another
 type. How an aggregate records its events and hands them out is left to it and
 to the adapter that saves it, as Spring Data does with `@DomainEvents`.
-`Entity` and `AggregateRoot` take themselves as the first type parameter,
-`AggregateRoot<Cart, CartId>`, so that a contract can speak of the concrete
-type.
+`AggregateRoot` takes itself as the first type parameter,
+`AggregateRoot<Cart, CartId>`, so that its events name the concrete type;
+`Entity` takes only its identifier, `Entity<LineId>`, since nothing of an entity
+speaks of its own type.
 
 ## Specifications
 

@@ -57,7 +57,7 @@ class Cart(
 
 class Line(
     identifier: CartId,
-) : AbstractEntity<Line, CartId>() {
+) : AbstractEntity<CartId>() {
 
     init {
         this.identifier = identifier
