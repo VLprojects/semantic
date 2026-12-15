@@ -39,11 +39,12 @@ The property of `Identifiable` is `identifier`, not `id`: an aggregate saved by
 Spring Data also implements `Persistable`, and its `getId()` would clash with a
 Kotlin `id` (KT-6653).
 
-An `Identifier` is a `ValueObject`, and the only block that is `Serializable`:
-JPA asks it of the class of a key, `@EmbeddedId` and `@IdClass`, and a
-distributed cache or a session stored outside the process serializes the key.
-Entities, value objects and events are not: nothing in the core sends them
-through Java serialization, and a service that needs it marks its own class.
+An `Identifier` is a bare marker, like `Identifier` of jMolecules: it is not a
+`ValueObject` and not `Serializable`. Java serialization is a matter of the
+store or the transport, not of the model: JPA asks it of the class of a key,
+and `AbstractTyped` and `AbstractJpaTyped` of `semantic-type` already give it;
+a key of its own, a distributed cache or a session stored outside the process
+mark the class that needs it. No block of the core is `Serializable`.
 
 An event carries its meta, the revision of its aggregate and fields of its own. The
 meta, `EventMeta`, holds the id of the event, its name and the time it
@@ -194,7 +195,8 @@ know its fields and does not name its columns. A key on `AbstractJpaTyped` of
 `semantic-type-spring-data-jpa` is stored in one column named after the field
 of the entity, `identifier`; a service that wants `id` overrides the column in
 its entity. A key of its own maps its fields itself, and a composite key is
-one of them.
+one of them. JPA asks the class of a key to be `Serializable`:
+`AbstractJpaTyped` is, a key of its own declares it.
 
 `identifier` and `version` are open, so a lazy proxy of Hibernate answers
 with the key it holds, not with its own empty field, and an entity equals its
