@@ -17,7 +17,7 @@ Packages of `semantic-ddd`, under `pro.vlprojects.semantic.ddd`:
 | Package | What is there |
 | --- | --- |
 | `tactical.id` | `Identifier`, the marker of a key, and `Identifiable`; how a key holds its value is the choice of the service, `AbstractTyped` of `semantic-type` or a class of its own |
-| `tactical.entity` | `Entity` with its version, `Versioned`, and `AbstractEntity` to extend, equal by identifier, with the version set by `assignVersion` |
+| `tactical.entity` | `Entity` with its version, `Versioned`, and `AbstractEntity` to extend, equal by identifier |
 | `tactical.aggregate` | `AggregateRoot`, `Revision` of an aggregate, `AbstractAggregateRoot` that registers events and `BaseRevision` built of any aggregate |
 | `tactical.vo` | `ValueObject` |
 | `tactical.event` | `Event` with its `EventMeta`, built by `EventMeta.of<ItemAdded>(eventId)` with the current time and the class name in kebab case by default; `EventId`, the marker of the id of an event, which the service implements as it likes, and `AbstractEvent` to extend, equal by id |

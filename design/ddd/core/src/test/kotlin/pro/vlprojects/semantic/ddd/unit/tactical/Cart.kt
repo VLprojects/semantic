@@ -67,7 +67,7 @@ class Line(
         this.identifier = identifier
     }
 
-    fun versioned(version: Long) = apply { assignVersion(version) }
+    fun versioned(version: Long) = apply { this.version = version }
 }
 
 class WishList(

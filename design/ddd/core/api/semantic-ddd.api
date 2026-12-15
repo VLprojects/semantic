@@ -41,7 +41,6 @@ public abstract interface class pro/vlprojects/semantic/ddd/tactical/aggregate/R
 public abstract class pro/vlprojects/semantic/ddd/tactical/entity/AbstractEntity : pro/vlprojects/semantic/ddd/tactical/entity/Entity {
 	protected field identifier Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;
 	public fun <init> ()V
-	protected final fun assignVersion (J)V
 	protected final fun change (Lpro/vlprojects/semantic/ddd/tactical/entity/Entity;Lkotlin/jvm/functions/Function1;)Lpro/vlprojects/semantic/ddd/tactical/entity/Entity;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getIdentifier ()Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;
