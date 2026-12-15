@@ -91,6 +91,11 @@ public final class pro/vlprojects/semantic/ddd/tactical/event/EventMeta {
 public final class pro/vlprojects/semantic/ddd/tactical/event/EventMeta$Factory {
 }
 
+public class pro/vlprojects/semantic/ddd/tactical/exception/AggregateAlreadyExistsException : pro/vlprojects/semantic/ddd/tactical/exception/EntityAlreadyExistsException {
+	public fun <init> (Lkotlin/reflect/KClass;Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;Ljava/lang/String;)V
+	public synthetic fun <init> (Lkotlin/reflect/KClass;Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
 public class pro/vlprojects/semantic/ddd/tactical/exception/AggregateNotFoundException : pro/vlprojects/semantic/ddd/tactical/exception/EntityNotFoundException {
 	public fun <init> (Lkotlin/reflect/KClass;Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;Ljava/lang/String;)V
 	public synthetic fun <init> (Lkotlin/reflect/KClass;Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -100,7 +105,7 @@ public class pro/vlprojects/semantic/ddd/tactical/exception/BusinessRuleExceptio
 	public fun <init> (Ljava/lang/String;)V
 }
 
-public class pro/vlprojects/semantic/ddd/tactical/exception/ConflictException : java/lang/RuntimeException {
+public class pro/vlprojects/semantic/ddd/tactical/exception/EntityAlreadyExistsException : java/lang/RuntimeException {
 	public fun <init> (Lkotlin/reflect/KClass;Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;Ljava/lang/String;)V
 	public synthetic fun <init> (Lkotlin/reflect/KClass;Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getEntityClass ()Lkotlin/reflect/KClass;
