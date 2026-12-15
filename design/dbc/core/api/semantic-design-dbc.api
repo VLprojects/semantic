@@ -3,8 +3,8 @@ public abstract class pro/vlprojects/semantic/design/dbc/ContractViolationExcept
 }
 
 public final class pro/vlprojects/semantic/design/dbc/condition/ConditionsKt {
-	public static final fun post (ZLkotlin/jvm/functions/Function0;)V
-	public static final fun pre (ZLkotlin/jvm/functions/Function0;)V
+	public static final fun ensures (ZLkotlin/jvm/functions/Function0;)V
+	public static final fun requires (ZLkotlin/jvm/functions/Function0;)V
 }
 
 public class pro/vlprojects/semantic/design/dbc/condition/PostconditionViolationException : pro/vlprojects/semantic/design/dbc/ContractViolationException {
