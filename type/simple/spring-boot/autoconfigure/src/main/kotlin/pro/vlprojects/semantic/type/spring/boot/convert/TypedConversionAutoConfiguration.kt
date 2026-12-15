@@ -1,0 +1,28 @@
+package pro.vlprojects.semantic.type.spring.boot.convert
+
+import org.springframework.boot.autoconfigure.AutoConfiguration
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
+import org.springframework.boot.context.properties.ConfigurationPropertiesBinding
+import org.springframework.boot.convert.ApplicationConversionService
+import org.springframework.context.annotation.Bean
+import pro.vlprojects.semantic.type.spring.TypedBoxingConverter
+import pro.vlprojects.semantic.type.spring.TypedUnboxingConverter
+
+// A converter bean cannot tell which registry Spring Boot adds it to, so it delegates to the shared service.
+@AutoConfiguration
+@ConditionalOnClass(TypedBoxingConverter::class)
+public class TypedConversionAutoConfiguration {
+
+    @Bean
+    @ConditionalOnMissingBean
+    @ConfigurationPropertiesBinding
+    public fun typedBoxingConverter(): TypedBoxingConverter =
+        TypedBoxingConverter(ApplicationConversionService::getSharedInstance)
+
+    @Bean
+    @ConditionalOnMissingBean
+    @ConfigurationPropertiesBinding
+    public fun typedUnboxingConverter(): TypedUnboxingConverter =
+        TypedUnboxingConverter(ApplicationConversionService::getSharedInstance)
+}

@@ -11,6 +11,7 @@ file per type it extends: `StringHelper.kt`, `InstantHelper.kt`.
 | `text` | `String`, `CharSequence` | the text itself: symbols as a reader sees them, the words of a name |
 | `time` | `Int`, `Long`, `Short`, `Byte` | a `Duration` or a `Period` built from a number: `2.hours()`, `1.month()` |
 | `number` | `Int`, `Long`, `Short`, `Byte`, `BigDecimal` | the sign of a number, a narrowing that refuses to lose a digit |
+| `collection` | `Collection` | comparison without the order, a hash code without the order |
 | `lang` | `Any`, `KClass` | planned |
 
 A helper extends a type that already exists and knows nothing of the domain:
@@ -91,6 +92,18 @@ brings it to one form before it is compared or stored.
 ```kotlin
 "order  42\t\tid".collapse('_', Char::isWhitespace) // order_42_id
 "a-_b_-_c".collapse('-', listOf('-', '_'))          // a-b-c
+```
+
+## Collections
+
+Two collections are the same when they hold the same elements as many times,
+in any order. A hash code made the same way agrees with that comparison.
+
+```kotlin
+listOf(1, 2, 2).isEqualUnordered(listOf(2, 1, 2)) // true
+listOf(1, 1, 2).isEqualUnordered(listOf(1, 2, 2)) // false
+listOf("a", "b", "a").toCardinalityMap()    // {a=2, b=1}
+listOf("a", "b").unorderedHashCode() == listOf("b", "a").unorderedHashCode() // true
 ```
 
 ## Numbers

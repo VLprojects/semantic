@@ -5,10 +5,11 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.springframework.data.jpa.repository.support.JpaRepositoryFactory
-import pro.vlprojects.semantic.ddd.architecture.error.NotFoundException
 import pro.vlprojects.semantic.ddd.spring.data.jpa.integration.Cart
 import pro.vlprojects.semantic.ddd.spring.data.jpa.integration.CartId
 import pro.vlprojects.semantic.ddd.spring.data.jpa.integration.Database.runInTransaction
+import pro.vlprojects.semantic.ddd.spring.data.repository.findByIdOrThrow
+import pro.vlprojects.semantic.ddd.tactical.exception.AggregateNotFoundException
 import java.util.concurrent.atomic.AtomicLong
 import jakarta.persistence.EntityManager
 
@@ -33,12 +34,12 @@ class JpaAggregateRepositoryTests {
     fun `an aggregate that is not stored is not found`() {
         SQLStatementCountValidator.reset()
 
-        val error = assertThrows<NotFoundException> {
+        val error = assertThrows<AggregateNotFoundException> {
             runInTransaction { createCarts().findByIdOrThrow(cartId) }
         }
 
         SQLStatementCountValidator.assertSelectCount(1)
-        assertEquals("Entity not found [id: $cartId]", error.message)
+        assertEquals("Aggregate is not found, [class: Cart, id: $cartId]", error.message)
     }
 
     private fun EntityManager.createCarts() = JpaRepositoryFactory(this).getRepository(CartRepository::class.java)

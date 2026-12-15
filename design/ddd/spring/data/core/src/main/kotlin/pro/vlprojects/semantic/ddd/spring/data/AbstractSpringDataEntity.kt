@@ -2,9 +2,9 @@ package pro.vlprojects.semantic.ddd.spring.data
 
 import org.springframework.data.domain.Persistable
 import org.springframework.data.util.ProxyUtils
-import pro.vlprojects.semantic.ddd.tactical.Entity
-import pro.vlprojects.semantic.ddd.tactical.Identifier
-import pro.vlprojects.semantic.ddd.tactical.base.AbstractEntity
+import pro.vlprojects.semantic.ddd.tactical.entity.AbstractEntity
+import pro.vlprojects.semantic.ddd.tactical.entity.Entity
+import pro.vlprojects.semantic.ddd.tactical.id.Identifier
 import org.springframework.data.annotation.Transient as StoreTransient
 
 public abstract class AbstractSpringDataEntity<E : Entity<E, I>, I : Identifier> :

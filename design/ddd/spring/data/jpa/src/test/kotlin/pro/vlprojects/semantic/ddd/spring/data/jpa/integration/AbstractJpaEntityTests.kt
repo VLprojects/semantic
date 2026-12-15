@@ -26,11 +26,11 @@ class AbstractJpaEntityTests {
     }
 
     @Test
-    fun `the key is stored in the id column`() {
+    fun `the key is stored in the column named after the identifier`() {
         runInTransaction { persist(Item(itemId)) }
 
         val stored = runInTransaction {
-            createNativeQuery("select id from item where id = :id", Long::class.java)
+            createNativeQuery("select identifier from item where identifier = :id", Long::class.java)
                 .setParameter("id", itemId.value)
                 .singleResult
         }

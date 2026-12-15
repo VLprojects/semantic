@@ -2,15 +2,17 @@ package pro.vlprojects.semantic.ddd.spring.data.unit
 
 import pro.vlprojects.semantic.ddd.dsl.rule
 import pro.vlprojects.semantic.ddd.spring.data.AbstractSpringDataAggregateRoot
-import pro.vlprojects.semantic.ddd.tactical.EventMeta
-import pro.vlprojects.semantic.ddd.tactical.Revision
-import pro.vlprojects.semantic.ddd.tactical.base.AbstractEvent
-import pro.vlprojects.semantic.ddd.tactical.base.AbstractId
-import pro.vlprojects.semantic.ddd.tactical.base.BaseRevision
+import pro.vlprojects.semantic.ddd.tactical.aggregate.BaseRevision
+import pro.vlprojects.semantic.ddd.tactical.aggregate.Revision
+import pro.vlprojects.semantic.ddd.tactical.event.AbstractEvent
+import pro.vlprojects.semantic.ddd.tactical.event.EventMeta
+import pro.vlprojects.semantic.ddd.tactical.id.Identifier
+import pro.vlprojects.semantic.type.AbstractTyped
 
 class CartId(
     value: Long,
-) : AbstractId<Long>(value)
+) : AbstractTyped<Long>(value),
+    Identifier
 
 class ItemAdded(
     meta: EventMeta,
@@ -20,7 +22,11 @@ class ItemAdded(
 
     companion object Factory {
 
-        fun of(cart: Cart, sku: String) = ItemAdded(EventMeta.of<ItemAdded>(), BaseRevision.of(cart), sku)
+        fun of(cart: Cart, sku: String) = ItemAdded(
+            EventMeta.of<ItemAdded>(UuidEventId.new()),
+            BaseRevision.of(cart),
+            sku,
+        )
     }
 }
 

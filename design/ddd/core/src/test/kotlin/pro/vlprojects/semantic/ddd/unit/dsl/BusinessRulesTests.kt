@@ -4,10 +4,10 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertDoesNotThrow
 import org.junit.jupiter.api.assertThrows
-import pro.vlprojects.semantic.ddd.architecture.error.BusinessRuleException
 import pro.vlprojects.semantic.ddd.dsl.check
 import pro.vlprojects.semantic.ddd.dsl.checkRule
 import pro.vlprojects.semantic.ddd.dsl.rule
+import pro.vlprojects.semantic.ddd.tactical.exception.BusinessRuleException
 
 class BusinessRulesTests {
 

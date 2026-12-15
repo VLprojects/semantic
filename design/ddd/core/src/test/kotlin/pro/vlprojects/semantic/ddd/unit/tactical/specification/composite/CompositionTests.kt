@@ -2,7 +2,7 @@ package pro.vlprojects.semantic.ddd.unit.tactical.specification.composite
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import pro.vlprojects.semantic.ddd.tactical.Specification
+import pro.vlprojects.semantic.ddd.tactical.specification.Specification
 import pro.vlprojects.semantic.ddd.tactical.specification.composite.Always
 import pro.vlprojects.semantic.ddd.tactical.specification.composite.Never
 import pro.vlprojects.semantic.ddd.tactical.specification.composite.allOf

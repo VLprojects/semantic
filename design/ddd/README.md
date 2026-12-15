@@ -1,13 +1,14 @@
 # semantic-ddd
 
-Tactical building blocks of domain-driven design for Kotlin and Java: typed
+Tactical building blocks of domain-driven design for Kotlin and Java:
 identifiers, entities, aggregate roots, domain events, business rules,
-specifications and domain errors. The core is plain Kotlin; Jackson, Spring Data with its stores,
+specifications and domain errors. The core is plain Kotlin; Spring Data with its stores,
 JPA and MongoDB, and Spring Boot live in modules of their own.
 
 The contracts of the core are in place, and so are the base classes of the
-Spring Data and JPA modules and the whole Jackson module; the MongoDB and Spring
-Boot modules are empty so far.
+Spring Data and JPA modules; the MongoDB and Spring Boot modules are empty so
+far. Identifiers in JSON are written by `semantic-type-jackson` for a key on
+`Typed`.
 
 ## The core
 
@@ -15,16 +16,21 @@ Packages of `semantic-ddd`, under `pro.vlprojects.semantic.ddd`:
 
 | Package | What is there |
 | --- | --- |
-| `tactical` | The building blocks, side by side: `DomainObject` they all extend, with `typeName`, the class name in kebab case, on an object and on its class; `Identifier`, `BoxedIdentifier`, a key that boxes one serializable value such as a `UUID` or a `Long`, `Identifiable`, `Entity` with its version, `AggregateRoot`, `Revision` of an aggregate, `Versioned`, `ValueObject`, `Event` with its `EventMeta`, built by `EventMeta.of<ItemAdded>()` with a new `EventId`, the current time and the class name in kebab case by default, `BusinessRule`, `Specification` |
+| `tactical.id` | `Identifier`, the marker of a key, and `Identifiable`; how a key holds its value is the choice of the service, `AbstractTyped` of `semantic-type` or a class of its own |
+| `tactical.entity` | `Entity` with its version, `Versioned`, and `AbstractEntity` to extend, equal by identifier, with the version set by `assignVersion` |
+| `tactical.aggregate` | `AggregateRoot`, `Revision` of an aggregate, `AbstractAggregateRoot` that registers events and `BaseRevision` built of any aggregate |
+| `tactical.vo` | `ValueObject` |
+| `tactical.event` | `Event` with its `EventMeta`, built by `EventMeta.of<ItemAdded>(eventId)` with the current time and the class name in kebab case by default; `EventId`, the marker of the id of an event, which the service implements as it likes, and `AbstractEvent` to extend, equal by id |
+| `tactical.rule` | `BusinessRule` |
+| `tactical.specification` | `Specification` |
 | `tactical.specification.composite` | The parts a specification is composed of: `AllOf`, `AnyOf` and `Not` hold other specifications, `Always` and `Never` hold for every candidate and for none, `allOf` and `anyOf` combine any number of specifications |
-| `tactical.base` | Base classes to extend, free of any framework: `AbstractEntity` and `AbstractId` equal by identifier and value, the version of an entity set by `assignVersion`, `AbstractAggregateRoot` that registers events, `BaseRevision` built of any aggregate, `AbstractEvent` equal by id, and `EventId` on a `UUID`, the default id of an event |
+| `tactical.exception` | What the blocks raise, with no layer of the application in it: `EntityNotFoundException` and `AggregateNotFoundException` that keep the class of the entity and its identifier, `ConflictException` of an entity that clashes with its stored state, `BusinessRuleException` of a broken rule. Every one is open: a service extends one for an entity of its own and marks it with its layer |
 | `dsl` | The ways to write the blocks down: `rule` builds a `BusinessRule`, `check` runs a list of them, `checkRule` checks a one-off condition |
-| `architecture.error` | What a layer of the application raises, not a pattern of the model: `DomainException` and the refusals a service extends, `NotFoundException`, `ConflictException`, `BusinessRuleException` |
 
 The strategic patterns, bounded contexts and the like, will get a `strategic`
 package of their own.
 
-The contracts are interfaces; `tactical.base` gives classes to extend. What
+The contracts are interfaces; the package of each gives a class to extend, free of any framework. What
 needs a framework, handing the events out on save, telling a new aggregate from
 a saved one, the mapping of the identifier and the version and the proxies, is
 left to the Spring Data modules.
@@ -33,17 +39,21 @@ The property of `Identifiable` is `identifier`, not `id`: an aggregate saved by
 Spring Data also implements `Persistable`, and its `getId()` would clash with a
 Kotlin `id` (KT-6653).
 
-An `Identifier` is a `ValueObject`, and the only block that is `Serializable`:
-JPA asks it of the class of a key, `@EmbeddedId` and `@IdClass`, and a
-distributed cache or a session stored outside the process serializes the key.
-Entities, value objects and events are not: nothing in the core sends them
-through Java serialization, and a service that needs it marks its own class.
+An `Identifier` is a bare marker, like `Identifier` of jMolecules: it is not a
+`ValueObject` and not `Serializable`. Java serialization is a matter of the
+store or the transport, not of the model: JPA asks it of the class of a key,
+and `AbstractTyped` and `AbstractJpaTyped` of `semantic-type` already give it;
+a key of its own, a distributed cache or a session stored outside the process
+mark the class that needs it. No block of the core is `Serializable`.
 
 An event carries its meta, the revision of its aggregate and fields of its own. The
 meta, `EventMeta`, holds the id of the event, its name and the time it
 happened; the revision, `Revision`, built by `BaseRevision.of(aggregate)`, holds the
 name, the identifier and the version of the aggregate. Both are set once when the event
-is raised. The name of an event and of an aggregate is its `typeName`, the class in kebab case, `ItemAdded` is
+is raised. The id of an event is an `EventId`, a marker over `Identifier` with no value
+of its own: a `UUID` or anything else is the choice of the service, which
+implements it, for example on `AbstractTyped` of `semantic-type`, and hands a new
+one to `EventMeta.of`. The name of an event and of an aggregate is its class in kebab case, `ItemAdded` is
 `item-added` and `ShoppingCart` is `shopping-cart`, so renaming a class
 renames it for the receivers. An event is typed by its aggregate and the identifier of
 it, `Event<Cart, CartId>`, so an event cannot name an aggregate of another
@@ -80,43 +90,6 @@ to combine `allOf` is `Always` and `anyOf` is `Never`. A null that should not
 be there weakens the rule silently: a filter that must hold is passed as it is,
 never through `?.let`.
 
-## Jackson
-
-`semantic-ddd-jackson` gives `SemanticDddModule`, a module of Jackson 3 under
-`pro.vlprojects.semantic.ddd.jackson`. It writes a `BoxedIdentifier` as the
-value it boxes, `42` or `"0192f0c1-…"`, not `{"value": 42}`, and reads it back
-through the constructor of the identifier that takes that value. It adds no
-serializer or deserializer of its own: Jackson treats `value` as if it carried
-`@JsonValue` and that constructor as if it carried
-`@JsonCreator(mode = DELEGATING)`, so the identifier needs no annotation. A
-value the constructor rejects fails the reading, as any other invalid input
-does.
-
-```kotlin
-val mapper = JsonMapper.builder()
-    .addModule(SemanticDddModule())
-    .build()
-```
-
-The module is listed for `ServiceLoader`, so `findAndAddModules()` finds it,
-and so does Spring Boot, which looks for modules by default.
-
-The module reads an identifier only through its public constructor of the value
-and turns off every other constructor that takes an argument, a private one or
-one of another type, with jackson-module-kotlin too. An identifier built by a
-factory hides its constructor and marks that factory with `@JsonCreator`, in
-Kotlin with `@JvmStatic` in the companion; a `@JsonCreator` or
-`@ConstructorProperties` on a constructor wins over the module. An identifier
-written another way turns `value` off with `@get:JsonValue(false)` and marks its
-own member with `@get:JsonValue`.
-
-A key of a map is written as the value it boxes. Jackson by itself reads a key
-back only through a constructor or a factory of a `String`, and the module turns
-off every constructor but the one of the value: an identifier of a `String` is
-read back from a key, an identifier of another type through a factory of a
-`String` marked `@JsonCreator` or named `valueOf` or `fromString`, or through a
-key deserializer of its own.
-
 ## Spring Data
 
 `semantic-ddd-spring-data` gives `AbstractSpringDataAggregateRoot`, the base an
@@ -152,8 +125,10 @@ proxy class of a store counts as the class of the entity.
 is the repository of an entity, for a table of an admin page that lists entities
 which are not roots: a `ListCrudRepository` and a
 `ListPagingAndSortingRepository` of Spring Data, which give saving, finding,
-counting and deleting, sorted and by page, with `findByIdOrThrow`, which raises
-`NotFoundException` of the core when there is no such entity.
+counting and deleting, sorted and by page. `findByIdOrThrow`, an extension as
+`findByIdOrNull` of Spring Data is, raises `EntityNotFoundException` of the core
+when there is no such entity, `AggregateNotFoundException` on a repository of a
+root: it is reified, since a repository does not tell the class of its entity.
 `AggregateRepository` extends it for an aggregate root and adds nothing yet:
 it takes a root only. A store gives a repository of its own on top of each,
 `JpaEntityRepository` and `JpaAggregateRepository` with `JpaRepository`.
@@ -163,7 +138,7 @@ it takes a root only. A store gives a repository of its own on top of each,
 which hands a `FetchableFluentQuery` of Spring Data to a lambda: sort, limit,
 project, take a page, a slice, a window or a stream. The other methods say in
 their name what the lambda would do and are written through it. `findOne` gives
-one or null, `findOneOrThrow` raises `NotFoundException` instead. `findAll`
+one or null, `findOneOrThrow` raises `EntityNotFoundException` instead. `findAll`
 gives every candidate in a list, and a suffix tells another shape of the same:
 `findAllPaged` a page with the total of rows, `findAllSliced` a page with no
 total, for a table where counting the rows costs too much, `findAllStreamed` a
@@ -195,28 +170,35 @@ root, since a class has one superclass.
 
 ```kotlin
 @Embeddable
-class CartId(override val value: Long) : BoxedIdentifier<Long>
+class CartId private constructor(value: Long) : AbstractJpaTyped<Long>(value), Identifier {
+
+    companion object Factory : TypedLongFactory<CartId>(::CartId)
+}
 
 @Entity
-class Cart(identifier: CartId) : AbstractJpaAggregateRoot<Cart, CartId>() {
+class Cart : AbstractJpaAggregateRoot<Cart, CartId>() {
 
-    init {
-        this.identifier = identifier
+    companion object Factory {
+
+        fun of(identifier: CartId) = Cart().apply { this.identifier = identifier }
     }
 }
 ```
 
 The Spring Data bases know nothing of JPA, so the JPA bases override their
-members with the mapping: `identifier` is the `@EmbeddedId`, its `value`
-stored in the column `id`, neither null nor updated; `version` is the
+members with the mapping: `identifier` is the `@EmbeddedId`; `version` is the
 `@Version`; `markPersisted()` runs on `@PostPersist` and `@PostLoad`, so
-`isNew()` turns false once the entity is persisted or loaded. The key of a
-JPA base is a `BoxedIdentifier`, so the value it boxes is always there to map; a
-composite key needs a base of its own.
+`isNew()` turns false once the entity is persisted or loaded.
 
-The class of the key does not extend `AbstractId` of the core: JPA builds it by
-a constructor with no arguments, and `AbstractId` has none. It implements
-`BoxedIdentifier` and its own equality.
+The key of a JPA base is any `Identifier` that JPA embeds: the base does not
+know its fields and does not name its columns. A key on `AbstractJpaTyped` of
+`semantic-type-spring-data-jpa` is stored in one column named after the field
+of the entity, `identifier`; a service that wants `id` overrides the column in
+its entity. A key of its own maps its fields itself, and a composite key is
+one of them. JPA asks the class of a key to be `Serializable`, so the JPA
+bases and repositories take a key that is both an `Identifier` and
+`Serializable`, and a key that is not does not compile: `AbstractJpaTyped` is,
+a key of its own declares it.
 
 `identifier` and `version` are open, so a lazy proxy of Hibernate answers
 with the key it holds, not with its own empty field, and an entity equals its
@@ -238,8 +220,8 @@ interface CartRepository : JpaAggregateRepository<Cart, CartId>
 transaction ends: `@Lock(PESSIMISTIC_WRITE)` on a query of its own, one
 `SELECT … FOR UPDATE`, `FOR NO KEY UPDATE` on PostgreSQL. Another transaction
 that locks the same row waits for this one to end.
-`findForUpdateByIdOrThrow` raises `NotFoundException`, as `findByIdOrThrow`
-does. The query is written out: Spring Data would split a derived name at
+`findForUpdateByIdOrThrow` raises `EntityNotFoundException` or
+`AggregateNotFoundException`, as `findByIdOrThrow` does. The query is written out: Spring Data would split a derived name at
 `Or`. It compares `id`, which Hibernate reads as the identifier of the entity
 whatever its attribute is named. How long a transaction waits for the lock is
 up to the service: the library sets no timeout, as it sets none for any other
@@ -255,12 +237,11 @@ carts.findForUpdateByIdOrThrow(cartId).add(item)
 ![Modules, and what each takes from the one it builds on](../../docs/assets/dependencies-light.svg#gh-light-mode-only)
 ![Modules, and what each takes from the one it builds on](../../docs/assets/dependencies-dark.svg#gh-dark-mode-only)
 
-Eight artifacts, group `pro.vlprojects.semantic`:
+Seven artifacts, group `pro.vlprojects.semantic`:
 
 | Artifact | For | Depends on |
 | --- | --- | --- |
 | `semantic-ddd` | any JVM code: the building blocks | `semantic-format` |
-| `semantic-ddd-jackson` | identifiers in JSON, with Spring or without | core, `jackson-databind` 3 |
 | `semantic-ddd-spring-data` | what every Spring Data store shares: `Persistable`, events handed out on save | core, `spring-data-commons`, `spring-aop` |
 | `semantic-ddd-spring-data-jpa` | aggregates mapped with JPA | the Spring Data module, `jakarta.persistence-api`, `spring-data-jpa` |
 | `semantic-ddd-spring-data-mongodb` | aggregates stored in MongoDB | the Spring Data module, `spring-data-mongodb` |
@@ -269,22 +250,20 @@ Eight artifacts, group `pro.vlprojects.semantic`:
 | `semantic-ddd-spring-boot-starter-mongodb` | the way in for a MongoDB service: dependencies only | the Spring Boot and MongoDB modules, `spring-boot-starter-data-mongodb` |
 
 A service takes the starter of its store, JPA or MongoDB, and gets with it the
-modules of the family for that store and the Spring Boot starter of that store;
-`semantic-ddd-jackson` the service adds itself. JPA without Spring Data is not
-supported.
+modules of the family for that store and the Spring Boot starter of that store.
+JPA without Spring Data is not supported.
 
 The naming follows the Spring Boot reference: a module of your own is
 `<name>-spring-boot`, a starter is `<name>-spring-boot-starter-<store>`. A store
 module is named as in Spring Data, `spring-data-jpa` and `spring-data-mongodb`.
 Configuration keys live under `semantic.ddd`.
 
-Directories follow the types of module, core, Jackson, Spring and Spring Boot,
+Directories follow the types of module, core, Spring and Spring Boot,
 and drop the prefix the path already gives:
 
 ```
 design/ddd/
 ├── core/                    semantic-ddd
-├── jackson/                 semantic-ddd-jackson
 ├── spring/
 │   └── data/
 │       ├── core/            semantic-ddd-spring-data
@@ -302,7 +281,6 @@ A new store goes next to its kin: its Spring Data module under `spring/data/`,
 its starter under `spring-boot/starter/`.
 
 Packages follow the artifacts: `pro.vlprojects.semantic.ddd`,
-`pro.vlprojects.semantic.ddd.jackson`,
 `pro.vlprojects.semantic.ddd.spring.data`,
 `pro.vlprojects.semantic.ddd.spring.data.jpa`,
 `pro.vlprojects.semantic.ddd.spring.data.mongodb`,

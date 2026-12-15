@@ -1,0 +1,13 @@
+package pro.vlprojects.semantic.type.spring.data.jpa.unit
+
+import jakarta.persistence.EmbeddedId
+import jakarta.persistence.Entity
+import jakarta.persistence.OneToMany
+
+@Entity
+class Wishlist(
+    @EmbeddedId
+    val id: PurchaseId,
+    @OneToMany
+    val carts: List<Cart>,
+)

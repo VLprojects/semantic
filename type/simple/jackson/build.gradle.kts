@@ -1,0 +1,10 @@
+plugins {
+    id("semantic.kotlin-library")
+}
+
+dependencies {
+    api(project(":semantic-type"))
+    api(libs.jackson.databind)
+
+    testImplementation(libs.jackson.module.kotlin)
+}

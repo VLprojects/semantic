@@ -9,9 +9,9 @@ import org.springframework.data.domain.AfterDomainEventPublication
 import org.springframework.data.domain.DomainEvents
 import org.springframework.data.util.AnnotationDetectionMethodCallback
 import org.springframework.util.ReflectionUtils
-import pro.vlprojects.semantic.ddd.architecture.error.BusinessRuleException
 import pro.vlprojects.semantic.ddd.spring.data.AbstractSpringDataAggregateRoot
-import pro.vlprojects.semantic.ddd.tactical.base.BaseRevision
+import pro.vlprojects.semantic.ddd.tactical.aggregate.BaseRevision
+import pro.vlprojects.semantic.ddd.tactical.exception.BusinessRuleException
 import java.lang.reflect.Modifier
 
 class AbstractSpringDataAggregateRootTests {

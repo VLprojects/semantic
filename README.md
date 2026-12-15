@@ -28,7 +28,7 @@ divided further has a table of its own under it.
 | [`design`](#design) | approaches to designing a model and its abstractions | algebra, dbc, ddd, pattern |
 | [`idiom`](#idiom) | extensions of the Kotlin standard library | format, helper |
 | [`math`](#math) | computations over numbers | math |
-| [`type`](#type) | rich value objects, a module per category | version |
+| [`type`](#type) | the types of a model: the role of a class, one plain value as a type, rich value objects | rich, simple, stereo |
 
 ### Architecture
 
@@ -99,7 +99,7 @@ Depends on nothing: `ddd` and the architecture styles build on it.
 | --- | --- | --- | --- |
 | [`algebra`](design/algebra/core) | orders and algebraic structures with their laws, the vocabulary of Algebra-Driven Design | `relation`, `structure` | planned |
 | [`dbc`](design/dbc/core) | design by contract: conditions of a call and invariants of a type, checked at run time | `condition`, `invariant` | design |
-| [`ddd`](#ddd) | domain-driven design with Jackson, Spring Data and Spring Boot adapters | core, jackson, spring-boot, spring/data | |
+| [`ddd`](#ddd) | domain-driven design with Spring Data and Spring Boot adapters | core, spring-boot, spring/data | |
 | [`pattern`](design/pattern/README.md) | classic patterns of objects grouped as the Gang of Four groups them, and enterprise patterns of Fowler; a registry, its registrar, a factory, a resolver and Plugin first | `creational.registry`, `creational.factory`, `behavioral.resolver`, `enterprise.configuration` | design |
 
 #### DDD
@@ -108,8 +108,7 @@ Depends on nothing: `ddd` and the architecture styles build on it.
 
 | Directory | What it is | Contents | Status |
 | --- | --- | --- | --- |
-| [`core`](design/ddd/README.md) | tactical DDD without a framework: identifiers, entities, aggregate roots with events, specifications, domain errors | `tactical`, `dsl`, `architecture.error`, `support` | design, v1 |
-| [`jackson`](design/ddd/jackson) | an identifier in JSON as the value it boxes; no Spring | | design, v1 |
+| [`core`](design/ddd/README.md) | tactical DDD without a framework: identifiers, entities, aggregate roots with events, specifications, domain errors | `tactical`, `dsl`, `support` | design, v1 |
 | [`spring-boot`](#spring-boot) | auto-configuration of the modules and the starters of a service | autoconfigure, starter | |
 | [`spring/data`](#spring-data) | bases of aggregates a Spring Data repository saves, and their mapping | core, jpa, mongodb | |
 
@@ -160,11 +159,22 @@ Depends on nothing: `ddd` and the architecture styles build on it.
 
 ### Type
 
-`type/` — rich value objects: a value that checks itself when created and carries its own operations, so a model speaks in versions, not strings. A module per category.
+`type/` — the types of a model, in three groups: `stereo` — the role of a class, `simple` — one plain value wrapped in a type of the model, `rich` — rich value objects that check themselves when created and carry their own operations, a module per category.
 
 | Directory | What it is | Contents | Status |
 | --- | --- | --- | --- |
-| [`version`](type/version) | a version as a value: order, stages, compatibility, increment; sequential, semantic and calendar schemes | | design |
+| [`stereo/core`](type/stereo/README.md) | the role of a class of a service, in a catalog of the JAR in the format of jMolecules that Spring Tools reads | `@Stereotype` | design |
+| [`stereo/ksp`](type/stereo/README.md) | the KSP processor that writes the catalog of the roles into the JAR | `StereotypeProcessorProvider` | design |
+| [`simple/core`](type/simple/core/README.md) | one plain value wrapped in a type of the model: equal by class and value, made by a factory from a value or from text, compared by value | `Typed`, `AbstractTyped`, `TypedFactory`, `DeclaredFactory`, aliases and factories for common values: `TypedString`, `TypedUuid`, `TypedInstant`; `TypedComparable`, `TypedComparator` | design, v1 |
+| [`simple/jackson`](type/simple/jackson/README.md) | Jackson 3 module: a typed value is written as its plain value, read back through the factory the type declares, map keys included | `SemanticTypeModule` | design, v1 |
+| [`simple/spring`](type/simple/spring/core/README.md) | converters of the Spring conversion service: text or a value to a typed value through the factory the type declares, and back | `TypedBoxingConverter`, `TypedUnboxingConverter` | design, v1 |
+| [`simple/spring/data`](type/simple/spring/data/core/README.md) | converters of `CustomConversions` of Spring Data, shared by JDBC and MongoDB: a typed value is written as its value and read back through the factory the type declares | `TypedReadingConverter`, `TypedWritingConverter` | design, v1 |
+| [`simple/spring/data/jpa`](type/simple/spring/data/jpa/README.md) | a typed value in a JPA entity: a key in `@EmbeddedId`, a reference to another aggregate, a value object; with Hibernate its column is named after the field (`cartId` → `cart_id`), `@AttributeOverride` names another. A typed value without JPA is stored in a column of its value by an `AttributeConverter` that KSP generates | `AbstractJpaTyped`, `TypedColumn`, `TypedAttributeConverter`, `TypedAttributeConverterProcessorProvider` | design, v1 |
+| [`simple/spring-boot`](type/simple/spring-boot/autoconfigure/README.md) | auto-configuration of Spring Boot 4: the converters of the conversion service for requests and configuration properties, the Jackson module, the converters of Spring Data JDBC and MongoDB, each when its module is on the classpath | `TypedConversionAutoConfiguration`, `TypedJacksonAutoConfiguration`, `TypedDataJdbcAutoConfiguration`, `TypedDataMongoAutoConfiguration` | design, v1 |
+| [`simple/spring-boot/starter/jdbc`](type/simple/spring-boot/starter/jdbc/README.md) | one dependency for a Spring Data JDBC service: the auto-configuration, the JDBC module and `spring-boot-starter-data-jdbc` | | design, v1 |
+| [`simple/spring-boot/starter/jpa`](type/simple/spring-boot/starter/jpa/README.md) | one dependency for a JPA service: the auto-configuration, the JPA module and `spring-boot-starter-data-jpa`; the KSP processor of the converters is added by the service | | design, v1 |
+| [`simple/spring-boot/starter/mongodb`](type/simple/spring-boot/starter/mongodb/README.md) | one dependency for a MongoDB service: the auto-configuration, the MongoDB module and `spring-boot-starter-data-mongodb` | | design, v1 |
+| [`rich/version`](type/rich/version) | a version as a value: order, stages, compatibility, increment; sequential, semantic and calendar schemes | | design |
 
 Artifacts are named `semantic-<module>[-<adapter>]` and live in the group
 `pro.vlprojects.semantic`. Packages follow the same path:
