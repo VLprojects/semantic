@@ -5,7 +5,7 @@ import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 
 @OptIn(ExperimentalContracts::class)
-public inline fun precondition(condition: Boolean, message: () -> String) {
+public inline fun pre(condition: Boolean, message: () -> String) {
     contract {
         returns() implies condition
         callsInPlace(message, InvocationKind.AT_MOST_ONCE)
@@ -16,7 +16,7 @@ public inline fun precondition(condition: Boolean, message: () -> String) {
 }
 
 @OptIn(ExperimentalContracts::class)
-public inline fun postcondition(condition: Boolean, message: () -> String) {
+public inline fun post(condition: Boolean, message: () -> String) {
     contract {
         returns() implies condition
         callsInPlace(message, InvocationKind.AT_MOST_ONCE)
