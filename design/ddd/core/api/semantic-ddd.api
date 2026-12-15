@@ -118,7 +118,7 @@ public abstract interface class pro/vlprojects/semantic/ddd/tactical/id/Identifi
 	public abstract fun getIdentifier ()Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;
 }
 
-public abstract interface class pro/vlprojects/semantic/ddd/tactical/id/Identifier : java/io/Serializable, pro/vlprojects/semantic/ddd/tactical/vo/ValueObject {
+public abstract interface class pro/vlprojects/semantic/ddd/tactical/id/Identifier {
 }
 
 public final class pro/vlprojects/semantic/ddd/tactical/rule/BusinessRule {
