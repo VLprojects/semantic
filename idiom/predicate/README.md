@@ -7,7 +7,7 @@ from `semantic-helper`.
 | Package | What is there |
 | --- | --- |
 | `predicate` | `Predicate`, its factories in `PredicateFactory`, the connectives in `PredicateExtensions` |
-| `predicate.standard` | internal: ready predicates that answer by themselves — `Always`, `Never`, `IsNull`, `IsNotNull`, `Equality`, `Membership`, `InstanceCheck` |
+| `predicate.standard` | internal: ready predicates that answer by themselves — `Always`, `Never`, `IsNull`, `IsNotNull`, `Equality`, `Membership`, `TypeCheck` |
 | `predicate.composite` | internal: connectives that take the answer from the answers of their operands — `Conjunction`, `Disjunction`, `ExclusiveDisjunction`, `Negation` |
 | `predicate.decorated` | internal: one predicate with its answer kept — `NamedPredicate` changes the description, `Projection` the value it takes |
 
@@ -106,16 +106,20 @@ A predicate prints as `predicate[name][expression]`: the name it was given,
 or `unnamed`, then the expression that built it. Inside the expression an
 operand prints its name, `unnamed` if it has none, and an operand of two parts
 goes in parentheses; a named lambda has no expression to print but `lambda`.
+The ready predicates print in words, as in SQL, and a predicate over a
+property puts the property first, so the expression reads as a sentence.
 
 ```kotlin
 println(isActive)
 // predicate[isActive][lambda]
 println(isActive and isVerified and isPositive.on(Account::balance))
-// predicate[unnamed][isActive and isVerified and (isPositive on balance)]
+// predicate[unnamed][isActive and isVerified and (balance isPositive)]
 println(Predicate.named("canWithdraw", Predicate.noneOf(isBlocked, isFrozen)))
 // predicate[canWithdraw][not (isBlocked or isFrozen)]
 println(isActive and Predicate { account: Account -> account.debt.isZero() })
 // predicate[unnamed][isActive and unnamed]
+println(Predicate.isIn(RUB, USD).on(Account::currency))
+// predicate[unnamed][currency is in (RUB, USD)]
 ```
 
 Join predicates with `and` and `or`, not with `&&` inside a lambda: the

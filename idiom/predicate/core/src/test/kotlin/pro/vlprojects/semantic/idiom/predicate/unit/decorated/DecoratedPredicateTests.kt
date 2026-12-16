@@ -23,14 +23,14 @@ class DecoratedPredicateTests {
     }
 
     @Test
-    fun `a projection prints the predicate over the property`() {
-        assertEquals("predicate[unnamed][isPositive on balance]", isPositive.on(Account::balance).toString())
+    fun `a projection prints the property before the predicate`() {
+        assertEquals("predicate[unnamed][balance isPositive]", isPositive.on(Account::balance).toString())
     }
 
     @Test
     fun `a projection over a lambda prints it as unnamed`() {
         assertEquals(
-            "predicate[unnamed][isPositive on unnamed]",
+            "predicate[unnamed][unnamed isPositive]",
             isPositive.on { account: Account ->
                 account.balance
             }.toString(),

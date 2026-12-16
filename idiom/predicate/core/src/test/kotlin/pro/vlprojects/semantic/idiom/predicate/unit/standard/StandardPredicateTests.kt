@@ -89,11 +89,16 @@ class StandardPredicateTests {
 
     @Test
     fun `the ready predicates print their expressions`() {
-        assertEquals("predicate[unnamed][isNull]", Predicate.isNull().toString())
-        assertEquals("predicate[unnamed][isNotNull]", Predicate.isNotNull().toString())
-        assertEquals("predicate[unnamed][isEqualTo(RUB)]", Predicate.isEqualTo("RUB").toString())
-        assertEquals("predicate[unnamed][isIn(RUB, USD)]", Predicate.isIn("RUB", "USD").toString())
-        assertEquals("predicate[unnamed][isInstanceOf(Number)]", Predicate.isInstanceOf<Number>().toString())
+        assertEquals("predicate[unnamed][is null]", Predicate.isNull().toString())
+        assertEquals("predicate[unnamed][is not null]", Predicate.isNotNull().toString())
+        assertEquals("predicate[unnamed][is equal to RUB]", Predicate.isEqualTo("RUB").toString())
+        assertEquals("predicate[unnamed][is in (RUB, USD)]", Predicate.isIn("RUB", "USD").toString())
+        assertEquals("predicate[unnamed][is instance of Number]", Predicate.isInstanceOf<Number>().toString())
+    }
+
+    @Test
+    fun `a ready predicate over a property reads as a sentence`() {
+        assertEquals("predicate[unnamed][debt is null]", Predicate.isNull().on(Account::debt).toString())
     }
 
     @Test
