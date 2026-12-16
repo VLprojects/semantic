@@ -230,11 +230,11 @@ private fun <T> Set<Predicate<T>>.hasComplementaryPair() = any { operand -> oper
 private fun <T> Collection<Predicate<T>>.mergeOneOf(
     operation: (Set<Any?>, Set<Any?>) -> Set<Any?>,
 ): List<Predicate<T>> {
-    val (equalityChecks, others) = partition(Predicate<T>::isEqualityCheck)
+    val equalityChecks = filter(Predicate<T>::isEqualityCheck)
 
     return when {
         equalityChecks.size < 2 -> toList()
-        else -> others + equalityChecks.combine(operation)
+        else -> listOf(equalityChecks).mergeInto(this) { group -> group.combine(operation) }
     }
 }
 
@@ -249,15 +249,30 @@ private fun <T> List<Predicate<T>>.combine(
 // Time: best O(k), average O(k), worst O(k); memory: O(k).
 private fun <T> Collection<Predicate<T>>.mergeProjections(
     join: (Sequence<Predicate<Any?>>) -> Predicate<Any?>,
-): List<Predicate<T>> {
-    val others = filterNot { operand -> operand is Projection<*, *> }
-    val merged = this
-        .filterIsInstance<Projection<T, Any?>>()
-        .groupBy(Projection<T, Any?>::selector)
-        .values
-        .map { projections -> projections.combine(join) }
+): List<Predicate<T>> = this
+    .filterIsInstance<Projection<T, Any?>>()
+    .groupBy(Projection<T, Any?>::selector)
+    .values
+    .mergeInto(this) { projections -> projections.combine(join) }
 
-    return others + merged
+// A merged operand takes the place of its first one, so the operands keep their order of evaluation.
+// Time: best O(k), average O(k), worst O(k); memory: O(k).
+private fun <T, P : Predicate<T>> Collection<List<P>>.mergeInto(
+    operands: Collection<Predicate<T>>,
+    merge: (List<P>) -> Predicate<T>,
+): List<Predicate<T>> {
+    val mergedByFirst: Map<Predicate<T>, Predicate<T>> = associate { group -> group.first() to group.let(merge) }
+    val members = this
+        .flatten()
+        .toSet()
+
+    return operands.mapNotNull { operand ->
+        when (operand) {
+            in mergedByFirst -> mergedByFirst.getValue(operand)
+            in members -> null
+            else -> operand
+        }
+    }
 }
 
 // Time: best O(g), average O(g), worst O(g); memory: O(g).
