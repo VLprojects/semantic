@@ -7,7 +7,7 @@ from `semantic-helper`.
 | Package | What is there |
 | --- | --- |
 | `predicate` | `Predicate`, its factories in `PredicateFactory`, the connectives in `PredicateExtensions` |
-| `predicate.standard` | internal: ready predicates that answer by themselves — `Always`, `Never`, `IsNull`, `IsNotNull`, `Equality`, `Membership`, `TypeCheck` |
+| `predicate.standard` | internal: ready predicates that answer by themselves — `Always`, `Never`, `IsNull`, `IsNotNull`, `Equality`, `Membership`, `InstanceOf` |
 | `predicate.composite` | internal: connectives that take the answer from the answers of their operands — `Conjunction`, `Disjunction`, `ExclusiveDisjunction`, `Negation` |
 | `predicate.decorated` | internal: one predicate with its answer kept — `NamedPredicate` changes the description, `Projection` the value it takes |
 

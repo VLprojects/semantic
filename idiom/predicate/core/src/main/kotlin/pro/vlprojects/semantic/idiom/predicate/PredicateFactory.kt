@@ -5,11 +5,11 @@ import pro.vlprojects.semantic.idiom.predicate.composite.Disjunction
 import pro.vlprojects.semantic.idiom.predicate.decorated.NamedPredicate
 import pro.vlprojects.semantic.idiom.predicate.standard.Always
 import pro.vlprojects.semantic.idiom.predicate.standard.Equality
+import pro.vlprojects.semantic.idiom.predicate.standard.InstanceOf
 import pro.vlprojects.semantic.idiom.predicate.standard.IsNotNull
 import pro.vlprojects.semantic.idiom.predicate.standard.IsNull
 import pro.vlprojects.semantic.idiom.predicate.standard.Membership
 import pro.vlprojects.semantic.idiom.predicate.standard.Never
-import pro.vlprojects.semantic.idiom.predicate.standard.TypeCheck
 import kotlin.reflect.KClass
 
 public abstract class PredicateFactory {
@@ -39,7 +39,7 @@ public abstract class PredicateFactory {
         }
     }
 
-    public fun isInstanceOf(type: KClass<*>): Predicate<Any?> = TypeCheck(type)
+    public fun isInstanceOf(type: KClass<*>): Predicate<Any?> = InstanceOf(type)
 
     public inline fun <reified R : Any> isInstanceOf(): Predicate<Any?> = isInstanceOf(R::class)
 
