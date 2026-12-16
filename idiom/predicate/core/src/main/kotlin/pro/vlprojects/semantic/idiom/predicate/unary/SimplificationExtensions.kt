@@ -165,7 +165,7 @@ private fun <T> conjoin(simplifiedOperands: Sequence<Predicate<T>>): Predicate<T
     return when {
         merged.size < uniqueOperands.size -> conjoin(merged.asSequence())
         uniqueOperands.hasComplementaryPair() -> Never
-        else -> uniqueOperands.reduceDisjunctions().let { remaining -> Predicate.allOf(remaining) }
+        else -> uniqueOperands.reduceDisjunctions().let(Predicate.Factory::allOf)
     }
 }
 
@@ -189,7 +189,7 @@ private fun <T> disjoin(simplifiedOperands: Sequence<Predicate<T>>): Predicate<T
     return when {
         merged.size < uniqueOperands.size -> disjoin(merged.asSequence())
         uniqueOperands.hasComplementaryPair() -> Always
-        else -> uniqueOperands.reduceConjunctions().let { remaining -> Predicate.anyOf(remaining) }
+        else -> uniqueOperands.reduceConjunctions().let(Predicate.Factory::anyOf)
     }
 }
 
@@ -246,7 +246,7 @@ private fun <T> List<Predicate<T>>.combine(
 ): Predicate<T> = this
     .map(Predicate<T>::acceptedValues)
     .reduce(operation)
-    .let { values -> Predicate.oneOf(values) }
+    .let(Predicate.Factory::oneOf)
 
 // Time: best O(k), average O(k), worst O(k); memory: O(k).
 private fun <T> Collection<Predicate<T>>.mergeProjections(
