@@ -1,6 +1,6 @@
 package pro.vlprojects.semantic.idiom.predicate.unary
 
-import pro.vlprojects.semantic.idiom.predicate.unary.composite.Biconditional
+import pro.vlprojects.semantic.idiom.predicate.unary.composite.Equivalence
 import pro.vlprojects.semantic.idiom.predicate.unary.composite.ExclusiveDisjunction
 import pro.vlprojects.semantic.idiom.predicate.unary.composite.Implication
 import pro.vlprojects.semantic.idiom.predicate.unary.composite.Negation
@@ -41,7 +41,7 @@ public infix fun <T> Predicate<T>.iff(other: Predicate<T>): Predicate<T> = when 
     other.isAlways() -> this
     isNever() -> other.not()
     other.isNever() -> not()
-    else -> Biconditional(this, other)
+    else -> Equivalence(this, other)
 }
 
 public operator fun <T> Predicate<T>.not(): Predicate<T> = when (this) {
@@ -50,8 +50,8 @@ public operator fun <T> Predicate<T>.not(): Predicate<T> = when (this) {
     IsNull -> IsNotNull
     IsNotNull -> IsNull
     is Negation -> operand
-    is ExclusiveDisjunction -> Biconditional(left, right)
-    is Biconditional -> ExclusiveDisjunction(left, right)
+    is ExclusiveDisjunction -> Equivalence(left, right)
+    is Equivalence -> ExclusiveDisjunction(left, right)
     else -> Negation(this)
 }
 

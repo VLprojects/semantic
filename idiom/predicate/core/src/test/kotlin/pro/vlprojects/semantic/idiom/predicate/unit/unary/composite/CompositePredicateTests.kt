@@ -39,7 +39,7 @@ class CompositePredicateTests {
     }
 
     @Test
-    fun `a biconditional prints its operands joined with iff`() {
+    fun `an equivalence prints its operands joined with iff`() {
         assertEquals("unnamed predicate [isActive iff isVerified]", (isActive iff isVerified).toString())
     }
 

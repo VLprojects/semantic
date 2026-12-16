@@ -5,7 +5,7 @@ import pro.vlprojects.semantic.helper.collection.unorderedHashCode
 import pro.vlprojects.semantic.idiom.predicate.unary.Predicate
 import pro.vlprojects.semantic.idiom.predicate.unary.describeOperand
 
-internal class Biconditional<in T>(val left: Predicate<T>, val right: Predicate<T>) : CompositePredicate<T>() {
+internal class Equivalence<in T>(val left: Predicate<T>, val right: Predicate<T>) : CompositePredicate<T>() {
 
     override val operands = listOf(left, right)
 
@@ -18,7 +18,7 @@ internal class Biconditional<in T>(val left: Predicate<T>, val right: Predicate<
 
     override fun equals(other: Any?): Boolean = when {
         this === other -> true
-        other !is Biconditional<*> -> false
+        other !is Equivalence<*> -> false
         else -> operands.isEqualUnordered(other.operands)
     }
 
