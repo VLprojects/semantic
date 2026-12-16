@@ -64,6 +64,10 @@ Predicate.allOf(isActive, isVerified, hasMoney).evaluate(account)
 Predicate.anyOf(rules).evaluate(account)
 ```
 
+Every `and` copies the operands it has gathered, so a chain of k of them costs
+O(k²) to build; for many predicates, a list of rules, take `allOf` and
+`anyOf`, which gather them in one pass.
+
 ## Always and never
 
 `Predicate.always()` and `Predicate.never()` hold for any value and for none,
@@ -111,3 +115,14 @@ does not matter: `a and b` equals `b and a`. A lambda equals only itself.
 - `predicate.composite`: `Implication` (`implies`) and `Equivalence` (`iff`).
 - The laws of logic over equal operands: `a and a` is `a`, `a and not a` is `never`, `a or (a and b)` is `a`.
 - `BiPredicate<T, U>`: whether a pair of values holds, with the same connectives.
+
+### Optimizations
+
+What a predicate of the library knows of its meaning lets it answer faster
+than a lambda can, as a query optimizer folds `x = 1 or x = 2` into
+`x in (1, 2)`:
+
+- `Membership` keeps its values in a `HashSet`: `isIn` answers in O(1), not O(n).
+- `anyOf` of `isEqualTo` over the same value folds into one `isIn`: O(1) instead of O(k).
+- `allOf` of `isEqualTo` with different values is `never`, and of `isEqualTo(x)` with `isIn(set)` either `isEqualTo(x)` or `never`, found once when it is built.
+- The law of idempotence drops a repeated operand: `allOf(a, a, b)` evaluates `a` once.

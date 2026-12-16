@@ -16,40 +16,44 @@ public abstract class PredicateFactory {
 
     public fun <T> allOf(vararg predicates: Predicate<T>): Predicate<T> = predicates.asList().let(::allOf)
 
+    // O(n + k) time, one list of k operands; an absorbing never ends the pass at once.
     public fun <T> allOf(predicates: Iterable<Predicate<T>>): Predicate<T> {
-        val operands = predicates
-            .flatMap { predicate ->
-                when (predicate) {
-                    is Conjunction -> predicate.operands
-                    else -> listOf(predicate)
-                }
-            }
-            .filterNot(Predicate<T>::isAlways)
+        val operands = mutableListOf<Predicate<T>>()
 
-        return when {
-            operands.any(Predicate<T>::isNever) -> Never
-            operands.isEmpty() -> Always
-            operands.size == 1 -> operands.single()
+        for (predicate in predicates) {
+            when (predicate) {
+                Never -> return Never
+                Always -> Unit
+                is Conjunction -> operands.addAll(predicate.operands)
+                else -> operands.add(predicate)
+            }
+        }
+
+        return when (operands.size) {
+            0 -> Always
+            1 -> operands.single()
             else -> Conjunction(operands)
         }
     }
 
     public fun <T> anyOf(vararg predicates: Predicate<T>): Predicate<T> = predicates.asList().let(::anyOf)
 
+    // O(n + k) time, one list of k operands; an absorbing always ends the pass at once.
     public fun <T> anyOf(predicates: Iterable<Predicate<T>>): Predicate<T> {
-        val operands = predicates
-            .flatMap { predicate ->
-                when (predicate) {
-                    is Disjunction -> predicate.operands
-                    else -> listOf(predicate)
-                }
-            }
-            .filterNot(Predicate<T>::isNever)
+        val operands = mutableListOf<Predicate<T>>()
 
-        return when {
-            operands.any(Predicate<T>::isAlways) -> Always
-            operands.isEmpty() -> Never
-            operands.size == 1 -> operands.single()
+        for (predicate in predicates) {
+            when (predicate) {
+                Always -> return Always
+                Never -> Unit
+                is Disjunction -> operands.addAll(predicate.operands)
+                else -> operands.add(predicate)
+            }
+        }
+
+        return when (operands.size) {
+            0 -> Never
+            1 -> operands.single()
             else -> Disjunction(operands)
         }
     }

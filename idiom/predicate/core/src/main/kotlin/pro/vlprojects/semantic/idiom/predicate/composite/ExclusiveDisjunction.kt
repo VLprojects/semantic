@@ -9,6 +9,9 @@ internal class ExclusiveDisjunction<in T>(val left: Predicate<T>, val right: Pre
 
     override val operands = listOf(left, right)
 
+    // An immutable predicate keeps its hash, so a nested one is not walked again on every call.
+    private val hash = operands.unorderedHashCode()
+
     override fun evaluate(target: T): Boolean = left.evaluate(target) xor right.evaluate(target)
 
     override fun equals(other: Any?): Boolean = when {
@@ -17,7 +20,7 @@ internal class ExclusiveDisjunction<in T>(val left: Predicate<T>, val right: Pre
         else -> operands.isEqualUnordered(other.operands)
     }
 
-    override fun hashCode(): Int = operands.unorderedHashCode()
+    override fun hashCode(): Int = hash
 
     override fun toString(): String = "(${left.describe()} xor ${right.describe()})"
 }

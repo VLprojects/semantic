@@ -7,6 +7,9 @@ import pro.vlprojects.semantic.idiom.predicate.describe
 
 internal class Conjunction<in T>(override val operands: List<Predicate<T>>) : CompositePredicate<T>() {
 
+    // An immutable predicate keeps its hash, so a nested one is not walked again on every call.
+    private val hash = operands.unorderedHashCode()
+
     override fun evaluate(target: T): Boolean = operands.all { operand -> operand.evaluate(target) }
 
     override fun equals(other: Any?): Boolean = when {
@@ -15,7 +18,7 @@ internal class Conjunction<in T>(override val operands: List<Predicate<T>>) : Co
         else -> operands.isEqualUnordered(other.operands)
     }
 
-    override fun hashCode(): Int = operands.unorderedHashCode()
+    override fun hashCode(): Int = hash
 
     override fun toString(): String = operands.joinToString(" and ", "(", ")", transform = Predicate<*>::describe)
 }
