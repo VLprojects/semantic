@@ -1,8 +1,11 @@
 package pro.vlprojects.semantic.idiom.logic.unit
 
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import pro.vlprojects.semantic.idiom.logic.Always
+import pro.vlprojects.semantic.idiom.logic.Never
 import pro.vlprojects.semantic.idiom.logic.Predicate
 import pro.vlprojects.semantic.idiom.logic.and
 import pro.vlprojects.semantic.idiom.logic.not
@@ -70,6 +73,45 @@ class PredicateExtensionsTests {
 
         assertTrue(hasPositiveBalance.evaluate(Account(balance = 10)))
         assertFalse(hasPositiveBalance.evaluate(Account(balance = 0)))
+    }
+
+    @Test
+    fun `and with never is never and with always is the other`() {
+        assertSame(Never, isFailing and Never)
+        assertSame(Never, Never and isFailing)
+        assertSame(isPositive, isPositive and Always)
+        assertSame(isPositive, Always and isPositive)
+    }
+
+    @Test
+    fun `or with always is always and with never is the other`() {
+        assertSame(Always, isFailing or Always)
+        assertSame(Always, Always or isFailing)
+        assertSame(isPositive, isPositive or Never)
+        assertSame(isPositive, Never or isPositive)
+    }
+
+    @Test
+    fun `xor with never is the other and with always is its negation`() {
+        assertSame(isPositive, isPositive xor Never)
+        assertSame(isPositive, Never xor isPositive)
+        assertTrue((isPositive xor Always).evaluate(-1))
+        assertFalse((Always xor isPositive).evaluate(1))
+        assertSame(Never, Always xor Always)
+    }
+
+    @Test
+    fun `not swaps always and never`() {
+        assertSame(Never, !Always)
+        assertSame(Always, !Never)
+    }
+
+    @Test
+    fun `on keeps a constant and does not select the property`() {
+        val selectFailing = { _: Account -> error("The property must not be selected") }
+
+        assertSame(Always, Always.on(selectFailing))
+        assertSame(Never, Never.on(selectFailing))
     }
 
     private class Account(val balance: Int)

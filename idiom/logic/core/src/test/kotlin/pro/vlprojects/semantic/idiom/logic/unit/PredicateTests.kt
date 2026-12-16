@@ -1,8 +1,11 @@
 package pro.vlprojects.semantic.idiom.logic.unit
 
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import pro.vlprojects.semantic.idiom.logic.Always
+import pro.vlprojects.semantic.idiom.logic.Never
 import pro.vlprojects.semantic.idiom.logic.Predicate
 
 class PredicateTests {
@@ -56,5 +59,25 @@ class PredicateTests {
     @Test
     fun `any of stops at the first predicate that holds`() {
         assertTrue(Predicate.anyOf(isPositive, isFailing).evaluate(1))
+    }
+
+    @Test
+    fun `all of is never when one is never and skips always`() {
+        assertSame(Never, Predicate.allOf(isFailing, Never))
+        assertSame(isPositive, Predicate.allOf(Always, isPositive))
+        assertSame(Always, Predicate.allOf(Always, Always))
+    }
+
+    @Test
+    fun `any of is always when one is always and skips never`() {
+        assertSame(Always, Predicate.anyOf(isFailing, Always))
+        assertSame(isPositive, Predicate.anyOf(Never, isPositive))
+        assertSame(Never, Predicate.anyOf(Never, Never))
+    }
+
+    @Test
+    fun `none of is the negation of any of`() {
+        assertSame(Never, Predicate.noneOf(isFailing, Always))
+        assertSame(Always, Predicate.noneOf<Int>())
     }
 }

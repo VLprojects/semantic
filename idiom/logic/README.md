@@ -56,6 +56,12 @@ its value in, so one of `Any?` joins a predicate of any type, as `EmptyList` of
 val rule = if (isEnabled) isActive else Always
 ```
 
+A connective with `Always` or `Never` knows the answer at once and builds no
+new function: `isActive and Never` is `Never`, `isActive and Always` is
+`isActive`, `isActive or Always` is `Always`, `!Always` is `Never`. `allOf`
+skips `Always` and is `Never` as soon as one of the list is, `anyOf` the other
+way round.
+
 ## Planned
 
 - `BiPredicate<T, U>`: whether a pair of values holds, with the same connectives.
