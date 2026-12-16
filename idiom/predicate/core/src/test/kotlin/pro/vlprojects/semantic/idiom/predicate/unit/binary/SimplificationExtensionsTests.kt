@@ -14,7 +14,7 @@ import pro.vlprojects.semantic.idiom.predicate.binary.standard.Always
 import pro.vlprojects.semantic.idiom.predicate.binary.standard.Never
 import pro.vlprojects.semantic.idiom.predicate.binary.xor
 
-class PredicateSimplifierTests {
+class SimplificationExtensionsTests {
 
     private val hasMoney = Predicate.named("hasMoney", Predicate<Int, Int> { balance, amount -> balance >= amount })
 

@@ -6,6 +6,7 @@ import pro.vlprojects.semantic.idiom.predicate.binary.decorated.NamedPredicate
 import pro.vlprojects.semantic.idiom.predicate.binary.standard.Always
 import pro.vlprojects.semantic.idiom.predicate.binary.standard.Never
 
+// Complexity: k operands once a nested join unfolds into its own.
 public abstract class PredicateFactory {
 
     public fun <T, U> always(): Predicate<T, U> = Always
@@ -16,7 +17,7 @@ public abstract class PredicateFactory {
 
     public fun <T, U> allOf(vararg predicates: Predicate<T, U>): Predicate<T, U> = predicates.asList().let(::allOf)
 
-    // Time: best O(n), average O(n + k), worst O(n + k); memory: O(k).
+    // Time: best O(k), average O(k), worst O(k); memory: O(k).
     public fun <T, U> allOf(predicates: Iterable<Predicate<T, U>>): Predicate<T, U> {
         val operands = mutableListOf<Predicate<T, U>>()
 
@@ -36,7 +37,7 @@ public abstract class PredicateFactory {
 
     public fun <T, U> anyOf(vararg predicates: Predicate<T, U>): Predicate<T, U> = predicates.asList().let(::anyOf)
 
-    // Time: best O(n), average O(n + k), worst O(n + k); memory: O(k).
+    // Time: best O(k), average O(k), worst O(k); memory: O(k).
     public fun <T, U> anyOf(predicates: Iterable<Predicate<T, U>>): Predicate<T, U> {
         val operands = mutableListOf<Predicate<T, U>>()
 

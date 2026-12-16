@@ -7,7 +7,7 @@ from `semantic-helper`.
 | Package | What is there |
 | --- | --- |
 | `predicate` | `UnaryPredicate` and `BinaryPredicate`, aliases for a file that needs both |
-| `predicate.unary` | `Predicate` of one value, its factories in `PredicateFactory`, the connectives and `simplify` in `PredicateExtensions`, the rules of `simplify` in the internal `PredicateSimplifier` |
+| `predicate.unary` | `Predicate` of one value, its factories in `PredicateFactory`, the connectives in `PredicateExtensions`, `simplify` and its rules in `SimplificationExtensions` |
 | `predicate.unary.standard` | internal: ready predicates that answer by themselves — `Always`, `Never`, `IsNull`, `IsNotNull`, `Equality`, `Membership`, `InstanceOf`, `SubtypeOf` |
 | `predicate.unary.composite` | internal: connectives that take the answer from the answers of their operands — `Conjunction`, `Disjunction`, `ExclusiveDisjunction`, `Implication`, `Equivalence`, `Negation` |
 | `predicate.unary.decorated` | internal: one predicate with its answer kept — `NamedPredicate` changes the description, `Projection` the value it takes |

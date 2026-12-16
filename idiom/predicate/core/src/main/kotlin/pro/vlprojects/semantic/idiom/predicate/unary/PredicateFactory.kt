@@ -13,6 +13,7 @@ import pro.vlprojects.semantic.idiom.predicate.unary.standard.Never
 import pro.vlprojects.semantic.idiom.predicate.unary.standard.SubtypeOf
 import kotlin.reflect.KClass
 
+// Complexity: k operands once a nested join unfolds into its own.
 public abstract class PredicateFactory {
 
     public fun <T> always(): Predicate<T> = Always
@@ -52,7 +53,7 @@ public abstract class PredicateFactory {
 
     public fun <T> allOf(vararg predicates: Predicate<T>): Predicate<T> = predicates.asList().let(::allOf)
 
-    // Time: best O(n), average O(n + k), worst O(n + k); memory: O(k).
+    // Time: best O(k), average O(k), worst O(k); memory: O(k).
     public fun <T> allOf(predicates: Iterable<Predicate<T>>): Predicate<T> {
         val operands = mutableListOf<Predicate<T>>()
 
@@ -72,7 +73,7 @@ public abstract class PredicateFactory {
 
     public fun <T> anyOf(vararg predicates: Predicate<T>): Predicate<T> = predicates.asList().let(::anyOf)
 
-    // Time: best O(n), average O(n + k), worst O(n + k); memory: O(k).
+    // Time: best O(k), average O(k), worst O(k); memory: O(k).
     public fun <T> anyOf(predicates: Iterable<Predicate<T>>): Predicate<T> {
         val operands = mutableListOf<Predicate<T>>()
 

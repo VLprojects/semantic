@@ -15,7 +15,7 @@ import pro.vlprojects.semantic.idiom.predicate.unary.standard.Always
 import pro.vlprojects.semantic.idiom.predicate.unary.standard.Never
 import pro.vlprojects.semantic.idiom.predicate.unary.xor
 
-class PredicateSimplifierTests {
+class SimplificationExtensionsTests {
 
     private val isA = Predicate.named("isA", Predicate<Int> { number -> number > 0 })
 

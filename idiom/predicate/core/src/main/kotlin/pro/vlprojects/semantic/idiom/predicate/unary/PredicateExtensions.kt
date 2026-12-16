@@ -28,8 +28,6 @@ public operator fun <T> Predicate<T>.not(): Predicate<T> = Negation(this)
 
 public fun <T, R> Predicate<R>.on(selector: (T) -> R): Predicate<T> = Projection(this, selector)
 
-public fun <T> Predicate<T>.simplify(): Predicate<T> = PredicateSimplifier.simplify(this)
-
 public operator fun <T> Predicate<T>.provideDelegate(
     thisRef: Any?,
     property: KProperty<*>,

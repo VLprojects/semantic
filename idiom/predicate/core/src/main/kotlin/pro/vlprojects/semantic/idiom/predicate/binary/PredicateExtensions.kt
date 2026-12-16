@@ -25,8 +25,6 @@ public infix fun <T, U> Predicate<T, U>.iff(other: Predicate<T, U>): Predicate<T
 
 public operator fun <T, U> Predicate<T, U>.not(): Predicate<T, U> = Negation(this)
 
-public fun <T, U> Predicate<T, U>.simplify(): Predicate<T, U> = PredicateSimplifier.simplify(this)
-
 public operator fun <T, U> Predicate<T, U>.provideDelegate(
     thisRef: Any?,
     property: KProperty<*>,
