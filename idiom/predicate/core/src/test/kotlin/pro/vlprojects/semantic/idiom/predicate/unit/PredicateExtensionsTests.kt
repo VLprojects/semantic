@@ -145,8 +145,8 @@ class PredicateExtensionsTests {
         val isB = Predicate.named("isB", isEven)
         val isC = Predicate.named("isC", isFailing)
 
-        assertEquals("unnamed predicate[isA and isB and isC]", (isA and isB and isC).toString())
-        assertEquals("unnamed predicate[isA and isB and isC]", (isA and (isB and isC)).toString())
+        assertEquals("unnamed predicate [isA and isB and isC]", (isA and isB and isC).toString())
+        assertEquals("unnamed predicate [isA and isB and isC]", (isA and (isB and isC)).toString())
     }
 
     @Test
@@ -155,7 +155,7 @@ class PredicateExtensionsTests {
         val isB = Predicate.named("isB", isEven)
         val isC = Predicate.named("isC", isFailing)
 
-        assertEquals("unnamed predicate[isA or isB or isC]", (isA or isB or isC).toString())
+        assertEquals("unnamed predicate [isA or isB or isC]", (isA or isB or isC).toString())
     }
 
     @Test
@@ -164,14 +164,14 @@ class PredicateExtensionsTests {
         val isB = Predicate.named("isB", isEven)
         val isC = Predicate.named("isC", isFailing)
 
-        assertEquals("unnamed predicate[isA and (isB or isC)]", (isA and (isB or isC)).toString())
+        assertEquals("unnamed predicate [isA and (isB or isC)]", (isA and (isB or isC)).toString())
     }
 
     @Test
     fun `a delegated predicate is named after its property`() {
         val isNegative by Predicate<Int> { number -> number < 0 }
 
-        assertEquals("isNegative predicate[lambda]", isNegative.toString())
+        assertEquals("isNegative predicate [lambda]", isNegative.toString())
         assertTrue(isNegative.evaluate(-1))
     }
 
