@@ -4,7 +4,7 @@ public fun interface Predicate<in T> {
 
     public fun evaluate(target: T): Boolean
 
-    public companion object {
+    public companion object Factory {
 
         public fun <T> allOf(vararg predicates: Predicate<T>): Predicate<T> = predicates
             .asList()

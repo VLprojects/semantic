@@ -15,11 +15,11 @@ public final class pro/vlprojects/semantic/idiom/logic/Never : pro/vlprojects/se
 }
 
 public abstract interface class pro/vlprojects/semantic/idiom/logic/Predicate {
-	public static final field Companion Lpro/vlprojects/semantic/idiom/logic/Predicate$Companion;
+	public static final field Factory Lpro/vlprojects/semantic/idiom/logic/Predicate$Factory;
 	public abstract fun evaluate (Ljava/lang/Object;)Z
 }
 
-public final class pro/vlprojects/semantic/idiom/logic/Predicate$Companion {
+public final class pro/vlprojects/semantic/idiom/logic/Predicate$Factory {
 	public final fun allOf (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/idiom/logic/Predicate;
 	public final fun allOf ([Lpro/vlprojects/semantic/idiom/logic/Predicate;)Lpro/vlprojects/semantic/idiom/logic/Predicate;
 	public final fun anyOf (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/idiom/logic/Predicate;
