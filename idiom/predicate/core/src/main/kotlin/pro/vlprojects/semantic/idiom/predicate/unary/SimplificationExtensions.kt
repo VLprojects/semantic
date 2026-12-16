@@ -268,7 +268,7 @@ private fun <T> mergeProjections(
 ): List<Predicate<T>> {
     val groups = operands
         .filterIsInstance<Projection<*, *>>()
-        .groupBy { projection -> projection.selector }
+        .groupBy(Projection<*, *>::selector)
         .filterValues { group -> group.size > 1 }
 
     return when {
