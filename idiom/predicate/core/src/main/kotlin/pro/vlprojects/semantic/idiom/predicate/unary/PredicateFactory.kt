@@ -52,14 +52,12 @@ public abstract class PredicateFactory {
 
     public fun <T> allOf(vararg predicates: Predicate<T>): Predicate<T> = predicates.asList().let(::allOf)
 
-    // O(n + k) expected time; the set drops a repeated operand and keeps the order, an absorbing never ends the pass.
+    // O(n + k) time; a nested one unfolds into its operands, as RexBuilder of Calcite unfolds AND and OR.
     public fun <T> allOf(predicates: Iterable<Predicate<T>>): Predicate<T> {
-        val operands = mutableSetOf<Predicate<T>>()
+        val operands = mutableListOf<Predicate<T>>()
 
         for (predicate in predicates) {
             when (predicate) {
-                Never -> return Never
-                Always -> Unit
                 is Conjunction -> operands.addAll(predicate.operands)
                 else -> operands.add(predicate)
             }
@@ -68,20 +66,18 @@ public abstract class PredicateFactory {
         return when (operands.size) {
             0 -> Always
             1 -> operands.single()
-            else -> operands.toList().let(::Conjunction)
+            else -> Conjunction(operands)
         }
     }
 
     public fun <T> anyOf(vararg predicates: Predicate<T>): Predicate<T> = predicates.asList().let(::anyOf)
 
-    // O(n + k) expected time; the set drops a repeated operand and keeps the order, an absorbing always ends the pass.
+    // O(n + k) time; a nested one unfolds into its operands, as RexBuilder of Calcite unfolds AND and OR.
     public fun <T> anyOf(predicates: Iterable<Predicate<T>>): Predicate<T> {
-        val operands = mutableSetOf<Predicate<T>>()
+        val operands = mutableListOf<Predicate<T>>()
 
         for (predicate in predicates) {
             when (predicate) {
-                Always -> return Always
-                Never -> Unit
                 is Disjunction -> operands.addAll(predicate.operands)
                 else -> operands.add(predicate)
             }
@@ -90,7 +86,7 @@ public abstract class PredicateFactory {
         return when (operands.size) {
             0 -> Never
             1 -> operands.single()
-            else -> operands.toList().let(::Disjunction)
+            else -> Disjunction(operands)
         }
     }
 

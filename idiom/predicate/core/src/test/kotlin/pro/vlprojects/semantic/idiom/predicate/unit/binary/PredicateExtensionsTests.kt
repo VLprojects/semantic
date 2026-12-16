@@ -52,32 +52,6 @@ class PredicateExtensionsTests {
     }
 
     @Test
-    fun `the connectives with a constant know the answer at once`() {
-        assertSame(Never, isFailing and Never)
-        assertSame(Always, isFailing or Always)
-        assertSame(isGreater, isGreater xor Never)
-        assertSame(Always, Never implies isFailing)
-        assertSame(isGreater, Always iff isGreater)
-        assertSame(Never, !Always)
-    }
-
-    @Test
-    fun `the connectives of a predicate with itself know the answer at once`() {
-        assertSame(isGreater, isGreater and isGreater)
-        assertSame(isGreater, isGreater or isGreater)
-        assertSame(Never, isGreater xor isGreater)
-        assertSame(Always, isGreater implies isGreater)
-        assertSame(Always, !isGreater iff !isGreater)
-    }
-
-    @Test
-    fun `not swaps xor and iff and drops a double negation`() {
-        assertEquals(isGreater iff isEven, !(isGreater xor isEven))
-        assertEquals(isGreater xor isEven, !(isGreater iff isEven))
-        assertSame(isGreater, !!isGreater)
-    }
-
-    @Test
     fun `is always and is never tell a constant from any other predicate`() {
         assertTrue(Always.isAlways())
         assertFalse(isGreater.isAlways())

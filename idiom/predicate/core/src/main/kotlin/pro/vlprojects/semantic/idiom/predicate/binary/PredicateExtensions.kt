@@ -17,41 +17,15 @@ public infix fun <T, U> Predicate<T, U>.and(other: Predicate<T, U>): Predicate<T
 
 public infix fun <T, U> Predicate<T, U>.or(other: Predicate<T, U>): Predicate<T, U> = Predicate.anyOf(this, other)
 
-public infix fun <T, U> Predicate<T, U>.xor(other: Predicate<T, U>): Predicate<T, U> = when {
-    isNever() -> other
-    other.isNever() -> this
-    isAlways() -> other.not()
-    other.isAlways() -> not()
-    this == other -> Never
-    else -> ExclusiveDisjunction(this, other)
-}
+public infix fun <T, U> Predicate<T, U>.xor(other: Predicate<T, U>): Predicate<T, U> = ExclusiveDisjunction(this, other)
 
-public infix fun <T, U> Predicate<T, U>.implies(other: Predicate<T, U>): Predicate<T, U> = when {
-    isNever() -> Always
-    other.isAlways() -> Always
-    isAlways() -> other
-    other.isNever() -> not()
-    this == other -> Always
-    else -> Implication(this, other)
-}
+public infix fun <T, U> Predicate<T, U>.implies(other: Predicate<T, U>): Predicate<T, U> = Implication(this, other)
 
-public infix fun <T, U> Predicate<T, U>.iff(other: Predicate<T, U>): Predicate<T, U> = when {
-    isAlways() -> other
-    other.isAlways() -> this
-    isNever() -> other.not()
-    other.isNever() -> not()
-    this == other -> Always
-    else -> Equivalence(this, other)
-}
+public infix fun <T, U> Predicate<T, U>.iff(other: Predicate<T, U>): Predicate<T, U> = Equivalence(this, other)
 
-public operator fun <T, U> Predicate<T, U>.not(): Predicate<T, U> = when (this) {
-    Always -> Never
-    Never -> Always
-    is Negation -> operand
-    is ExclusiveDisjunction -> Equivalence(left, right)
-    is Equivalence -> ExclusiveDisjunction(left, right)
-    else -> Negation(this)
-}
+public operator fun <T, U> Predicate<T, U>.not(): Predicate<T, U> = Negation(this)
+
+public fun <T, U> Predicate<T, U>.simplify(): Predicate<T, U> = PredicateSimplifier.simplify(this)
 
 public operator fun <T, U> Predicate<T, U>.provideDelegate(
     thisRef: Any?,
