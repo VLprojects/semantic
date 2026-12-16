@@ -6,9 +6,7 @@ public abstract class PredicateFactory {
 
     public fun <T> never(): Predicate<T> = Never
 
-    public fun <T> allOf(vararg predicates: Predicate<T>): Predicate<T> = predicates
-        .asList()
-        .let(::allOf)
+    public fun <T> allOf(vararg predicates: Predicate<T>): Predicate<T> = predicates.asList().let(::allOf)
 
     public fun <T> allOf(predicates: Iterable<Predicate<T>>): Predicate<T> {
         val operands = predicates.filterNot(Predicate<T>::isAlways)
@@ -21,9 +19,7 @@ public abstract class PredicateFactory {
         }
     }
 
-    public fun <T> anyOf(vararg predicates: Predicate<T>): Predicate<T> = predicates
-        .asList()
-        .let(::anyOf)
+    public fun <T> anyOf(vararg predicates: Predicate<T>): Predicate<T> = predicates.asList().let(::anyOf)
 
     public fun <T> anyOf(predicates: Iterable<Predicate<T>>): Predicate<T> {
         val operands = predicates.filterNot(Predicate<T>::isNever)
@@ -36,11 +32,7 @@ public abstract class PredicateFactory {
         }
     }
 
-    public fun <T> noneOf(vararg predicates: Predicate<T>): Predicate<T> = predicates
-        .asList()
-        .let(::noneOf)
+    public fun <T> noneOf(vararg predicates: Predicate<T>): Predicate<T> = predicates.asList().let(::noneOf)
 
-    public fun <T> noneOf(predicates: Iterable<Predicate<T>>): Predicate<T> = predicates
-        .let(::anyOf)
-        .not()
+    public fun <T> noneOf(predicates: Iterable<Predicate<T>>): Predicate<T> = predicates.let(::anyOf).not()
 }
