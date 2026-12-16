@@ -102,7 +102,7 @@ round. A double negation is the predicate itself.
 
 ## Printing and equality
 
-A predicate prints as `predicate[name][expression]`: the name it was given,
+A predicate prints as `name predicate[expression]`: the name it was given,
 or `unnamed`, then the expression that built it. Inside the expression an
 operand prints its name, `unnamed` if it has none, and an operand of two parts
 goes in parentheses; a named lambda has no expression to print but `lambda`.
@@ -111,15 +111,15 @@ property puts the property first, so the expression reads as a sentence.
 
 ```kotlin
 println(isActive)
-// predicate[isActive][lambda]
+// isActive predicate[lambda]
 println(isActive and isVerified and isPositive.on(Account::balance))
-// predicate[unnamed][isActive and isVerified and (balance isPositive)]
+// unnamed predicate[isActive and isVerified and (balance isPositive)]
 println(Predicate.named("canWithdraw", Predicate.noneOf(isBlocked, isFrozen)))
-// predicate[canWithdraw][not (isBlocked or isFrozen)]
+// canWithdraw predicate[not (isBlocked or isFrozen)]
 println(isActive and Predicate { account: Account -> account.debt.isZero() })
-// predicate[unnamed][isActive and unnamed]
+// unnamed predicate[isActive and unnamed]
 println(Predicate.isIn(RUB, USD).on(Account::currency))
-// predicate[unnamed][currency is in (RUB, USD)]
+// unnamed predicate[currency is in (RUB, USD)]
 ```
 
 Join predicates with `and` and `or`, not with `&&` inside a lambda: the

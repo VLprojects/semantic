@@ -15,22 +15,22 @@ class DecoratedPredicateTests {
     fun `a named predicate prints its name and what it holds`() {
         val isEven = Predicate.named("isEven", Predicate<Int> { number -> number % 2 == 0 })
 
-        assertEquals("predicate[isPositive][lambda]", isPositive.toString())
+        assertEquals("isPositive predicate[lambda]", isPositive.toString())
         assertEquals(
-            "predicate[isEligible][isPositive and isEven]",
+            "isEligible predicate[isPositive and isEven]",
             Predicate.named("isEligible", isPositive and isEven).toString(),
         )
     }
 
     @Test
     fun `a projection prints the property before the predicate`() {
-        assertEquals("predicate[unnamed][balance isPositive]", isPositive.on(Account::balance).toString())
+        assertEquals("unnamed predicate[balance isPositive]", isPositive.on(Account::balance).toString())
     }
 
     @Test
     fun `a projection over a lambda prints it as unnamed`() {
         assertEquals(
-            "predicate[unnamed][unnamed isPositive]",
+            "unnamed predicate[unnamed isPositive]",
             isPositive.on { account: Account ->
                 account.balance
             }.toString(),
