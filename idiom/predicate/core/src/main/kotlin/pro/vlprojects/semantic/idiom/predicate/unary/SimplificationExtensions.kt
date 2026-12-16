@@ -22,7 +22,7 @@ import pro.vlprojects.semantic.idiom.predicate.unary.standard.Never
  * - k: operands of a join
  * - m: operands of a nested join
  * - s: nodes of an operand
- * - v: values of the leaves merged into oneOf
+ * - v: values merged into oneOf
  * - g: projections of one selector
  */
 public fun <T> Predicate<T>.simplify(): Predicate<T> = when (this) {
@@ -149,23 +149,31 @@ private fun <T> NamedPredicate<T>.simplify(): Predicate<T> {
 private fun <T> conjoin(simplifiedOperands: Sequence<Predicate<T>>): Predicate<T> {
     val uniqueOperands = mutableSetOf<Predicate<T>>()
 
-    for (operand in simplifiedOperands) {
-        when (operand) {
+    for (predicate in simplifiedOperands) {
+        when (predicate) {
             Never -> return Never
             Always -> Unit
-            is Conjunction -> uniqueOperands.addAll(operand.operands)
-            else -> uniqueOperands.add(operand)
+            is Conjunction -> uniqueOperands.addAll(predicate.operands)
+            else -> uniqueOperands.add(predicate)
         }
     }
 
-    val foldedOperands = uniqueOperands
-        .let { operands -> mergeIntoOneOf(operands, Set<Any?>::intersect) }
-        .let { operands -> combineProjectionsBySelector(operands) { inner -> conjoin(inner.asSequence()) } }
+    val merged = uniqueOperands
+        .mergeOneOf(Set<Any?>::intersect)
+        .mergeProjections(::conjoin)
 
     return when {
-        foldedOperands.size < uniqueOperands.size -> conjoin(foldedOperands.asSequence())
-        uniqueOperands.hasComplementaryPair() -> Never
-        else -> reduceDisjunctions(uniqueOperands).let { remaining -> Predicate.allOf(remaining) }
+        merged.size < uniqueOperands.size -> {
+            conjoin(merged.asSequence())
+        }
+        uniqueOperands.hasComplementaryPair() -> {
+            Never
+        }
+        else -> {
+            uniqueOperands
+                .reduceDisjunctions()
+                .let { remaining -> Predicate.allOf(remaining) }
+        }
     }
 }
 
@@ -173,45 +181,49 @@ private fun <T> conjoin(simplifiedOperands: Sequence<Predicate<T>>): Predicate<T
 private fun <T> disjoin(simplifiedOperands: Sequence<Predicate<T>>): Predicate<T> {
     val uniqueOperands = mutableSetOf<Predicate<T>>()
 
-    for (operand in simplifiedOperands) {
-        when (operand) {
+    for (predicate in simplifiedOperands) {
+        when (predicate) {
             Always -> return Always
             Never -> Unit
-            is Disjunction -> uniqueOperands.addAll(operand.operands)
-            else -> uniqueOperands.add(operand)
+            is Disjunction -> uniqueOperands.addAll(predicate.operands)
+            else -> uniqueOperands.add(predicate)
         }
     }
 
-    val foldedOperands = uniqueOperands
-        .let { operands -> mergeIntoOneOf(operands, Set<Any?>::union) }
-        .let { operands -> combineProjectionsBySelector(operands) { inner -> disjoin(inner.asSequence()) } }
+    val merged = uniqueOperands
+        .mergeOneOf(Set<Any?>::union)
+        .mergeProjections(::disjoin)
 
     return when {
-        foldedOperands.size < uniqueOperands.size -> disjoin(foldedOperands.asSequence())
-        uniqueOperands.hasComplementaryPair() -> Always
-        else -> reduceConjunctions(uniqueOperands).let { remaining -> Predicate.anyOf(remaining) }
+        merged.size < uniqueOperands.size -> {
+            disjoin(merged.asSequence())
+        }
+        uniqueOperands.hasComplementaryPair() -> {
+            Always
+        }
+        else -> {
+            uniqueOperands
+                .reduceConjunctions()
+                .let { remaining -> Predicate.anyOf(remaining) }
+        }
     }
 }
 
 // Time: best O(k), average O(k * m), worst O(k^2 * m); memory: O(k).
-private fun <T> reduceDisjunctions(operands: Set<Predicate<T>>) = operands.filterNot { operand ->
-    operand.isRedundantDisjunction(operands)
-}
+private fun <T> Set<Predicate<T>>.reduceDisjunctions() = filterNot(::overlapsDisjunction)
 
 // Time: best O(k), average O(k * m), worst O(k^2 * m); memory: O(k).
-private fun <T> reduceConjunctions(operands: Set<Predicate<T>>) = operands.filterNot { operand ->
-    operand.isRedundantConjunction(operands)
-}
+private fun <T> Set<Predicate<T>>.reduceConjunctions() = filterNot(::overlapsConjunction)
 
-// Time: best O(1), average O(m), worst O(k * m); memory: O(1).
-private fun Predicate<*>.isRedundantDisjunction(conjunctionOperands: Set<Predicate<*>>) = when (this) {
-    is Disjunction -> operands.any(conjunctionOperands::contains)
+// Time: best O(1), average O(m), worst O(m); memory: O(1).
+private fun Set<Predicate<*>>.overlapsDisjunction(predicate: Predicate<*>) = when (predicate) {
+    is Disjunction -> predicate.operands.any(::contains)
     else -> false
 }
 
-// Time: best O(1), average O(m), worst O(k * m); memory: O(1).
-private fun Predicate<*>.isRedundantConjunction(disjunctionOperands: Set<Predicate<*>>) = when (this) {
-    is Conjunction -> operands.any(disjunctionOperands::contains)
+// Time: best O(1), average O(m), worst O(m); memory: O(1).
+private fun Set<Predicate<*>>.overlapsConjunction(predicate: Predicate<*>) = when (predicate) {
+    is Conjunction -> predicate.operands.any(::contains)
     else -> false
 }
 
@@ -232,86 +244,58 @@ private fun <T> Set<Predicate<T>>.hasComplementaryPair() = any { operand ->
     operand.negate() in this
 }
 
-// Time: best O(k), average O(k + v), worst O(k + v^2); memory: best O(k), worst O(k + v).
-private fun <T> mergeIntoOneOf(
-    operands: Collection<Predicate<T>>,
-    combine: (Set<Any?>, Set<Any?>) -> Set<Any?>,
+// Time: best O(k), average O(k + v), worst O(k + v^2); memory: O(k + v).
+private fun <T> Collection<Predicate<T>>.mergeOneOf(
+    operation: (Set<Any?>, Set<Any?>) -> Set<Any?>,
 ): List<Predicate<T>> {
-    val candidates = operands.filter(Predicate<T>::isExpressibleAsOneOf)
+    val (oneOfs, others) = partition(Predicate<T>::isOneOf)
 
     return when {
-        candidates.size < 2 -> operands.toList()
-        else -> replaceWithOneOf(operands, candidates, combine)
+        oneOfs.size < 2 -> toList()
+        else -> others + oneOfs.combine(operation)
     }
 }
 
-// Time: best O(k + v), average O(k + v), worst O(k + v^2); memory: O(k + v).
-private fun <T> replaceWithOneOf(
-    operands: Collection<Predicate<T>>,
-    candidates: List<Predicate<T>>,
-    combine: (Set<Any?>, Set<Any?>) -> Set<Any?>,
+// Time: best O(v), average O(v), worst O(v^2); memory: O(v).
+private fun <T> List<Predicate<T>>.combine(
+    operation: (Set<Any?>, Set<Any?>) -> Set<Any?>,
+): Predicate<T> = this
+    .map(Predicate<T>::acceptedValues)
+    .reduce(operation)
+    .let { values -> Predicate.oneOf(values) }
+
+// Time: best O(k), average O(k), worst O(k); memory: O(k).
+private fun <T> Collection<Predicate<T>>.mergeProjections(
+    join: (Sequence<Predicate<Any?>>) -> Predicate<Any?>,
 ): List<Predicate<T>> {
-    val oneOf = candidates
-        .map(Predicate<T>::toOneOfValues)
-        .reduce(combine)
-        .let { values -> Predicate.oneOf(values) }
+    val others = filterNot { operand -> operand is Projection<*, *> }
+    val merged = this
+        .filterIsInstance<Projection<T, Any?>>()
+        .groupBy(Projection<T, Any?>::selector)
+        .values
+        .map { projections -> projections.combine(join) }
 
-    return operands.mapNotNull { operand ->
-        when {
-            operand === candidates.first() -> oneOf
-            operand.isExpressibleAsOneOf() -> null
-            else -> operand
-        }
-    }
-}
-
-// Time: best O(k), average O(k), worst O(k^2); memory: O(k).
-private fun <T> combineProjectionsBySelector(
-    operands: List<Predicate<T>>,
-    join: (List<Predicate<Any?>>) -> Predicate<Any?>,
-): List<Predicate<T>> {
-    val projectionsBySelector = operands
-        .filterIsInstance<Projection<*, *>>()
-        .groupBy(Projection<*, *>::selector)
-
-    return operands.mapNotNull { operand -> operand.combineWithSameSelector(projectionsBySelector, join) }
-}
-
-// Time: best O(1), average O(1), worst O(k); memory: O(1).
-private fun <T> Predicate<T>.combineWithSameSelector(
-    projectionsBySelector: Map<out Function<*>, List<Projection<*, *>>>,
-    join: (List<Predicate<Any?>>) -> Predicate<Any?>,
-): Predicate<T>? {
-    val sameSelector = (this as? Projection<*, *>)?.let { projection -> projectionsBySelector[projection.selector] }
-
-    return when {
-        sameSelector == null -> this
-        sameSelector.size == 1 -> this
-        this === sameSelector.first() -> combineProjections(sameSelector, join)
-        else -> null
-    }
+    return others + merged
 }
 
 // Time: best O(g), average O(g), worst O(g); memory: O(g).
-@Suppress("UNCHECKED_CAST")
-private fun <T> combineProjections(
-    projections: List<Projection<*, *>>,
-    join: (List<Predicate<Any?>>) -> Predicate<Any?>,
+private fun <T> List<Projection<T, Any?>>.combine(
+    join: (Sequence<Predicate<Any?>>) -> Predicate<Any?>,
 ): Predicate<T> {
-    val typedProjections = projections as List<Projection<T, Any?>>
-    val combined = typedProjections
+    val combined = this
+        .asSequence()
         .map(Projection<T, Any?>::predicate)
         .let(join)
 
     return when (combined) {
         Always -> Always
         Never -> Never
-        else -> Projection(combined, typedProjections.first().selector)
+        else -> Projection(combined, first().selector)
     }
 }
 
 // Time: best O(1), average O(1), worst O(1); memory: O(1).
-private fun Predicate<*>.isExpressibleAsOneOf() = when (this) {
+private fun Predicate<*>.isOneOf() = when (this) {
     IsNull -> true
     is Equality -> true
     is Membership -> true
@@ -319,9 +303,10 @@ private fun Predicate<*>.isExpressibleAsOneOf() = when (this) {
 }
 
 // Time: best O(1), average O(1), worst O(1); memory: O(1).
-private fun Predicate<*>.toOneOfValues(): Set<Any?> = when (this) {
-    IsNull -> setOf(null)
-    is Equality -> setOf(value)
-    is Membership -> values
-    else -> emptySet()
-}
+private val Predicate<*>.acceptedValues: Set<Any?>
+    get() = when (this) {
+        IsNull -> setOf(null)
+        is Equality -> setOf(value)
+        is Membership -> values
+        else -> emptySet()
+    }

@@ -129,18 +129,24 @@ private fun <T, U> NamedPredicate<T, U>.simplify(): Predicate<T, U> {
 private fun <T, U> conjoin(simplifiedOperands: Sequence<Predicate<T, U>>): Predicate<T, U> {
     val uniqueOperands = mutableSetOf<Predicate<T, U>>()
 
-    for (operand in simplifiedOperands) {
-        when (operand) {
+    for (predicate in simplifiedOperands) {
+        when (predicate) {
             Never -> return Never
             Always -> Unit
-            is Conjunction -> uniqueOperands.addAll(operand.operands)
-            else -> uniqueOperands.add(operand)
+            is Conjunction -> uniqueOperands.addAll(predicate.operands)
+            else -> uniqueOperands.add(predicate)
         }
     }
 
     return when {
-        uniqueOperands.hasComplementaryPair() -> Never
-        else -> reduceDisjunctions(uniqueOperands).let { remaining -> Predicate.allOf(remaining) }
+        uniqueOperands.hasComplementaryPair() -> {
+            Never
+        }
+        else -> {
+            uniqueOperands
+                .reduceDisjunctions()
+                .let { remaining -> Predicate.allOf(remaining) }
+        }
     }
 }
 
@@ -148,40 +154,42 @@ private fun <T, U> conjoin(simplifiedOperands: Sequence<Predicate<T, U>>): Predi
 private fun <T, U> disjoin(simplifiedOperands: Sequence<Predicate<T, U>>): Predicate<T, U> {
     val uniqueOperands = mutableSetOf<Predicate<T, U>>()
 
-    for (operand in simplifiedOperands) {
-        when (operand) {
+    for (predicate in simplifiedOperands) {
+        when (predicate) {
             Always -> return Always
             Never -> Unit
-            is Disjunction -> uniqueOperands.addAll(operand.operands)
-            else -> uniqueOperands.add(operand)
+            is Disjunction -> uniqueOperands.addAll(predicate.operands)
+            else -> uniqueOperands.add(predicate)
         }
     }
 
     return when {
-        uniqueOperands.hasComplementaryPair() -> Always
-        else -> reduceConjunctions(uniqueOperands).let { remaining -> Predicate.anyOf(remaining) }
+        uniqueOperands.hasComplementaryPair() -> {
+            Always
+        }
+        else -> {
+            uniqueOperands
+                .reduceConjunctions()
+                .let { remaining -> Predicate.anyOf(remaining) }
+        }
     }
 }
 
 // Time: best O(k), average O(k * m), worst O(k^2 * m); memory: O(k).
-private fun <T, U> reduceDisjunctions(operands: Set<Predicate<T, U>>) = operands.filterNot { operand ->
-    operand.isRedundantDisjunction(operands)
-}
+private fun <T, U> Set<Predicate<T, U>>.reduceDisjunctions() = filterNot(::overlapsDisjunction)
 
 // Time: best O(k), average O(k * m), worst O(k^2 * m); memory: O(k).
-private fun <T, U> reduceConjunctions(operands: Set<Predicate<T, U>>) = operands.filterNot { operand ->
-    operand.isRedundantConjunction(operands)
-}
+private fun <T, U> Set<Predicate<T, U>>.reduceConjunctions() = filterNot(::overlapsConjunction)
 
-// Time: best O(1), average O(m), worst O(k * m); memory: O(1).
-private fun Predicate<*, *>.isRedundantDisjunction(conjunctionOperands: Set<Predicate<*, *>>) = when (this) {
-    is Disjunction -> operands.any(conjunctionOperands::contains)
+// Time: best O(1), average O(m), worst O(m); memory: O(1).
+private fun Set<Predicate<*, *>>.overlapsDisjunction(predicate: Predicate<*, *>) = when (predicate) {
+    is Disjunction -> predicate.operands.any(::contains)
     else -> false
 }
 
-// Time: best O(1), average O(m), worst O(k * m); memory: O(1).
-private fun Predicate<*, *>.isRedundantConjunction(disjunctionOperands: Set<Predicate<*, *>>) = when (this) {
-    is Conjunction -> operands.any(disjunctionOperands::contains)
+// Time: best O(1), average O(m), worst O(m); memory: O(1).
+private fun Set<Predicate<*, *>>.overlapsConjunction(predicate: Predicate<*, *>) = when (predicate) {
+    is Conjunction -> predicate.operands.any(::contains)
     else -> false
 }
 
