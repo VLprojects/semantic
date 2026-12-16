@@ -192,6 +192,4 @@ private fun <T, U> Predicate<T, U>.negate(): Predicate<T, U> = when (this) {
 }
 
 // Time: best O(1), average O(k), worst O(k^2); memory: best O(1), worst O(k).
-private fun <T, U> Set<Predicate<T, U>>.hasComplementaryPair() = any { operand ->
-    operand.negate() in this
-}
+private fun <T, U> Set<Predicate<T, U>>.hasComplementaryPair() = any { operand -> operand.negate() in this }
