@@ -87,7 +87,7 @@ prints as `<unnamed>`.
 println(isActive and isVerified and isPositive.on(Account::balance))
 // (isActive and isVerified and isPositive(balance))
 println(Predicate.noneOf(isActive, isVerified))
-// !(isActive or isVerified)
+// not (isActive or isVerified)
 println(isActive and Predicate { account: Account -> account.debt.isZero() })
 // (isActive and <unnamed>)
 ```

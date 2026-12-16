@@ -31,9 +31,9 @@ class LogicalPredicateTests {
     }
 
     @Test
-    fun `a negation prints its operand after the operator`() {
-        assertEquals("!isActive", (!isActive).toString())
-        assertEquals("!(isActive or isVerified)", Predicate.noneOf(isActive, isVerified).toString())
+    fun `a negation prints not before its operand`() {
+        assertEquals("not isActive", (!isActive).toString())
+        assertEquals("not (isActive or isVerified)", Predicate.noneOf(isActive, isVerified).toString())
     }
 
     @Test
