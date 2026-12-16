@@ -66,4 +66,11 @@ class PredicateSimplifierTests {
 
         assertEquals("canPay binary predicate [hasMoney]", canPay.simplify().toString())
     }
+
+    @Test
+    fun `a predicate with nothing to simplify is kept as it is`() {
+        val rule = (hasMoney and !isAllowed) iff (hasMoney implies isAllowed)
+
+        assertSame(rule, rule.simplify())
+    }
 }

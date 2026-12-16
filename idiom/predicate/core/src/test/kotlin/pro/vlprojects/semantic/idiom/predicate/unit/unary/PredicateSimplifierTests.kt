@@ -140,11 +140,20 @@ class PredicateSimplifierTests {
     }
 
     @Test
-    fun `a predicate with nothing to simplify stays equal`() {
-        val rule = (isA and isB) or isC
+    fun `a predicate with nothing to simplify is kept as it is`() {
+        val isFirst = ((isA and isB) or !isC).on(Account::balance)
+        val isSecond = (isA implies isC).on(Account::balance)
+        val rule = isFirst xor isSecond
 
-        assertEquals(rule, rule.simplify())
+        assertSame(rule, rule.simplify())
     }
 
-    private class Account(val currency: String)
+    @Test
+    fun `a simplified predicate is kept by the next simplify`() {
+        val rule = (isA and isA and isB).simplify()
+
+        assertSame(rule, rule.simplify())
+    }
+
+    private class Account(val currency: String, val balance: Int)
 }
