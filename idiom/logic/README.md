@@ -56,6 +56,10 @@ its value in, so one of `Any?` joins a predicate of any type, as `EmptyList` of
 val rule = if (isEnabled) isActive else Always
 ```
 
+`Predicate.always<T>()` and `Predicate.never<T>()` give the same objects typed
+as `Predicate<T>`; `isAlways()` and `isNever()` tell them from any other
+predicate.
+
 A connective with `Always` or `Never` knows the answer at once and builds no
 new function: `isActive and Never` is `Never`, `isActive and Always` is
 `isActive`, `isActive or Always` is `Always`, `!Always` is `Never`. `allOf`

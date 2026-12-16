@@ -8,6 +8,8 @@ import pro.vlprojects.semantic.idiom.logic.Always
 import pro.vlprojects.semantic.idiom.logic.Never
 import pro.vlprojects.semantic.idiom.logic.Predicate
 import pro.vlprojects.semantic.idiom.logic.and
+import pro.vlprojects.semantic.idiom.logic.isAlways
+import pro.vlprojects.semantic.idiom.logic.isNever
 import pro.vlprojects.semantic.idiom.logic.not
 import pro.vlprojects.semantic.idiom.logic.on
 import pro.vlprojects.semantic.idiom.logic.or
@@ -112,6 +114,16 @@ class PredicateExtensionsTests {
 
         assertSame(Always, Always.on(selectFailing))
         assertSame(Never, Never.on(selectFailing))
+    }
+
+    @Test
+    fun `is always and is never tell a constant from any other predicate`() {
+        assertTrue(Always.isAlways())
+        assertFalse(Never.isAlways())
+        assertFalse(isPositive.isAlways())
+        assertTrue(Never.isNever())
+        assertFalse(Always.isNever())
+        assertFalse(isPositive.isNever())
     }
 
     private class Account(val balance: Int)

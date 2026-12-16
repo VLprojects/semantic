@@ -80,4 +80,13 @@ class PredicateTests {
         assertSame(Never, Predicate.noneOf(isFailing, Always))
         assertSame(Always, Predicate.noneOf<Int>())
     }
+
+    @Test
+    fun `always and never of the factory are the constants of the type asked`() {
+        val isAny = Predicate.always<Int>()
+        val isNone = Predicate.never<Int>()
+
+        assertSame(Always, isAny)
+        assertSame(Never, isNone)
+    }
 }
