@@ -5,11 +5,11 @@ import org.junit.jupiter.api.Test
 import pro.vlprojects.semantic.idiom.predicate.Predicate
 import pro.vlprojects.semantic.idiom.predicate.describe
 
-class DescriptionExtensionsTests {
+class DescriptionHelperTests {
 
     @Test
-    fun `a lambda is described as a lambda`() {
-        assertEquals("<lambda>", Predicate<Int> { number -> number > 0 }.describe())
+    fun `a lambda is described as unnamed`() {
+        assertEquals("<unnamed>", Predicate<Int> { number -> number > 0 }.describe())
     }
 
     @Test
@@ -23,8 +23,8 @@ class DescriptionExtensionsTests {
     }
 
     @Test
-    fun `a function lambda is described as a lambda`() {
-        assertEquals("<lambda>", { account: Account -> account.balance }.describe())
+    fun `a function lambda is described as unnamed`() {
+        assertEquals("<unnamed>", { account: Account -> account.balance }.describe())
     }
 
     private object IsPositive : Predicate<Int> {

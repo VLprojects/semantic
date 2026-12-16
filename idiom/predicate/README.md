@@ -81,7 +81,7 @@ round. A double negation is the predicate itself.
 ## Printing and equality
 
 A predicate prints as the expression that built it; a lambda without a name
-prints as `<lambda>`.
+prints as `<unnamed>`.
 
 ```kotlin
 println(isActive and isVerified and isPositive.on(Account::balance))
@@ -89,7 +89,7 @@ println(isActive and isVerified and isPositive.on(Account::balance))
 println(Predicate.noneOf(isActive, isVerified))
 // !(isActive or isVerified)
 println(isActive and Predicate { account: Account -> account.debt.isZero() })
-// (isActive and <lambda>)
+// (isActive and <unnamed>)
 ```
 
 Join predicates with `and` and `or`, not with `&&` inside a lambda: the

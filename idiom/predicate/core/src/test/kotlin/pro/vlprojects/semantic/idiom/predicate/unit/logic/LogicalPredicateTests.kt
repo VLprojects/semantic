@@ -37,10 +37,10 @@ class LogicalPredicateTests {
     }
 
     @Test
-    fun `an operand without a name prints as a lambda`() {
+    fun `an operand without a name prints as unnamed`() {
         val isOpen = Predicate<Account> { account -> account.isActive }
 
-        assertEquals("(isActive and <lambda>)", (isActive and isOpen).toString())
+        assertEquals("(isActive and <unnamed>)", (isActive and isOpen).toString())
     }
 
     @Test

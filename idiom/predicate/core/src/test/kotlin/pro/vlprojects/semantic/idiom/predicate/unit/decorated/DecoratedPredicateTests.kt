@@ -21,8 +21,8 @@ class DecoratedPredicateTests {
     }
 
     @Test
-    fun `a projection over a lambda prints the lambda`() {
-        assertEquals("isPositive(<lambda>)", isPositive.on { account: Account -> account.balance }.toString())
+    fun `a projection over a lambda prints it as unnamed`() {
+        assertEquals("isPositive(<unnamed>)", isPositive.on { account: Account -> account.balance }.toString())
     }
 
     @Test
