@@ -35,13 +35,13 @@ public fun <T> Predicate<T>.simplify(): Predicate<T> = when (this) {
 // Time: best O(1), average O(k * m), worst O(k^2 * m); memory: best O(1), worst O(k).
 private fun <T> Conjunction<T>.simplify() = operands
     .asSequence()
-    .map { operand -> operand.simplify() }
+    .map(Predicate<T>::simplify)
     .let { simplified -> conjoin(simplified, this) }
 
 // Time: best O(1), average O(k * m), worst O(k^2 * m); memory: best O(1), worst O(k).
 private fun <T> Disjunction<T>.simplify() = operands
     .asSequence()
-    .map { operand -> operand.simplify() }
+    .map(Predicate<T>::simplify)
     .let { simplified -> disjoin(simplified, this) }
 
 // Time: best O(1), average O(1), worst O(s); memory: O(1).
@@ -231,7 +231,7 @@ private fun <T> mergeValues(
     operands: Collection<Predicate<T>>,
     combine: (Set<Any?>, Set<Any?>) -> Set<Any?>,
 ): List<Predicate<T>> {
-    val leaves = operands.filter { operand -> operand.hasValues() }
+    val leaves = operands.filter(Predicate<T>::hasValues)
 
     return when {
         leaves.size < 2 -> operands.toList()
@@ -244,7 +244,7 @@ private fun <T> combineValues(
     leaves: List<Predicate<T>>,
     combine: (Set<Any?>, Set<Any?>) -> Set<Any?>,
 ): Predicate<T> = leaves
-    .map { leaf -> leaf.toValues() }
+    .map(Predicate<T>::toValues)
     .reduce(combine)
     .let { values -> Predicate.oneOf(values) }
 
@@ -300,7 +300,7 @@ private fun <T> joinProjections(
 ): Predicate<T> {
     val projections = group as List<Projection<T, Any?>>
     val joined = projections
-        .map { projection -> projection.predicate }
+        .map(Projection<T, Any?>::predicate)
         .let(join)
 
     return when {
