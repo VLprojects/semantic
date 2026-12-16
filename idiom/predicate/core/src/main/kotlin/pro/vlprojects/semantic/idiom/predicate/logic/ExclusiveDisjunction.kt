@@ -1,10 +1,11 @@
-package pro.vlprojects.semantic.idiom.predicate.standard
+package pro.vlprojects.semantic.idiom.predicate.logic
 
 import pro.vlprojects.semantic.helper.collection.isEqualUnordered
 import pro.vlprojects.semantic.helper.collection.unorderedHashCode
 import pro.vlprojects.semantic.idiom.predicate.Predicate
+import pro.vlprojects.semantic.idiom.predicate.describe
 
-internal class ExclusiveDisjunction<in T>(val left: Predicate<T>, val right: Predicate<T>) : StandardPredicate<T>() {
+internal class ExclusiveDisjunction<in T>(val left: Predicate<T>, val right: Predicate<T>) : LogicalPredicate<T>() {
 
     private val operands = listOf(left, right)
 
@@ -18,5 +19,5 @@ internal class ExclusiveDisjunction<in T>(val left: Predicate<T>, val right: Pre
 
     override fun hashCode(): Int = operands.unorderedHashCode()
 
-    override fun toString(): String = "(${left.toDescription()} xor ${right.toDescription()})"
+    override fun toString(): String = "(${left.describe()} xor ${right.describe()})"
 }

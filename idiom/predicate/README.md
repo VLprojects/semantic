@@ -7,12 +7,16 @@ from `semantic-helper`.
 | Package | What is there |
 | --- | --- |
 | `predicate` | `Predicate`, its factories in `PredicateFactory`, the connectives in `PredicateExtensions` |
-| `predicate.standard` | internal: the predicates the library builds, a sealed `StandardPredicate` |
+| `predicate.standard` | internal: ready predicates that answer by themselves — `Always`, `Never` |
+| `predicate.logic` | internal: connectives that take the answer from the answers of their operands — `Conjunction`, `Disjunction`, `ExclusiveDisjunction`, `Negation` |
+| `predicate.decorated` | internal: one predicate with its answer kept — `NamedPredicate` changes the description, `Projection` the value it takes |
 
-`Predicate` stays a `fun interface`, so any lambda is one. The predicates the
-connectives and the factories build are internal classes of a sealed
-hierarchy, as the private classes of `Predicates` in Guava: a user sees only
-`Predicate`, and every one of them prints itself and knows its equal.
+`Predicate` stays a `fun interface`, so any lambda is one. What the factories
+and the connectives build are internal classes of three sealed hierarchies,
+as the private classes of `Predicates` in Guava: a user sees only `Predicate`,
+and every one of them prints itself and knows its equal. A predicate is set
+apart by how it answers: by itself, from the answers of other predicates, or
+with the answer of the one it holds.
 
 ## Predicate
 
@@ -88,13 +92,20 @@ println(isActive and Predicate { account: Account -> account.debt.isZero() })
 // (isActive and <lambda>)
 ```
 
+Join predicates with `and` and `or`, not with `&&` inside a lambda: the
+library sees a lambda only from outside, so `Predicate { account ->
+isActive.evaluate(account) && isVerified.evaluate(account) }` answers the same
+but prints as one name. `&&` over the
+fields of one value is fine: that is one condition, a leaf with a name of its
+own.
+
 A chain of `and` is one conjunction, a chain of `or` one disjunction, so
 `a and b and c` equals `Predicate.allOf(a, b, c)`. The order of the operands
 does not matter: `a and b` equals `b and a`. A lambda equals only itself.
 
 ## Planned
 
-- Ready predicates: `isNull`, `isEqualTo`, `isIn` and the like.
-- `implies` and `iff`.
-- The connectives on the laws of a Boolean algebra from `design/algebra`.
+- `predicate.standard`: `IsNull`, `IsNotNull`, `Equality` (`isEqualTo`), `Membership` (`isIn`), `InstanceCheck` (`isInstanceOf`).
+- `predicate.logic`: `Implication` (`implies`) and `Equivalence` (`iff`).
+- The laws of logic over equal operands: `a and a` is `a`, `a and !a` is `never`, `a or (a and b)` is `a`.
 - `BiPredicate<T, U>`: whether a pair of values holds, with the same connectives.

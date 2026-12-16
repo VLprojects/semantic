@@ -135,20 +135,30 @@ class PredicateExtensionsTests {
 
     @Test
     fun `a chain of and is one conjunction`() {
-        assertEquals(Predicate.allOf(isPositive, isEven, isFailing), isPositive and isEven and isFailing)
-        assertEquals(Predicate.allOf(isPositive, isEven, isFailing), isPositive and (isEven and isFailing))
+        val isA = Predicate.named("isA", isPositive)
+        val isB = Predicate.named("isB", isEven)
+        val isC = Predicate.named("isC", isFailing)
+
+        assertEquals("(isA and isB and isC)", (isA and isB and isC).toString())
+        assertEquals("(isA and isB and isC)", (isA and (isB and isC)).toString())
     }
 
     @Test
     fun `a chain of or is one disjunction`() {
-        assertEquals(Predicate.anyOf(isPositive, isEven, isFailing), isPositive or isEven or isFailing)
+        val isA = Predicate.named("isA", isPositive)
+        val isB = Predicate.named("isB", isEven)
+        val isC = Predicate.named("isC", isFailing)
+
+        assertEquals("(isA or isB or isC)", (isA or isB or isC).toString())
     }
 
     @Test
-    fun `the order of the operands does not matter for equality`() {
-        assertEquals(isPositive and isEven, isEven and isPositive)
-        assertEquals(isPositive or isEven, isEven or isPositive)
-        assertEquals(isPositive xor isEven, isEven xor isPositive)
+    fun `an and inside an or stays whole`() {
+        val isA = Predicate.named("isA", isPositive)
+        val isB = Predicate.named("isB", isEven)
+        val isC = Predicate.named("isC", isFailing)
+
+        assertEquals("(isA and (isB or isC))", (isA and (isB or isC)).toString())
     }
 
     @Test

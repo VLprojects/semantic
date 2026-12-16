@@ -1,10 +1,11 @@
-package pro.vlprojects.semantic.idiom.predicate.standard
+package pro.vlprojects.semantic.idiom.predicate.logic
 
 import pro.vlprojects.semantic.helper.collection.isEqualUnordered
 import pro.vlprojects.semantic.helper.collection.unorderedHashCode
 import pro.vlprojects.semantic.idiom.predicate.Predicate
+import pro.vlprojects.semantic.idiom.predicate.describe
 
-internal class Conjunction<in T>(val operands: List<Predicate<T>>) : StandardPredicate<T>() {
+internal class Conjunction<in T>(val operands: List<Predicate<T>>) : LogicalPredicate<T>() {
 
     override fun evaluate(target: T): Boolean = operands.all { operand -> operand.evaluate(target) }
 
@@ -16,5 +17,5 @@ internal class Conjunction<in T>(val operands: List<Predicate<T>>) : StandardPre
 
     override fun hashCode(): Int = operands.unorderedHashCode()
 
-    override fun toString(): String = operands.joinToString(" and ", "(", ")", transform = Predicate<*>::toDescription)
+    override fun toString(): String = operands.joinToString(" and ", "(", ")", transform = Predicate<*>::describe)
 }
