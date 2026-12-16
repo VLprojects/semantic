@@ -1,4 +1,4 @@
-package pro.vlprojects.semantic.idiom.predicate.unit.logic
+package pro.vlprojects.semantic.idiom.predicate.unit.composite
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotEquals
@@ -9,7 +9,7 @@ import pro.vlprojects.semantic.idiom.predicate.not
 import pro.vlprojects.semantic.idiom.predicate.or
 import pro.vlprojects.semantic.idiom.predicate.xor
 
-class LogicalPredicateTests {
+class CompositePredicateTests {
 
     private val isActive = Predicate.named("isActive", Predicate<Account> { account -> account.isActive })
 

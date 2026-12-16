@@ -8,7 +8,7 @@ from `semantic-helper`.
 | --- | --- |
 | `predicate` | `Predicate`, its factories in `PredicateFactory`, the connectives in `PredicateExtensions` |
 | `predicate.standard` | internal: ready predicates that answer by themselves — `Always`, `Never` |
-| `predicate.logic` | internal: connectives that take the answer from the answers of their operands — `Conjunction`, `Disjunction`, `ExclusiveDisjunction`, `Negation` |
+| `predicate.composite` | internal: connectives that take the answer from the answers of their operands — `Conjunction`, `Disjunction`, `ExclusiveDisjunction`, `Negation` |
 | `predicate.decorated` | internal: one predicate with its answer kept — `NamedPredicate` changes the description, `Projection` the value it takes |
 
 `Predicate` stays a `fun interface`, so any lambda is one. What the factories
@@ -108,6 +108,6 @@ does not matter: `a and b` equals `b and a`. A lambda equals only itself.
 ## Planned
 
 - `predicate.standard`: `IsNull`, `IsNotNull`, `Equality` (`isEqualTo`), `Membership` (`isIn`), `InstanceCheck` (`isInstanceOf`).
-- `predicate.logic`: `Implication` (`implies`) and `Equivalence` (`iff`).
-- The laws of logic over equal operands: `a and a` is `a`, `a and !a` is `never`, `a or (a and b)` is `a`.
+- `predicate.composite`: `Implication` (`implies`) and `Equivalence` (`iff`).
+- The laws of logic over equal operands: `a and a` is `a`, `a and not a` is `never`, `a or (a and b)` is `a`.
 - `BiPredicate<T, U>`: whether a pair of values holds, with the same connectives.

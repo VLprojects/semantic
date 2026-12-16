@@ -1,21 +1,23 @@
-package pro.vlprojects.semantic.idiom.predicate.logic
+package pro.vlprojects.semantic.idiom.predicate.composite
 
 import pro.vlprojects.semantic.helper.collection.isEqualUnordered
 import pro.vlprojects.semantic.helper.collection.unorderedHashCode
 import pro.vlprojects.semantic.idiom.predicate.Predicate
 import pro.vlprojects.semantic.idiom.predicate.describe
 
-internal class Disjunction<in T>(val operands: List<Predicate<T>>) : LogicalPredicate<T>() {
+internal class ExclusiveDisjunction<in T>(val left: Predicate<T>, val right: Predicate<T>) : CompositePredicate<T>() {
 
-    override fun evaluate(target: T): Boolean = operands.any { operand -> operand.evaluate(target) }
+    private val operands = listOf(left, right)
+
+    override fun evaluate(target: T): Boolean = left.evaluate(target) xor right.evaluate(target)
 
     override fun equals(other: Any?): Boolean = when {
         this === other -> true
-        other !is Disjunction<*> -> false
+        other !is ExclusiveDisjunction<*> -> false
         else -> operands.isEqualUnordered(other.operands)
     }
 
     override fun hashCode(): Int = operands.unorderedHashCode()
 
-    override fun toString(): String = operands.joinToString(" or ", "(", ")", transform = Predicate<*>::describe)
+    override fun toString(): String = "(${left.describe()} xor ${right.describe()})"
 }

@@ -1,8 +1,8 @@
 package pro.vlprojects.semantic.idiom.predicate
 
+import pro.vlprojects.semantic.idiom.predicate.composite.ExclusiveDisjunction
+import pro.vlprojects.semantic.idiom.predicate.composite.Negation
 import pro.vlprojects.semantic.idiom.predicate.decorated.Projection
-import pro.vlprojects.semantic.idiom.predicate.logic.ExclusiveDisjunction
-import pro.vlprojects.semantic.idiom.predicate.logic.Negation
 import pro.vlprojects.semantic.idiom.predicate.standard.Always
 import pro.vlprojects.semantic.idiom.predicate.standard.Never
 import kotlin.properties.ReadOnlyProperty

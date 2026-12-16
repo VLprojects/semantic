@@ -1,8 +1,8 @@
 package pro.vlprojects.semantic.idiom.predicate
 
+import pro.vlprojects.semantic.idiom.predicate.composite.Conjunction
+import pro.vlprojects.semantic.idiom.predicate.composite.Disjunction
 import pro.vlprojects.semantic.idiom.predicate.decorated.NamedPredicate
-import pro.vlprojects.semantic.idiom.predicate.logic.Conjunction
-import pro.vlprojects.semantic.idiom.predicate.logic.Disjunction
 import pro.vlprojects.semantic.idiom.predicate.standard.Always
 import pro.vlprojects.semantic.idiom.predicate.standard.Never
 
