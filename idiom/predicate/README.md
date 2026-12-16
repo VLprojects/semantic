@@ -1,15 +1,17 @@
 # semantic-idiom-predicate
 
-A predicate, the connectives that join predicates into new ones, and a name
-that a predicate prints. Plain Kotlin; the order-free equality of a list comes
+A predicate of one value and of two, the connectives that join predicates
+into new ones, and a name that a predicate prints. Plain Kotlin; the order-free equality of a list comes
 from `semantic-helper`.
 
 | Package | What is there |
 | --- | --- |
+| `predicate` | `UnaryPredicate` and `BinaryPredicate`, aliases for a file that needs both |
 | `predicate.unary` | `Predicate` of one value, its factories in `PredicateFactory`, the connectives in `PredicateExtensions` |
 | `predicate.unary.standard` | internal: ready predicates that answer by themselves — `Always`, `Never`, `IsNull`, `IsNotNull`, `Equality`, `Membership`, `InstanceOf` |
 | `predicate.unary.composite` | internal: connectives that take the answer from the answers of their operands — `Conjunction`, `Disjunction`, `ExclusiveDisjunction`, `Implication`, `Equivalence`, `Negation` |
 | `predicate.unary.decorated` | internal: one predicate with its answer kept — `NamedPredicate` changes the description, `Projection` the value it takes |
+| `predicate.binary` | `Predicate` of two values, its factories and connectives, laid out as in `unary` |
 
 `Predicate` stays a `fun interface`, so any lambda is one. What the factories
 and the connectives build are internal classes of three sealed hierarchies,
@@ -149,10 +151,31 @@ A chain of `and` is one conjunction, a chain of `or` one disjunction, so
 `a and b and c` equals `Predicate.allOf(a, b, c)`. The order of the operands
 does not matter: `a and b` equals `b and a`. A lambda equals only itself.
 
+## Predicate of two values
+
+`binary.Predicate<T, U>` holds or not for a pair of values, as `BiPredicate`
+of the JDK: a relation such as «the account can pay the amount». Both
+predicates are named `Predicate` and told apart by the package; a file that
+needs both takes the aliases `UnaryPredicate` and `BinaryPredicate`.
+
+```kotlin
+val hasEnoughMoney by Predicate<Account, Money> { account, amount -> account.balance >= amount }
+val isWithinLimit by Predicate<Account, Money> { account, amount -> amount <= account.dailyLimit }
+
+val canPay = hasEnoughMoney and isWithinLimit
+canPay.evaluate(account, amount)
+println(canPay)
+// unnamed binary predicate [hasEnoughMoney and isWithinLimit]
+```
+
+The factories, `and`, `or` and `not`, the simplifications, printing and
+equality are those of the predicate of one value.
+
 ## Planned
 
 - The laws of logic over equal operands: `a and a` is `a`, `a and not a` is `never`, `a or (a and b)` is `a`.
-- `BiPredicate<T, U>`: whether a pair of values holds, with the same connectives.
+- `predicate.binary`: `xor`, `implies` and `iff`.
+- `predicate.binary`: the ready `equal()`, a projection of both values, and bridges to the predicate of one value: fixing one value, lifting a predicate of one value.
 
 ### Optimizations
 

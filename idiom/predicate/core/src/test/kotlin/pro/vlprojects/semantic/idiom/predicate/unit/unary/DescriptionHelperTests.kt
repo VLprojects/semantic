@@ -43,16 +43,6 @@ class DescriptionHelperTests {
         assertEquals("isPositive", isPositive.describeOperand())
     }
 
-    @Test
-    fun `a property reference is described by its name`() {
-        assertEquals("balance", Account::balance.describe())
-    }
-
-    @Test
-    fun `a function lambda is described as unnamed`() {
-        assertEquals("unnamed", { account: Account -> account.balance }.describe())
-    }
-
     private object IsPositive : Predicate<Int> {
         override fun evaluate(target: Int): Boolean = target > 0
 

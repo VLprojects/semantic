@@ -1,5 +1,7 @@
 package pro.vlprojects.semantic.idiom.predicate.unary
 
+import pro.vlprojects.semantic.idiom.predicate.UNNAMED
+
 internal abstract class AbstractPredicate<in T> : Predicate<T> {
 
     open val name = UNNAMED

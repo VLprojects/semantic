@@ -1,6 +1,6 @@
 package pro.vlprojects.semantic.idiom.predicate.unary.decorated
 
-import pro.vlprojects.semantic.idiom.predicate.unary.LAMBDA
+import pro.vlprojects.semantic.idiom.predicate.LAMBDA
 import pro.vlprojects.semantic.idiom.predicate.unary.Predicate
 import pro.vlprojects.semantic.idiom.predicate.unary.describe
 

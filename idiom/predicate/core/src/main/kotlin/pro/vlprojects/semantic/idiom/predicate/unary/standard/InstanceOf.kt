@@ -1,6 +1,6 @@
 package pro.vlprojects.semantic.idiom.predicate.unary.standard
 
-import pro.vlprojects.semantic.idiom.predicate.unary.UNNAMED
+import pro.vlprojects.semantic.idiom.predicate.UNNAMED
 import kotlin.reflect.KClass
 
 internal data class InstanceOf(val type: KClass<*>) : StandardPredicate<Any?>() {
