@@ -2,6 +2,7 @@ package pro.vlprojects.semantic.design.add.predicate.unit.unary
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertSame
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import pro.vlprojects.semantic.design.add.predicate.unary.Predicate
 import pro.vlprojects.semantic.design.add.predicate.unary.and
@@ -123,6 +124,19 @@ class SimplificationExtensionsTests {
         assertEquals(Predicate.oneOf("RUB", "USD").on(Account::currency), isMajor.simplify())
         assertEquals("unnamed predicate [currency is in (RUB, USD)]", isMajor.simplify().toString())
         assertSame(Never, isNone.simplify())
+    }
+
+    @Test
+    fun `a merged operand takes the place of the first one it merges`() {
+        val isBlank = Predicate.named("isBlank", Predicate<String?> { value -> value!!.isBlank() })
+        val isEmpty = (Predicate.nullValue() or isBlank or Predicate.equalTo<String?>("N/A")).simplify()
+        val isMajor = Predicate.equalTo("RUB").on(Account::currency) or
+            isA.on(Account::balance) or
+            Predicate.equalTo("USD").on(Account::currency)
+
+        assertEquals("unnamed predicate [is in (null, N/A) or isBlank]", isEmpty.toString())
+        assertTrue(isEmpty.evaluate(null))
+        assertEquals("unnamed predicate [currency is in (RUB, USD) or balance isA]", isMajor.simplify().toString())
     }
 
     @Test
