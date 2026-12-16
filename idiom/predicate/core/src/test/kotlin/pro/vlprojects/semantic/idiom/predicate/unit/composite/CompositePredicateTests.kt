@@ -18,30 +18,33 @@ class CompositePredicateTests {
 
     @Test
     fun `a conjunction prints its operands joined with and`() {
-        assertEquals("(isActive and isVerified)", (isActive and isVerified).toString())
+        assertEquals("predicate[unnamed][isActive and isVerified]", (isActive and isVerified).toString())
     }
 
     @Test
     fun `a disjunction prints its operands joined with or`() {
-        assertEquals("(isActive or isVerified)", (isActive or isVerified).toString())
+        assertEquals("predicate[unnamed][isActive or isVerified]", (isActive or isVerified).toString())
     }
 
     @Test
     fun `an exclusive disjunction prints its operands joined with xor`() {
-        assertEquals("(isActive xor isVerified)", (isActive xor isVerified).toString())
+        assertEquals("predicate[unnamed][isActive xor isVerified]", (isActive xor isVerified).toString())
     }
 
     @Test
     fun `a negation prints not before its operand`() {
-        assertEquals("not isActive", (!isActive).toString())
-        assertEquals("not (isActive or isVerified)", Predicate.noneOf(isActive, isVerified).toString())
+        assertEquals("predicate[unnamed][not isActive]", (!isActive).toString())
+        assertEquals(
+            "predicate[unnamed][not (isActive or isVerified)]",
+            Predicate.noneOf(isActive, isVerified).toString(),
+        )
     }
 
     @Test
     fun `an operand without a name prints as unnamed`() {
         val isOpen = Predicate<Account> { account -> account.isActive }
 
-        assertEquals("(isActive and <unnamed>)", (isActive and isOpen).toString())
+        assertEquals("predicate[unnamed][isActive and unnamed]", (isActive and isOpen).toString())
     }
 
     @Test

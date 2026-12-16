@@ -129,6 +129,12 @@ class PredicateExtensionsTests {
     }
 
     @Test
+    fun `not swaps is null and is not null`() {
+        assertSame(Predicate.isNotNull(), !Predicate.isNull())
+        assertSame(Predicate.isNull(), !Predicate.isNotNull())
+    }
+
+    @Test
     fun `a double negation is the predicate itself`() {
         assertSame(isPositive, !!isPositive)
     }
@@ -139,8 +145,8 @@ class PredicateExtensionsTests {
         val isB = Predicate.named("isB", isEven)
         val isC = Predicate.named("isC", isFailing)
 
-        assertEquals("(isA and isB and isC)", (isA and isB and isC).toString())
-        assertEquals("(isA and isB and isC)", (isA and (isB and isC)).toString())
+        assertEquals("predicate[unnamed][isA and isB and isC]", (isA and isB and isC).toString())
+        assertEquals("predicate[unnamed][isA and isB and isC]", (isA and (isB and isC)).toString())
     }
 
     @Test
@@ -149,7 +155,7 @@ class PredicateExtensionsTests {
         val isB = Predicate.named("isB", isEven)
         val isC = Predicate.named("isC", isFailing)
 
-        assertEquals("(isA or isB or isC)", (isA or isB or isC).toString())
+        assertEquals("predicate[unnamed][isA or isB or isC]", (isA or isB or isC).toString())
     }
 
     @Test
@@ -158,14 +164,14 @@ class PredicateExtensionsTests {
         val isB = Predicate.named("isB", isEven)
         val isC = Predicate.named("isC", isFailing)
 
-        assertEquals("(isA and (isB or isC))", (isA and (isB or isC)).toString())
+        assertEquals("predicate[unnamed][isA and (isB or isC)]", (isA and (isB or isC)).toString())
     }
 
     @Test
     fun `a delegated predicate is named after its property`() {
         val isNegative by Predicate<Int> { number -> number < 0 }
 
-        assertEquals("isNegative", isNegative.toString())
+        assertEquals("predicate[isNegative][lambda]", isNegative.toString())
         assertTrue(isNegative.evaluate(-1))
     }
 

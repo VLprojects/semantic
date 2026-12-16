@@ -97,6 +97,6 @@ class PredicateTests {
 
         assertTrue(isNegative.evaluate(-1))
         assertFalse(isNegative.evaluate(1))
-        assertEquals("isNegative", isNegative.toString())
+        assertEquals("predicate[isNegative][lambda]", isNegative.toString())
     }
 }
