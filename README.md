@@ -25,8 +25,8 @@ divided further has a table of its own under it.
 | --- | --- | --- |
 | [`architecture`](#architecture) | styles of a service and the patterns it applies | boundary, pattern, style |
 | [`correctness`](#correctness) | the rules a state keeps and the failures that report a broken one | constraint, error, rule, validation |
-| [`design`](#design) | approaches to designing a model and its abstractions | algebra, dbc, ddd, pattern |
-| [`idiom`](#idiom) | extensions of the Kotlin standard library | format, helper, predicate |
+| [`design`](#design) | approaches to designing a model and its abstractions | add, dbc, ddd, pattern |
+| [`idiom`](#idiom) | extensions of the Kotlin standard library | format, helper |
 | [`math`](#math) | computations over numbers | math |
 | [`type`](#type) | the types of a model: the role of a class, one plain value as a type, rich value objects | rich, simple, stereo |
 
@@ -93,14 +93,22 @@ Depends on nothing: `ddd` and the architecture styles build on it.
 
 ### Design
 
-`design/` — ways of designing a model: domain-driven design for the business, design by contract for the guarantees of a call, algebra for the laws of operations, classic patterns for the objects of a program.
+`design/` — ways of designing a model: domain-driven design for the business, design by contract for the guarantees of a call, algebra-driven design for the laws of operations, classic patterns for the objects of a program.
 
 | Directory | What it is | Contents | Status |
 | --- | --- | --- | --- |
-| [`algebra`](design/algebra/core) | orders and algebraic structures with their laws, the vocabulary of Algebra-Driven Design | `relation`, `structure` | planned |
+| [`add`](#add) | algebra-driven design: a type described by its operations and the laws they obey | predicate | |
 | [`dbc`](design/dbc/core) | design by contract: conditions of a call and invariants of a type, checked at run time | `condition`, `invariant` | planned |
 | [`ddd`](#ddd) | domain-driven design with Spring Data and Spring Boot adapters | core, spring-boot, spring/data | |
 | [`pattern`](design/pattern/README.md) | classic patterns of objects grouped as the Gang of Four groups them, and enterprise patterns of Fowler; a registry, its registrar, a factory, a resolver and Plugin first | `creational.registry`, `creational.factory`, `behavioral.resolver`, `enterprise.configuration` | design |
+
+#### ADD
+
+`design/add/` — algebra-driven design: a type is described first by its operations and the laws they obey, and the code is written to keep those laws.
+
+| Directory | What it is | Contents | Status |
+| --- | --- | --- | --- |
+| [`predicate`](design/add/predicate/README.md) | a predicate as a function and the connectives that join predicates: and, or, not, xor, all of, a predicate over a property; a predicate prints the expression that built it | `predicate` | in development |
 
 #### DDD
 
@@ -148,7 +156,6 @@ Depends on nothing: `ddd` and the architecture styles build on it.
 | --- | --- | --- | --- |
 | [`format`](idiom/format/README.md) | a value written for a reader: letter cases, plurals, abbreviation, masking of a sensitive value | `abbreviation`, `mask` | in development, v1 |
 | [`helper`](idiom/helper/README.md) | extensions of the standard types, grouped by the type they extend: Unicode-aware text, number signs and safe narrowing, `Duration` of a number | `text`, `number`, `time` | in development, v1 |
-| [`predicate`](idiom/predicate/README.md) | a predicate as a function and the connectives that join predicates: and, or, not, xor, all of, a predicate over a property; a predicate prints the expression that built it | `predicate` | in development |
 
 ### Math
 
