@@ -333,6 +333,7 @@ TREE = [
 			("text", "symbols and words", ["predicate", "sanitizing", "transforming"]),
 			("number", "sign, safe narrowing"), ("time", "durations, periods"),
 		]))],
+		[(1, ("blue", "idiom/logic/core", "semantic-idiom-logic", "predicates and the connectives that join them"))],
 	])])],
 	[
 		("math", "computations over numbers", [(None, None, [

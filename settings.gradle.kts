@@ -29,6 +29,7 @@ fun module(name: String, directory: String) {
 
 module("semantic-helper", "idiom/helper/core")
 module("semantic-format", "idiom/format/core")
+module("semantic-idiom-logic", "idiom/logic/core")
 
 module("semantic-type", "type/simple/core")
 module("semantic-type-jackson", "type/simple/jackson")

@@ -26,7 +26,7 @@ divided further has a table of its own under it.
 | [`architecture`](#architecture) | styles of a service and the patterns it applies | boundary, pattern, style |
 | [`correctness`](#correctness) | the rules a state keeps and the failures that report a broken one | constraint, error, rule, validation |
 | [`design`](#design) | approaches to designing a model and its abstractions | algebra, dbc, ddd, pattern |
-| [`idiom`](#idiom) | extensions of the Kotlin standard library | format, helper |
+| [`idiom`](#idiom) | extensions of the Kotlin standard library | format, helper, logic |
 | [`math`](#math) | computations over numbers | math |
 | [`type`](#type) | the types of a model: the role of a class, one plain value as a type, rich value objects | rich, simple, stereo |
 
@@ -148,6 +148,7 @@ Depends on nothing: `ddd` and the architecture styles build on it.
 | --- | --- | --- | --- |
 | [`format`](idiom/format/README.md) | a value written for a reader: letter cases, plurals, abbreviation, masking of a sensitive value | `abbreviation`, `mask` | in development, v1 |
 | [`helper`](idiom/helper/README.md) | extensions of the standard types, grouped by the type they extend: Unicode-aware text, number signs and safe narrowing, `Duration` of a number | `text`, `number`, `time` | in development, v1 |
+| [`logic`](idiom/logic/README.md) | a predicate as a function and the connectives that join predicates: and, or, not, xor, all of, a predicate over a property | `logic` | in development |
 
 ### Math
 
