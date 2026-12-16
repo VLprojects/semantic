@@ -1,0 +1,128 @@
+# semantic-idiom-predicate
+
+A predicate, the connectives that join predicates into new ones, and a name
+that a predicate prints. Plain Kotlin; the order-free equality of a list comes
+from `semantic-helper`.
+
+| Package | What is there |
+| --- | --- |
+| `predicate` | `Predicate`, its factories in `PredicateFactory`, the connectives in `PredicateExtensions` |
+| `predicate.standard` | internal: ready predicates that answer by themselves — `Always`, `Never` |
+| `predicate.composite` | internal: connectives that take the answer from the answers of their operands — `Conjunction`, `Disjunction`, `ExclusiveDisjunction`, `Negation` |
+| `predicate.decorated` | internal: one predicate with its answer kept — `NamedPredicate` changes the description, `Projection` the value it takes |
+
+`Predicate` stays a `fun interface`, so any lambda is one. What the factories
+and the connectives build are internal classes of three sealed hierarchies,
+as the private classes of `Predicates` in Guava: a user sees only `Predicate`.
+The roots of the three extend `AbstractPredicate`, which requires `equals`,
+`hashCode` and `toString`, so every one of them prints itself and knows its
+equal. A predicate is set
+apart by how it answers: by itself, from the answers of other predicates, or
+with the answer of the one it holds.
+
+## Predicate
+
+```kotlin
+val isPositive by Predicate<BigDecimal> { amount -> amount.signum() > 0 }
+val isActive by Predicate<Account> { account -> account.isActive() }
+
+isActive.evaluate(account)
+```
+
+A predicate delegated with `by` takes the name of its property, as
+`by registering` does in Gradle; `Predicate.named` gives a name where there is
+no property:
+
+```kotlin
+rules.add(Predicate.named("hasNoDebt") { account: Account -> account.debt.isZero() })
+```
+
+## Connectives
+
+`and`, `or` and `xor` are infix, `not` is the operator `!`. `and` and `or`
+stop as soon as the answer is known.
+
+```kotlin
+val canWithdraw = isActive and isVerified
+val isOpen = isActive or isPending
+val isChanged = wasActive xor isActive
+val isBlocked = !isActive
+```
+
+`on` evaluates a predicate over a property, as `Predicates.compose` of Guava:
+
+```kotlin
+val hasMoney = isPositive.on(Account::balance)
+```
+
+`Predicate.allOf`, `Predicate.anyOf` and `Predicate.noneOf` join a list of
+predicates, given as arguments or as an `Iterable`. An empty list gives the
+neutral value: `true` for `allOf` and `noneOf`, `false` for `anyOf`.
+
+```kotlin
+Predicate.allOf(isActive, isVerified, hasMoney).evaluate(account)
+Predicate.anyOf(rules).evaluate(account)
+```
+
+Every `and` copies the operands it has gathered, so a chain of k of them costs
+O(k²) to build; for many predicates, a list of rules, take `allOf` and
+`anyOf`, which gather them in one pass.
+
+## Always and never
+
+`Predicate.always()` and `Predicate.never()` hold for any value and for none,
+as `alwaysTrue` and `alwaysFalse` of Guava; `isAlways()` and `isNever()` tell
+them from any other predicate.
+
+```kotlin
+val rule = if (isEnabled) isActive else Predicate.always()
+```
+
+A connective with one of them knows the answer at once and builds nothing new:
+`isActive and Predicate.never()` is `never`, `isActive and Predicate.always()`
+is `isActive`, `isActive or Predicate.always()` is `always`. `allOf` skips
+`always` and is `never` as soon as one of the list is, `anyOf` the other way
+round. A double negation is the predicate itself.
+
+## Printing and equality
+
+A predicate prints as the expression that built it; a lambda without a name
+prints as `<unnamed>`.
+
+```kotlin
+println(isActive and isVerified and isPositive.on(Account::balance))
+// (isActive and isVerified and isPositive(balance))
+println(Predicate.noneOf(isActive, isVerified))
+// not (isActive or isVerified)
+println(isActive and Predicate { account: Account -> account.debt.isZero() })
+// (isActive and <unnamed>)
+```
+
+Join predicates with `and` and `or`, not with `&&` inside a lambda: the
+library sees a lambda only from outside, so `Predicate { account ->
+isActive.evaluate(account) && isVerified.evaluate(account) }` answers the same
+but prints as one name. `&&` over the
+fields of one value is fine: that is one condition, a leaf with a name of its
+own.
+
+A chain of `and` is one conjunction, a chain of `or` one disjunction, so
+`a and b and c` equals `Predicate.allOf(a, b, c)`. The order of the operands
+does not matter: `a and b` equals `b and a`. A lambda equals only itself.
+
+## Planned
+
+- `predicate.standard`: `IsNull`, `IsNotNull`, `Equality` (`isEqualTo`), `Membership` (`isIn`), `InstanceCheck` (`isInstanceOf`).
+- `predicate.composite`: `Implication` (`implies`) and `Equivalence` (`iff`).
+- The laws of logic over equal operands: `a and a` is `a`, `a and not a` is `never`, `a or (a and b)` is `a`.
+- `BiPredicate<T, U>`: whether a pair of values holds, with the same connectives.
+
+### Optimizations
+
+What a predicate of the library knows of its meaning lets it answer faster
+than a lambda can, as a query optimizer folds `x = 1 or x = 2` into
+`x in (1, 2)`:
+
+- `Membership` keeps its values in a `HashSet`: `isIn` answers in O(1), not O(n).
+- `anyOf` of `isEqualTo` over the same value folds into one `isIn`: O(1) instead of O(k).
+- `allOf` of `isEqualTo` with different values is `never`, and of `isEqualTo(x)` with `isIn(set)` either `isEqualTo(x)` or `never`, found once when it is built.
+- The law of idempotence drops a repeated operand: `allOf(a, a, b)` evaluates `a` once.

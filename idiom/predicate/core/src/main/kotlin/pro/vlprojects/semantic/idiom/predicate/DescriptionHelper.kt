@@ -1,0 +1,13 @@
+package pro.vlprojects.semantic.idiom.predicate
+
+import kotlin.reflect.KCallable
+
+private const val UNNAMED = "<unnamed>"
+
+// A lambda prints as its generated class, which tells a reader nothing and changes from run to run.
+internal fun Predicate<*>.describe(): String = when {
+    javaClass.isSynthetic -> UNNAMED
+    else -> toString()
+}
+
+internal fun Function<*>.describe(): String = (this as? KCallable<*>)?.name ?: UNNAMED
