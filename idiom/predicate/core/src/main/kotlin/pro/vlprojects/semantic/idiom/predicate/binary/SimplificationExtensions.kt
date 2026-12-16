@@ -1,6 +1,5 @@
 package pro.vlprojects.semantic.idiom.predicate.binary
 
-import pro.vlprojects.semantic.idiom.predicate.binary.composite.CompositePredicate
 import pro.vlprojects.semantic.idiom.predicate.binary.composite.Conjunction
 import pro.vlprojects.semantic.idiom.predicate.binary.composite.Disjunction
 import pro.vlprojects.semantic.idiom.predicate.binary.composite.Equivalence
@@ -30,159 +29,174 @@ public fun <T, U> Predicate<T, U>.simplify(): Predicate<T, U> = when (this) {
     else -> this
 }
 
-// Time: best O(1), average O(k * m), worst O(k^2 * m); memory: best O(1), worst O(k).
+// Time: best O(1), average O(k * m), worst O(k^2 * m); memory: O(k).
 private fun <T, U> Conjunction<T, U>.simplify(): Predicate<T, U> {
-    val distinct = mutableSetOf<Predicate<T, U>>()
+    val simplified = operands
+        .asSequence()
+        .map(Predicate<T, U>::simplify)
+        .let(::conjoin)
 
-    for (operand in operands) {
-        when (val simplified = operand.simplify()) {
-            Never -> return Never
-            Always -> Unit
-            is Conjunction -> distinct.addAll(simplified.operands)
-            else -> distinct.add(simplified)
-        }
-    }
-
-    return when {
-        hasComplement(distinct) -> Never
-        else -> absorbDisjunctions(distinct).let { remaining ->
-            rebuild(remaining, this) { joined -> Predicate.allOf(joined) }
-        }
+    return when (simplified) {
+        this -> this
+        else -> simplified
     }
 }
 
-// Time: best O(1), average O(k * m), worst O(k^2 * m); memory: best O(1), worst O(k).
+// Time: best O(1), average O(k * m), worst O(k^2 * m); memory: O(k).
 private fun <T, U> Disjunction<T, U>.simplify(): Predicate<T, U> {
-    val distinct = mutableSetOf<Predicate<T, U>>()
+    val simplified = operands
+        .asSequence()
+        .map(Predicate<T, U>::simplify)
+        .let(::disjoin)
 
-    for (operand in operands) {
-        when (val simplified = operand.simplify()) {
-            Always -> return Always
-            Never -> Unit
-            is Disjunction -> distinct.addAll(simplified.operands)
-            else -> distinct.add(simplified)
-        }
-    }
-
-    return when {
-        hasComplement(distinct) -> Always
-        else -> absorbConjunctions(distinct).let { remaining ->
-            rebuild(remaining, this) { joined -> Predicate.anyOf(joined) }
-        }
+    return when (simplified) {
+        this -> this
+        else -> simplified
     }
 }
 
 // Time: best O(1), average O(1), worst O(s); memory: O(1).
 private fun <T, U> ExclusiveDisjunction<T, U>.simplify(): Predicate<T, U> {
-    val first = left.simplify()
-    val second = right.simplify()
+    val simplifiedLeft = left.simplify()
+    val simplifiedRight = right.simplify()
 
     return when {
-        first.isNever() -> second
-        second.isNever() -> first
-        first.isAlways() -> second.negate()
-        second.isAlways() -> first.negate()
-        first == second -> Never
-        first == second.negate() -> Always
-        first === left && second === right -> this
-        else -> ExclusiveDisjunction(first, second)
+        simplifiedLeft.isNever() -> simplifiedRight
+        simplifiedRight.isNever() -> simplifiedLeft
+        simplifiedLeft.isAlways() -> simplifiedRight.negate()
+        simplifiedRight.isAlways() -> simplifiedLeft.negate()
+        simplifiedLeft == simplifiedRight -> Never
+        simplifiedLeft == simplifiedRight.negate() -> Always
+        simplifiedLeft == left && simplifiedRight == right -> this
+        else -> ExclusiveDisjunction(simplifiedLeft, simplifiedRight)
     }
 }
 
 // Time: best O(1), average O(1), worst O(s); memory: O(1).
 private fun <T, U> Implication<T, U>.simplify(): Predicate<T, U> {
-    val first = antecedent.simplify()
-    val second = consequent.simplify()
+    val simplifiedAntecedent = antecedent.simplify()
+    val simplifiedConsequent = consequent.simplify()
 
     return when {
-        first.isNever() -> Always
-        second.isAlways() -> Always
-        first.isAlways() -> second
-        second.isNever() -> first.negate()
-        first == second -> Always
-        first === antecedent && second === consequent -> this
-        else -> Implication(first, second)
+        simplifiedAntecedent.isNever() -> Always
+        simplifiedConsequent.isAlways() -> Always
+        simplifiedAntecedent.isAlways() -> simplifiedConsequent
+        simplifiedConsequent.isNever() -> simplifiedAntecedent.negate()
+        simplifiedAntecedent == simplifiedConsequent -> Always
+        simplifiedAntecedent == antecedent && simplifiedConsequent == consequent -> this
+        else -> Implication(simplifiedAntecedent, simplifiedConsequent)
     }
 }
 
 // Time: best O(1), average O(1), worst O(s); memory: O(1).
 private fun <T, U> Equivalence<T, U>.simplify(): Predicate<T, U> {
-    val first = left.simplify()
-    val second = right.simplify()
+    val simplifiedLeft = left.simplify()
+    val simplifiedRight = right.simplify()
 
     return when {
-        first.isAlways() -> second
-        second.isAlways() -> first
-        first.isNever() -> second.negate()
-        second.isNever() -> first.negate()
-        first == second -> Always
-        first == second.negate() -> Never
-        first === left && second === right -> this
-        else -> Equivalence(first, second)
+        simplifiedLeft.isAlways() -> simplifiedRight
+        simplifiedRight.isAlways() -> simplifiedLeft
+        simplifiedLeft.isNever() -> simplifiedRight.negate()
+        simplifiedRight.isNever() -> simplifiedLeft.negate()
+        simplifiedLeft == simplifiedRight -> Always
+        simplifiedLeft == simplifiedRight.negate() -> Never
+        simplifiedLeft == left && simplifiedRight == right -> this
+        else -> Equivalence(simplifiedLeft, simplifiedRight)
     }
 }
 
-// Time: best O(1), average O(1), worst O(1); memory: O(1).
+// Time: best O(1), average O(1), worst O(s); memory: O(1).
 private fun <T, U> Negation<T, U>.simplify(): Predicate<T, U> {
-    val simplified = operand.simplify()
+    val simplifiedOperand = operand.simplify()
 
-    return simplified.negate { plain ->
-        when {
-            plain === operand -> this
-            else -> Negation(plain)
+    return simplifiedOperand.resolveOpposite()
+        ?: when (simplifiedOperand) {
+            operand -> this
+            else -> Negation(simplifiedOperand)
+        }
+}
+
+// Time: best O(1), average O(1), worst O(s); memory: O(1).
+private fun <T, U> NamedPredicate<T, U>.simplify(): Predicate<T, U> =
+    when (val simplifiedPredicate = predicate.simplify()) {
+        predicate -> this
+        else -> NamedPredicate(name, simplifiedPredicate)
+    }
+
+// Time: best O(1), average O(k * m), worst O(k^2 * m); memory: best O(1), worst O(k).
+private fun <T, U> conjoin(simplifiedOperands: Sequence<Predicate<T, U>>): Predicate<T, U> {
+    val uniqueOperands = mutableSetOf<Predicate<T, U>>()
+
+    for (operand in simplifiedOperands) {
+        when (operand) {
+            Never -> return Never
+            Always -> Unit
+            is Conjunction -> uniqueOperands.addAll(operand.operands)
+            else -> uniqueOperands.add(operand)
         }
     }
-}
-
-// Time: best O(1), average O(1), worst O(1); memory: O(1).
-private fun <T, U> NamedPredicate<T, U>.simplify(): Predicate<T, U> {
-    val simplified = predicate.simplify()
 
     return when {
-        simplified === predicate -> this
-        else -> NamedPredicate(name, simplified)
+        uniqueOperands.hasComplementaryPair() -> Never
+        else -> removeAbsorbedDisjunctions(uniqueOperands).let { remaining -> Predicate.allOf(remaining) }
+    }
+}
+
+// Time: best O(1), average O(k * m), worst O(k^2 * m); memory: best O(1), worst O(k).
+private fun <T, U> disjoin(simplifiedOperands: Sequence<Predicate<T, U>>): Predicate<T, U> {
+    val uniqueOperands = mutableSetOf<Predicate<T, U>>()
+
+    for (operand in simplifiedOperands) {
+        when (operand) {
+            Always -> return Always
+            Never -> Unit
+            is Disjunction -> uniqueOperands.addAll(operand.operands)
+            else -> uniqueOperands.add(operand)
+        }
+    }
+
+    return when {
+        uniqueOperands.hasComplementaryPair() -> Always
+        else -> removeAbsorbedConjunctions(uniqueOperands).let { remaining -> Predicate.anyOf(remaining) }
     }
 }
 
 // Time: best O(k), average O(k * m), worst O(k^2 * m); memory: O(k).
-private fun <T, U> absorbDisjunctions(operands: Set<Predicate<T, U>>) = operands.filterNot { operand ->
-    operand is Disjunction && operand.operands.any(operands::contains)
+private fun <T, U> removeAbsorbedDisjunctions(operands: Set<Predicate<T, U>>) = operands.filterNot { operand ->
+    operand.isAbsorbedDisjunction(operands)
 }
 
 // Time: best O(k), average O(k * m), worst O(k^2 * m); memory: O(k).
-private fun <T, U> absorbConjunctions(operands: Set<Predicate<T, U>>) = operands.filterNot { operand ->
-    operand is Conjunction && operand.operands.any(operands::contains)
+private fun <T, U> removeAbsorbedConjunctions(operands: Set<Predicate<T, U>>) = operands.filterNot { operand ->
+    operand.isAbsorbedConjunction(operands)
 }
 
-// Time: best O(k), average O(k), worst O(k); memory: best O(1), worst O(k).
-private fun <T, U> rebuild(
-    operands: List<Predicate<T, U>>,
-    original: CompositePredicate<T, U>,
-    build: (List<Predicate<T, U>>) -> Predicate<T, U>,
-): Predicate<T, U> = when {
-    isSame(operands, original.operands) -> original
-    else -> build(operands)
+// Time: best O(1), average O(m), worst O(k * m); memory: O(1).
+private fun Predicate<*, *>.isAbsorbedDisjunction(siblings: Set<Predicate<*, *>>) = when (this) {
+    is Disjunction -> operands.any(siblings::contains)
+    else -> false
 }
 
-// Time: best O(1), average O(k), worst O(k); memory: O(1).
-private fun isSame(operands: List<Predicate<*, *>>, original: List<Predicate<*, *>>) = when {
-    operands.size != original.size -> false
-    else -> operands.indices.all { index -> operands[index] === original[index] }
+// Time: best O(1), average O(m), worst O(k * m); memory: O(1).
+private fun Predicate<*, *>.isAbsorbedConjunction(siblings: Set<Predicate<*, *>>) = when (this) {
+    is Conjunction -> operands.any(siblings::contains)
+    else -> false
 }
 
 // Time: best O(1), average O(1), worst O(1); memory: O(1).
-private fun <T, U> Predicate<T, U>.negate(
-    wrap: (Predicate<T, U>) -> Predicate<T, U> = { plain -> Negation(plain) },
-): Predicate<T, U> = when (this) {
+private fun <T, U> Predicate<T, U>.negate() = resolveOpposite() ?: Negation(this)
+
+// Time: best O(1), average O(1), worst O(1); memory: O(1).
+private fun <T, U> Predicate<T, U>.resolveOpposite(): Predicate<T, U>? = when (this) {
     Always -> Never
     Never -> Always
     is Negation -> operand
     is ExclusiveDisjunction -> Equivalence(left, right)
     is Equivalence -> ExclusiveDisjunction(left, right)
-    else -> wrap(this)
+    else -> null
 }
 
 // Time: best O(1), average O(k), worst O(k^2); memory: best O(1), worst O(k).
-private fun <T, U> hasComplement(operands: Set<Predicate<T, U>>) = operands.any { operand ->
-    operand.negate() in operands
+private fun <T, U> Set<Predicate<T, U>>.hasComplementaryPair() = any { operand ->
+    operand.negate() in this
 }
