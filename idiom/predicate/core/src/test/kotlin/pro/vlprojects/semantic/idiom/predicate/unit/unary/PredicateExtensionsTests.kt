@@ -97,7 +97,7 @@ class PredicateExtensionsTests {
 
         assertEquals("unnamed predicate [isA xor never]", (isA xor Never).toString())
         assertEquals("unnamed predicate [never implies isA]", (Never implies isA).toString())
-        assertEquals("unnamed predicate [not (not isA)]", (!!isA).toString())
+        assertEquals("unnamed predicate [not not isA]", (!!isA).toString())
         assertEquals("unnamed predicate [balance always]", Always.on(Account::balance).toString())
     }
 
