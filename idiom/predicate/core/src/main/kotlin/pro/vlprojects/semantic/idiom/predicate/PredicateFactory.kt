@@ -4,13 +4,44 @@ import pro.vlprojects.semantic.idiom.predicate.composite.Conjunction
 import pro.vlprojects.semantic.idiom.predicate.composite.Disjunction
 import pro.vlprojects.semantic.idiom.predicate.decorated.NamedPredicate
 import pro.vlprojects.semantic.idiom.predicate.standard.Always
+import pro.vlprojects.semantic.idiom.predicate.standard.Equality
+import pro.vlprojects.semantic.idiom.predicate.standard.InstanceOf
+import pro.vlprojects.semantic.idiom.predicate.standard.IsNotNull
+import pro.vlprojects.semantic.idiom.predicate.standard.IsNull
+import pro.vlprojects.semantic.idiom.predicate.standard.Membership
 import pro.vlprojects.semantic.idiom.predicate.standard.Never
+import kotlin.reflect.KClass
 
 public abstract class PredicateFactory {
 
     public fun <T> always(): Predicate<T> = Always
 
     public fun <T> never(): Predicate<T> = Never
+
+    public fun nullValue(): Predicate<Any?> = IsNull
+
+    public fun notNullValue(): Predicate<Any?> = IsNotNull
+
+    public fun <T> equalTo(value: T): Predicate<T> = when (value) {
+        null -> IsNull
+        else -> Equality(value)
+    }
+
+    public fun <T> oneOf(vararg values: T): Predicate<T> = values.asList().let(::oneOf)
+
+    public fun <T> oneOf(values: Iterable<T>): Predicate<T> {
+        val distinct = values.toSet()
+
+        return when (distinct.size) {
+            0 -> Never
+            1 -> distinct.single().let(::equalTo)
+            else -> Membership(distinct)
+        }
+    }
+
+    public fun instanceOf(type: KClass<*>): Predicate<Any?> = InstanceOf(type)
+
+    public inline fun <reified R : Any> instanceOf(): Predicate<Any?> = instanceOf(R::class)
 
     public fun <T> named(name: String, predicate: Predicate<T>): Predicate<T> = NamedPredicate(name, predicate)
 

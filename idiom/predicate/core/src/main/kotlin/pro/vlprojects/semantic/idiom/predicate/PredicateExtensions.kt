@@ -4,6 +4,8 @@ import pro.vlprojects.semantic.idiom.predicate.composite.ExclusiveDisjunction
 import pro.vlprojects.semantic.idiom.predicate.composite.Negation
 import pro.vlprojects.semantic.idiom.predicate.decorated.Projection
 import pro.vlprojects.semantic.idiom.predicate.standard.Always
+import pro.vlprojects.semantic.idiom.predicate.standard.IsNotNull
+import pro.vlprojects.semantic.idiom.predicate.standard.IsNull
 import pro.vlprojects.semantic.idiom.predicate.standard.Never
 import kotlin.properties.ReadOnlyProperty
 import kotlin.reflect.KProperty
@@ -27,6 +29,8 @@ public infix fun <T> Predicate<T>.xor(other: Predicate<T>): Predicate<T> = when 
 public operator fun <T> Predicate<T>.not(): Predicate<T> = when (this) {
     Always -> Never
     Never -> Always
+    IsNull -> IsNotNull
+    IsNotNull -> IsNull
     is Negation -> operand
     else -> Negation(this)
 }

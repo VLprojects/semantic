@@ -3,7 +3,7 @@ package pro.vlprojects.semantic.idiom.predicate.composite
 import pro.vlprojects.semantic.helper.collection.isEqualUnordered
 import pro.vlprojects.semantic.helper.collection.unorderedHashCode
 import pro.vlprojects.semantic.idiom.predicate.Predicate
-import pro.vlprojects.semantic.idiom.predicate.describe
+import pro.vlprojects.semantic.idiom.predicate.describeOperand
 
 internal class ExclusiveDisjunction<in T>(val left: Predicate<T>, val right: Predicate<T>) : CompositePredicate<T>() {
 
@@ -11,6 +11,8 @@ internal class ExclusiveDisjunction<in T>(val left: Predicate<T>, val right: Pre
 
     // An immutable predicate keeps its hash, so a nested one is not walked again on every call.
     private val hash = operands.unorderedHashCode()
+
+    override val expression get() = "${left.describeOperand()} xor ${right.describeOperand()}"
 
     override fun evaluate(target: T): Boolean = left.evaluate(target) xor right.evaluate(target)
 
@@ -21,6 +23,4 @@ internal class ExclusiveDisjunction<in T>(val left: Predicate<T>, val right: Pre
     }
 
     override fun hashCode(): Int = hash
-
-    override fun toString(): String = "(${left.describe()} xor ${right.describe()})"
 }

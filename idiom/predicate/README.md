@@ -7,16 +7,15 @@ from `semantic-helper`.
 | Package | What is there |
 | --- | --- |
 | `predicate` | `Predicate`, its factories in `PredicateFactory`, the connectives in `PredicateExtensions` |
-| `predicate.standard` | internal: ready predicates that answer by themselves — `Always`, `Never` |
+| `predicate.standard` | internal: ready predicates that answer by themselves — `Always`, `Never`, `IsNull`, `IsNotNull`, `Equality`, `Membership`, `InstanceOf` |
 | `predicate.composite` | internal: connectives that take the answer from the answers of their operands — `Conjunction`, `Disjunction`, `ExclusiveDisjunction`, `Negation` |
 | `predicate.decorated` | internal: one predicate with its answer kept — `NamedPredicate` changes the description, `Projection` the value it takes |
 
 `Predicate` stays a `fun interface`, so any lambda is one. What the factories
 and the connectives build are internal classes of three sealed hierarchies,
 as the private classes of `Predicates` in Guava: a user sees only `Predicate`.
-The roots of the three extend `AbstractPredicate`, which requires `equals`,
-`hashCode` and `toString`, so every one of them prints itself and knows its
-equal. A predicate is set
+The roots of the three extend `AbstractPredicate`, which requires `equals` and
+`hashCode` and prints every one of them in one format. A predicate is set
 apart by how it answers: by itself, from the answers of other predicates, or
 with the answer of the one it holds.
 
@@ -68,6 +67,25 @@ Every `and` copies the operands it has gathered, so a chain of k of them costs
 O(k²) to build; for many predicates, a list of rules, take `allOf` and
 `anyOf`, which gather them in one pass.
 
+## Ready predicates
+
+As `isNull`, `equalTo`, `in` and `instanceOf` of Guava, named after the
+condition as in Hamcrest: `is` is kept for a check that answers `Boolean`, and
+`in` is a keyword of Kotlin, so the values go to `oneOf`.
+
+```kotlin
+val hasNoDebt = Predicate.nullValue().on(Account::debt)
+val isBlocked = Predicate.equalTo(Status.BLOCKED).on(Account::status)
+val isMajor = Predicate.oneOf(RUB, USD, EUR).on(Account::currency)
+val isCorporate = Predicate.instanceOf<CorporateAccount>()
+```
+
+`equalTo(null)` is `nullValue`, `oneOf` of no values is `never` and of one value
+`equalTo`, `not nullValue` is `notNullValue`. `oneOf` copies the values into a set:
+it answers in O(1) time, and a change of the collection after the call does
+not change it. `nullValue`, `notNullValue` and `instanceOf` are predicates of
+`Any?`, so they fit a predicate of any type.
+
 ## Always and never
 
 `Predicate.always()` and `Predicate.never()` hold for any value and for none,
@@ -86,16 +104,24 @@ round. A double negation is the predicate itself.
 
 ## Printing and equality
 
-A predicate prints as the expression that built it; a lambda without a name
-prints as `<unnamed>`.
+A predicate prints as `name predicate [expression]`: the name it was given,
+or `unnamed`, then the expression that built it. Inside the expression an
+operand prints its name, `unnamed` if it has none, and an operand of two parts
+goes in parentheses; a named lambda has no expression to print but `lambda`.
+The ready predicates print in words, as in SQL, and a predicate over a
+property puts the property first, so the expression reads as a sentence.
 
 ```kotlin
+println(isActive)
+// isActive predicate [lambda]
 println(isActive and isVerified and isPositive.on(Account::balance))
-// (isActive and isVerified and isPositive(balance))
-println(Predicate.noneOf(isActive, isVerified))
-// not (isActive or isVerified)
+// unnamed predicate [isActive and isVerified and (balance isPositive)]
+println(Predicate.named("canWithdraw", Predicate.noneOf(isBlocked, isFrozen)))
+// canWithdraw predicate [not (isBlocked or isFrozen)]
 println(isActive and Predicate { account: Account -> account.debt.isZero() })
-// (isActive and <unnamed>)
+// unnamed predicate [isActive and unnamed]
+println(Predicate.oneOf(RUB, USD).on(Account::currency))
+// unnamed predicate [currency is in (RUB, USD)]
 ```
 
 Join predicates with `and` and `or`, not with `&&` inside a lambda: the
@@ -111,7 +137,6 @@ does not matter: `a and b` equals `b and a`. A lambda equals only itself.
 
 ## Planned
 
-- `predicate.standard`: `IsNull`, `IsNotNull`, `Equality` (`isEqualTo`), `Membership` (`isIn`), `InstanceCheck` (`isInstanceOf`).
 - `predicate.composite`: `Implication` (`implies`) and `Equivalence` (`iff`).
 - The laws of logic over equal operands: `a and a` is `a`, `a and not a` is `never`, `a or (a and b)` is `a`.
 - `BiPredicate<T, U>`: whether a pair of values holds, with the same connectives.
@@ -122,7 +147,6 @@ What a predicate of the library knows of its meaning lets it answer faster
 than a lambda can, as a query optimizer folds `x = 1 or x = 2` into
 `x in (1, 2)`:
 
-- `Membership` keeps its values in a `HashSet`: `isIn` answers in O(1), not O(n).
-- `anyOf` of `isEqualTo` over the same value folds into one `isIn`: O(1) instead of O(k).
-- `allOf` of `isEqualTo` with different values is `never`, and of `isEqualTo(x)` with `isIn(set)` either `isEqualTo(x)` or `never`, found once when it is built.
+- `anyOf` of `equalTo` over the same value folds into one `oneOf`: O(1) instead of O(k).
+- `allOf` of `equalTo` with different values is `never`, and of `equalTo(x)` with `oneOf(set)` either `equalTo(x)` or `never`, found once when it is built.
 - The law of idempotence drops a repeated operand: `allOf(a, a, b)` evaluates `a` once.

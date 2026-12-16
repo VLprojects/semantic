@@ -1,13 +1,13 @@
 package pro.vlprojects.semantic.idiom.predicate.composite
 
 import pro.vlprojects.semantic.idiom.predicate.Predicate
-import pro.vlprojects.semantic.idiom.predicate.describe
+import pro.vlprojects.semantic.idiom.predicate.describeOperand
 
 internal data class Negation<in T>(val operand: Predicate<T>) : CompositePredicate<T>() {
 
     override val operands = listOf(operand)
 
-    override fun evaluate(target: T): Boolean = operand.evaluate(target).not()
+    override val expression get() = "not ${operand.describeOperand()}"
 
-    override fun toString(): String = "not ${operand.describe()}"
+    override fun evaluate(target: T): Boolean = operand.evaluate(target).not()
 }
