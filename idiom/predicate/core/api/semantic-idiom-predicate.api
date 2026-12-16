@@ -8,6 +8,8 @@ public final class pro/vlprojects/semantic/idiom/predicate/Predicate$Factory : p
 
 public final class pro/vlprojects/semantic/idiom/predicate/PredicateExtensionsKt {
 	public static final fun and (Lpro/vlprojects/semantic/idiom/predicate/Predicate;Lpro/vlprojects/semantic/idiom/predicate/Predicate;)Lpro/vlprojects/semantic/idiom/predicate/Predicate;
+	public static final fun iff (Lpro/vlprojects/semantic/idiom/predicate/Predicate;Lpro/vlprojects/semantic/idiom/predicate/Predicate;)Lpro/vlprojects/semantic/idiom/predicate/Predicate;
+	public static final fun implies (Lpro/vlprojects/semantic/idiom/predicate/Predicate;Lpro/vlprojects/semantic/idiom/predicate/Predicate;)Lpro/vlprojects/semantic/idiom/predicate/Predicate;
 	public static final fun isAlways (Lpro/vlprojects/semantic/idiom/predicate/Predicate;)Z
 	public static final fun isNever (Lpro/vlprojects/semantic/idiom/predicate/Predicate;)Z
 	public static final fun not (Lpro/vlprojects/semantic/idiom/predicate/Predicate;)Lpro/vlprojects/semantic/idiom/predicate/Predicate;

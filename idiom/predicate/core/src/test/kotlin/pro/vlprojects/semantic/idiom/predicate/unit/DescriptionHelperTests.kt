@@ -36,9 +36,9 @@ class DescriptionHelperTests {
     }
 
     @Test
-    fun `an operand of two parts is described in parentheses`() {
+    fun `an operand joined by a connective is described in parentheses`() {
         assertEquals("(isPositive and isEven)", (isPositive and isEven).describeOperand())
-        assertEquals("(balance isPositive)", isPositive.on(Account::balance).describeOperand())
+        assertEquals("balance isPositive", isPositive.on(Account::balance).describeOperand())
         assertEquals("not isPositive", (!isPositive).describeOperand())
         assertEquals("isPositive", isPositive.describeOperand())
     }

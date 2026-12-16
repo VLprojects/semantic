@@ -8,7 +8,7 @@ from `semantic-helper`.
 | --- | --- |
 | `predicate` | `Predicate`, its factories in `PredicateFactory`, the connectives in `PredicateExtensions` |
 | `predicate.standard` | internal: ready predicates that answer by themselves — `Always`, `Never`, `IsNull`, `IsNotNull`, `Equality`, `Membership`, `InstanceOf` |
-| `predicate.composite` | internal: connectives that take the answer from the answers of their operands — `Conjunction`, `Disjunction`, `ExclusiveDisjunction`, `Negation` |
+| `predicate.composite` | internal: connectives that take the answer from the answers of their operands — `Conjunction`, `Disjunction`, `ExclusiveDisjunction`, `Implication`, `Biconditional`, `Negation` |
 | `predicate.decorated` | internal: one predicate with its answer kept — `NamedPredicate` changes the description, `Projection` the value it takes |
 
 `Predicate` stays a `fun interface`, so any lambda is one. What the factories
@@ -47,6 +47,20 @@ val isOpen = isActive or isPending
 val isChanged = wasActive xor isActive
 val isBlocked = !isActive
 ```
+
+`implies` holds unless the first holds and the second does not, as `implies`
+in the contracts of Kotlin; it stops when the first does not hold. `iff` holds
+when both hold or neither does: it compares the answers of two predicates,
+where `equalTo` compares a value with a value.
+
+```kotlin
+val needsPassport = isAdult implies hasPassport
+val isConsistent = isResident iff Predicate.equalTo(RUB).on(Account::currency)
+```
+
+Infix functions of Kotlin group from the left, so `a implies b implies c` is
+`(a implies b) implies c`, unlike `a → (b → c)` of logic: put the parentheses
+in a chain of `implies`. `not` turns `xor` into `iff` and back.
 
 `on` evaluates a predicate over a property, as `Predicates.compose` of Guava:
 
@@ -106,8 +120,8 @@ round. A double negation is the predicate itself.
 
 A predicate prints as `name predicate [expression]`: the name it was given,
 or `unnamed`, then the expression that built it. Inside the expression an
-operand prints its name, `unnamed` if it has none, and an operand of two parts
-goes in parentheses; a named lambda has no expression to print but `lambda`.
+operand prints its name, `unnamed` if it has none, and an operand joined by a
+connective goes in parentheses; a named lambda has no expression to print but `lambda`.
 The ready predicates print in words, as in SQL, and a predicate over a
 property puts the property first, so the expression reads as a sentence.
 
@@ -115,7 +129,7 @@ property puts the property first, so the expression reads as a sentence.
 println(isActive)
 // isActive predicate [lambda]
 println(isActive and isVerified and isPositive.on(Account::balance))
-// unnamed predicate [isActive and isVerified and (balance isPositive)]
+// unnamed predicate [isActive and isVerified and balance isPositive]
 println(Predicate.named("canWithdraw", Predicate.noneOf(isBlocked, isFrozen)))
 // canWithdraw predicate [not (isBlocked or isFrozen)]
 println(isActive and Predicate { account: Account -> account.debt.isZero() })
@@ -137,7 +151,6 @@ does not matter: `a and b` equals `b and a`. A lambda equals only itself.
 
 ## Planned
 
-- `predicate.composite`: `Implication` (`implies`) and `Equivalence` (`iff`).
 - The laws of logic over equal operands: `a and a` is `a`, `a and not a` is `never`, `a or (a and b)` is `a`.
 - `BiPredicate<T, U>`: whether a pair of values holds, with the same connectives.
 
