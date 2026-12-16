@@ -1,8 +1,12 @@
 package pro.vlprojects.semantic.design.add.predicate.unit.binary.composite
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.Arguments.argumentSet
+import org.junit.jupiter.params.provider.MethodSource
 import pro.vlprojects.semantic.design.add.predicate.binary.Predicate
 import pro.vlprojects.semantic.design.add.predicate.binary.and
 import pro.vlprojects.semantic.design.add.predicate.binary.composite.CompositePredicate
@@ -14,12 +18,6 @@ import pro.vlprojects.semantic.design.add.predicate.binary.provideDelegate
 import pro.vlprojects.semantic.design.add.predicate.binary.xor
 
 class CompositePredicateTests {
-
-    private val hasEnoughMoney by Predicate<Int, Int> { balance, amount -> balance >= amount }
-
-    private val isWithinLimit by Predicate<Int, Int> { _, amount -> amount <= 100 }
-
-    private val isOpen by Predicate<Int, Int> { balance, _ -> balance > 0 }
 
     @Test
     fun `the connectives print their operands`() {
@@ -99,5 +97,109 @@ class CompositePredicateTests {
             ((hasEnoughMoney implies isOpen) as CompositePredicate<Int, Int>).operands,
         )
         assertEquals(listOf(hasEnoughMoney), ((!hasEnoughMoney) as CompositePredicate<Int, Int>).operands)
+    }
+
+    @ParameterizedTest
+    @MethodSource("equalPredicates")
+    fun `equal connectives have equal hashes`(predicate: Predicate<Int, Int>, other: Predicate<Int, Int>) {
+        assertEquals(predicate, other)
+        assertEquals(other, predicate)
+        assertEquals(predicate.hashCode(), other.hashCode())
+    }
+
+    @ParameterizedTest
+    @MethodSource("unequalPredicates")
+    fun `connectives of other operands or of other kinds are not equal`(
+        predicate: Predicate<Int, Int>,
+        other: Predicate<Int, Int>,
+    ) {
+        assertNotEquals(predicate, other)
+        assertNotEquals(other, predicate)
+    }
+
+    @ParameterizedTest
+    @MethodSource("descriptions")
+    fun `a connective puts in parentheses only a connective it joins`(
+        predicate: Predicate<Int, Int>,
+        expected: String,
+    ) {
+        assertEquals(expected, predicate.toString())
+    }
+
+    @Test
+    fun `a connective is not equal to a value of another class`() {
+        assertFalse((hasEnoughMoney and isOpen).equals(null))
+        assertFalse((hasEnoughMoney and isOpen).equals("hasEnoughMoney and isOpen"))
+    }
+
+    companion object {
+
+        private val hasEnoughMoney by Predicate<Int, Int> { balance, amount -> balance >= amount }
+
+        private val isWithinLimit by Predicate<Int, Int> { _, amount -> amount <= 100 }
+
+        private val isOpen by Predicate<Int, Int> { balance, _ -> balance > 0 }
+
+        @JvmStatic
+        fun equalPredicates() = listOf(
+            argumentSet(
+                "and with the repeats in another order",
+                hasEnoughMoney and hasEnoughMoney and isOpen,
+                hasEnoughMoney and isOpen and hasEnoughMoney,
+            ),
+            argumentSet(
+                "nested connectives in another order",
+                (hasEnoughMoney and isOpen) or isWithinLimit,
+                isWithinLimit or (isOpen and hasEnoughMoney),
+            ),
+            argumentSet("a negation of equal connectives", !(hasEnoughMoney iff isOpen), !(isOpen iff hasEnoughMoney)),
+            argumentSet(
+                "implies of equal operands",
+                hasEnoughMoney implies (isOpen or isWithinLimit),
+                hasEnoughMoney implies (isWithinLimit or isOpen),
+            ),
+        )
+
+        @JvmStatic
+        fun unequalPredicates() = listOf(
+            argumentSet(
+                "and with the repeats of other operands",
+                hasEnoughMoney and hasEnoughMoney and isOpen,
+                hasEnoughMoney and isOpen and isOpen,
+            ),
+            argumentSet("a negation and its operand", !hasEnoughMoney, hasEnoughMoney),
+            argumentSet("a double negation and its operand", !!hasEnoughMoney, hasEnoughMoney),
+            argumentSet("xor and iff", hasEnoughMoney xor isOpen, hasEnoughMoney iff isOpen),
+            argumentSet(
+                "and and a named and",
+                hasEnoughMoney and isOpen,
+                Predicate.named("canPay", hasEnoughMoney and isOpen),
+            ),
+        )
+
+        @JvmStatic
+        fun descriptions() = listOf(
+            argumentSet(
+                "a negation of a connective",
+                !(hasEnoughMoney and isOpen),
+                "unnamed binary predicate [not (hasEnoughMoney and isOpen)]",
+            ),
+            argumentSet("a double negation", !!isOpen, "unnamed binary predicate [not not isOpen]"),
+            argumentSet(
+                "xor inside iff",
+                (hasEnoughMoney xor isOpen) iff isWithinLimit,
+                "unnamed binary predicate [(hasEnoughMoney xor isOpen) iff isWithinLimit]",
+            ),
+            argumentSet(
+                "implies on the right",
+                hasEnoughMoney implies (isOpen implies isWithinLimit),
+                "unnamed binary predicate [hasEnoughMoney implies (isOpen implies isWithinLimit)]",
+            ),
+            argumentSet(
+                "a named connective inside and",
+                Predicate.named("canPay", hasEnoughMoney or isOpen) and isWithinLimit,
+                "unnamed binary predicate [canPay and isWithinLimit]",
+            ),
+        )
     }
 }
