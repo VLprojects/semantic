@@ -37,22 +37,23 @@ val isBlocked = !isActive
 val hasMoney = isPositive.on(Account::balance)
 ```
 
-`allOf`, `anyOf` and `noneOf` join a list of predicates, given as arguments or
+`Predicate.allOf`, `Predicate.anyOf` and `Predicate.noneOf` join a list of predicates, given as arguments or
 as an `Iterable`; the list is copied, so a later change of it changes nothing.
 An empty list gives the neutral value: `true` for `allOf` and `noneOf`, `false`
 for `anyOf`.
 
 ```kotlin
-allOf(isActive, isVerified, hasMoney).evaluate(account)
-anyOf(rules).evaluate(account)
+Predicate.allOf(isActive, isVerified, hasMoney).evaluate(account)
+Predicate.anyOf(rules).evaluate(account)
 ```
 
-`always` and `never` hold for any value and for none, as `alwaysTrue` and
-`alwaysFalse` of Guava. They are `Predicate<Any?>` and join a predicate of any
-type, as a predicate of a wider type joins one of a narrower:
+`Always` and `Never` hold for any value and for none, as `alwaysTrue` and
+`alwaysFalse` of Guava. They are objects of `Predicate<Any?>`: a predicate takes
+its value in, so one of `Any?` joins a predicate of any type, as `EmptyList` of
+`List<Nothing>` is a list of any type.
 
 ```kotlin
-val rule = if (isEnabled) isActive else always
+val rule = if (isEnabled) isActive else Always
 ```
 
 ## Planned

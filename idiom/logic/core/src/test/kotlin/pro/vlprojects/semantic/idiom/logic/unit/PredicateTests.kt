@@ -1,0 +1,60 @@
+package pro.vlprojects.semantic.idiom.logic.unit
+
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
+import pro.vlprojects.semantic.idiom.logic.Predicate
+
+class PredicateTests {
+
+    private val isPositive = Predicate<Int> { number -> number > 0 }
+
+    private val isEven = Predicate<Int> { number -> number % 2 == 0 }
+
+    private val isFailing = Predicate<Int> { error("The predicate must not be evaluated") }
+
+    @Test
+    fun `all of holds when every predicate holds`() {
+        assertTrue(Predicate.allOf(isPositive, isEven).evaluate(2))
+        assertFalse(Predicate.allOf(isPositive, isEven).evaluate(1))
+    }
+
+    @Test
+    fun `any of holds when some predicate holds`() {
+        assertTrue(Predicate.anyOf(isPositive, isEven).evaluate(-2))
+        assertFalse(Predicate.anyOf(isPositive, isEven).evaluate(-1))
+    }
+
+    @Test
+    fun `none of holds when no predicate holds`() {
+        assertTrue(Predicate.noneOf(isPositive, isEven).evaluate(-1))
+        assertFalse(Predicate.noneOf(isPositive, isEven).evaluate(-2))
+    }
+
+    @Test
+    fun `an empty collection gives the neutral value`() {
+        assertTrue(Predicate.allOf(emptyList<Predicate<Int>>()).evaluate(1))
+        assertFalse(Predicate.anyOf(emptyList<Predicate<Int>>()).evaluate(1))
+        assertTrue(Predicate.noneOf(emptyList<Predicate<Int>>()).evaluate(1))
+    }
+
+    @Test
+    fun `a change of the collection after the call does not change the predicate`() {
+        val predicates = mutableListOf(isPositive)
+        val isAll = Predicate.allOf(predicates)
+
+        predicates.add(isEven)
+
+        assertTrue(isAll.evaluate(1))
+    }
+
+    @Test
+    fun `all of stops at the first predicate that does not hold`() {
+        assertFalse(Predicate.allOf(isPositive, isFailing).evaluate(-1))
+    }
+
+    @Test
+    fun `any of stops at the first predicate that holds`() {
+        assertTrue(Predicate.anyOf(isPositive, isFailing).evaluate(1))
+    }
+}
