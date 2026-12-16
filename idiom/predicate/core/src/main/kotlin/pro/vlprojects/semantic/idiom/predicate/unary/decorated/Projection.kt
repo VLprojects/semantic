@@ -1,5 +1,6 @@
 package pro.vlprojects.semantic.idiom.predicate.unary.decorated
 
+import pro.vlprojects.semantic.idiom.predicate.describe
 import pro.vlprojects.semantic.idiom.predicate.unary.Predicate
 import pro.vlprojects.semantic.idiom.predicate.unary.describe
 import pro.vlprojects.semantic.idiom.predicate.unary.describeOperand
