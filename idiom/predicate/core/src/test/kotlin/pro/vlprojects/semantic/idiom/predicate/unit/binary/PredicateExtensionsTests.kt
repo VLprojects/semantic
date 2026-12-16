@@ -7,6 +7,8 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import pro.vlprojects.semantic.idiom.predicate.binary.Predicate
 import pro.vlprojects.semantic.idiom.predicate.binary.and
+import pro.vlprojects.semantic.idiom.predicate.binary.iff
+import pro.vlprojects.semantic.idiom.predicate.binary.implies
 import pro.vlprojects.semantic.idiom.predicate.binary.isAlways
 import pro.vlprojects.semantic.idiom.predicate.binary.isNever
 import pro.vlprojects.semantic.idiom.predicate.binary.not
@@ -14,6 +16,7 @@ import pro.vlprojects.semantic.idiom.predicate.binary.or
 import pro.vlprojects.semantic.idiom.predicate.binary.provideDelegate
 import pro.vlprojects.semantic.idiom.predicate.binary.standard.Always
 import pro.vlprojects.semantic.idiom.predicate.binary.standard.Never
+import pro.vlprojects.semantic.idiom.predicate.binary.xor
 
 class PredicateExtensionsTests {
 
@@ -28,13 +31,17 @@ class PredicateExtensionsTests {
         assertTrue((isGreater and isEven).evaluate(3, 1))
         assertFalse((isGreater and isEven).evaluate(2, 1))
         assertTrue((isGreater or isEven).evaluate(1, 1))
+        assertTrue((isGreater xor isEven).evaluate(2, 1))
+        assertFalse((isGreater implies isEven).evaluate(2, 1))
+        assertTrue((isGreater iff isEven).evaluate(1, 2))
         assertTrue((!isGreater).evaluate(1, 2))
     }
 
     @Test
-    fun `and and or stop as soon as the answer is known`() {
+    fun `and, or and implies stop as soon as the answer is known`() {
         assertFalse((isGreater and isFailing).evaluate(1, 2))
         assertTrue((isGreater or isFailing).evaluate(2, 1))
+        assertTrue((isGreater implies isFailing).evaluate(1, 2))
     }
 
     @Test
@@ -48,11 +55,16 @@ class PredicateExtensionsTests {
     fun `the connectives with a constant know the answer at once`() {
         assertSame(Never, isFailing and Never)
         assertSame(Always, isFailing or Always)
+        assertSame(isGreater, isGreater xor Never)
+        assertSame(Always, Never implies isFailing)
+        assertSame(isGreater, Always iff isGreater)
         assertSame(Never, !Always)
     }
 
     @Test
-    fun `a double negation is the predicate itself`() {
+    fun `not swaps xor and iff and drops a double negation`() {
+        assertEquals(isGreater iff isEven, !(isGreater xor isEven))
+        assertEquals(isGreater xor isEven, !(isGreater iff isEven))
         assertSame(isGreater, !!isGreater)
     }
 

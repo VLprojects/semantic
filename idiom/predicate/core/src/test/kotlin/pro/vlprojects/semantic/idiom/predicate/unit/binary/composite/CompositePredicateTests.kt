@@ -1,13 +1,17 @@
 package pro.vlprojects.semantic.idiom.predicate.unit.binary.composite
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Test
 import pro.vlprojects.semantic.idiom.predicate.binary.Predicate
 import pro.vlprojects.semantic.idiom.predicate.binary.and
 import pro.vlprojects.semantic.idiom.predicate.binary.composite.CompositePredicate
+import pro.vlprojects.semantic.idiom.predicate.binary.iff
+import pro.vlprojects.semantic.idiom.predicate.binary.implies
 import pro.vlprojects.semantic.idiom.predicate.binary.not
 import pro.vlprojects.semantic.idiom.predicate.binary.or
 import pro.vlprojects.semantic.idiom.predicate.binary.provideDelegate
+import pro.vlprojects.semantic.idiom.predicate.binary.xor
 
 class CompositePredicateTests {
 
@@ -27,6 +31,12 @@ class CompositePredicateTests {
             "unnamed binary predicate [not (isOpen or isWithinLimit)]",
             Predicate.noneOf(isOpen, isWithinLimit).toString(),
         )
+        assertEquals("unnamed binary predicate [hasEnoughMoney xor isOpen]", (hasEnoughMoney xor isOpen).toString())
+        assertEquals(
+            "unnamed binary predicate [isOpen implies hasEnoughMoney]",
+            (isOpen implies hasEnoughMoney).toString(),
+        )
+        assertEquals("unnamed binary predicate [isOpen iff hasEnoughMoney]", (isOpen iff hasEnoughMoney).toString())
     }
 
     @Test
@@ -47,9 +57,12 @@ class CompositePredicateTests {
     }
 
     @Test
-    fun `connectives of the same operands are equal whatever their order`() {
+    fun `connectives of the same operands are equal whatever their order but implies`() {
         assertEquals(hasEnoughMoney and isOpen, isOpen and hasEnoughMoney)
         assertEquals(hasEnoughMoney or isOpen, isOpen or hasEnoughMoney)
+        assertEquals(hasEnoughMoney xor isOpen, isOpen xor hasEnoughMoney)
+        assertEquals(hasEnoughMoney iff isOpen, isOpen iff hasEnoughMoney)
+        assertNotEquals(hasEnoughMoney implies isOpen, isOpen implies hasEnoughMoney)
     }
 
     @Test
@@ -65,6 +78,10 @@ class CompositePredicateTests {
         assertEquals(
             listOf(hasEnoughMoney, isOpen),
             ((hasEnoughMoney and isOpen) as CompositePredicate<Int, Int>).operands,
+        )
+        assertEquals(
+            listOf(hasEnoughMoney, isOpen),
+            ((hasEnoughMoney implies isOpen) as CompositePredicate<Int, Int>).operands,
         )
         assertEquals(listOf(hasEnoughMoney), ((!hasEnoughMoney) as CompositePredicate<Int, Int>).operands)
     }

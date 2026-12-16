@@ -8,11 +8,14 @@ public final class pro/vlprojects/semantic/idiom/predicate/binary/Predicate$Fact
 
 public final class pro/vlprojects/semantic/idiom/predicate/binary/PredicateExtensionsKt {
 	public static final fun and (Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;)Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;
+	public static final fun iff (Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;)Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;
+	public static final fun implies (Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;)Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;
 	public static final fun isAlways (Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;)Z
 	public static final fun isNever (Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;)Z
 	public static final fun not (Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;)Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;
 	public static final fun or (Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;)Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;
 	public static final fun provideDelegate (Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;Ljava/lang/Object;Lkotlin/reflect/KProperty;)Lkotlin/properties/ReadOnlyProperty;
+	public static final fun xor (Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;)Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;
 }
 
 public abstract class pro/vlprojects/semantic/idiom/predicate/binary/PredicateFactory {

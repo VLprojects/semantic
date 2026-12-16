@@ -168,13 +168,12 @@ println(canPay)
 // unnamed binary predicate [hasEnoughMoney and isWithinLimit]
 ```
 
-The factories, `and`, `or` and `not`, the simplifications, printing and
-equality are those of the predicate of one value.
+The factories, the connectives, the simplifications, printing and equality are
+those of the predicate of one value.
 
 ## Planned
 
 - The laws of logic over equal operands: `a and a` is `a`, `a and not a` is `never`, `a or (a and b)` is `a`.
-- `predicate.binary`: `xor`, `implies` and `iff`.
 - `predicate.binary`: the ready `equal()`, a projection of both values, and bridges to the predicate of one value: fixing one value, lifting a predicate of one value.
 
 ### Optimizations
