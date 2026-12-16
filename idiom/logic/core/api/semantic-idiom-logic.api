@@ -19,13 +19,7 @@ public abstract interface class pro/vlprojects/semantic/idiom/logic/Predicate {
 	public abstract fun evaluate (Ljava/lang/Object;)Z
 }
 
-public final class pro/vlprojects/semantic/idiom/logic/Predicate$Factory {
-	public final fun allOf (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/idiom/logic/Predicate;
-	public final fun allOf ([Lpro/vlprojects/semantic/idiom/logic/Predicate;)Lpro/vlprojects/semantic/idiom/logic/Predicate;
-	public final fun anyOf (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/idiom/logic/Predicate;
-	public final fun anyOf ([Lpro/vlprojects/semantic/idiom/logic/Predicate;)Lpro/vlprojects/semantic/idiom/logic/Predicate;
-	public final fun noneOf (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/idiom/logic/Predicate;
-	public final fun noneOf ([Lpro/vlprojects/semantic/idiom/logic/Predicate;)Lpro/vlprojects/semantic/idiom/logic/Predicate;
+public final class pro/vlprojects/semantic/idiom/logic/Predicate$Factory : pro/vlprojects/semantic/idiom/logic/PredicateFactory {
 }
 
 public final class pro/vlprojects/semantic/idiom/logic/PredicateExtensionsKt {
@@ -34,5 +28,15 @@ public final class pro/vlprojects/semantic/idiom/logic/PredicateExtensionsKt {
 	public static final fun on (Lpro/vlprojects/semantic/idiom/logic/Predicate;Lkotlin/jvm/functions/Function1;)Lpro/vlprojects/semantic/idiom/logic/Predicate;
 	public static final fun or (Lpro/vlprojects/semantic/idiom/logic/Predicate;Lpro/vlprojects/semantic/idiom/logic/Predicate;)Lpro/vlprojects/semantic/idiom/logic/Predicate;
 	public static final fun xor (Lpro/vlprojects/semantic/idiom/logic/Predicate;Lpro/vlprojects/semantic/idiom/logic/Predicate;)Lpro/vlprojects/semantic/idiom/logic/Predicate;
+}
+
+public abstract class pro/vlprojects/semantic/idiom/logic/PredicateFactory {
+	public fun <init> ()V
+	public final fun allOf (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/idiom/logic/Predicate;
+	public final fun allOf ([Lpro/vlprojects/semantic/idiom/logic/Predicate;)Lpro/vlprojects/semantic/idiom/logic/Predicate;
+	public final fun anyOf (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/idiom/logic/Predicate;
+	public final fun anyOf ([Lpro/vlprojects/semantic/idiom/logic/Predicate;)Lpro/vlprojects/semantic/idiom/logic/Predicate;
+	public final fun noneOf (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/idiom/logic/Predicate;
+	public final fun noneOf ([Lpro/vlprojects/semantic/idiom/logic/Predicate;)Lpro/vlprojects/semantic/idiom/logic/Predicate;
 }
 
