@@ -16,18 +16,18 @@ internal object PredicateSimplifier {
 
     // O(n) time for n nodes of the tree and O(depth) stack; an unchanged node is kept, not built anew.
     fun <T, U> simplify(predicate: Predicate<T, U>): Predicate<T, U> = when (predicate) {
-        is Conjunction -> simplifyConjunction(predicate)
-        is Disjunction -> simplifyDisjunction(predicate)
-        is ExclusiveDisjunction -> simplifyExclusiveDisjunction(predicate)
-        is Implication -> simplifyImplication(predicate)
-        is Equivalence -> simplifyEquivalence(predicate)
-        is Negation -> simplifyNegation(predicate)
-        is NamedPredicate -> simplifyNamed(predicate)
+        is Conjunction -> simplify(predicate)
+        is Disjunction -> simplify(predicate)
+        is ExclusiveDisjunction -> simplify(predicate)
+        is Implication -> simplify(predicate)
+        is Equivalence -> simplify(predicate)
+        is Negation -> simplify(predicate)
+        is NamedPredicate -> simplify(predicate)
         else -> predicate
     }
 
     // O(k + k * m) expected time for k operands of m each, a set and lists of k.
-    private fun <T, U> simplifyConjunction(predicate: Conjunction<T, U>): Predicate<T, U> {
+    private fun <T, U> simplify(predicate: Conjunction<T, U>): Predicate<T, U> {
         val distinct = mutableSetOf<Predicate<T, U>>()
 
         for (operand in predicate.operands.map(::simplify)) {
@@ -49,7 +49,7 @@ internal object PredicateSimplifier {
     }
 
     // O(k + k * m) expected time for k operands of m each, a set and lists of k.
-    private fun <T, U> simplifyDisjunction(predicate: Disjunction<T, U>): Predicate<T, U> {
+    private fun <T, U> simplify(predicate: Disjunction<T, U>): Predicate<T, U> {
         val distinct = mutableSetOf<Predicate<T, U>>()
 
         for (operand in predicate.operands.map(::simplify)) {
@@ -71,7 +71,7 @@ internal object PredicateSimplifier {
     }
 
     // O(1) beside its predicate; one node at most.
-    private fun <T, U> simplifyNamed(predicate: NamedPredicate<T, U>): Predicate<T, U> {
+    private fun <T, U> simplify(predicate: NamedPredicate<T, U>): Predicate<T, U> {
         val simplified = simplify(predicate.predicate)
 
         return when {
@@ -81,7 +81,7 @@ internal object PredicateSimplifier {
     }
 
     // O(1) beside its operand; one node at most.
-    private fun <T, U> simplifyNegation(predicate: Negation<T, U>): Predicate<T, U> {
+    private fun <T, U> simplify(predicate: Negation<T, U>): Predicate<T, U> {
         val operand = simplify(predicate.operand)
 
         return negate(operand) { plain ->
@@ -119,7 +119,7 @@ internal object PredicateSimplifier {
     }
 
     // O(1) beside its operands, O(s) to compare equal ones of size s; one node at most.
-    private fun <T, U> simplifyExclusiveDisjunction(predicate: ExclusiveDisjunction<T, U>): Predicate<T, U> {
+    private fun <T, U> simplify(predicate: ExclusiveDisjunction<T, U>): Predicate<T, U> {
         val left = simplify(predicate.left)
         val right = simplify(predicate.right)
 
@@ -136,7 +136,7 @@ internal object PredicateSimplifier {
     }
 
     // O(1) beside its operands, O(s) to compare equal ones of size s; one node at most.
-    private fun <T, U> simplifyImplication(predicate: Implication<T, U>): Predicate<T, U> {
+    private fun <T, U> simplify(predicate: Implication<T, U>): Predicate<T, U> {
         val antecedent = simplify(predicate.antecedent)
         val consequent = simplify(predicate.consequent)
 
@@ -152,7 +152,7 @@ internal object PredicateSimplifier {
     }
 
     // O(1) beside its operands, O(s) to compare equal ones of size s; one node at most.
-    private fun <T, U> simplifyEquivalence(predicate: Equivalence<T, U>): Predicate<T, U> {
+    private fun <T, U> simplify(predicate: Equivalence<T, U>): Predicate<T, U> {
         val left = simplify(predicate.left)
         val right = simplify(predicate.right)
 

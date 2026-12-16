@@ -21,24 +21,24 @@ internal object PredicateSimplifier {
 
     // O(n) time for n nodes of the tree and O(depth) stack; an unchanged node is kept, not built anew.
     fun <T> simplify(predicate: Predicate<T>): Predicate<T> = when (predicate) {
-        is Conjunction -> simplifyConjunction(predicate)
-        is Disjunction -> simplifyDisjunction(predicate)
-        is ExclusiveDisjunction -> simplifyExclusiveDisjunction(predicate)
-        is Implication -> simplifyImplication(predicate)
-        is Equivalence -> simplifyEquivalence(predicate)
-        is Negation -> simplifyNegation(predicate)
-        is Projection<T, *> -> simplifyProjection(predicate)
-        is NamedPredicate -> simplifyNamed(predicate)
+        is Conjunction -> simplify(predicate)
+        is Disjunction -> simplify(predicate)
+        is ExclusiveDisjunction -> simplify(predicate)
+        is Implication -> simplify(predicate)
+        is Equivalence -> simplify(predicate)
+        is Negation -> simplify(predicate)
+        is Projection<T, *> -> simplify(predicate)
+        is NamedPredicate -> simplify(predicate)
         else -> predicate
     }
 
     // O(k) time and a list of k for k operands, before conjoin.
-    private fun <T> simplifyConjunction(predicate: Conjunction<T>) = predicate.operands
+    private fun <T> simplify(predicate: Conjunction<T>) = predicate.operands
         .map(::simplify)
         .let { operands -> conjoin(operands, predicate) }
 
     // O(k) time and a list of k for k operands, before disjoin.
-    private fun <T> simplifyDisjunction(predicate: Disjunction<T>) = predicate.operands
+    private fun <T> simplify(predicate: Disjunction<T>) = predicate.operands
         .map(::simplify)
         .let { operands -> disjoin(operands, predicate) }
 
@@ -126,7 +126,7 @@ internal object PredicateSimplifier {
     }
 
     // O(1) beside its operands, O(s) to compare equal ones of size s; one node at most.
-    private fun <T> simplifyExclusiveDisjunction(predicate: ExclusiveDisjunction<T>): Predicate<T> {
+    private fun <T> simplify(predicate: ExclusiveDisjunction<T>): Predicate<T> {
         val left = simplify(predicate.left)
         val right = simplify(predicate.right)
 
@@ -143,7 +143,7 @@ internal object PredicateSimplifier {
     }
 
     // O(1) beside its operands, O(s) to compare equal ones of size s; one node at most.
-    private fun <T> simplifyImplication(predicate: Implication<T>): Predicate<T> {
+    private fun <T> simplify(predicate: Implication<T>): Predicate<T> {
         val antecedent = simplify(predicate.antecedent)
         val consequent = simplify(predicate.consequent)
 
@@ -159,7 +159,7 @@ internal object PredicateSimplifier {
     }
 
     // O(1) beside its operands, O(s) to compare equal ones of size s; one node at most.
-    private fun <T> simplifyEquivalence(predicate: Equivalence<T>): Predicate<T> {
+    private fun <T> simplify(predicate: Equivalence<T>): Predicate<T> {
         val left = simplify(predicate.left)
         val right = simplify(predicate.right)
 
@@ -176,7 +176,7 @@ internal object PredicateSimplifier {
     }
 
     // O(1) beside its operand; one node at most.
-    private fun <T> simplifyNegation(predicate: Negation<T>): Predicate<T> {
+    private fun <T> simplify(predicate: Negation<T>): Predicate<T> {
         val operand = simplify(predicate.operand)
 
         return negate(operand) { plain ->
@@ -188,7 +188,7 @@ internal object PredicateSimplifier {
     }
 
     // O(1) beside its predicate; one node at most.
-    private fun <T, R> simplifyProjection(predicate: Projection<T, R>): Predicate<T> {
+    private fun <T, R> simplify(predicate: Projection<T, R>): Predicate<T> {
         val simplified = simplify(predicate.predicate)
 
         return when {
@@ -200,7 +200,7 @@ internal object PredicateSimplifier {
     }
 
     // O(1) beside its predicate; one node at most.
-    private fun <T> simplifyNamed(predicate: NamedPredicate<T>): Predicate<T> {
+    private fun <T> simplify(predicate: NamedPredicate<T>): Predicate<T> {
         val simplified = simplify(predicate.predicate)
 
         return when {
