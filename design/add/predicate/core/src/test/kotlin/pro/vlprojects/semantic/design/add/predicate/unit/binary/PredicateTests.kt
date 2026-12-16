@@ -53,4 +53,10 @@ class PredicateTests {
         assertTrue(canPay.evaluate(500, 50))
         assertEquals("canPay binary predicate [lambda]", canPay.toString())
     }
+
+    @Test
+    fun `a predicate is invoked as a function`() {
+        assertTrue(hasEnoughMoney(500, 50))
+        assertFalse(hasEnoughMoney(10, 50))
+    }
 }
