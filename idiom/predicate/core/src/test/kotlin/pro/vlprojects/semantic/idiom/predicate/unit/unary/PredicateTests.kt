@@ -77,6 +77,22 @@ class PredicateTests {
     }
 
     @Test
+    fun `all of and any of drop a repeated operand and keep the order`() {
+        val isA = Predicate.named("isA", isPositive)
+        val isB = Predicate.named("isB", isEven)
+
+        assertSame(isA, Predicate.allOf(isA, isA))
+        assertSame(isA, Predicate.anyOf(isA, isA))
+        assertEquals("unnamed predicate [isA and isB]", Predicate.allOf(isA, isB, isA).toString())
+        assertEquals("unnamed predicate [isA or isB]", Predicate.anyOf(isA, isB, isA).toString())
+    }
+
+    @Test
+    fun `all of drops an operand equal to one built apart`() {
+        assertEquals(Predicate.equalTo(1), Predicate.allOf(Predicate.equalTo(1), Predicate.equalTo(1)))
+    }
+
+    @Test
     fun `none of is the negation of any of`() {
         assertSame(Never, Predicate.noneOf(isFailing, Always))
         assertSame(Always, Predicate.noneOf<Int>())

@@ -62,6 +62,15 @@ class PredicateExtensionsTests {
     }
 
     @Test
+    fun `the connectives of a predicate with itself know the answer at once`() {
+        assertSame(isGreater, isGreater and isGreater)
+        assertSame(isGreater, isGreater or isGreater)
+        assertSame(Never, isGreater xor isGreater)
+        assertSame(Always, isGreater implies isGreater)
+        assertSame(Always, !isGreater iff !isGreater)
+    }
+
+    @Test
     fun `not swaps xor and iff and drops a double negation`() {
         assertEquals(isGreater iff isEven, !(isGreater xor isEven))
         assertEquals(isGreater xor isEven, !(isGreater iff isEven))

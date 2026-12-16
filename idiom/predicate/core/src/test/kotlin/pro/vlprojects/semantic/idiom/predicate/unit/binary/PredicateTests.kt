@@ -50,6 +50,18 @@ class PredicateTests {
     }
 
     @Test
+    fun `all of and any of drop a repeated operand and keep the order`() {
+        val hasMoney = Predicate.named("hasMoney", hasEnoughMoney)
+        val isAllowed = Predicate.named("isAllowed", isWithinLimit)
+
+        assertSame(hasMoney, Predicate.allOf(hasMoney, hasMoney))
+        assertEquals(
+            "unnamed binary predicate [hasMoney or isAllowed]",
+            Predicate.anyOf(hasMoney, isAllowed, hasMoney).toString(),
+        )
+    }
+
+    @Test
     fun `always and never of the factory are the constants of the types asked`() {
         assertSame(Always, Predicate.always<Int, String>())
         assertSame(Never, Predicate.never<Int, String>())
