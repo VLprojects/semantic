@@ -298,6 +298,7 @@ TREE = [
 			]))],
 			[(1, ("blue", "design/add/law/core", "semantic-design-add-law", "laws of structures checked in tests")),
 				(1, ("blue", "design/add/predicate/core", "semantic-design-add-predicate", "predicates and the connectives that join them"))],
+			[(1, ("blue", "design/add/relation/core", "semantic-design-add-relation", "orders and equivalence with their laws"))],
 		]),
 		("dbc", "design by contract: what a call and a type guarantee", [
 			[(1, ("blue", "design/dbc/core", "semantic-dbc", "contracts checked at run time", [
