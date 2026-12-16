@@ -6,6 +6,9 @@ import pro.vlprojects.semantic.idiom.predicate.binary.decorated.NamedPredicate
 import pro.vlprojects.semantic.idiom.predicate.binary.standard.Always
 import pro.vlprojects.semantic.idiom.predicate.binary.standard.Never
 
+/**
+ * - k: operands once a nested join unfolds into its own
+ */
 public abstract class PredicateFactory {
 
     public fun <T, U> always(): Predicate<T, U> = Always
@@ -16,14 +19,12 @@ public abstract class PredicateFactory {
 
     public fun <T, U> allOf(vararg predicates: Predicate<T, U>): Predicate<T, U> = predicates.asList().let(::allOf)
 
-    // O(n + k) expected time; the set drops a repeated operand and keeps the order, an absorbing never ends the pass.
+    // Time: best O(k), average O(k), worst O(k); memory: O(k).
     public fun <T, U> allOf(predicates: Iterable<Predicate<T, U>>): Predicate<T, U> {
-        val operands = mutableSetOf<Predicate<T, U>>()
+        val operands = mutableListOf<Predicate<T, U>>()
 
         for (predicate in predicates) {
             when (predicate) {
-                Never -> return Never
-                Always -> Unit
                 is Conjunction -> operands.addAll(predicate.operands)
                 else -> operands.add(predicate)
             }
@@ -32,20 +33,18 @@ public abstract class PredicateFactory {
         return when (operands.size) {
             0 -> Always
             1 -> operands.single()
-            else -> operands.toList().let(::Conjunction)
+            else -> Conjunction(operands)
         }
     }
 
     public fun <T, U> anyOf(vararg predicates: Predicate<T, U>): Predicate<T, U> = predicates.asList().let(::anyOf)
 
-    // O(n + k) expected time; the set drops a repeated operand and keeps the order, an absorbing always ends the pass.
+    // Time: best O(k), average O(k), worst O(k); memory: O(k).
     public fun <T, U> anyOf(predicates: Iterable<Predicate<T, U>>): Predicate<T, U> {
-        val operands = mutableSetOf<Predicate<T, U>>()
+        val operands = mutableListOf<Predicate<T, U>>()
 
         for (predicate in predicates) {
             when (predicate) {
-                Always -> return Always
-                Never -> Unit
                 is Disjunction -> operands.addAll(predicate.operands)
                 else -> operands.add(predicate)
             }
@@ -54,7 +53,7 @@ public abstract class PredicateFactory {
         return when (operands.size) {
             0 -> Never
             1 -> operands.single()
-            else -> operands.toList().let(::Disjunction)
+            else -> Disjunction(operands)
         }
     }
 

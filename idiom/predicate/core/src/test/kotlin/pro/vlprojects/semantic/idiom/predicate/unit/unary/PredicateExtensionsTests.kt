@@ -82,45 +82,6 @@ class PredicateExtensionsTests {
     }
 
     @Test
-    fun `and with never is never and with always is the other`() {
-        assertSame(Never, isFailing and Never)
-        assertSame(Never, Never and isFailing)
-        assertSame(isPositive, isPositive and Always)
-        assertSame(isPositive, Always and isPositive)
-    }
-
-    @Test
-    fun `or with always is always and with never is the other`() {
-        assertSame(Always, isFailing or Always)
-        assertSame(Always, Always or isFailing)
-        assertSame(isPositive, isPositive or Never)
-        assertSame(isPositive, Never or isPositive)
-    }
-
-    @Test
-    fun `xor with never is the other and with always is its negation`() {
-        assertSame(isPositive, isPositive xor Never)
-        assertSame(isPositive, Never xor isPositive)
-        assertTrue((isPositive xor Always).evaluate(-1))
-        assertFalse((Always xor isPositive).evaluate(1))
-        assertSame(Never, Always xor Always)
-    }
-
-    @Test
-    fun `not swaps always and never`() {
-        assertSame(Never, !Always)
-        assertSame(Always, !Never)
-    }
-
-    @Test
-    fun `on keeps a constant and does not select the property`() {
-        val selectFailing = { _: Account -> error("The property must not be selected") }
-
-        assertSame(Always, Always.on(selectFailing))
-        assertSame(Never, Never.on(selectFailing))
-    }
-
-    @Test
     fun `is always and is never tell a constant from any other predicate`() {
         assertTrue(Always.isAlways())
         assertFalse(Never.isAlways())
@@ -131,9 +92,13 @@ class PredicateExtensionsTests {
     }
 
     @Test
-    fun `not swaps is null and is not null`() {
-        assertSame(Predicate.notNullValue(), !Predicate.nullValue())
-        assertSame(Predicate.nullValue(), !Predicate.notNullValue())
+    fun `the connectives keep the constants as written`() {
+        val isA = Predicate.named("isA", isPositive)
+
+        assertEquals("unnamed predicate [isA xor never]", (isA xor Never).toString())
+        assertEquals("unnamed predicate [never implies isA]", (Never implies isA).toString())
+        assertEquals("unnamed predicate [not not isA]", (!!isA).toString())
+        assertEquals("unnamed predicate [balance always]", Always.on(Account::balance).toString())
     }
 
     @Test
@@ -155,48 +120,6 @@ class PredicateExtensionsTests {
         assertTrue((isPositive iff isEven).evaluate(-1))
         assertFalse((isPositive iff isEven).evaluate(1))
         assertFalse((isPositive iff isEven).evaluate(-2))
-    }
-
-    @Test
-    fun `implies with a constant knows the answer at once`() {
-        assertSame(Always, Never implies isFailing)
-        assertSame(Always, isFailing implies Always)
-        assertSame(isPositive, Always implies isPositive)
-        assertEquals(!isPositive, isPositive implies Never)
-    }
-
-    @Test
-    fun `iff with a constant is the other or its negation`() {
-        assertSame(isPositive, Always iff isPositive)
-        assertSame(isPositive, isPositive iff Always)
-        assertEquals(!isPositive, Never iff isPositive)
-        assertEquals(!isPositive, isPositive iff Never)
-    }
-
-    @Test
-    fun `not swaps xor and iff`() {
-        assertEquals(isPositive iff isEven, !(isPositive xor isEven))
-        assertEquals(isPositive xor isEven, !(isPositive iff isEven))
-    }
-
-    @Test
-    fun `a double negation is the predicate itself`() {
-        assertSame(isPositive, !!isPositive)
-    }
-
-    @Test
-    fun `the connectives of a predicate with itself know the answer at once`() {
-        assertSame(isPositive, isPositive and isPositive)
-        assertSame(isPositive, isPositive or isPositive)
-        assertSame(Never, isPositive xor isPositive)
-        assertSame(Always, isPositive implies isPositive)
-        assertSame(Always, isPositive iff isPositive)
-    }
-
-    @Test
-    fun `equal predicates built apart join as one`() {
-        assertSame(Never, Predicate.equalTo(1) xor Predicate.equalTo(1))
-        assertSame(Always, !isPositive iff !isPositive)
     }
 
     @Test

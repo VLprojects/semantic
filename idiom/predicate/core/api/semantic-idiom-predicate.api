@@ -31,6 +31,10 @@ public abstract class pro/vlprojects/semantic/idiom/predicate/binary/PredicateFa
 	public final fun noneOf ([Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;)Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;
 }
 
+public final class pro/vlprojects/semantic/idiom/predicate/binary/SimplificationExtensionsKt {
+	public static final fun simplify (Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;)Lpro/vlprojects/semantic/idiom/predicate/binary/Predicate;
+}
+
 public abstract interface class pro/vlprojects/semantic/idiom/predicate/unary/Predicate {
 	public static final field Factory Lpro/vlprojects/semantic/idiom/predicate/unary/Predicate$Factory;
 	public abstract fun evaluate (Ljava/lang/Object;)Z
@@ -70,5 +74,9 @@ public abstract class pro/vlprojects/semantic/idiom/predicate/unary/PredicateFac
 	public final fun oneOf (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/idiom/predicate/unary/Predicate;
 	public final fun oneOf ([Ljava/lang/Object;)Lpro/vlprojects/semantic/idiom/predicate/unary/Predicate;
 	public final fun subtypeOf (Lkotlin/reflect/KClass;)Lpro/vlprojects/semantic/idiom/predicate/unary/Predicate;
+}
+
+public final class pro/vlprojects/semantic/idiom/predicate/unary/SimplificationExtensionsKt {
+	public static final fun simplify (Lpro/vlprojects/semantic/idiom/predicate/unary/Predicate;)Lpro/vlprojects/semantic/idiom/predicate/unary/Predicate;
 }
 

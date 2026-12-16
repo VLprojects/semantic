@@ -7,7 +7,7 @@ from `semantic-helper`.
 | Package | What is there |
 | --- | --- |
 | `predicate` | `UnaryPredicate` and `BinaryPredicate`, aliases for a file that needs both |
-| `predicate.unary` | `Predicate` of one value, its factories in `PredicateFactory`, the connectives in `PredicateExtensions` |
+| `predicate.unary` | `Predicate` of one value, its factories in `PredicateFactory`, the connectives in `PredicateExtensions`, `simplify` and its rules in `SimplificationExtensions` |
 | `predicate.unary.standard` | internal: ready predicates that answer by themselves — `Always`, `Never`, `IsNull`, `IsNotNull`, `Equality`, `Membership`, `InstanceOf`, `SubtypeOf` |
 | `predicate.unary.composite` | internal: connectives that take the answer from the answers of their operands — `Conjunction`, `Disjunction`, `ExclusiveDisjunction`, `Implication`, `Equivalence`, `Negation` |
 | `predicate.unary.decorated` | internal: one predicate with its answer kept — `NamedPredicate` changes the description, `Projection` the value it takes |
@@ -62,7 +62,7 @@ val isConsistent = isResident iff Predicate.equalTo(RUB).on(Account::currency)
 
 Infix functions of Kotlin group from the left, so `a implies b implies c` is
 `(a implies b) implies c`, unlike `a → (b → c)` of logic: put the parentheses
-in a chain of `implies`. `not` turns `xor` into `iff` and back.
+in a chain of `implies`.
 
 `on` evaluates a predicate over a property, as `Predicates.compose` of Guava:
 
@@ -98,7 +98,7 @@ val isEventType = Predicate.subtypeOf<DomainEvent>()
 ```
 
 `equalTo(null)` is `nullValue`, `oneOf` of no values is `never` and of one value
-`equalTo`, `not nullValue` is `notNullValue`. `oneOf` copies the values into a set:
+`equalTo`. `oneOf` copies the values into a set:
 it answers in O(1) time, and a change of the collection after the call does
 not change it. `nullValue`, `notNullValue` and `instanceOf` are predicates of
 `Any?`, so they fit a predicate of any type. `subtypeOf` takes a type, not a
@@ -115,17 +115,38 @@ them from any other predicate.
 val rule = if (isEnabled) isActive else Predicate.always()
 ```
 
-A connective with one of them knows the answer at once and builds nothing new:
-`isActive and Predicate.never()` is `never`, `isActive and Predicate.always()`
-is `isActive`, `isActive or Predicate.always()` is `always`. `allOf` skips
-`always` and is `never` as soon as one of the list is, `anyOf` the other way
-round. A double negation is the predicate itself.
+## Simplify
 
-A predicate joined with itself, or with an equal one, knows the answer too:
-`a and a` and `a or a` are `a`, `a xor a` is `never`, `a implies a` and
-`a iff a` are `always`. `allOf` and `anyOf` drop a repeated operand and keep
-the order of the rest, so `allOf(a, b, a)` is `a and b` and evaluates `a`
-once. A lambda equals only itself: two lambdas written alike stay two operands.
+A connective builds what it is given: `isActive and Predicate.never()` is a
+conjunction of the two, `!!isActive` two negations, so a predicate prints as
+it was written. `simplify()` rewrites it by the laws of logic, bottom up, as
+`RexSimplify` of Calcite rewrites a condition and `rewrite` of Lucene a query;
+it builds a new predicate and leaves the old one as it is.
+
+```kotlin
+val rule = isActive or (isActive and isVerified) or Predicate.never()
+println(rule.simplify())
+// isActive predicate [lambda]
+```
+
+- Constants: `a and never` is `never`, `a and always` is `a`, `a or always` is `always`, `a xor always` is `not a`; a projection of a constant is the constant.
+- Negation: `not not a` is `a`, `not always` is `never`, `not nullValue` is `notNullValue`, `not (a xor b)` is `a iff b`.
+- Idempotence: `a and a` and `a or a` are `a`, `a xor a` is `never`, `a implies a` and `a iff a` are `always`; a repeated operand counts once and the rest keep their order.
+- Complement: `a and not a` is `never`, `a or not a` is `always`.
+- Absorption: `a or (a and b)` and `a and (a or b)` are `a`.
+- Values: `equalTo` and `oneOf` in an `or` fold into one `oneOf`, which answers in O(1) instead of O(k); in an `and` they keep the values in common, so `equalTo(RUB) and equalTo(USD)` is `never`.
+- Projections: predicates over one property join under one projection, so the rules above reach them too.
+
+```kotlin
+val isMajor = Predicate.equalTo(RUB).on(Account::currency) or Predicate.equalTo(USD).on(Account::currency)
+println(isMajor.simplify())
+// unnamed predicate [currency is in (RUB, USD)]
+```
+
+A named predicate keeps its name and simplifies what it holds. Operands are
+equal by `equals`: two lambdas written alike stay two operands. A pass takes
+O(n) for n predicates of the tree, and absorption O(k * m) for k operands of m
+operands each.
 
 ## Printing and equality
 
@@ -177,19 +198,9 @@ println(canPay)
 // unnamed binary predicate [hasEnoughMoney and isWithinLimit]
 ```
 
-The factories, the connectives, the simplifications, printing and equality are
+The factories, the connectives, `simplify` but the rules of values and projections, printing and equality are
 those of the predicate of one value.
 
 ## Planned
 
-- The laws of logic: `a and not a` is `never`, `a or (a and b)` is `a`.
 - `predicate.binary`: the ready `equal()`, a projection of both values, and bridges to the predicate of one value: fixing one value, lifting a predicate of one value.
-
-### Optimizations
-
-What a predicate of the library knows of its meaning lets it answer faster
-than a lambda can, as a query optimizer folds `x = 1 or x = 2` into
-`x in (1, 2)`:
-
-- `anyOf` of `equalTo` over the same value folds into one `oneOf`: O(1) instead of O(k).
-- `allOf` of `equalTo` with different values is `never`, and of `equalTo(x)` with `oneOf(set)` either `equalTo(x)` or `never`, found once when it is built.

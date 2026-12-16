@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import pro.vlprojects.semantic.idiom.predicate.unary.Predicate
+import pro.vlprojects.semantic.idiom.predicate.unary.not
 import pro.vlprojects.semantic.idiom.predicate.unary.standard.Always
 import pro.vlprojects.semantic.idiom.predicate.unary.standard.Never
 
@@ -63,39 +64,16 @@ class PredicateTests {
     }
 
     @Test
-    fun `all of is never when one is never and skips always`() {
-        assertSame(Never, Predicate.allOf(isFailing, Never))
-        assertSame(isPositive, Predicate.allOf(Always, isPositive))
-        assertSame(Always, Predicate.allOf(Always, Always))
-    }
-
-    @Test
-    fun `any of is always when one is always and skips never`() {
-        assertSame(Always, Predicate.anyOf(isFailing, Always))
-        assertSame(isPositive, Predicate.anyOf(Never, isPositive))
-        assertSame(Never, Predicate.anyOf(Never, Never))
-    }
-
-    @Test
-    fun `all of and any of drop a repeated operand and keep the order`() {
-        val isA = Predicate.named("isA", isPositive)
-        val isB = Predicate.named("isB", isEven)
-
-        assertSame(isA, Predicate.allOf(isA, isA))
-        assertSame(isA, Predicate.anyOf(isA, isA))
-        assertEquals("unnamed predicate [isA and isB]", Predicate.allOf(isA, isB, isA).toString())
-        assertEquals("unnamed predicate [isA or isB]", Predicate.anyOf(isA, isB, isA).toString())
-    }
-
-    @Test
-    fun `all of drops an operand equal to one built apart`() {
-        assertEquals(Predicate.equalTo(1), Predicate.allOf(Predicate.equalTo(1), Predicate.equalTo(1)))
-    }
-
-    @Test
     fun `none of is the negation of any of`() {
-        assertSame(Never, Predicate.noneOf(isFailing, Always))
-        assertSame(Always, Predicate.noneOf<Int>())
+        assertEquals(!Predicate.anyOf(isPositive, isEven), Predicate.noneOf(isPositive, isEven))
+    }
+
+    @Test
+    fun `all of and any of keep the constants and the repeats as written`() {
+        val isA = Predicate.named("isA", isPositive)
+
+        assertEquals("unnamed predicate [isA and never and isA]", Predicate.allOf(isA, Never, isA).toString())
+        assertEquals("unnamed predicate [isA or always]", Predicate.anyOf(isA, Always).toString())
     }
 
     @Test
