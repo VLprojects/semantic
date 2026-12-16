@@ -181,6 +181,32 @@ A chain of `and` is one conjunction, a chain of `or` one disjunction, so
 `a and b and c` equals `Predicate.allOf(a, b, c)`. The order of the operands
 does not matter: `a and b` equals `b and a`. A lambda equals only itself.
 
+## Collections
+
+A predicate is a function `(T) -> Boolean`, as `Predicate` of Guava is a
+`java.util.function.Predicate`, so the standard library takes it as it is.
+The calls stay inline, `all` stops at the first mismatch, `any` and
+`firstOrNull` at the first match, a sequence is filtered lazily:
+
+```kotlin
+accounts.all(isActive)
+accounts.any(isActive and isVerified)
+accounts.none(isBlocked)
+accounts.count(isActive)
+accounts.filter(isActive)
+accounts.filterNot(isActive)
+accounts.firstOrNull(isActive)
+accounts.asSequence().filter(isActive)
+isActive(account)
+```
+
+`split` gives the matching targets and the others, as `Enum.split_with`
+of Elixir:
+
+```kotlin
+val (active, inactive) = accounts.split(isActive)
+```
+
 ## Predicate of two values
 
 `binary.Predicate<T, U>` holds or not for a pair of values, as `BiPredicate`
