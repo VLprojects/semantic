@@ -107,21 +107,25 @@ private fun <T, U> Equivalence<T, U>.simplify(): Predicate<T, U> {
 
 // Time: best O(1), average O(1), worst O(s); memory: O(1).
 private fun <T, U> Negation<T, U>.simplify(): Predicate<T, U> {
-    val simplifiedOperand = operand.simplify()
+    val negated = operand
+        .simplify()
+        .negate()
 
-    return simplifiedOperand.resolveOpposite()
-        ?: when (simplifiedOperand) {
-            operand -> this
-            else -> Negation(simplifiedOperand)
-        }
+    return when (negated) {
+        this -> this
+        else -> negated
+    }
 }
 
 // Time: best O(1), average O(1), worst O(s); memory: O(1).
-private fun <T, U> NamedPredicate<T, U>.simplify(): Predicate<T, U> =
-    when (val simplifiedPredicate = predicate.simplify()) {
+private fun <T, U> NamedPredicate<T, U>.simplify(): Predicate<T, U> {
+    val simplifiedPredicate = predicate.simplify()
+
+    return when (simplifiedPredicate) {
         predicate -> this
         else -> NamedPredicate(name, simplifiedPredicate)
     }
+}
 
 // Time: best O(1), average O(k * m), worst O(k^2 * m); memory: best O(1), worst O(k).
 private fun <T, U> conjoin(simplifiedOperands: Sequence<Predicate<T, U>>): Predicate<T, U> {
@@ -138,7 +142,7 @@ private fun <T, U> conjoin(simplifiedOperands: Sequence<Predicate<T, U>>): Predi
 
     return when {
         uniqueOperands.hasComplementaryPair() -> Never
-        else -> removeAbsorbedDisjunctions(uniqueOperands).let { remaining -> Predicate.allOf(remaining) }
+        else -> removeRedundantDisjunctions(uniqueOperands).let { remaining -> Predicate.allOf(remaining) }
     }
 }
 
@@ -157,43 +161,40 @@ private fun <T, U> disjoin(simplifiedOperands: Sequence<Predicate<T, U>>): Predi
 
     return when {
         uniqueOperands.hasComplementaryPair() -> Always
-        else -> removeAbsorbedConjunctions(uniqueOperands).let { remaining -> Predicate.anyOf(remaining) }
+        else -> removeRedundantConjunctions(uniqueOperands).let { remaining -> Predicate.anyOf(remaining) }
     }
 }
 
 // Time: best O(k), average O(k * m), worst O(k^2 * m); memory: O(k).
-private fun <T, U> removeAbsorbedDisjunctions(operands: Set<Predicate<T, U>>) = operands.filterNot { operand ->
-    operand.isAbsorbedDisjunction(operands)
+private fun <T, U> removeRedundantDisjunctions(operands: Set<Predicate<T, U>>) = operands.filterNot { operand ->
+    operand.isRedundantDisjunction(operands)
 }
 
 // Time: best O(k), average O(k * m), worst O(k^2 * m); memory: O(k).
-private fun <T, U> removeAbsorbedConjunctions(operands: Set<Predicate<T, U>>) = operands.filterNot { operand ->
-    operand.isAbsorbedConjunction(operands)
+private fun <T, U> removeRedundantConjunctions(operands: Set<Predicate<T, U>>) = operands.filterNot { operand ->
+    operand.isRedundantConjunction(operands)
 }
 
 // Time: best O(1), average O(m), worst O(k * m); memory: O(1).
-private fun Predicate<*, *>.isAbsorbedDisjunction(siblings: Set<Predicate<*, *>>) = when (this) {
+private fun Predicate<*, *>.isRedundantDisjunction(siblings: Set<Predicate<*, *>>) = when (this) {
     is Disjunction -> operands.any(siblings::contains)
     else -> false
 }
 
 // Time: best O(1), average O(m), worst O(k * m); memory: O(1).
-private fun Predicate<*, *>.isAbsorbedConjunction(siblings: Set<Predicate<*, *>>) = when (this) {
+private fun Predicate<*, *>.isRedundantConjunction(siblings: Set<Predicate<*, *>>) = when (this) {
     is Conjunction -> operands.any(siblings::contains)
     else -> false
 }
 
 // Time: best O(1), average O(1), worst O(1); memory: O(1).
-private fun <T, U> Predicate<T, U>.negate() = resolveOpposite() ?: Negation(this)
-
-// Time: best O(1), average O(1), worst O(1); memory: O(1).
-private fun <T, U> Predicate<T, U>.resolveOpposite(): Predicate<T, U>? = when (this) {
+private fun <T, U> Predicate<T, U>.negate(): Predicate<T, U> = when (this) {
     Always -> Never
     Never -> Always
     is Negation -> operand
     is ExclusiveDisjunction -> Equivalence(left, right)
     is Equivalence -> ExclusiveDisjunction(left, right)
-    else -> null
+    else -> Negation(this)
 }
 
 // Time: best O(1), average O(k), worst O(k^2); memory: best O(1), worst O(k).

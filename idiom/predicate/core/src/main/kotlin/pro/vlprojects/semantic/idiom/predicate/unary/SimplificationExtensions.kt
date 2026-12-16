@@ -9,10 +9,9 @@ import pro.vlprojects.semantic.idiom.predicate.unary.composite.Negation
 import pro.vlprojects.semantic.idiom.predicate.unary.decorated.NamedPredicate
 import pro.vlprojects.semantic.idiom.predicate.unary.decorated.Projection
 import pro.vlprojects.semantic.idiom.predicate.unary.standard.Always
-import pro.vlprojects.semantic.idiom.predicate.unary.standard.Equality
+import pro.vlprojects.semantic.idiom.predicate.unary.standard.EnumeratedPredicate
 import pro.vlprojects.semantic.idiom.predicate.unary.standard.IsNotNull
 import pro.vlprojects.semantic.idiom.predicate.unary.standard.IsNull
-import pro.vlprojects.semantic.idiom.predicate.unary.standard.Membership
 import pro.vlprojects.semantic.idiom.predicate.unary.standard.Never
 
 /**
@@ -22,7 +21,7 @@ import pro.vlprojects.semantic.idiom.predicate.unary.standard.Never
  * - k: operands of a join
  * - m: operands of a nested join
  * - s: nodes of an operand
- * - v: members of the memberships
+ * - v: accepted values of the enumerated predicates
  * - g: projections of one selector
  */
 public fun <T> Predicate<T>.simplify(): Predicate<T> = when (this) {
@@ -115,27 +114,36 @@ private fun <T> Equivalence<T>.simplify(): Predicate<T> {
 
 // Time: best O(1), average O(1), worst O(s); memory: O(1).
 private fun <T> Negation<T>.simplify(): Predicate<T> {
-    val simplifiedOperand = operand.simplify()
+    val negated = operand
+        .simplify()
+        .negate()
 
-    return simplifiedOperand.resolveOpposite()
-        ?: when (simplifiedOperand) {
-            operand -> this
-            else -> Negation(simplifiedOperand)
-        }
+    return when (negated) {
+        this -> this
+        else -> negated
+    }
 }
 
 // Time: best O(1), average O(1), worst O(s); memory: O(1).
-private fun <T, R> Projection<T, R>.simplify(): Predicate<T> = when (val simplifiedPredicate = predicate.simplify()) {
-    Always -> Always
-    Never -> Never
-    predicate -> this
-    else -> Projection(simplifiedPredicate, selector)
+private fun <T, R> Projection<T, R>.simplify(): Predicate<T> {
+    val simplifiedPredicate = predicate.simplify()
+
+    return when {
+        simplifiedPredicate.isAlways() -> Always
+        simplifiedPredicate.isNever() -> Never
+        simplifiedPredicate == predicate -> this
+        else -> Projection(simplifiedPredicate, selector)
+    }
 }
 
 // Time: best O(1), average O(1), worst O(s); memory: O(1).
-private fun <T> NamedPredicate<T>.simplify(): Predicate<T> = when (val simplifiedPredicate = predicate.simplify()) {
-    predicate -> this
-    else -> NamedPredicate(name, simplifiedPredicate)
+private fun <T> NamedPredicate<T>.simplify(): Predicate<T> {
+    val simplifiedPredicate = predicate.simplify()
+
+    return when (simplifiedPredicate) {
+        predicate -> this
+        else -> NamedPredicate(name, simplifiedPredicate)
+    }
 }
 
 // Time: best O(1), average O(k * m), worst O(k^2 * m); memory: best O(1), worst O(k).
@@ -152,13 +160,13 @@ private fun <T> conjoin(simplifiedOperands: Sequence<Predicate<T>>): Predicate<T
     }
 
     val foldedOperands = uniqueOperands
-        .let { operands -> foldMemberships(operands, Set<Any?>::intersect) }
-        .let { operands -> factorProjections(operands) { inner -> conjoin(inner.asSequence()) } }
+        .let { operands -> combineEnumeratedPredicates(operands, Set<Any?>::intersect) }
+        .let { operands -> combineProjectionsBySelector(operands) { inner -> conjoin(inner.asSequence()) } }
 
     return when {
         foldedOperands.size < uniqueOperands.size -> conjoin(foldedOperands.asSequence())
         uniqueOperands.hasComplementaryPair() -> Never
-        else -> removeAbsorbedDisjunctions(uniqueOperands).let { remaining -> Predicate.allOf(remaining) }
+        else -> removeRedundantDisjunctions(uniqueOperands).let { remaining -> Predicate.allOf(remaining) }
     }
 }
 
@@ -176,43 +184,40 @@ private fun <T> disjoin(simplifiedOperands: Sequence<Predicate<T>>): Predicate<T
     }
 
     val foldedOperands = uniqueOperands
-        .let { operands -> foldMemberships(operands, Set<Any?>::union) }
-        .let { operands -> factorProjections(operands) { inner -> disjoin(inner.asSequence()) } }
+        .let { operands -> combineEnumeratedPredicates(operands, Set<Any?>::union) }
+        .let { operands -> combineProjectionsBySelector(operands) { inner -> disjoin(inner.asSequence()) } }
 
     return when {
         foldedOperands.size < uniqueOperands.size -> disjoin(foldedOperands.asSequence())
         uniqueOperands.hasComplementaryPair() -> Always
-        else -> removeAbsorbedConjunctions(uniqueOperands).let { remaining -> Predicate.anyOf(remaining) }
+        else -> removeRedundantConjunctions(uniqueOperands).let { remaining -> Predicate.anyOf(remaining) }
     }
 }
 
 // Time: best O(k), average O(k * m), worst O(k^2 * m); memory: O(k).
-private fun <T> removeAbsorbedDisjunctions(operands: Set<Predicate<T>>) = operands.filterNot { operand ->
-    operand.isAbsorbedDisjunction(operands)
+private fun <T> removeRedundantDisjunctions(operands: Set<Predicate<T>>) = operands.filterNot { operand ->
+    operand.isRedundantDisjunction(operands)
 }
 
 // Time: best O(k), average O(k * m), worst O(k^2 * m); memory: O(k).
-private fun <T> removeAbsorbedConjunctions(operands: Set<Predicate<T>>) = operands.filterNot { operand ->
-    operand.isAbsorbedConjunction(operands)
+private fun <T> removeRedundantConjunctions(operands: Set<Predicate<T>>) = operands.filterNot { operand ->
+    operand.isRedundantConjunction(operands)
 }
 
 // Time: best O(1), average O(m), worst O(k * m); memory: O(1).
-private fun Predicate<*>.isAbsorbedDisjunction(siblings: Set<Predicate<*>>) = when (this) {
+private fun Predicate<*>.isRedundantDisjunction(siblings: Set<Predicate<*>>) = when (this) {
     is Disjunction -> operands.any(siblings::contains)
     else -> false
 }
 
 // Time: best O(1), average O(m), worst O(k * m); memory: O(1).
-private fun Predicate<*>.isAbsorbedConjunction(siblings: Set<Predicate<*>>) = when (this) {
+private fun Predicate<*>.isRedundantConjunction(siblings: Set<Predicate<*>>) = when (this) {
     is Conjunction -> operands.any(siblings::contains)
     else -> false
 }
 
 // Time: best O(1), average O(1), worst O(1); memory: O(1).
-private fun <T> Predicate<T>.negate() = resolveOpposite() ?: Negation(this)
-
-// Time: best O(1), average O(1), worst O(1); memory: O(1).
-private fun <T> Predicate<T>.resolveOpposite(): Predicate<T>? = when (this) {
+private fun <T> Predicate<T>.negate(): Predicate<T> = when (this) {
     Always -> Never
     Never -> Always
     IsNull -> IsNotNull
@@ -220,7 +225,7 @@ private fun <T> Predicate<T>.resolveOpposite(): Predicate<T>? = when (this) {
     is Negation -> operand
     is ExclusiveDisjunction -> Equivalence(left, right)
     is Equivalence -> ExclusiveDisjunction(left, right)
-    else -> null
+    else -> Negation(this)
 }
 
 // Time: best O(1), average O(k), worst O(k^2); memory: best O(1), worst O(k).
@@ -229,103 +234,79 @@ private fun <T> Set<Predicate<T>>.hasComplementaryPair() = any { operand ->
 }
 
 // Time: best O(k), average O(k + v), worst O(k + v^2); memory: best O(k), worst O(k + v).
-private fun <T> foldMemberships(
+private fun <T> combineEnumeratedPredicates(
     operands: Collection<Predicate<T>>,
     combine: (Set<Any?>, Set<Any?>) -> Set<Any?>,
 ): List<Predicate<T>> {
-    val memberships = operands.filter(Predicate<T>::isMembership)
+    val enumerated = operands.filterIsInstance<EnumeratedPredicate>()
 
     return when {
-        memberships.size < 2 -> operands.toList()
-        else -> buildMembership(memberships, combine).let { membership ->
-            replaceMemberships(operands, memberships.first(), membership)
+        enumerated.size < 2 -> operands.toList()
+        else -> replaceEnumeratedPredicates(operands, enumerated, combine)
+    }
+}
+
+// Time: best O(k + v), average O(k + v), worst O(k + v^2); memory: O(k + v).
+private fun <T> replaceEnumeratedPredicates(
+    operands: Collection<Predicate<T>>,
+    enumerated: List<EnumeratedPredicate>,
+    combine: (Set<Any?>, Set<Any?>) -> Set<Any?>,
+): List<Predicate<T>> {
+    val combined = enumerated
+        .map(EnumeratedPredicate::acceptedValues)
+        .reduce(combine)
+        .let { acceptedValues -> Predicate.oneOf(acceptedValues) }
+
+    return operands.mapNotNull { operand ->
+        when {
+            operand === enumerated.first() -> combined
+            operand is EnumeratedPredicate -> null
+            else -> operand
         }
     }
 }
 
-// Time: best O(v), average O(v), worst O(v^2); memory: O(v).
-private fun <T> buildMembership(
-    memberships: List<Predicate<T>>,
-    combine: (Set<Any?>, Set<Any?>) -> Set<Any?>,
-): Predicate<T> = memberships
-    .map(Predicate<T>::toMembers)
-    .reduce(combine)
-    .let { members -> Predicate.oneOf(members) }
-
-// Time: best O(k), average O(k), worst O(k); memory: O(k).
-private fun <T> replaceMemberships(
-    operands: Collection<Predicate<T>>,
-    first: Predicate<T>,
-    membership: Predicate<T>,
-) = operands.mapNotNull { operand ->
-    when {
-        operand === first -> membership
-        operand.isMembership() -> null
-        else -> operand
-    }
-}
-
-// Time: best O(k), average O(k), worst O(k^2); memory: best O(1), worst O(k).
-private fun <T> factorProjections(
+// Time: best O(k), average O(k), worst O(k^2); memory: O(k).
+private fun <T> combineProjectionsBySelector(
     operands: List<Predicate<T>>,
     join: (List<Predicate<Any?>>) -> Predicate<Any?>,
 ): List<Predicate<T>> {
-    val groups = operands
+    val projectionsBySelector = operands
         .filterIsInstance<Projection<*, *>>()
         .groupBy(Projection<*, *>::selector)
-        .filterValues { projections -> projections.size > 1 }
 
-    return when {
-        groups.isEmpty() -> operands
-        else -> operands.mapNotNull { operand -> replaceProjection(operand, groups, join) }
-    }
+    return operands.mapNotNull { operand -> operand.combineWithSameSelector(projectionsBySelector, join) }
 }
 
 // Time: best O(1), average O(1), worst O(k); memory: O(1).
-private fun <T> replaceProjection(
-    operand: Predicate<T>,
-    groups: Map<out Function<*>, List<Projection<*, *>>>,
+private fun <T> Predicate<T>.combineWithSameSelector(
+    projectionsBySelector: Map<out Function<*>, List<Projection<*, *>>>,
     join: (List<Predicate<Any?>>) -> Predicate<Any?>,
 ): Predicate<T>? {
-    val projections = (operand as? Projection<*, *>)?.let { projection -> groups[projection.selector] }
+    val sameSelector = (this as? Projection<*, *>)?.let { projection -> projectionsBySelector[projection.selector] }
 
     return when {
-        projections == null -> operand
-        operand === projections.first() -> factorOutSelector(projections, join)
+        sameSelector == null -> this
+        sameSelector.size == 1 -> this
+        this === sameSelector.first() -> combineProjections(sameSelector, join)
         else -> null
     }
 }
 
 // Time: best O(g), average O(g), worst O(g); memory: O(g).
 @Suppress("UNCHECKED_CAST")
-private fun <T> factorOutSelector(
+private fun <T> combineProjections(
     projections: List<Projection<*, *>>,
     join: (List<Predicate<Any?>>) -> Predicate<Any?>,
 ): Predicate<T> {
     val typedProjections = projections as List<Projection<T, Any?>>
-    val joined = typedProjections
+    val combined = typedProjections
         .map(Projection<T, Any?>::predicate)
         .let(join)
 
-    return when (joined) {
+    return when (combined) {
         Always -> Always
         Never -> Never
-        else -> Projection(joined, typedProjections.first().selector)
+        else -> Projection(combined, typedProjections.first().selector)
     }
-}
-
-// Time: best O(1), average O(1), worst O(1); memory: O(1).
-private fun Predicate<*>.isMembership() = when (this) {
-    IsNull -> true
-    is Equality -> true
-    is Membership -> true
-    else -> false
-}
-
-// Time: best O(1), average O(1), worst O(1); memory: O(1).
-private fun Predicate<*>.toMembers(): Set<Any?> = when (this) {
-    IsNull -> setOf(null)
-    is Equality -> setOf(value)
-    is Membership -> values
-    else -> emptySet()
 }
