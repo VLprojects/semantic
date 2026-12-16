@@ -9,8 +9,8 @@ internal class Equivalence<in T>(val left: Predicate<T>, val right: Predicate<T>
 
     override val operands = listOf(left, right)
 
-    // An immutable predicate keeps its hash, so a nested one is not walked again on every call.
-    private val hash = operands.unorderedHashCode()
+    // Kept once for an immutable predicate; the class tells apart the connectives of the same operands.
+    private val hash = 31 * Equivalence::class.hashCode() + operands.unorderedHashCode()
 
     override val expression get() = "${left.describeOperand()} iff ${right.describeOperand()}"
 

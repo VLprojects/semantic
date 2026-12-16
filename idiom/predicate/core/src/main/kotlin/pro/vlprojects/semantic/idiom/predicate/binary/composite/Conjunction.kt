@@ -7,8 +7,8 @@ import pro.vlprojects.semantic.idiom.predicate.binary.describeOperand
 
 internal class Conjunction<in T, in U>(override val operands: List<Predicate<T, U>>) : CompositePredicate<T, U>() {
 
-    // An immutable predicate keeps its hash, so a nested one is not walked again on every call.
-    private val hash = operands.unorderedHashCode()
+    // Kept once for an immutable predicate; the class tells apart the connectives of the same operands.
+    private val hash = 31 * Conjunction::class.hashCode() + operands.unorderedHashCode()
 
     override val expression get() = operands.joinToString(" and ", transform = Predicate<*, *>::describeOperand)
 

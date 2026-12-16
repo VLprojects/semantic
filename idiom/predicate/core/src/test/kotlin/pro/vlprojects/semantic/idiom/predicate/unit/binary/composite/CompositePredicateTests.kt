@@ -57,6 +57,21 @@ class CompositePredicateTests {
     }
 
     @Test
+    fun `connectives of the same operands differ in their hashes`() {
+        val hashes = listOf(
+            hasEnoughMoney and isOpen,
+            hasEnoughMoney or isOpen,
+            hasEnoughMoney xor isOpen,
+            hasEnoughMoney iff isOpen,
+            hasEnoughMoney implies isOpen,
+        )
+            .map { predicate -> predicate.hashCode() }
+
+        assertEquals(hashes.size, hashes.toSet().size)
+        assertNotEquals(hasEnoughMoney.hashCode(), (!hasEnoughMoney).hashCode())
+    }
+
+    @Test
     fun `connectives of the same operands are equal whatever their order but implies`() {
         assertEquals(hasEnoughMoney and isOpen, isOpen and hasEnoughMoney)
         assertEquals(hasEnoughMoney or isOpen, isOpen or hasEnoughMoney)

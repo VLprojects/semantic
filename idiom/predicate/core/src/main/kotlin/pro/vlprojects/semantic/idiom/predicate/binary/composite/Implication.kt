@@ -16,4 +16,7 @@ internal data class Implication<in T, in U>(
         antecedent.evaluate(first, second) -> consequent.evaluate(first, second)
         else -> true
     }
+
+    // The class tells an implication apart from another predicate of the same two operands.
+    override fun hashCode(): Int = 31 * Implication::class.hashCode() + operands.hashCode()
 }
