@@ -1,16 +1,10 @@
-public abstract interface class pro/vlprojects/semantic/design/add/structure/BinaryOperation : kotlin/jvm/functions/Function2 {
-}
-
-public abstract interface class pro/vlprojects/semantic/design/add/structure/UnaryOperation : kotlin/jvm/functions/Function1 {
-}
-
 public abstract interface class pro/vlprojects/semantic/design/add/structure/group/Monoid : pro/vlprojects/semantic/design/add/structure/group/Semigroup {
 	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/group/Monoid$Factory;
 	public abstract fun getNeutral ()Ljava/lang/Object;
 }
 
 public final class pro/vlprojects/semantic/design/add/structure/group/Monoid$Factory {
-	public final fun of (Lpro/vlprojects/semantic/design/add/structure/BinaryOperation;Ljava/lang/Object;)Lpro/vlprojects/semantic/design/add/structure/group/Monoid;
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/operation/BinaryOperation;Ljava/lang/Object;)Lpro/vlprojects/semantic/design/add/structure/group/Monoid;
 }
 
 public final class pro/vlprojects/semantic/design/add/structure/group/MonoidExtensionsKt {
@@ -19,14 +13,20 @@ public final class pro/vlprojects/semantic/design/add/structure/group/MonoidExte
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/group/Semigroup {
 	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/group/Semigroup$Factory;
-	public abstract fun getOperation ()Lpro/vlprojects/semantic/design/add/structure/BinaryOperation;
+	public abstract fun getOperation ()Lpro/vlprojects/semantic/design/add/structure/operation/BinaryOperation;
 }
 
 public final class pro/vlprojects/semantic/design/add/structure/group/Semigroup$Factory {
-	public final fun of (Lpro/vlprojects/semantic/design/add/structure/BinaryOperation;)Lpro/vlprojects/semantic/design/add/structure/group/Semigroup;
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/operation/BinaryOperation;)Lpro/vlprojects/semantic/design/add/structure/group/Semigroup;
 }
 
 public final class pro/vlprojects/semantic/design/add/structure/group/SemigroupExtensionsKt {
 	public static final fun combineAllOrNull (Ljava/lang/Iterable;Lpro/vlprojects/semantic/design/add/structure/group/Semigroup;)Ljava/lang/Object;
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/BinaryOperation : kotlin/jvm/functions/Function2 {
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/UnaryOperation : kotlin/jvm/functions/Function1 {
 }
 

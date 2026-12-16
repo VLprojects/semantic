@@ -6,7 +6,7 @@ operations obey. Plain Kotlin, no dependencies.
 
 | Package | What is there |
 | --- | --- |
-| `structure` | `UnaryOperation` and `BinaryOperation`: the operations a structure is made of |
+| `structure.operation` | `UnaryOperation` and `BinaryOperation`: the operations a structure is made of |
 | `structure.group` | `Semigroup` and `Monoid`, their factories `of`, and the folds of a collection in `SemigroupExtensions` and `MonoidExtensions` |
 
 A structure is a set with operations and distinguished elements, as in

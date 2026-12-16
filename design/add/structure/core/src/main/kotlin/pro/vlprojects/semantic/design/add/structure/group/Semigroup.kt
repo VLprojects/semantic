@@ -1,6 +1,6 @@
 package pro.vlprojects.semantic.design.add.structure.group
 
-import pro.vlprojects.semantic.design.add.structure.BinaryOperation
+import pro.vlprojects.semantic.design.add.structure.operation.BinaryOperation
 
 public interface Semigroup<A> {
     public val operation: BinaryOperation<A>
