@@ -25,6 +25,7 @@ public infix fun <T> Predicate<T>.xor(other: Predicate<T>): Predicate<T> = when 
     other.isNever() -> this
     isAlways() -> other.not()
     other.isAlways() -> not()
+    this == other -> Never
     else -> ExclusiveDisjunction(this, other)
 }
 
@@ -33,6 +34,7 @@ public infix fun <T> Predicate<T>.implies(other: Predicate<T>): Predicate<T> = w
     other.isAlways() -> Always
     isAlways() -> other
     other.isNever() -> not()
+    this == other -> Always
     else -> Implication(this, other)
 }
 
@@ -41,6 +43,7 @@ public infix fun <T> Predicate<T>.iff(other: Predicate<T>): Predicate<T> = when 
     other.isAlways() -> this
     isNever() -> other.not()
     other.isNever() -> not()
+    this == other -> Always
     else -> Equivalence(this, other)
 }
 

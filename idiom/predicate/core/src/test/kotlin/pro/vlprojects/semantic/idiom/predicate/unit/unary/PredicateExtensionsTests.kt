@@ -185,6 +185,21 @@ class PredicateExtensionsTests {
     }
 
     @Test
+    fun `the connectives of a predicate with itself know the answer at once`() {
+        assertSame(isPositive, isPositive and isPositive)
+        assertSame(isPositive, isPositive or isPositive)
+        assertSame(Never, isPositive xor isPositive)
+        assertSame(Always, isPositive implies isPositive)
+        assertSame(Always, isPositive iff isPositive)
+    }
+
+    @Test
+    fun `equal predicates built apart join as one`() {
+        assertSame(Never, Predicate.equalTo(1) xor Predicate.equalTo(1))
+        assertSame(Always, !isPositive iff !isPositive)
+    }
+
+    @Test
     fun `a chain of and is one conjunction`() {
         val isA = Predicate.named("isA", isPositive)
         val isB = Predicate.named("isB", isEven)

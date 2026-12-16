@@ -121,6 +121,12 @@ is `isActive`, `isActive or Predicate.always()` is `always`. `allOf` skips
 `always` and is `never` as soon as one of the list is, `anyOf` the other way
 round. A double negation is the predicate itself.
 
+A predicate joined with itself, or with an equal one, knows the answer too:
+`a and a` and `a or a` are `a`, `a xor a` is `never`, `a implies a` and
+`a iff a` are `always`. `allOf` and `anyOf` drop a repeated operand and keep
+the order of the rest, so `allOf(a, b, a)` is `a and b` and evaluates `a`
+once. A lambda equals only itself: two lambdas written alike stay two operands.
+
 ## Printing and equality
 
 A predicate prints as `name predicate [expression]`: the name it was given,
@@ -176,7 +182,7 @@ those of the predicate of one value.
 
 ## Planned
 
-- The laws of logic over equal operands: `a and a` is `a`, `a and not a` is `never`, `a or (a and b)` is `a`.
+- The laws of logic: `a and not a` is `never`, `a or (a and b)` is `a`.
 - `predicate.binary`: the ready `equal()`, a projection of both values, and bridges to the predicate of one value: fixing one value, lifting a predicate of one value.
 
 ### Optimizations
@@ -187,4 +193,3 @@ than a lambda can, as a query optimizer folds `x = 1 or x = 2` into
 
 - `anyOf` of `equalTo` over the same value folds into one `oneOf`: O(1) instead of O(k).
 - `allOf` of `equalTo` with different values is `never`, and of `equalTo(x)` with `oneOf(set)` either `equalTo(x)` or `never`, found once when it is built.
-- The law of idempotence drops a repeated operand: `allOf(a, a, b)` evaluates `a` once.

@@ -16,9 +16,9 @@ public abstract class PredicateFactory {
 
     public fun <T, U> allOf(vararg predicates: Predicate<T, U>): Predicate<T, U> = predicates.asList().let(::allOf)
 
-    // O(n + k) time, one list of k operands; an absorbing never ends the pass at once.
+    // O(n + k) expected time; the set drops a repeated operand and keeps the order, an absorbing never ends the pass.
     public fun <T, U> allOf(predicates: Iterable<Predicate<T, U>>): Predicate<T, U> {
-        val operands = mutableListOf<Predicate<T, U>>()
+        val operands = mutableSetOf<Predicate<T, U>>()
 
         for (predicate in predicates) {
             when (predicate) {
@@ -32,15 +32,15 @@ public abstract class PredicateFactory {
         return when (operands.size) {
             0 -> Always
             1 -> operands.single()
-            else -> Conjunction(operands)
+            else -> operands.toList().let(::Conjunction)
         }
     }
 
     public fun <T, U> anyOf(vararg predicates: Predicate<T, U>): Predicate<T, U> = predicates.asList().let(::anyOf)
 
-    // O(n + k) time, one list of k operands; an absorbing always ends the pass at once.
+    // O(n + k) expected time; the set drops a repeated operand and keeps the order, an absorbing always ends the pass.
     public fun <T, U> anyOf(predicates: Iterable<Predicate<T, U>>): Predicate<T, U> {
-        val operands = mutableListOf<Predicate<T, U>>()
+        val operands = mutableSetOf<Predicate<T, U>>()
 
         for (predicate in predicates) {
             when (predicate) {
@@ -54,7 +54,7 @@ public abstract class PredicateFactory {
         return when (operands.size) {
             0 -> Never
             1 -> operands.single()
-            else -> Disjunction(operands)
+            else -> operands.toList().let(::Disjunction)
         }
     }
 
