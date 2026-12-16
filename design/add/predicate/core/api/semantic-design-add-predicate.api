@@ -38,8 +38,8 @@ public final class pro/vlprojects/semantic/design/add/predicate/binary/Simplific
 }
 
 public final class pro/vlprojects/semantic/design/add/predicate/unary/CollectionExtensionsKt {
-	public static final fun splitWith (Ljava/lang/Iterable;Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;)Lkotlin/Pair;
-	public static final fun splitWith (Lkotlin/sequences/Sequence;Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;)Lkotlin/Pair;
+	public static final fun split (Ljava/lang/Iterable;Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;)Lkotlin/Pair;
+	public static final fun split (Lkotlin/sequences/Sequence;Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;)Lkotlin/Pair;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/predicate/unary/Predicate : kotlin/jvm/functions/Function1 {

@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import pro.vlprojects.semantic.design.add.predicate.unary.Predicate
-import pro.vlprojects.semantic.design.add.predicate.unary.splitWith
+import pro.vlprojects.semantic.design.add.predicate.unary.split
 
 class CollectionExtensionsTests {
 
@@ -81,8 +81,8 @@ class CollectionExtensionsTests {
     }
 
     @Test
-    fun `split with gives the matching and the other targets`() {
-        assertEquals(listOf(3, 2) to listOf(-1, -4), numbers.splitWith(isPositive))
-        assertEquals(listOf(3, 2) to listOf(-1, -4), numbers.asSequence().splitWith(isPositive))
+    fun `split gives the matching and the other targets`() {
+        assertEquals(listOf(3, 2) to listOf(-1, -4), numbers.split(isPositive))
+        assertEquals(listOf(3, 2) to listOf(-1, -4), numbers.asSequence().split(isPositive))
     }
 }

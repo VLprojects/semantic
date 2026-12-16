@@ -200,11 +200,11 @@ accounts.asSequence().filter(isActive)
 isActive(account)
 ```
 
-`splitWith` gives the matching targets and the others, as `Enum.split_with`
+`split` gives the matching targets and the others, as `Enum.split_with`
 of Elixir:
 
 ```kotlin
-val (active, inactive) = accounts.splitWith(isActive)
+val (active, inactive) = accounts.split(isActive)
 ```
 
 ## Predicate of two values
