@@ -50,7 +50,7 @@ module("semantic-stereotype", "type/stereo/core")
 module("semantic-stereotype-ksp", "type/stereo/ksp")
 
 module("semantic-constraint", "correctness/constraint/core")
-module("semantic-rule", "correctness/rule/core")
+module("semantic-correctness-rule", "correctness/rule/core")
 module("semantic-validation", "correctness/validation/core")
 module("semantic-error", "correctness/error/core")
 

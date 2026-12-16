@@ -88,7 +88,7 @@ Depends on nothing: `ddd` and the architecture styles build on it.
 | --- | --- | --- | --- |
 | [`constraint`](correctness/constraint/core) | constraints of a value declared once: bounds, length, pattern, checked by validation | | planned |
 | [`error`](correctness/error/core) | the model of a failure: a typed result, raising and recovering, failures accumulated | `failure`, `result`, `raise`, `accumulate` | planned |
-| [`rule`](correctness/rule/core) | business rules: a named check that answers with a failure when it does not hold | `dsl`, `composite` | planned |
+| [`rule`](correctness/rule/core) | business rules: a check before an operation that answers with `BusinessRuleException` when it does not hold, apart from DDD | `dsl` | |
 | [`validation`](correctness/validation/core) | every rule of a value checked at once, each failure with the path it came from | `validator`, `path` | planned |
 
 ### Design

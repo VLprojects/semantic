@@ -1,0 +1,14 @@
+public final class pro/vlprojects/semantic/correctness/rule/BusinessRule {
+	public final fun check (Ljava/lang/Object;)V
+}
+
+public class pro/vlprojects/semantic/correctness/rule/BusinessRuleException : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class pro/vlprojects/semantic/correctness/rule/dsl/BusinessRulesKt {
+	public static final fun check (Ljava/lang/Iterable;Ljava/lang/Object;)V
+	public static final fun checkRule (ZLkotlin/jvm/functions/Function0;)V
+	public static final fun rule (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lpro/vlprojects/semantic/correctness/rule/BusinessRule;
+}
+
