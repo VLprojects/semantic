@@ -5,7 +5,7 @@ import pro.vlprojects.semantic.helper.collection.unorderedHashCode
 import pro.vlprojects.semantic.idiom.predicate.Predicate
 import pro.vlprojects.semantic.idiom.predicate.describe
 
-internal class Disjunction<in T>(val operands: List<Predicate<T>>) : CompositePredicate<T>() {
+internal class Disjunction<in T>(override val operands: List<Predicate<T>>) : CompositePredicate<T>() {
 
     override fun evaluate(target: T): Boolean = operands.any { operand -> operand.evaluate(target) }
 

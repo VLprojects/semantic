@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Test
 import pro.vlprojects.semantic.idiom.predicate.Predicate
 import pro.vlprojects.semantic.idiom.predicate.and
+import pro.vlprojects.semantic.idiom.predicate.composite.CompositePredicate
 import pro.vlprojects.semantic.idiom.predicate.not
 import pro.vlprojects.semantic.idiom.predicate.or
 import pro.vlprojects.semantic.idiom.predicate.xor
@@ -62,6 +63,14 @@ class CompositePredicateTests {
     fun `different connectives of the same operands are not equal`() {
         assertNotEquals(isActive and isVerified, isActive or isVerified)
         assertNotEquals(isActive or isVerified, isActive xor isVerified)
+    }
+
+    @Test
+    fun `every connective gives its operands`() {
+        assertEquals(listOf(isActive, isVerified), ((isActive and isVerified) as CompositePredicate<Account>).operands)
+        assertEquals(listOf(isActive, isVerified), ((isActive or isVerified) as CompositePredicate<Account>).operands)
+        assertEquals(listOf(isActive, isVerified), ((isActive xor isVerified) as CompositePredicate<Account>).operands)
+        assertEquals(listOf(isActive), ((!isActive) as CompositePredicate<Account>).operands)
     }
 
     private class Account(val isActive: Boolean, val isVerified: Boolean)

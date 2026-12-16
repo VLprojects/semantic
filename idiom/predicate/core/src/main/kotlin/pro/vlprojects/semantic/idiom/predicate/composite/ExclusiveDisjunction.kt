@@ -7,7 +7,7 @@ import pro.vlprojects.semantic.idiom.predicate.describe
 
 internal class ExclusiveDisjunction<in T>(val left: Predicate<T>, val right: Predicate<T>) : CompositePredicate<T>() {
 
-    private val operands = listOf(left, right)
+    override val operands = listOf(left, right)
 
     override fun evaluate(target: T): Boolean = left.evaluate(target) xor right.evaluate(target)
 
