@@ -7,6 +7,8 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import pro.vlprojects.semantic.idiom.predicate.Predicate
 import pro.vlprojects.semantic.idiom.predicate.and
+import pro.vlprojects.semantic.idiom.predicate.iff
+import pro.vlprojects.semantic.idiom.predicate.implies
 import pro.vlprojects.semantic.idiom.predicate.isAlways
 import pro.vlprojects.semantic.idiom.predicate.isNever
 import pro.vlprojects.semantic.idiom.predicate.not
@@ -132,6 +134,49 @@ class PredicateExtensionsTests {
     fun `not swaps is null and is not null`() {
         assertSame(Predicate.notNullValue(), !Predicate.nullValue())
         assertSame(Predicate.nullValue(), !Predicate.notNullValue())
+    }
+
+    @Test
+    fun `implies fails only when the first holds and the second does not`() {
+        assertTrue((isPositive implies isEven).evaluate(2))
+        assertFalse((isPositive implies isEven).evaluate(1))
+        assertTrue((isPositive implies isEven).evaluate(-2))
+        assertTrue((isPositive implies isEven).evaluate(-1))
+    }
+
+    @Test
+    fun `implies does not evaluate the second when the first does not hold`() {
+        assertTrue((isPositive implies isFailing).evaluate(-1))
+    }
+
+    @Test
+    fun `iff holds when both hold or neither does`() {
+        assertTrue((isPositive iff isEven).evaluate(2))
+        assertTrue((isPositive iff isEven).evaluate(-1))
+        assertFalse((isPositive iff isEven).evaluate(1))
+        assertFalse((isPositive iff isEven).evaluate(-2))
+    }
+
+    @Test
+    fun `implies with a constant knows the answer at once`() {
+        assertSame(Always, Never implies isFailing)
+        assertSame(Always, isFailing implies Always)
+        assertSame(isPositive, Always implies isPositive)
+        assertEquals(!isPositive, isPositive implies Never)
+    }
+
+    @Test
+    fun `iff with a constant is the other or its negation`() {
+        assertSame(isPositive, Always iff isPositive)
+        assertSame(isPositive, isPositive iff Always)
+        assertEquals(!isPositive, Never iff isPositive)
+        assertEquals(!isPositive, isPositive iff Never)
+    }
+
+    @Test
+    fun `not swaps xor and iff`() {
+        assertEquals(isPositive iff isEven, !(isPositive xor isEven))
+        assertEquals(isPositive xor isEven, !(isPositive iff isEven))
     }
 
     @Test

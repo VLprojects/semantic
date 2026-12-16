@@ -3,7 +3,6 @@ package pro.vlprojects.semantic.idiom.predicate
 import pro.vlprojects.semantic.idiom.predicate.composite.CompositePredicate
 import pro.vlprojects.semantic.idiom.predicate.composite.Negation
 import pro.vlprojects.semantic.idiom.predicate.decorated.NamedPredicate
-import pro.vlprojects.semantic.idiom.predicate.decorated.Projection
 import kotlin.reflect.KCallable
 
 internal const val UNNAMED = "unnamed"
@@ -18,11 +17,10 @@ internal fun Predicate<*>.describe(): String = when {
     else -> toString()
 }
 
-// An operand of two parts goes in parentheses, so a reader sees what binds to what.
+// An operand joined by a connective goes in parentheses, so a reader sees what binds to what.
 internal fun Predicate<*>.describeOperand(): String = when (this) {
     is Negation<*> -> describe()
     is CompositePredicate<*> -> "(${describe()})"
-    is Projection<*, *> -> "(${describe()})"
     else -> describe()
 }
 

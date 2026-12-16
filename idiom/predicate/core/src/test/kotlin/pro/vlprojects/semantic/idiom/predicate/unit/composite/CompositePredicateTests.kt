@@ -6,6 +6,8 @@ import org.junit.jupiter.api.Test
 import pro.vlprojects.semantic.idiom.predicate.Predicate
 import pro.vlprojects.semantic.idiom.predicate.and
 import pro.vlprojects.semantic.idiom.predicate.composite.CompositePredicate
+import pro.vlprojects.semantic.idiom.predicate.iff
+import pro.vlprojects.semantic.idiom.predicate.implies
 import pro.vlprojects.semantic.idiom.predicate.not
 import pro.vlprojects.semantic.idiom.predicate.or
 import pro.vlprojects.semantic.idiom.predicate.xor
@@ -32,6 +34,26 @@ class CompositePredicateTests {
     }
 
     @Test
+    fun `an implication prints its operands joined with implies`() {
+        assertEquals("unnamed predicate [isActive implies isVerified]", (isActive implies isVerified).toString())
+    }
+
+    @Test
+    fun `a biconditional prints its operands joined with iff`() {
+        assertEquals("unnamed predicate [isActive iff isVerified]", (isActive iff isVerified).toString())
+    }
+
+    @Test
+    fun `a chain of implies groups from the left and prints it`() {
+        val isOpen = Predicate.named("isOpen", Predicate<Account> { account -> account.isActive })
+
+        assertEquals(
+            "unnamed predicate [(isActive implies isVerified) implies isOpen]",
+            (isActive implies isVerified implies isOpen).toString(),
+        )
+    }
+
+    @Test
     fun `a negation prints not before its operand`() {
         assertEquals("unnamed predicate [not isActive]", (!isActive).toString())
         assertEquals(
@@ -52,7 +74,14 @@ class CompositePredicateTests {
         assertEquals(isActive and isVerified, isVerified and isActive)
         assertEquals(isActive or isVerified, isVerified or isActive)
         assertEquals(isActive xor isVerified, isVerified xor isActive)
+        assertEquals(isActive iff isVerified, isVerified iff isActive)
         assertEquals(!isActive, !isActive)
+    }
+
+    @Test
+    fun `an implication is equal only in the same order`() {
+        assertEquals(isActive implies isVerified, isActive implies isVerified)
+        assertNotEquals(isActive implies isVerified, isVerified implies isActive)
     }
 
     @Test
@@ -73,6 +102,11 @@ class CompositePredicateTests {
         assertEquals(listOf(isActive, isVerified), ((isActive and isVerified) as CompositePredicate<Account>).operands)
         assertEquals(listOf(isActive, isVerified), ((isActive or isVerified) as CompositePredicate<Account>).operands)
         assertEquals(listOf(isActive, isVerified), ((isActive xor isVerified) as CompositePredicate<Account>).operands)
+        assertEquals(
+            listOf(isActive, isVerified),
+            ((isActive implies isVerified) as CompositePredicate<Account>).operands,
+        )
+        assertEquals(listOf(isActive, isVerified), ((isActive iff isVerified) as CompositePredicate<Account>).operands)
         assertEquals(listOf(isActive), ((!isActive) as CompositePredicate<Account>).operands)
     }
 

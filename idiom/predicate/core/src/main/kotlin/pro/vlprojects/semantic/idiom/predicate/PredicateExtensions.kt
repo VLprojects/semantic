@@ -1,6 +1,8 @@
 package pro.vlprojects.semantic.idiom.predicate
 
+import pro.vlprojects.semantic.idiom.predicate.composite.Biconditional
 import pro.vlprojects.semantic.idiom.predicate.composite.ExclusiveDisjunction
+import pro.vlprojects.semantic.idiom.predicate.composite.Implication
 import pro.vlprojects.semantic.idiom.predicate.composite.Negation
 import pro.vlprojects.semantic.idiom.predicate.decorated.Projection
 import pro.vlprojects.semantic.idiom.predicate.standard.Always
@@ -26,12 +28,30 @@ public infix fun <T> Predicate<T>.xor(other: Predicate<T>): Predicate<T> = when 
     else -> ExclusiveDisjunction(this, other)
 }
 
+public infix fun <T> Predicate<T>.implies(other: Predicate<T>): Predicate<T> = when {
+    isNever() -> Always
+    other.isAlways() -> Always
+    isAlways() -> other
+    other.isNever() -> not()
+    else -> Implication(this, other)
+}
+
+public infix fun <T> Predicate<T>.iff(other: Predicate<T>): Predicate<T> = when {
+    isAlways() -> other
+    other.isAlways() -> this
+    isNever() -> other.not()
+    other.isNever() -> not()
+    else -> Biconditional(this, other)
+}
+
 public operator fun <T> Predicate<T>.not(): Predicate<T> = when (this) {
     Always -> Never
     Never -> Always
     IsNull -> IsNotNull
     IsNotNull -> IsNull
     is Negation -> operand
+    is ExclusiveDisjunction -> Biconditional(left, right)
+    is Biconditional -> ExclusiveDisjunction(left, right)
     else -> Negation(this)
 }
 
