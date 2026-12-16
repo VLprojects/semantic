@@ -9,28 +9,20 @@ class MonoidExtensionsTests {
 
     @Test
     fun `values are combined from left to right`() {
-        assertEquals("abc", listOf("a", "b", "c").combineAll(Concatenation))
+        assertEquals("abc", listOf("a", "b", "c").combineAll(concatenation))
     }
 
     @Test
     fun `values are combined with the neutral element first`() {
-        assertEquals(6, listOf(1, 2, 3).combineAll(Addition))
+        assertEquals(6, listOf(1, 2, 3).combineAll(addition))
     }
 
     @Test
     fun `no values are combined into the neutral element`() {
-        assertEquals(0, emptyList<Int>().combineAll(Addition))
+        assertEquals(0, emptyList<Int>().combineAll(addition))
     }
 
-    private object Addition : Monoid<Int> {
-        override val neutral = 0
+    private val addition = Monoid.of(operation = Int::plus, neutral = 0)
 
-        override fun combine(left: Int, right: Int) = left + right
-    }
-
-    private object Concatenation : Monoid<String> {
-        override val neutral = ""
-
-        override fun combine(left: String, right: String) = left + right
-    }
+    private val concatenation = Monoid.of<String>(operation = { left, right -> left + right }, neutral = "")
 }

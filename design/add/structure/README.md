@@ -6,31 +6,33 @@ operations obey. Plain Kotlin, no dependencies.
 
 | Package | What is there |
 | --- | --- |
-| `structure.group` | `Semigroup` and `Monoid`, and the folds of a collection in `SemigroupExtensions` and `MonoidExtensions` |
+| `structure` | `UnaryOperation` and `BinaryOperation`: the operations a structure is made of |
+| `structure.group` | `Semigroup` and `Monoid`, their factories `of`, and the folds of a collection in `SemigroupExtensions` and `MonoidExtensions` |
 
-An instance of a structure lives apart from the type it describes, as a
-`Comparator` does: one type may carry several, `Int` a monoid of addition and
-one of multiplication.
+A structure is a set with operations and distinguished elements, as in
+algebra: a monoid `(S, ·, e)` holds a `BinaryOperation` and a `neutral`
+element. An operation is a `fun interface`, so a lambda or a function
+reference is one. An instance of a structure lives apart from the type it
+describes, as a `Comparator` does: one type may carry several, `Int` a monoid
+of addition and one of multiplication.
 
 ## Semigroup and monoid
 
 A semigroup `(S, ·)` is a set with an associative operation:
-`(a · b) · c = a · (b · c)`. `Semigroup.combine` is the operation.
+`(a · b) · c = a · (b · c)`. `Semigroup.operation` is the operation.
 
 A monoid `(S, ·, e)` is a semigroup with a neutral element:
 `e · a = a · e = a`. `Monoid.neutral` is the element: `0` for addition, `1`
 for multiplication, the empty string for concatenation.
 
 ```kotlin
-object Addition : Monoid<Int> {
-    override val neutral = 0
+val addition = Monoid.of(operation = Int::plus, neutral = 0)
 
-    override fun combine(left: Int, right: Int) = left + right
-}
-
-listOf(1, 2, 3).combineAll(Addition)
+addition.operation(2, 3)
+// 5
+listOf(1, 2, 3).combineAll(addition)
 // 6
-emptyList<Int>().combineAll(Addition)
+emptyList<Int>().combineAll(addition)
 // 0
 ```
 
