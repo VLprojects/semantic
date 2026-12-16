@@ -18,30 +18,30 @@ public abstract class PredicateFactory {
 
     public fun <T> never(): Predicate<T> = Never
 
-    public fun isNull(): Predicate<Any?> = IsNull
+    public fun nullValue(): Predicate<Any?> = IsNull
 
-    public fun isNotNull(): Predicate<Any?> = IsNotNull
+    public fun notNullValue(): Predicate<Any?> = IsNotNull
 
-    public fun <T> isEqualTo(value: T): Predicate<T> = when (value) {
+    public fun <T> equalTo(value: T): Predicate<T> = when (value) {
         null -> IsNull
         else -> Equality(value)
     }
 
-    public fun <T> isIn(vararg values: T): Predicate<T> = values.asList().let(::isIn)
+    public fun <T> oneOf(vararg values: T): Predicate<T> = values.asList().let(::oneOf)
 
-    public fun <T> isIn(values: Iterable<T>): Predicate<T> {
+    public fun <T> oneOf(values: Iterable<T>): Predicate<T> {
         val distinct = values.toSet()
 
         return when (distinct.size) {
             0 -> Never
-            1 -> distinct.single().let(::isEqualTo)
+            1 -> distinct.single().let(::equalTo)
             else -> Membership(distinct)
         }
     }
 
-    public fun isInstanceOf(type: KClass<*>): Predicate<Any?> = InstanceOf(type)
+    public fun instanceOf(type: KClass<*>): Predicate<Any?> = InstanceOf(type)
 
-    public inline fun <reified R : Any> isInstanceOf(): Predicate<Any?> = isInstanceOf(R::class)
+    public inline fun <reified R : Any> instanceOf(): Predicate<Any?> = instanceOf(R::class)
 
     public fun <T> named(name: String, predicate: Predicate<T>): Predicate<T> = NamedPredicate(name, predicate)
 

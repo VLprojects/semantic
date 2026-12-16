@@ -69,19 +69,21 @@ O(k²) to build; for many predicates, a list of rules, take `allOf` and
 
 ## Ready predicates
 
-As `isNull`, `notNull`, `equalTo`, `in` and `instanceOf` of Guava:
+As `isNull`, `equalTo`, `in` and `instanceOf` of Guava, named after the
+condition as in Hamcrest: `is` is kept for a check that answers `Boolean`, and
+`in` is a keyword of Kotlin, so the values go to `oneOf`.
 
 ```kotlin
-val hasNoDebt = Predicate.isNull().on(Account::debt)
-val isBlocked = Predicate.isEqualTo(Status.BLOCKED).on(Account::status)
-val isMajor = Predicate.isIn(RUB, USD, EUR).on(Account::currency)
-val isCorporate = Predicate.isInstanceOf<CorporateAccount>()
+val hasNoDebt = Predicate.nullValue().on(Account::debt)
+val isBlocked = Predicate.equalTo(Status.BLOCKED).on(Account::status)
+val isMajor = Predicate.oneOf(RUB, USD, EUR).on(Account::currency)
+val isCorporate = Predicate.instanceOf<CorporateAccount>()
 ```
 
-`isEqualTo(null)` is `isNull`, `isIn` of no values is `never` and of one value
-`isEqualTo`, `not isNull` is `isNotNull`. `isIn` copies the values into a set:
+`equalTo(null)` is `nullValue`, `oneOf` of no values is `never` and of one value
+`equalTo`, `not nullValue` is `notNullValue`. `oneOf` copies the values into a set:
 it answers in O(1) time, and a change of the collection after the call does
-not change it. `isNull`, `isNotNull` and `isInstanceOf` are predicates of
+not change it. `nullValue`, `notNullValue` and `instanceOf` are predicates of
 `Any?`, so they fit a predicate of any type.
 
 ## Always and never
@@ -118,7 +120,7 @@ println(Predicate.named("canWithdraw", Predicate.noneOf(isBlocked, isFrozen)))
 // canWithdraw predicate [not (isBlocked or isFrozen)]
 println(isActive and Predicate { account: Account -> account.debt.isZero() })
 // unnamed predicate [isActive and unnamed]
-println(Predicate.isIn(RUB, USD).on(Account::currency))
+println(Predicate.oneOf(RUB, USD).on(Account::currency))
 // unnamed predicate [currency is in (RUB, USD)]
 ```
 
@@ -145,6 +147,6 @@ What a predicate of the library knows of its meaning lets it answer faster
 than a lambda can, as a query optimizer folds `x = 1 or x = 2` into
 `x in (1, 2)`:
 
-- `anyOf` of `isEqualTo` over the same value folds into one `isIn`: O(1) instead of O(k).
-- `allOf` of `isEqualTo` with different values is `never`, and of `isEqualTo(x)` with `isIn(set)` either `isEqualTo(x)` or `never`, found once when it is built.
+- `anyOf` of `equalTo` over the same value folds into one `oneOf`: O(1) instead of O(k).
+- `allOf` of `equalTo` with different values is `never`, and of `equalTo(x)` with `oneOf(set)` either `equalTo(x)` or `never`, found once when it is built.
 - The law of idempotence drops a repeated operand: `allOf(a, a, b)` evaluates `a` once.

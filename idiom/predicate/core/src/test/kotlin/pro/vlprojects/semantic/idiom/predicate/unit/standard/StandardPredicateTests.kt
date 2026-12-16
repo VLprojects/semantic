@@ -21,15 +21,15 @@ class StandardPredicateTests {
 
     @Test
     fun `is null and is not null tell null from a value`() {
-        assertTrue(Predicate.isNull().evaluate(null))
-        assertFalse(Predicate.isNull().evaluate(1))
-        assertTrue(Predicate.isNotNull().evaluate(1))
-        assertFalse(Predicate.isNotNull().evaluate(null))
+        assertTrue(Predicate.nullValue().evaluate(null))
+        assertFalse(Predicate.nullValue().evaluate(1))
+        assertTrue(Predicate.notNullValue().evaluate(1))
+        assertFalse(Predicate.notNullValue().evaluate(null))
     }
 
     @Test
     fun `is null fits a predicate of any type`() {
-        val hasNoDebt = Predicate.isNull().on(Account::debt)
+        val hasNoDebt = Predicate.nullValue().on(Account::debt)
 
         assertTrue(hasNoDebt.evaluate(Account(debt = null)))
         assertFalse(hasNoDebt.evaluate(Account(debt = 1)))
@@ -37,19 +37,19 @@ class StandardPredicateTests {
 
     @Test
     fun `is equal to holds for an equal value`() {
-        assertTrue(Predicate.isEqualTo("RUB").evaluate("RUB"))
-        assertFalse(Predicate.isEqualTo("RUB").evaluate("USD"))
-        assertFalse(Predicate.isEqualTo<String?>("RUB").evaluate(null))
+        assertTrue(Predicate.equalTo("RUB").evaluate("RUB"))
+        assertFalse(Predicate.equalTo("RUB").evaluate("USD"))
+        assertFalse(Predicate.equalTo<String?>("RUB").evaluate(null))
     }
 
     @Test
     fun `is equal to null is is null`() {
-        assertSame(Predicate.isNull(), Predicate.isEqualTo<String?>(null))
+        assertSame(Predicate.nullValue(), Predicate.equalTo<String?>(null))
     }
 
     @Test
     fun `is in holds for a value among the values`() {
-        val isMajor = Predicate.isIn("RUB", "USD", "EUR")
+        val isMajor = Predicate.oneOf("RUB", "USD", "EUR")
 
         assertTrue(isMajor.evaluate("USD"))
         assertFalse(isMajor.evaluate("CNY"))
@@ -57,20 +57,20 @@ class StandardPredicateTests {
 
     @Test
     fun `is in holds for null among the values`() {
-        assertTrue(Predicate.isIn("RUB", null).evaluate(null))
-        assertFalse(Predicate.isIn<String?>("RUB", "USD").evaluate(null))
+        assertTrue(Predicate.oneOf("RUB", null).evaluate(null))
+        assertFalse(Predicate.oneOf<String?>("RUB", "USD").evaluate(null))
     }
 
     @Test
     fun `is in of no values is never and of one value is equal to`() {
-        assertSame(Never, Predicate.isIn<String>())
-        assertEquals(Predicate.isEqualTo("RUB"), Predicate.isIn("RUB", "RUB"))
+        assertSame(Never, Predicate.oneOf<String>())
+        assertEquals(Predicate.equalTo("RUB"), Predicate.oneOf("RUB", "RUB"))
     }
 
     @Test
     fun `a change of the values after the call does not change is in`() {
         val values = mutableListOf("RUB", "USD")
-        val isMajor = Predicate.isIn(values)
+        val isMajor = Predicate.oneOf(values)
 
         values.add("EUR")
 
@@ -79,7 +79,7 @@ class StandardPredicateTests {
 
     @Test
     fun `is instance of holds for an instance of the type and its subtypes`() {
-        val isNumber = Predicate.isInstanceOf<Number>()
+        val isNumber = Predicate.instanceOf<Number>()
 
         assertTrue(isNumber.evaluate(1))
         assertTrue(isNumber.evaluate(1.5))
@@ -89,24 +89,24 @@ class StandardPredicateTests {
 
     @Test
     fun `the ready predicates print their expressions`() {
-        assertEquals("unnamed predicate [is null]", Predicate.isNull().toString())
-        assertEquals("unnamed predicate [is not null]", Predicate.isNotNull().toString())
-        assertEquals("unnamed predicate [is equal to RUB]", Predicate.isEqualTo("RUB").toString())
-        assertEquals("unnamed predicate [is in (RUB, USD)]", Predicate.isIn("RUB", "USD").toString())
-        assertEquals("unnamed predicate [is instance of Number]", Predicate.isInstanceOf<Number>().toString())
+        assertEquals("unnamed predicate [is null]", Predicate.nullValue().toString())
+        assertEquals("unnamed predicate [is not null]", Predicate.notNullValue().toString())
+        assertEquals("unnamed predicate [is equal to RUB]", Predicate.equalTo("RUB").toString())
+        assertEquals("unnamed predicate [is in (RUB, USD)]", Predicate.oneOf("RUB", "USD").toString())
+        assertEquals("unnamed predicate [is instance of Number]", Predicate.instanceOf<Number>().toString())
     }
 
     @Test
     fun `a ready predicate over a property reads as a sentence`() {
-        assertEquals("unnamed predicate [debt is null]", Predicate.isNull().on(Account::debt).toString())
+        assertEquals("unnamed predicate [debt is null]", Predicate.nullValue().on(Account::debt).toString())
     }
 
     @Test
     fun `the ready predicates are equal by their values`() {
-        assertEquals(Predicate.isEqualTo("RUB"), Predicate.isEqualTo("RUB"))
-        assertNotEquals(Predicate.isEqualTo("RUB"), Predicate.isEqualTo("USD"))
-        assertEquals(Predicate.isIn("RUB", "USD"), Predicate.isIn("USD", "RUB"))
-        assertEquals(Predicate.isInstanceOf<Number>(), Predicate.isInstanceOf(Number::class))
+        assertEquals(Predicate.equalTo("RUB"), Predicate.equalTo("RUB"))
+        assertNotEquals(Predicate.equalTo("RUB"), Predicate.equalTo("USD"))
+        assertEquals(Predicate.oneOf("RUB", "USD"), Predicate.oneOf("USD", "RUB"))
+        assertEquals(Predicate.instanceOf<Number>(), Predicate.instanceOf(Number::class))
     }
 
     private class Account(val debt: Int?)

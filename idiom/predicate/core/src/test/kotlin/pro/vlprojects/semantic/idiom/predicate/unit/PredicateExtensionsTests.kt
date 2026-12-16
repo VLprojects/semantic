@@ -130,8 +130,8 @@ class PredicateExtensionsTests {
 
     @Test
     fun `not swaps is null and is not null`() {
-        assertSame(Predicate.isNotNull(), !Predicate.isNull())
-        assertSame(Predicate.isNull(), !Predicate.isNotNull())
+        assertSame(Predicate.notNullValue(), !Predicate.nullValue())
+        assertSame(Predicate.nullValue(), !Predicate.notNullValue())
     }
 
     @Test
