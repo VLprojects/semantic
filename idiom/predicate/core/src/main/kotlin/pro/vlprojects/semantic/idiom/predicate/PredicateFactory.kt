@@ -18,7 +18,7 @@ public abstract class PredicateFactory {
 
     public fun <T> allOf(predicates: Iterable<Predicate<T>>): Predicate<T> {
         val operands = predicates
-            .flatMap { predicate -> predicate.toConjuncts() }
+            .flatMap { predicate -> predicate.toConjunctionOperands() }
             .filterNot(Predicate<T>::isAlways)
 
         return when {
@@ -33,7 +33,7 @@ public abstract class PredicateFactory {
 
     public fun <T> anyOf(predicates: Iterable<Predicate<T>>): Predicate<T> {
         val operands = predicates
-            .flatMap { predicate -> predicate.toDisjuncts() }
+            .flatMap { predicate -> predicate.toDisjunctionOperands() }
             .filterNot(Predicate<T>::isNever)
 
         return when {
@@ -48,12 +48,12 @@ public abstract class PredicateFactory {
 
     public fun <T> noneOf(predicates: Iterable<Predicate<T>>): Predicate<T> = predicates.let(::anyOf).not()
 
-    private fun <T> Predicate<T>.toConjuncts(): List<Predicate<T>> = when (this) {
+    private fun <T> Predicate<T>.toConjunctionOperands(): List<Predicate<T>> = when (this) {
         is Conjunction -> operands
         else -> listOf(this)
     }
 
-    private fun <T> Predicate<T>.toDisjuncts(): List<Predicate<T>> = when (this) {
+    private fun <T> Predicate<T>.toDisjunctionOperands(): List<Predicate<T>> = when (this) {
         is Disjunction -> operands
         else -> listOf(this)
     }
