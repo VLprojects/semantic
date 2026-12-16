@@ -1,11 +1,10 @@
 package pro.vlprojects.semantic.idiom.logic.unit
 
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import pro.vlprojects.semantic.idiom.logic.Always
-import pro.vlprojects.semantic.idiom.logic.Never
 import pro.vlprojects.semantic.idiom.logic.Predicate
 import pro.vlprojects.semantic.idiom.logic.and
 import pro.vlprojects.semantic.idiom.logic.isAlways
@@ -13,6 +12,9 @@ import pro.vlprojects.semantic.idiom.logic.isNever
 import pro.vlprojects.semantic.idiom.logic.not
 import pro.vlprojects.semantic.idiom.logic.on
 import pro.vlprojects.semantic.idiom.logic.or
+import pro.vlprojects.semantic.idiom.logic.provideDelegate
+import pro.vlprojects.semantic.idiom.logic.standard.Always
+import pro.vlprojects.semantic.idiom.logic.standard.Never
 import pro.vlprojects.semantic.idiom.logic.xor
 
 class PredicateExtensionsTests {
@@ -124,6 +126,37 @@ class PredicateExtensionsTests {
         assertTrue(Never.isNever())
         assertFalse(Always.isNever())
         assertFalse(isPositive.isNever())
+    }
+
+    @Test
+    fun `a double negation is the predicate itself`() {
+        assertSame(isPositive, !!isPositive)
+    }
+
+    @Test
+    fun `a chain of and is one conjunction`() {
+        assertEquals(Predicate.allOf(isPositive, isEven, isFailing), isPositive and isEven and isFailing)
+        assertEquals(Predicate.allOf(isPositive, isEven, isFailing), isPositive and (isEven and isFailing))
+    }
+
+    @Test
+    fun `a chain of or is one disjunction`() {
+        assertEquals(Predicate.anyOf(isPositive, isEven, isFailing), isPositive or isEven or isFailing)
+    }
+
+    @Test
+    fun `the order of the operands does not matter for equality`() {
+        assertEquals(isPositive and isEven, isEven and isPositive)
+        assertEquals(isPositive or isEven, isEven or isPositive)
+        assertEquals(isPositive xor isEven, isEven xor isPositive)
+    }
+
+    @Test
+    fun `a delegated predicate is named after its property`() {
+        val isNegative by Predicate<Int> { number -> number < 0 }
+
+        assertEquals("isNegative", isNegative.toString())
+        assertTrue(isNegative.evaluate(-1))
     }
 
     private class Account(val balance: Int)

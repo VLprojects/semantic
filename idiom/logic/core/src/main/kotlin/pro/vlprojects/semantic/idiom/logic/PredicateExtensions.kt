@@ -1,41 +1,47 @@
 package pro.vlprojects.semantic.idiom.logic
 
+import pro.vlprojects.semantic.idiom.logic.standard.Always
+import pro.vlprojects.semantic.idiom.logic.standard.ExclusiveDisjunction
+import pro.vlprojects.semantic.idiom.logic.standard.Negation
+import pro.vlprojects.semantic.idiom.logic.standard.Never
+import pro.vlprojects.semantic.idiom.logic.standard.Projection
+import kotlin.properties.ReadOnlyProperty
+import kotlin.reflect.KProperty
+
 public fun Predicate<*>.isAlways(): Boolean = this === Always
 
 public fun Predicate<*>.isNever(): Boolean = this === Never
 
-public infix fun <T> Predicate<T>.and(other: Predicate<T>): Predicate<T> = when {
-    isNever() -> Never
-    other.isNever() -> Never
-    isAlways() -> other
-    other.isAlways() -> this
-    else -> Predicate { target -> evaluate(target) && other.evaluate(target) }
-}
+public infix fun <T> Predicate<T>.and(other: Predicate<T>): Predicate<T> = Predicate.allOf(this, other)
 
-public infix fun <T> Predicate<T>.or(other: Predicate<T>): Predicate<T> = when {
-    isAlways() -> Always
-    other.isAlways() -> Always
-    isNever() -> other
-    other.isNever() -> this
-    else -> Predicate { target -> evaluate(target) || other.evaluate(target) }
-}
+public infix fun <T> Predicate<T>.or(other: Predicate<T>): Predicate<T> = Predicate.anyOf(this, other)
 
 public infix fun <T> Predicate<T>.xor(other: Predicate<T>): Predicate<T> = when {
     isNever() -> other
     other.isNever() -> this
     isAlways() -> other.not()
     other.isAlways() -> not()
-    else -> Predicate { target -> evaluate(target) xor other.evaluate(target) }
+    else -> ExclusiveDisjunction(this, other)
 }
 
-public operator fun <T> Predicate<T>.not(): Predicate<T> = when {
-    isAlways() -> Never
-    isNever() -> Always
-    else -> Predicate { target -> evaluate(target).not() }
+public operator fun <T> Predicate<T>.not(): Predicate<T> = when (this) {
+    Always -> Never
+    Never -> Always
+    is Negation -> operand
+    else -> Negation(this)
 }
 
 public fun <T, R> Predicate<R>.on(selector: (T) -> R): Predicate<T> = when {
     isAlways() -> Always
     isNever() -> Never
-    else -> Predicate { target -> target.let(selector).let(::evaluate) }
+    else -> Projection(this, selector)
+}
+
+public operator fun <T> Predicate<T>.provideDelegate(
+    thisRef: Any?,
+    property: KProperty<*>,
+): ReadOnlyProperty<Any?, Predicate<T>> {
+    val named = Predicate.named(property.name, this)
+
+    return ReadOnlyProperty { _, _ -> named }
 }

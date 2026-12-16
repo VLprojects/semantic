@@ -1,12 +1,13 @@
 package pro.vlprojects.semantic.idiom.logic.unit
 
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import pro.vlprojects.semantic.idiom.logic.Always
-import pro.vlprojects.semantic.idiom.logic.Never
 import pro.vlprojects.semantic.idiom.logic.Predicate
+import pro.vlprojects.semantic.idiom.logic.standard.Always
+import pro.vlprojects.semantic.idiom.logic.standard.Never
 
 class PredicateTests {
 
@@ -88,5 +89,14 @@ class PredicateTests {
 
         assertSame(Always, isAny)
         assertSame(Never, isNone)
+    }
+
+    @Test
+    fun `a named predicate evaluates the predicate and prints the name`() {
+        val isNegative = Predicate.named("isNegative", Predicate<Int> { number -> number < 0 })
+
+        assertTrue(isNegative.evaluate(-1))
+        assertFalse(isNegative.evaluate(1))
+        assertEquals("isNegative", isNegative.toString())
     }
 }
