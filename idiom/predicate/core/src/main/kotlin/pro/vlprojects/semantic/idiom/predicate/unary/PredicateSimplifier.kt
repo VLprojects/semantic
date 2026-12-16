@@ -18,8 +18,6 @@ import pro.vlprojects.semantic.idiom.predicate.unary.standard.Never
 // Rewrites a predicate bottom up by the laws of logic, as RexSimplify of Calcite rewrites a condition.
 internal object PredicateSimplifier {
 
-    private val VALUES = Any()
-
     fun <T> simplify(predicate: Predicate<T>): Predicate<T> = when (predicate) {
         is Conjunction -> simplifyConjunction(predicate)
         is Disjunction -> simplifyDisjunction(predicate)
@@ -53,7 +51,9 @@ internal object PredicateSimplifier {
             }
         }
 
-        val merged = merge(distinct, Set<Any?>::intersect) { joined -> Predicate.allOf(joined) }
+        val merged = distinct
+            .let { operands -> mergeValues(operands, Set<Any?>::intersect) }
+            .let { operands -> mergeProjections(operands) { joined -> Predicate.allOf(joined) } }
 
         return when {
             merged.size < distinct.size -> conjoin(merged)
@@ -75,7 +75,9 @@ internal object PredicateSimplifier {
             }
         }
 
-        val merged = merge(distinct, Set<Any?>::union) { joined -> Predicate.anyOf(joined) }
+        val merged = distinct
+            .let { operands -> mergeValues(operands, Set<Any?>::union) }
+            .let { operands -> mergeProjections(operands) { joined -> Predicate.anyOf(joined) } }
 
         return when {
             merged.size < distinct.size -> disjoin(merged)
@@ -167,40 +169,44 @@ internal object PredicateSimplifier {
         negate(operand) in operands
     }
 
-    // Leaves over values fold into one, projections over one selector into one, each in the place of its first.
-    private fun <T> merge(
+    // Leaves over values fold into one oneOf in the place of the first of them.
+    private fun <T> mergeValues(
         operands: Collection<Predicate<T>>,
         combine: (Set<Any?>, Set<Any?>) -> Set<Any?>,
-        join: (List<Predicate<Any?>>) -> Predicate<Any?>,
-    ) = operands
-        .groupBy { operand -> resolveMergeKey(operand) }
-        .values
-        .map { group ->
-            when {
-                group.size == 1 -> group.single()
-                group.first() is Projection<*, *> -> mergeProjections(group, join)
-                else -> mergeValues(group, combine)
-            }
-        }
+    ): List<Predicate<T>> {
+        val leaves = operands.filter { operand -> operand.toValues() != null }
 
-    private fun resolveMergeKey(predicate: Predicate<*>) = when {
-        predicate is Projection<*, *> -> predicate.selector
-        predicate.toValues() != null -> VALUES
-        else -> predicate
+        return when {
+            leaves.size < 2 -> operands.toList()
+            else -> combineValues(leaves, combine).let { merged -> replace(operands, leaves, merged) }
+        }
     }
 
-    private fun <T> mergeValues(
-        group: List<Predicate<T>>,
+    private fun <T> combineValues(
+        leaves: List<Predicate<T>>,
         combine: (Set<Any?>, Set<Any?>) -> Set<Any?>,
-    ): Predicate<T> = group
-        .mapNotNull { operand -> operand.toValues() }
+    ): Predicate<T> = leaves
+        .mapNotNull { leaf -> leaf.toValues() }
         .reduce(combine)
         .let { values -> Predicate.oneOf(values) }
 
+    // Projections over one selector join under one projection in the place of the first of them.
+    private fun <T> mergeProjections(
+        operands: List<Predicate<T>>,
+        join: (List<Predicate<Any?>>) -> Predicate<Any?>,
+    ) = operands
+        .filterIsInstance<Projection<*, *>>()
+        .groupBy { projection -> projection.selector }
+        .values
+        .filter { group -> group.size > 1 }
+        .fold(operands) { merged, group ->
+            joinProjections<T>(group, join).let { joined -> replace(merged, group, joined) }
+        }
+
     // Projections over one selector read the same type, though the compiler sees each with a type of its own.
     @Suppress("UNCHECKED_CAST")
-    private fun <T> mergeProjections(
-        group: List<Predicate<T>>,
+    private fun <T> joinProjections(
+        group: List<Projection<*, *>>,
         join: (List<Predicate<Any?>>) -> Predicate<Any?>,
     ): Predicate<T> {
         val projections = group as List<Projection<T, Any?>>
@@ -209,6 +215,19 @@ internal object PredicateSimplifier {
             .let(join)
 
         return Projection(joined, projections.first().selector).let(::simplify)
+    }
+
+    // The merged predicate takes the place of the first of its group, and the rest of the group leaves.
+    private fun <T> replace(
+        operands: Collection<Predicate<T>>,
+        group: List<Predicate<*>>,
+        merged: Predicate<T>,
+    ) = operands.mapNotNull { operand ->
+        when {
+            operand === group.first() -> merged
+            operand in group -> null
+            else -> operand
+        }
     }
 
     private fun Predicate<*>.toValues(): Set<Any?>? = when (this) {
