@@ -6,7 +6,9 @@ import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import pro.vlprojects.semantic.design.add.predicate.unary.Predicate
+import pro.vlprojects.semantic.design.add.predicate.unary.and
 import pro.vlprojects.semantic.design.add.predicate.unary.not
+import pro.vlprojects.semantic.design.add.predicate.unary.or
 import pro.vlprojects.semantic.design.add.predicate.unary.standard.Always
 import pro.vlprojects.semantic.design.add.predicate.unary.standard.Never
 
@@ -92,5 +94,72 @@ class PredicateTests {
         assertTrue(isNegative.evaluate(-1))
         assertFalse(isNegative.evaluate(1))
         assertEquals("isNegative predicate [lambda]", isNegative.toString())
+    }
+
+    @Test
+    fun `all of and any of of one predicate give the predicate itself`() {
+        assertSame(isPositive, Predicate.allOf(isPositive))
+        assertSame(isPositive, Predicate.anyOf(isPositive))
+        assertSame(isPositive, Predicate.allOf(listOf(isPositive)))
+        assertSame(isPositive, Predicate.anyOf(setOf(isPositive)))
+    }
+
+    @Test
+    fun `all of and any of of no predicates give the constants`() {
+        assertSame(Always, Predicate.allOf<Int>())
+        assertSame(Never, Predicate.anyOf<Int>())
+        assertTrue(Predicate.noneOf<Int>().evaluate(1))
+    }
+
+    @Test
+    fun `none of one predicate is its negation`() {
+        assertEquals(!isPositive, Predicate.noneOf(isPositive))
+        assertFalse(Predicate.noneOf(isPositive).evaluate(1))
+    }
+
+    @Test
+    fun `all of unfolds only a conjunction and any of only a disjunction`() {
+        val isA = Predicate.named("isA", isPositive)
+        val isB = Predicate.named("isB", isEven)
+        val isC = Predicate.named("isC", isFailing)
+
+        assertEquals("unnamed predicate [isA and isB and isC]", Predicate.allOf(isA and isB, isC).toString())
+        assertEquals("unnamed predicate [isA or isB or isC]", Predicate.anyOf(isA, isB or isC).toString())
+        assertEquals("unnamed predicate [(isA or isB) and isC]", Predicate.allOf(isA or isB, isC).toString())
+        assertEquals("unnamed predicate [(isA and isB) or isC]", Predicate.anyOf(isA and isB, isC).toString())
+    }
+
+    @Test
+    fun `a named predicate prints the name of a named predicate it holds`() {
+        val isNegative = Predicate.named("isNegative", Predicate<Int> { number -> number < 0 })
+
+        assertEquals("isDebt predicate [isNegative]", Predicate.named("isDebt", isNegative).toString())
+        assertEquals("isRub predicate [is equal to RUB]", Predicate.named("isRub", Predicate.equalTo("RUB")).toString())
+    }
+
+    @Test
+    fun `a predicate takes null when its type does`() {
+        val isBlank = Predicate<String?> { value -> value.isNullOrBlank() }
+
+        assertTrue(isBlank.evaluate(null))
+        assertTrue(Predicate.allOf(isBlank, Predicate.nullValue()).evaluate(null))
+        assertFalse(Predicate.anyOf(Predicate.notNullValue(), Predicate.equalTo<String?>("RUB")).evaluate(null))
+    }
+
+    @Test
+    fun `a predicate of a wider type stands for a narrower one`() {
+        val isPresent: Predicate<String> = Predicate.notNullValue()
+        val isNumber: Predicate<Int> = Predicate.instanceOf<Number>()
+
+        assertTrue(isPresent.evaluate("RUB"))
+        assertTrue(isNumber.evaluate(1))
+    }
+
+    @Test
+    fun `a lambda is a predicate`() {
+        val isZero: Predicate<Int> = Predicate { number -> number == 0 }
+
+        assertTrue(isZero.evaluate(0))
+        assertFalse(isZero.evaluate(1))
     }
 }

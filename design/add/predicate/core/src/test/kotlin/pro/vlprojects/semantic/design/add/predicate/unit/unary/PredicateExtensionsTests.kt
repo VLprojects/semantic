@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.CsvSource
 import pro.vlprojects.semantic.design.add.predicate.unary.Predicate
 import pro.vlprojects.semantic.design.add.predicate.unary.and
 import pro.vlprojects.semantic.design.add.predicate.unary.iff
@@ -158,5 +160,84 @@ class PredicateExtensionsTests {
         assertTrue(isNegative.evaluate(-1))
     }
 
-    private class Account(val balance: Int)
+    @ParameterizedTest
+    @CsvSource(
+        "true, true, true, true, false, true, true",
+        "true, false, false, true, true, false, false",
+        "false, true, false, true, true, true, false",
+        "false, false, false, false, false, true, true",
+    )
+    fun `the connectives follow their truth tables`(
+        isFirst: Boolean,
+        isSecond: Boolean,
+        isAnd: Boolean,
+        isOr: Boolean,
+        isXor: Boolean,
+        isImplied: Boolean,
+        isIff: Boolean,
+    ) {
+        val first = Predicate<Unit> { _ -> isFirst }
+        val second = Predicate<Unit> { _ -> isSecond }
+
+        assertEquals(isAnd, (first and second).evaluate(Unit))
+        assertEquals(isOr, (first or second).evaluate(Unit))
+        assertEquals(isXor, (first xor second).evaluate(Unit))
+        assertEquals(isImplied, (first implies second).evaluate(Unit))
+        assertEquals(isIff, (first iff second).evaluate(Unit))
+        assertEquals(isFirst.not(), (!first).evaluate(Unit))
+    }
+
+    @Test
+    fun `a null check guards the next operand of and and or`() {
+        val isBlank = Predicate<String?> { value -> value!!.isBlank() }
+
+        assertTrue((Predicate.nullValue() or isBlank).evaluate(null))
+        assertFalse((Predicate.notNullValue() and isBlank).evaluate(null))
+        assertTrue((Predicate.notNullValue() implies isBlank).evaluate(null))
+    }
+
+    @Test
+    fun `on gives the selector the target as it is, null too`() {
+        val hasNoLength = Predicate.nullValue().on { value: String? -> value?.length }
+
+        assertTrue(hasNoLength.evaluate(null))
+        assertFalse(hasNoLength.evaluate("RUB"))
+    }
+
+    @Test
+    fun `on over a projection selects one property after the other`() {
+        val isA = Predicate.named("isA", isPositive)
+        val hasPositiveBalance = isA.on(Account::balance).on(Holder::account)
+
+        assertTrue(hasPositiveBalance.evaluate(Holder(Account(balance = 1))))
+        assertFalse(hasPositiveBalance.evaluate(Holder(Account(balance = 0))))
+        assertEquals("unnamed predicate [account balance isA]", hasPositiveBalance.toString())
+    }
+
+    @Test
+    fun `on over a method reference prints the name of the method`() {
+        val isA = Predicate.named("isA", isPositive)
+
+        assertEquals("unnamed predicate [doubled isA]", isA.on(Account::doubled).toString())
+        assertTrue(isA.on(Account::doubled).evaluate(Account(balance = 1)))
+    }
+
+    @Test
+    fun `a delegated predicate is one instance on every read`() {
+        val isNegative by Predicate<Int> { number -> number < 0 }
+
+        assertSame(isNegative, isNegative)
+    }
+
+    @Test
+    fun `a named constant is not a constant`() {
+        assertFalse(Predicate.named("isAny", Always).isAlways())
+        assertFalse(Predicate.named("isNone", Never).isNever())
+    }
+
+    private class Holder(val account: Account)
+
+    private class Account(val balance: Int) {
+        fun doubled() = balance * 2
+    }
 }

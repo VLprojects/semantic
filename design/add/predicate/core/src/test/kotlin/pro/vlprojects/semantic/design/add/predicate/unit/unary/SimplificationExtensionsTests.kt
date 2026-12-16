@@ -4,6 +4,9 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.Arguments.argumentSet
+import org.junit.jupiter.params.provider.MethodSource
 import pro.vlprojects.semantic.design.add.predicate.unary.Predicate
 import pro.vlprojects.semantic.design.add.predicate.unary.and
 import pro.vlprojects.semantic.design.add.predicate.unary.iff
@@ -17,12 +20,6 @@ import pro.vlprojects.semantic.design.add.predicate.unary.standard.Never
 import pro.vlprojects.semantic.design.add.predicate.unary.xor
 
 class SimplificationExtensionsTests {
-
-    private val isA = Predicate.named("isA", Predicate<Int> { number -> number > 0 })
-
-    private val isB = Predicate.named("isB", Predicate<Int> { number -> number % 2 == 0 })
-
-    private val isC = Predicate.named("isC", Predicate<Int> { number -> number > 10 })
 
     @Test
     fun `and with never is never and with always is the other`() {
@@ -169,5 +166,128 @@ class SimplificationExtensionsTests {
         assertSame(rule, rule.simplify())
     }
 
-    private class Account(val currency: String, val balance: Int)
+    @ParameterizedTest
+    @MethodSource("simplifications")
+    fun `simplify gives the simplest equal predicate`(predicate: Predicate<Int>, expected: Predicate<Int>) {
+        assertEquals(expected, predicate.simplify())
+    }
+
+    @ParameterizedTest
+    @MethodSource("predicates")
+    fun `a simplified predicate answers as the original one`(predicate: Predicate<Int>) {
+        val simplified = predicate.simplify()
+
+        for (number in -12..12) {
+            assertEquals(predicate.evaluate(number), simplified.evaluate(number), "[number: $number]")
+        }
+    }
+
+    @ParameterizedTest
+    @MethodSource("predicates")
+    fun `a simplified predicate is kept by the next simplify whatever it is`(predicate: Predicate<Int>) {
+        val simplified = predicate.simplify()
+
+        assertSame(simplified, simplified.simplify())
+    }
+
+    @Test
+    fun `a named predicate keeps its name when what it holds becomes a constant`() {
+        assertEquals(Predicate.named("isNone", Never), Predicate.named("isNone", isA and Never).simplify())
+    }
+
+    @Test
+    fun `a projection simplifies its predicate`() {
+        assertEquals(isA.on(Account::balance), (isA and isA).on(Account::balance).simplify())
+    }
+
+    @Test
+    fun `projections over other properties are kept apart`() {
+        val rule = Predicate.equalTo("RUB").on(Account::currency) and isA.on(Account::balance)
+
+        assertSame(rule, rule.simplify())
+    }
+
+    @Test
+    fun `projections over one property with complementary predicates fold into a constant`() {
+        val isAny = Predicate.nullValue().on(Account::debt) or Predicate.notNullValue().on(Account::debt)
+        val isNone = Predicate.nullValue().on(Account::debt) and Predicate.notNullValue().on(Account::debt)
+
+        assertSame(Always, isAny.simplify())
+        assertSame(Never, isNone.simplify())
+    }
+
+    private class Account(val currency: String, val balance: Int, val debt: Int? = null)
+
+    companion object {
+
+        private val isA = Predicate.named("isA", Predicate<Int> { number -> number > 0 })
+
+        private val isB = Predicate.named("isB", Predicate<Int> { number -> number % 2 == 0 })
+
+        private val isC = Predicate.named("isC", Predicate<Int> { number -> number > 10 })
+
+        private val cases = listOf<Triple<String, Predicate<Int>, Predicate<Int>>>(
+            Triple("not never is always", !Never, Always),
+            Triple("never xor never is never", Never xor Never, Never),
+            Triple("always xor always is never", Always xor Always, Never),
+            Triple("always xor never is always", Always xor Never, Always),
+            Triple("xor with always is the negation", isA xor Always, !isA),
+            Triple("always iff always is always", Always iff Always, Always),
+            Triple("never iff never is always", Never iff Never, Always),
+            Triple("always iff never is never", Always iff Never, Never),
+            Triple("iff with never is the negation", Never iff isA, !isA),
+            Triple("iff with always is the other", isA iff Always, isA),
+            Triple("always implies never is never", Always implies Never, Never),
+            Triple("never implies never is always", Never implies Never, Always),
+            Triple("is null xor is not null is always", Predicate.nullValue() xor Predicate.notNullValue(), Always),
+            Triple("is null iff is not null is never", Predicate.nullValue() iff Predicate.notNullValue(), Never),
+            Triple("is null or is not null is always", Predicate.nullValue() or Predicate.notNullValue(), Always),
+            Triple("not is not null is is null", !Predicate.notNullValue(), Predicate.nullValue()),
+            Triple("is null and is equal to is never", Predicate.nullValue() and Predicate.equalTo(1), Never),
+            Triple(
+                "is in and is in keep the values in common",
+                Predicate.oneOf(1, 2, 3) and Predicate.oneOf(2, 3, 4),
+                Predicate.oneOf(2, 3),
+            ),
+            Triple(
+                "is in or is in keep all the values",
+                Predicate.oneOf(1, 2) or Predicate.oneOf(2, 3),
+                Predicate.oneOf(1, 2, 3),
+            ),
+            Triple(
+                "is equal to and is in of other values is never",
+                Predicate.equalTo(5) and Predicate.oneOf(1, 2),
+                Never,
+            ),
+            Triple(
+                "is in merged next to another operand",
+                isA and Predicate.oneOf(1, 2, 3) and Predicate.oneOf(3, 4),
+                isA and Predicate.equalTo(3),
+            ),
+            Triple("the operands of xor are simplified", (isA and isA) xor isB, isA xor isB),
+            Triple("the operands of implies are simplified", (isA and Always) implies (isB or Never), isA implies isB),
+            Triple("the operands of iff are simplified", (isA or isA) iff !!isB, isA iff isB),
+            Triple("the operand of not is simplified", !(isA and isA), !isA),
+            Triple("not of a simplified xor is iff", !((isA and Always) xor isB), isA iff isB),
+            Triple("xor and iff of the same operands in and is never", (isA xor isB) and (isA iff isB), Never),
+            Triple("xor and iff of the same operands in or is always", (isA xor isB) or (isA iff isB), Always),
+            Triple("a negation absorbs an and that holds it", !isA or (!isA and isB), !isA),
+            Triple(
+                "a simplified and unfolds into its parent",
+                isA and ((isB and isC) or Never),
+                Predicate.allOf(isA, isB, isC),
+            ),
+            Triple("an or of constants that never hold empties an and", Predicate.anyOf(Never, Never) and isA, Never),
+            Triple("an or without a common operand is not absorbed", isA and (isB or isC), isA and (isB or isC)),
+            Triple("iff of equal ands is always", (isA and isB) iff (isB and isA), Always),
+            Triple("xor of equal ors is never", (isA or isB) xor (isB or isA), Never),
+            Triple("implies of a double negation is always", isA implies !!isA, Always),
+        )
+
+        @JvmStatic
+        fun simplifications() = cases.map { (name, predicate, expected) -> argumentSet(name, predicate, expected) }
+
+        @JvmStatic
+        fun predicates() = cases.map { (name, predicate, _) -> argumentSet(name, predicate) }
+    }
 }

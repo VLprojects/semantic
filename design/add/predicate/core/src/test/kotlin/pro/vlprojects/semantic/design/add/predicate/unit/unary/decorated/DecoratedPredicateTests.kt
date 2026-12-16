@@ -1,7 +1,9 @@
 package pro.vlprojects.semantic.design.add.predicate.unit.unary.decorated
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import pro.vlprojects.semantic.design.add.predicate.unary.Predicate
 import pro.vlprojects.semantic.design.add.predicate.unary.and
@@ -51,5 +53,53 @@ class DecoratedPredicateTests {
         assertNotEquals(Predicate.named("isPositive", Predicate<Int> { number -> number > 0 }), isPositive)
     }
 
-    private class Account(val balance: Int)
+    @Test
+    fun `projections are equal only of the same predicate over the same selector`() {
+        val selectBalance = { account: Account -> account.balance }
+
+        assertEquals(isPositive.on(Account::balance).hashCode(), isPositive.on(Account::balance).hashCode())
+        assertEquals(isPositive.on(selectBalance), isPositive.on(selectBalance))
+        assertNotEquals(isPositive.on(Account::balance), isPositive.on(Account::limit))
+        assertNotEquals(isPositive.on(Account::balance), Predicate.equalTo(1).on(Account::balance))
+        assertNotEquals(isPositive.on(selectBalance), isPositive.on { account: Account -> account.balance })
+    }
+
+    @Test
+    fun `a projection selects the property on every evaluation`() {
+        val hasPositiveBalance = isPositive.on(Account::balance)
+
+        assertTrue(hasPositiveBalance.evaluate(Account(balance = 1)))
+        assertFalse(hasPositiveBalance.evaluate(Account(balance = -1)))
+    }
+
+    @Test
+    fun `a named predicate evaluates what it holds and is equal by name and predicate`() {
+        val isRub = Predicate.named("isRub", Predicate.equalTo<String?>("RUB"))
+
+        assertTrue(isRub.evaluate("RUB"))
+        assertFalse(isRub.evaluate(null))
+        assertEquals(Predicate.named("isRub", Predicate.equalTo<String?>("RUB")).hashCode(), isRub.hashCode())
+        assertNotEquals(Predicate.equalTo<String?>("RUB"), isRub)
+    }
+
+    @Test
+    fun `a named predicate over a predicate of a class prints its string`() {
+        assertEquals("isPositive predicate [positive]", Predicate.named("isPositive", IsPositive).toString())
+    }
+
+    @Test
+    fun `a named predicate over a projection prints the projection`() {
+        assertEquals(
+            "hasMoney predicate [balance isPositive]",
+            Predicate.named("hasMoney", isPositive.on(Account::balance)).toString(),
+        )
+    }
+
+    private object IsPositive : Predicate<Int> {
+        override fun evaluate(target: Int): Boolean = target > 0
+
+        override fun toString(): String = "positive"
+    }
+
+    private class Account(val balance: Int, val limit: Int = 0)
 }
