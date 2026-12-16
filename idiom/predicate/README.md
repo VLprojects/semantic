@@ -8,7 +8,7 @@ from `semantic-helper`.
 | --- | --- |
 | `predicate` | `UnaryPredicate` and `BinaryPredicate`, aliases for a file that needs both |
 | `predicate.unary` | `Predicate` of one value, its factories in `PredicateFactory`, the connectives in `PredicateExtensions` |
-| `predicate.unary.standard` | internal: ready predicates that answer by themselves — `Always`, `Never`, `IsNull`, `IsNotNull`, `Equality`, `Membership`, `InstanceOf` |
+| `predicate.unary.standard` | internal: ready predicates that answer by themselves — `Always`, `Never`, `IsNull`, `IsNotNull`, `Equality`, `Membership`, `InstanceOf`, `SubtypeOf` |
 | `predicate.unary.composite` | internal: connectives that take the answer from the answers of their operands — `Conjunction`, `Disjunction`, `ExclusiveDisjunction`, `Implication`, `Equivalence`, `Negation` |
 | `predicate.unary.decorated` | internal: one predicate with its answer kept — `NamedPredicate` changes the description, `Projection` the value it takes |
 | `predicate.binary` | `Predicate` of two values, its factories and connectives, laid out as in `unary` |
@@ -94,13 +94,16 @@ val hasNoDebt = Predicate.nullValue().on(Account::debt)
 val isBlocked = Predicate.equalTo(Status.BLOCKED).on(Account::status)
 val isMajor = Predicate.oneOf(RUB, USD, EUR).on(Account::currency)
 val isCorporate = Predicate.instanceOf<CorporateAccount>()
+val isEventType = Predicate.subtypeOf<DomainEvent>()
 ```
 
 `equalTo(null)` is `nullValue`, `oneOf` of no values is `never` and of one value
 `equalTo`, `not nullValue` is `notNullValue`. `oneOf` copies the values into a set:
 it answers in O(1) time, and a change of the collection after the call does
 not change it. `nullValue`, `notNullValue` and `instanceOf` are predicates of
-`Any?`, so they fit a predicate of any type.
+`Any?`, so they fit a predicate of any type. `subtypeOf` takes a type, not a
+value: `subtypeOf<DomainEvent>()` holds for `AccountOpened::class`, as
+`subtypeOf` of Guava, to filter the types a scan has found.
 
 ## Always and never
 

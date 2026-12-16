@@ -69,5 +69,6 @@ public abstract class pro/vlprojects/semantic/idiom/predicate/unary/PredicateFac
 	public final fun nullValue ()Lpro/vlprojects/semantic/idiom/predicate/unary/Predicate;
 	public final fun oneOf (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/idiom/predicate/unary/Predicate;
 	public final fun oneOf ([Ljava/lang/Object;)Lpro/vlprojects/semantic/idiom/predicate/unary/Predicate;
+	public final fun subtypeOf (Lkotlin/reflect/KClass;)Lpro/vlprojects/semantic/idiom/predicate/unary/Predicate;
 }
 

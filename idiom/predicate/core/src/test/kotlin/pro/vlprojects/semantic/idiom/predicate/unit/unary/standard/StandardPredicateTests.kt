@@ -88,12 +88,23 @@ class StandardPredicateTests {
     }
 
     @Test
+    fun `subtype of holds for the type itself and its subtypes`() {
+        val isNumberType = Predicate.subtypeOf<Number>()
+
+        assertTrue(isNumberType.evaluate(Number::class))
+        assertTrue(isNumberType.evaluate(Int::class))
+        assertFalse(isNumberType.evaluate(String::class))
+        assertFalse(isNumberType.evaluate(Any::class))
+    }
+
+    @Test
     fun `the ready predicates print their expressions`() {
         assertEquals("unnamed predicate [is null]", Predicate.nullValue().toString())
         assertEquals("unnamed predicate [is not null]", Predicate.notNullValue().toString())
         assertEquals("unnamed predicate [is equal to RUB]", Predicate.equalTo("RUB").toString())
         assertEquals("unnamed predicate [is in (RUB, USD)]", Predicate.oneOf("RUB", "USD").toString())
         assertEquals("unnamed predicate [is instance of Number]", Predicate.instanceOf<Number>().toString())
+        assertEquals("unnamed predicate [is subtype of Number]", Predicate.subtypeOf<Number>().toString())
     }
 
     @Test
@@ -107,6 +118,7 @@ class StandardPredicateTests {
         assertNotEquals(Predicate.equalTo("RUB"), Predicate.equalTo("USD"))
         assertEquals(Predicate.oneOf("RUB", "USD"), Predicate.oneOf("USD", "RUB"))
         assertEquals(Predicate.instanceOf<Number>(), Predicate.instanceOf(Number::class))
+        assertEquals(Predicate.subtypeOf<Number>(), Predicate.subtypeOf(Number::class))
     }
 
     private class Account(val debt: Int?)

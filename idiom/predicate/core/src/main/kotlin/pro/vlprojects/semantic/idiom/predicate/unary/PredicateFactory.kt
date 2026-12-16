@@ -10,6 +10,7 @@ import pro.vlprojects.semantic.idiom.predicate.unary.standard.IsNotNull
 import pro.vlprojects.semantic.idiom.predicate.unary.standard.IsNull
 import pro.vlprojects.semantic.idiom.predicate.unary.standard.Membership
 import pro.vlprojects.semantic.idiom.predicate.unary.standard.Never
+import pro.vlprojects.semantic.idiom.predicate.unary.standard.SubtypeOf
 import kotlin.reflect.KClass
 
 public abstract class PredicateFactory {
@@ -42,6 +43,10 @@ public abstract class PredicateFactory {
     public fun instanceOf(type: KClass<*>): Predicate<Any?> = InstanceOf(type)
 
     public inline fun <reified R : Any> instanceOf(): Predicate<Any?> = instanceOf(R::class)
+
+    public fun subtypeOf(type: KClass<*>): Predicate<KClass<*>> = SubtypeOf(type)
+
+    public inline fun <reified R : Any> subtypeOf(): Predicate<KClass<*>> = subtypeOf(R::class)
 
     public fun <T> named(name: String, predicate: Predicate<T>): Predicate<T> = NamedPredicate(name, predicate)
 
