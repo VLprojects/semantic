@@ -1,11 +1,7 @@
 public abstract interface class pro/vlprojects/semantic/design/add/structure/BinaryOperation : kotlin/jvm/functions/Function2 {
-	public abstract fun apply (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-	public fun invoke (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/UnaryOperation : kotlin/jvm/functions/Function1 {
-	public abstract fun apply (Ljava/lang/Object;)Ljava/lang/Object;
-	public fun invoke (Ljava/lang/Object;)Ljava/lang/Object;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/group/Monoid : pro/vlprojects/semantic/design/add/structure/group/Semigroup {
