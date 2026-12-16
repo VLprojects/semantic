@@ -9,9 +9,10 @@ import pro.vlprojects.semantic.idiom.predicate.unary.composite.Negation
 import pro.vlprojects.semantic.idiom.predicate.unary.decorated.NamedPredicate
 import pro.vlprojects.semantic.idiom.predicate.unary.decorated.Projection
 import pro.vlprojects.semantic.idiom.predicate.unary.standard.Always
-import pro.vlprojects.semantic.idiom.predicate.unary.standard.EnumeratedPredicate
+import pro.vlprojects.semantic.idiom.predicate.unary.standard.Equality
 import pro.vlprojects.semantic.idiom.predicate.unary.standard.IsNotNull
 import pro.vlprojects.semantic.idiom.predicate.unary.standard.IsNull
+import pro.vlprojects.semantic.idiom.predicate.unary.standard.Membership
 import pro.vlprojects.semantic.idiom.predicate.unary.standard.Never
 
 /**
@@ -21,7 +22,7 @@ import pro.vlprojects.semantic.idiom.predicate.unary.standard.Never
  * - k: operands of a join
  * - m: operands of a nested join
  * - s: nodes of an operand
- * - v: accepted values of the enumerated predicates
+ * - v: values of the leaves merged into oneOf
  * - g: projections of one selector
  */
 public fun <T> Predicate<T>.simplify(): Predicate<T> = when (this) {
@@ -114,35 +115,33 @@ private fun <T> Equivalence<T>.simplify(): Predicate<T> {
 
 // Time: best O(1), average O(1), worst O(s); memory: O(1).
 private fun <T> Negation<T>.simplify(): Predicate<T> {
-    val negated = operand
-        .simplify()
-        .negate()
+    val simplified = operand.simplify().negate()
 
-    return when (negated) {
+    return when (simplified) {
         this -> this
-        else -> negated
+        else -> simplified
     }
 }
 
 // Time: best O(1), average O(1), worst O(s); memory: O(1).
 private fun <T, R> Projection<T, R>.simplify(): Predicate<T> {
-    val simplifiedPredicate = predicate.simplify()
+    val simplified = predicate.simplify()
 
     return when {
-        simplifiedPredicate.isAlways() -> Always
-        simplifiedPredicate.isNever() -> Never
-        simplifiedPredicate == predicate -> this
-        else -> Projection(simplifiedPredicate, selector)
+        simplified.isAlways() -> Always
+        simplified.isNever() -> Never
+        simplified == predicate -> this
+        else -> Projection(simplified, selector)
     }
 }
 
 // Time: best O(1), average O(1), worst O(s); memory: O(1).
 private fun <T> NamedPredicate<T>.simplify(): Predicate<T> {
-    val simplifiedPredicate = predicate.simplify()
+    val simplified = predicate.simplify()
 
-    return when (simplifiedPredicate) {
+    return when (simplified) {
         predicate -> this
-        else -> NamedPredicate(name, simplifiedPredicate)
+        else -> NamedPredicate(name, simplified)
     }
 }
 
@@ -160,13 +159,13 @@ private fun <T> conjoin(simplifiedOperands: Sequence<Predicate<T>>): Predicate<T
     }
 
     val foldedOperands = uniqueOperands
-        .let { operands -> combineEnumeratedPredicates(operands, Set<Any?>::intersect) }
+        .let { operands -> mergeIntoOneOf(operands, Set<Any?>::intersect) }
         .let { operands -> combineProjectionsBySelector(operands) { inner -> conjoin(inner.asSequence()) } }
 
     return when {
         foldedOperands.size < uniqueOperands.size -> conjoin(foldedOperands.asSequence())
         uniqueOperands.hasComplementaryPair() -> Never
-        else -> removeRedundantDisjunctions(uniqueOperands).let { remaining -> Predicate.allOf(remaining) }
+        else -> reduceDisjunctions(uniqueOperands).let { remaining -> Predicate.allOf(remaining) }
     }
 }
 
@@ -184,35 +183,35 @@ private fun <T> disjoin(simplifiedOperands: Sequence<Predicate<T>>): Predicate<T
     }
 
     val foldedOperands = uniqueOperands
-        .let { operands -> combineEnumeratedPredicates(operands, Set<Any?>::union) }
+        .let { operands -> mergeIntoOneOf(operands, Set<Any?>::union) }
         .let { operands -> combineProjectionsBySelector(operands) { inner -> disjoin(inner.asSequence()) } }
 
     return when {
         foldedOperands.size < uniqueOperands.size -> disjoin(foldedOperands.asSequence())
         uniqueOperands.hasComplementaryPair() -> Always
-        else -> removeRedundantConjunctions(uniqueOperands).let { remaining -> Predicate.anyOf(remaining) }
+        else -> reduceConjunctions(uniqueOperands).let { remaining -> Predicate.anyOf(remaining) }
     }
 }
 
 // Time: best O(k), average O(k * m), worst O(k^2 * m); memory: O(k).
-private fun <T> removeRedundantDisjunctions(operands: Set<Predicate<T>>) = operands.filterNot { operand ->
+private fun <T> reduceDisjunctions(operands: Set<Predicate<T>>) = operands.filterNot { operand ->
     operand.isRedundantDisjunction(operands)
 }
 
 // Time: best O(k), average O(k * m), worst O(k^2 * m); memory: O(k).
-private fun <T> removeRedundantConjunctions(operands: Set<Predicate<T>>) = operands.filterNot { operand ->
+private fun <T> reduceConjunctions(operands: Set<Predicate<T>>) = operands.filterNot { operand ->
     operand.isRedundantConjunction(operands)
 }
 
 // Time: best O(1), average O(m), worst O(k * m); memory: O(1).
-private fun Predicate<*>.isRedundantDisjunction(siblings: Set<Predicate<*>>) = when (this) {
-    is Disjunction -> operands.any(siblings::contains)
+private fun Predicate<*>.isRedundantDisjunction(conjunctionOperands: Set<Predicate<*>>) = when (this) {
+    is Disjunction -> operands.any(conjunctionOperands::contains)
     else -> false
 }
 
 // Time: best O(1), average O(m), worst O(k * m); memory: O(1).
-private fun Predicate<*>.isRedundantConjunction(siblings: Set<Predicate<*>>) = when (this) {
-    is Conjunction -> operands.any(siblings::contains)
+private fun Predicate<*>.isRedundantConjunction(disjunctionOperands: Set<Predicate<*>>) = when (this) {
+    is Conjunction -> operands.any(disjunctionOperands::contains)
     else -> false
 }
 
@@ -234,33 +233,33 @@ private fun <T> Set<Predicate<T>>.hasComplementaryPair() = any { operand ->
 }
 
 // Time: best O(k), average O(k + v), worst O(k + v^2); memory: best O(k), worst O(k + v).
-private fun <T> combineEnumeratedPredicates(
+private fun <T> mergeIntoOneOf(
     operands: Collection<Predicate<T>>,
     combine: (Set<Any?>, Set<Any?>) -> Set<Any?>,
 ): List<Predicate<T>> {
-    val enumerated = operands.filterIsInstance<EnumeratedPredicate>()
+    val candidates = operands.filter(Predicate<T>::isExpressibleAsOneOf)
 
     return when {
-        enumerated.size < 2 -> operands.toList()
-        else -> replaceEnumeratedPredicates(operands, enumerated, combine)
+        candidates.size < 2 -> operands.toList()
+        else -> replaceWithOneOf(operands, candidates, combine)
     }
 }
 
 // Time: best O(k + v), average O(k + v), worst O(k + v^2); memory: O(k + v).
-private fun <T> replaceEnumeratedPredicates(
+private fun <T> replaceWithOneOf(
     operands: Collection<Predicate<T>>,
-    enumerated: List<EnumeratedPredicate>,
+    candidates: List<Predicate<T>>,
     combine: (Set<Any?>, Set<Any?>) -> Set<Any?>,
 ): List<Predicate<T>> {
-    val combined = enumerated
-        .map(EnumeratedPredicate::acceptedValues)
+    val oneOf = candidates
+        .map(Predicate<T>::toOneOfValues)
         .reduce(combine)
-        .let { acceptedValues -> Predicate.oneOf(acceptedValues) }
+        .let { values -> Predicate.oneOf(values) }
 
     return operands.mapNotNull { operand ->
         when {
-            operand === enumerated.first() -> combined
-            operand is EnumeratedPredicate -> null
+            operand === candidates.first() -> oneOf
+            operand.isExpressibleAsOneOf() -> null
             else -> operand
         }
     }
@@ -309,4 +308,20 @@ private fun <T> combineProjections(
         Never -> Never
         else -> Projection(combined, typedProjections.first().selector)
     }
+}
+
+// Time: best O(1), average O(1), worst O(1); memory: O(1).
+private fun Predicate<*>.isExpressibleAsOneOf() = when (this) {
+    IsNull -> true
+    is Equality -> true
+    is Membership -> true
+    else -> false
+}
+
+// Time: best O(1), average O(1), worst O(1); memory: O(1).
+private fun Predicate<*>.toOneOfValues(): Set<Any?> = when (this) {
+    IsNull -> setOf(null)
+    is Equality -> setOf(value)
+    is Membership -> values
+    else -> emptySet()
 }

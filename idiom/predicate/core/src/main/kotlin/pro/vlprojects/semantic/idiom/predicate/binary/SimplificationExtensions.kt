@@ -107,23 +107,21 @@ private fun <T, U> Equivalence<T, U>.simplify(): Predicate<T, U> {
 
 // Time: best O(1), average O(1), worst O(s); memory: O(1).
 private fun <T, U> Negation<T, U>.simplify(): Predicate<T, U> {
-    val negated = operand
-        .simplify()
-        .negate()
+    val simplified = operand.simplify().negate()
 
-    return when (negated) {
+    return when (simplified) {
         this -> this
-        else -> negated
+        else -> simplified
     }
 }
 
 // Time: best O(1), average O(1), worst O(s); memory: O(1).
 private fun <T, U> NamedPredicate<T, U>.simplify(): Predicate<T, U> {
-    val simplifiedPredicate = predicate.simplify()
+    val simplified = predicate.simplify()
 
-    return when (simplifiedPredicate) {
+    return when (simplified) {
         predicate -> this
-        else -> NamedPredicate(name, simplifiedPredicate)
+        else -> NamedPredicate(name, simplified)
     }
 }
 
@@ -142,7 +140,7 @@ private fun <T, U> conjoin(simplifiedOperands: Sequence<Predicate<T, U>>): Predi
 
     return when {
         uniqueOperands.hasComplementaryPair() -> Never
-        else -> removeRedundantDisjunctions(uniqueOperands).let { remaining -> Predicate.allOf(remaining) }
+        else -> reduceDisjunctions(uniqueOperands).let { remaining -> Predicate.allOf(remaining) }
     }
 }
 
@@ -161,29 +159,29 @@ private fun <T, U> disjoin(simplifiedOperands: Sequence<Predicate<T, U>>): Predi
 
     return when {
         uniqueOperands.hasComplementaryPair() -> Always
-        else -> removeRedundantConjunctions(uniqueOperands).let { remaining -> Predicate.anyOf(remaining) }
+        else -> reduceConjunctions(uniqueOperands).let { remaining -> Predicate.anyOf(remaining) }
     }
 }
 
 // Time: best O(k), average O(k * m), worst O(k^2 * m); memory: O(k).
-private fun <T, U> removeRedundantDisjunctions(operands: Set<Predicate<T, U>>) = operands.filterNot { operand ->
+private fun <T, U> reduceDisjunctions(operands: Set<Predicate<T, U>>) = operands.filterNot { operand ->
     operand.isRedundantDisjunction(operands)
 }
 
 // Time: best O(k), average O(k * m), worst O(k^2 * m); memory: O(k).
-private fun <T, U> removeRedundantConjunctions(operands: Set<Predicate<T, U>>) = operands.filterNot { operand ->
+private fun <T, U> reduceConjunctions(operands: Set<Predicate<T, U>>) = operands.filterNot { operand ->
     operand.isRedundantConjunction(operands)
 }
 
 // Time: best O(1), average O(m), worst O(k * m); memory: O(1).
-private fun Predicate<*, *>.isRedundantDisjunction(siblings: Set<Predicate<*, *>>) = when (this) {
-    is Disjunction -> operands.any(siblings::contains)
+private fun Predicate<*, *>.isRedundantDisjunction(conjunctionOperands: Set<Predicate<*, *>>) = when (this) {
+    is Disjunction -> operands.any(conjunctionOperands::contains)
     else -> false
 }
 
 // Time: best O(1), average O(m), worst O(k * m); memory: O(1).
-private fun Predicate<*, *>.isRedundantConjunction(siblings: Set<Predicate<*, *>>) = when (this) {
-    is Conjunction -> operands.any(siblings::contains)
+private fun Predicate<*, *>.isRedundantConjunction(disjunctionOperands: Set<Predicate<*, *>>) = when (this) {
+    is Conjunction -> operands.any(disjunctionOperands::contains)
     else -> false
 }
 
