@@ -22,7 +22,7 @@ import pro.vlprojects.semantic.idiom.predicate.unary.standard.Never
  * - k: operands of a join
  * - m: operands of a nested join
  * - s: nodes of an operand
- * - v: values merged into oneOf
+ * - v: expected values of the equality checks
  * - g: projections of one selector
  */
 public fun <T> Predicate<T>.simplify(): Predicate<T> = when (this) {
@@ -230,11 +230,11 @@ private fun <T> Set<Predicate<T>>.hasComplementaryPair() = any { operand -> oper
 private fun <T> Collection<Predicate<T>>.mergeOneOf(
     operation: (Set<Any?>, Set<Any?>) -> Set<Any?>,
 ): List<Predicate<T>> {
-    val (oneOfs, others) = partition(Predicate<T>::isOneOf)
+    val (equalityChecks, others) = partition(Predicate<T>::isEqualityCheck)
 
     return when {
-        oneOfs.size < 2 -> toList()
-        else -> others + oneOfs.combine(operation)
+        equalityChecks.size < 2 -> toList()
+        else -> others + equalityChecks.combine(operation)
     }
 }
 
@@ -242,7 +242,7 @@ private fun <T> Collection<Predicate<T>>.mergeOneOf(
 private fun <T> List<Predicate<T>>.combine(
     operation: (Set<Any?>, Set<Any?>) -> Set<Any?>,
 ): Predicate<T> = this
-    .map(Predicate<T>::acceptedValues)
+    .map(Predicate<T>::expectedValues)
     .reduce(operation)
     .let(Predicate.Factory::oneOf)
 
@@ -277,7 +277,7 @@ private fun <T> List<Projection<T, Any?>>.combine(
 }
 
 // Time: best O(1), average O(1), worst O(1); memory: O(1).
-private fun Predicate<*>.isOneOf() = when (this) {
+private fun Predicate<*>.isEqualityCheck() = when (this) {
     IsNull -> true
     is Equality -> true
     is Membership -> true
@@ -285,7 +285,7 @@ private fun Predicate<*>.isOneOf() = when (this) {
 }
 
 // Time: best O(1), average O(1), worst O(1); memory: O(1).
-private val Predicate<*>.acceptedValues: Set<Any?>
+private val Predicate<*>.expectedValues: Set<Any?>
     get() = when (this) {
         IsNull -> setOf(null)
         is Equality -> setOf(value)
