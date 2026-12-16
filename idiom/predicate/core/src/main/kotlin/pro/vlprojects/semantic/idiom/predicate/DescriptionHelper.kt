@@ -10,5 +10,4 @@ internal fun Predicate<*>.describe(): String = when {
     else -> toString()
 }
 
-internal fun Function<*>.describe(): String = (this as? KCallable<*>)?.name
-    ?: UNNAMED
+internal fun Function<*>.describe(): String = (this as? KCallable<*>)?.name ?: UNNAMED
