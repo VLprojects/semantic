@@ -108,7 +108,7 @@ Depends on nothing: `ddd` and the architecture styles build on it.
 
 | Directory | What it is | Contents | Status |
 | --- | --- | --- | --- |
-| [`structure`](design/add/structure/README.md) | algebraic structures, the vocabulary of a type's operations: semigroups, monoids, groups, rings, lattices, boolean algebras | `group`, `ring`, `lattice` | planned |
+| [`structure`](design/add/structure/README.md) | algebraic structures, the vocabulary of a type's operations: semigroups, monoids, groups, rings, lattices, boolean algebras | `group`, `ring`, `lattice` | in development |
 | [`predicate`](design/add/predicate/README.md) | a predicate as a function and the connectives that join predicates: and, or, not, xor, all of, a predicate over a property; a predicate prints the expression that built it | `predicate` | in development |
 
 #### DDD

@@ -1,0 +1,16 @@
+public abstract interface class pro/vlprojects/semantic/design/add/structure/group/Monoid : pro/vlprojects/semantic/design/add/structure/group/Semigroup {
+	public abstract fun getNeutral ()Ljava/lang/Object;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/group/MonoidExtensionsKt {
+	public static final fun combineAll (Ljava/lang/Iterable;Lpro/vlprojects/semantic/design/add/structure/group/Monoid;)Ljava/lang/Object;
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/structure/group/Semigroup {
+	public abstract fun combine (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/group/SemigroupExtensionsKt {
+	public static final fun combineAllOrNull (Ljava/lang/Iterable;Lpro/vlprojects/semantic/design/add/structure/group/Semigroup;)Ljava/lang/Object;
+}
+
