@@ -1,8 +1,9 @@
 # semantic-ddd
 
 Tactical building blocks of domain-driven design for Kotlin and Java:
-identifiers, entities, aggregate roots, domain events, business rules,
-specifications and domain errors. The core is plain Kotlin; Spring Data with its stores,
+identifiers, entities, aggregate roots, domain events, specifications and
+domain errors. Business rules live in `semantic-correctness-rule`, apart from
+DDD. The core is plain Kotlin; Spring Data with its stores,
 JPA and MongoDB, and Spring Boot live in modules of their own.
 
 The contracts of the core are in place, and so are the base classes of the
@@ -21,11 +22,9 @@ Packages of `semantic-ddd`, under `pro.vlprojects.semantic.ddd`:
 | `tactical.aggregate` | `AggregateRoot`, `Revision` of an aggregate, `AbstractAggregateRoot` that registers events and `BaseRevision` built of any aggregate |
 | `tactical.vo` | `ValueObject` |
 | `tactical.event` | `Event` with its `EventMeta`, built by `EventMeta.of<ItemAdded>(eventId)` with the current time and the class name in kebab case by default; `EventId`, the marker of the id of an event, which the service implements as it likes, and `AbstractEvent` to extend, equal by id |
-| `tactical.rule` | `BusinessRule` |
 | `tactical.specification` | `Specification` |
 | `tactical.specification.composite` | The parts a specification is composed of: `AllOf`, `AnyOf` and `Not` hold other specifications, `Always` and `Never` hold for every candidate and for none, `allOf` and `anyOf` combine any number of specifications |
-| `tactical.exception` | What the blocks raise, with no layer of the application in it: `EntityNotFoundException` and `AggregateNotFoundException` that keep the class of the entity and its identifier, `ConflictException` of an entity that clashes with its stored state, `BusinessRuleException` of a broken rule. Every one is open: a service extends one for an entity of its own and marks it with its layer |
-| `dsl` | The ways to write the blocks down: `rule` builds a `BusinessRule`, `check` runs a list of them, `checkRule` checks a one-off condition |
+| `tactical.exception` | What the blocks raise, with no layer of the application in it: `EntityNotFoundException` and `AggregateNotFoundException` that keep the class of the entity and its identifier and `ConflictException` of an entity that clashes with its stored state. Every one is open: a service extends one for an entity of its own and marks it with its layer |
 
 The strategic patterns, bounded contexts and the like, will get a `strategic`
 package of their own.
@@ -67,9 +66,9 @@ type.
 
 A specification is a rule of the domain that a candidate satisfies or not:
 an aggregate, an entity, a value object, a collection. It is a
-`(T) -> Boolean`, so it goes wherever a predicate does, `orders.filter(IsOpen)`,
-and `rule(IsOpen) { "Closed" }` makes a business rule of it. A specification is
-a domain object, not a value object: it holds a rule, not data of the model.
+`(T) -> Boolean`, so it goes wherever a predicate does, `orders.filter(IsOpen)`.
+A specification is a domain object, not a value object: it holds a rule, not
+data of the model.
 
 Specifications compose into a tree. `AllOf` holds when every part holds,
 `AnyOf` when one does, `Not` when its part does not. A node is equal to another

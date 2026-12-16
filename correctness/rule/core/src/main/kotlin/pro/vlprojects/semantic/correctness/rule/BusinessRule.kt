@@ -1,6 +1,4 @@
-package pro.vlprojects.semantic.ddd.tactical.rule
-
-import pro.vlprojects.semantic.ddd.tactical.exception.BusinessRuleException
+package pro.vlprojects.semantic.correctness.rule
 
 public class BusinessRule<in T> internal constructor(
     private val satisfied: T.() -> Boolean,
