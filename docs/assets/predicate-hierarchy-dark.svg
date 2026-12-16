@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 805" width="1024" height="805" role="img">
+  <rect width="1024" height="805" rx="12" fill="#151B23"/>
+  <g transform="translate(12,12)">
+    <rect x="16" y="16" width="968" height="749" rx="12" fill="#1D242D"/>
+    <rect x="40.0" y="40.0" width="920.0" height="92.0" rx="6" fill="#6E9BFF"/>
+    <rect x="52.0" y="52.0" width="115.0" height="18" rx="4" fill="#1B3A80" fill-opacity="0.2"/>
+    <text x="60.0" y="64.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">predicate.unary</text>
+    <text x="52.0" y="88.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#06173D" text-anchor="start">Predicate&lt;in T&gt;</text>
+    <text x="52.0" y="120.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1B3A80" text-anchor="start">public fun interface (T) -&gt; Boolean; a lambda implements it directly</text>
+    <rect x="40.0" y="180.0" width="920.0" height="92.0" rx="6" fill="#29313C"/>
+    <rect x="52.0" y="192.0" width="115.0" height="18" rx="4" fill="#9198A1" fill-opacity="0.2"/>
+    <text x="60.0" y="204.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9198A1" text-anchor="start">predicate.unary</text>
+    <text x="52.0" y="228.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#E6EDF3" text-anchor="start">AbstractPredicate</text>
+    <text x="52.0" y="260.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9198A1" text-anchor="start">internal root: prints as name predicate [expression], requires equals and hashCode</text>
+    <rect x="40.0" y="320.0" width="296.0" height="421.0" rx="6" fill="#29313C"/>
+    <rect x="52.0" y="332.0" width="108.4" height="18" rx="4" fill="#9198A1" fill-opacity="0.2"/>
+    <text x="60.0" y="344.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9198A1" text-anchor="start">unary.standard</text>
+    <text x="52.0" y="368.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#E6EDF3" text-anchor="start">StandardPredicate</text>
+    <text x="52.0" y="400.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9198A1" text-anchor="start">answers by itself</text>
+    <rect x="52.0" y="417.0" width="272.0" height="32" rx="4" fill="#9198A1" fill-opacity="0.12"/>
+    <text x="60.0" y="437.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#E6EDF3" text-anchor="start">Always</text>
+    <text x="316.0" y="437.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#9198A1" text-anchor="end">always()</text>
+    <rect x="52.0" y="457.0" width="272.0" height="32" rx="4" fill="#9198A1" fill-opacity="0.12"/>
+    <text x="60.0" y="477.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#E6EDF3" text-anchor="start">Never</text>
+    <text x="316.0" y="477.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#9198A1" text-anchor="end">never()</text>
+    <rect x="52.0" y="497.0" width="272.0" height="32" rx="4" fill="#9198A1" fill-opacity="0.12"/>
+    <text x="60.0" y="517.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#E6EDF3" text-anchor="start">IsNull</text>
+    <text x="316.0" y="517.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#9198A1" text-anchor="end">nullValue()</text>
+    <rect x="52.0" y="537.0" width="272.0" height="32" rx="4" fill="#9198A1" fill-opacity="0.12"/>
+    <text x="60.0" y="557.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#E6EDF3" text-anchor="start">IsNotNull</text>
+    <text x="316.0" y="557.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#9198A1" text-anchor="end">notNullValue()</text>
+    <rect x="52.0" y="577.0" width="272.0" height="32" rx="4" fill="#9198A1" fill-opacity="0.12"/>
+    <text x="60.0" y="597.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#E6EDF3" text-anchor="start">Equality</text>
+    <text x="316.0" y="597.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#9198A1" text-anchor="end">equalTo(value)</text>
+    <rect x="52.0" y="617.0" width="272.0" height="32" rx="4" fill="#9198A1" fill-opacity="0.12"/>
+    <text x="60.0" y="637.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#E6EDF3" text-anchor="start">Membership</text>
+    <text x="316.0" y="637.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#9198A1" text-anchor="end">oneOf(values)</text>
+    <rect x="52.0" y="657.0" width="272.0" height="32" rx="4" fill="#9198A1" fill-opacity="0.12"/>
+    <text x="60.0" y="677.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#E6EDF3" text-anchor="start">InstanceOf</text>
+    <text x="316.0" y="677.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#9198A1" text-anchor="end">instanceOf&lt;R&gt;()</text>
+    <rect x="52.0" y="697.0" width="272.0" height="32" rx="4" fill="#9198A1" fill-opacity="0.12"/>
+    <text x="60.0" y="717.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#E6EDF3" text-anchor="start">SubtypeOf</text>
+    <text x="316.0" y="717.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#9198A1" text-anchor="end">subtypeOf&lt;R&gt;()</text>
+    <rect x="352.0" y="320.0" width="296.0" height="341.0" rx="6" fill="#29313C"/>
+    <rect x="364.0" y="332.0" width="115.0" height="18" rx="4" fill="#9198A1" fill-opacity="0.2"/>
+    <text x="372.0" y="344.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9198A1" text-anchor="start">unary.composite</text>
+    <text x="364.0" y="368.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#E6EDF3" text-anchor="start">CompositePredicate</text>
+    <text x="364.0" y="400.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9198A1" text-anchor="start">answers from the answers of its operands</text>
+    <rect x="364.0" y="417.0" width="272.0" height="32" rx="4" fill="#9198A1" fill-opacity="0.12"/>
+    <text x="372.0" y="437.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#E6EDF3" text-anchor="start">Conjunction</text>
+    <text x="628.0" y="437.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#9198A1" text-anchor="end">and, allOf</text>
+    <rect x="364.0" y="457.0" width="272.0" height="32" rx="4" fill="#9198A1" fill-opacity="0.12"/>
+    <text x="372.0" y="477.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#E6EDF3" text-anchor="start">Disjunction</text>
+    <text x="628.0" y="477.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#9198A1" text-anchor="end">or, anyOf</text>
+    <rect x="364.0" y="497.0" width="272.0" height="32" rx="4" fill="#9198A1" fill-opacity="0.12"/>
+    <text x="372.0" y="517.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#E6EDF3" text-anchor="start">ExclusiveDisjunction</text>
+    <text x="628.0" y="517.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#9198A1" text-anchor="end">xor</text>
+    <rect x="364.0" y="537.0" width="272.0" height="32" rx="4" fill="#9198A1" fill-opacity="0.12"/>
+    <text x="372.0" y="557.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#E6EDF3" text-anchor="start">Implication</text>
+    <text x="628.0" y="557.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#9198A1" text-anchor="end">implies</text>
+    <rect x="364.0" y="577.0" width="272.0" height="32" rx="4" fill="#9198A1" fill-opacity="0.12"/>
+    <text x="372.0" y="597.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#E6EDF3" text-anchor="start">Equivalence</text>
+    <text x="628.0" y="597.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#9198A1" text-anchor="end">iff</text>
+    <rect x="364.0" y="617.0" width="272.0" height="32" rx="4" fill="#9198A1" fill-opacity="0.12"/>
+    <text x="372.0" y="637.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#E6EDF3" text-anchor="start">Negation</text>
+    <text x="628.0" y="637.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#9198A1" text-anchor="end">!, noneOf</text>
+    <rect x="664.0" y="320.0" width="296.0" height="181.0" rx="6" fill="#29313C"/>
+    <rect x="676.0" y="332.0" width="115.0" height="18" rx="4" fill="#9198A1" fill-opacity="0.2"/>
+    <text x="684.0" y="344.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9198A1" text-anchor="start">unary.decorated</text>
+    <text x="676.0" y="368.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#E6EDF3" text-anchor="start">DecoratedPredicate</text>
+    <text x="676.0" y="400.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9198A1" text-anchor="start">keeps the answer of the one it holds</text>
+    <rect x="676.0" y="417.0" width="272.0" height="32" rx="4" fill="#9198A1" fill-opacity="0.12"/>
+    <text x="684.0" y="437.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#E6EDF3" text-anchor="start">NamedPredicate</text>
+    <text x="940.0" y="437.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#9198A1" text-anchor="end">by, named</text>
+    <rect x="676.0" y="457.0" width="272.0" height="32" rx="4" fill="#9198A1" fill-opacity="0.12"/>
+    <text x="684.0" y="477.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#E6EDF3" text-anchor="start">Projection</text>
+    <text x="940.0" y="477.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#9198A1" text-anchor="end">on</text>
+    <circle cx="450.6666666666667" cy="175" r="2" fill="#A78BFA"/>
+    <path d="M450.6666666666667,135 L453.1666666666667,140.0 L448.1666666666667,140.0 Z" fill="#A78BFA" stroke="#A78BFA" stroke-width="0.5" stroke-linejoin="round"/>
+    <path d="M450.6666666666667,175 L450.6666666666667,140" stroke="#A78BFA" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="470.7" y="160.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9198A1" text-anchor="start">implements</text>
+    <circle cx="138.66666666666669" cy="315" r="2" fill="#A78BFA"/>
+    <circle cx="450.6666666666667" cy="315" r="2" fill="#A78BFA"/>
+    <circle cx="762.6666666666666" cy="315" r="2" fill="#A78BFA"/>
+    <path d="M450.6666666666667,275 L453.1666666666667,280.0 L448.1666666666667,280.0 Z" fill="#A78BFA" stroke="#A78BFA" stroke-width="0.5" stroke-linejoin="round"/>
+    <path d="M138.66666666666669,315 L138.66666666666669,304.0 Q138.66666666666669,296.0 146.66666666666669,296.0 L754.6666666666666,296.0 Q762.6666666666666,296.0 762.6666666666666,304.0 L762.6666666666666,315" stroke="#A78BFA" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M450.6666666666667,315 L450.6666666666667,280" stroke="#A78BFA" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="470.7" y="288.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9198A1" text-anchor="start">extends</text>
+  </g>
+</svg>
