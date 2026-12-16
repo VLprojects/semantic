@@ -16,7 +16,7 @@ public abstract class PredicateFactory {
 
     public fun <T, U> allOf(vararg predicates: Predicate<T, U>): Predicate<T, U> = predicates.asList().let(::allOf)
 
-    // O(n + k) time; a nested one unfolds into its operands, as RexBuilder of Calcite unfolds AND and OR.
+    // Time: best O(n), average O(n + k), worst O(n + k); memory: O(k).
     public fun <T, U> allOf(predicates: Iterable<Predicate<T, U>>): Predicate<T, U> {
         val operands = mutableListOf<Predicate<T, U>>()
 
@@ -36,7 +36,7 @@ public abstract class PredicateFactory {
 
     public fun <T, U> anyOf(vararg predicates: Predicate<T, U>): Predicate<T, U> = predicates.asList().let(::anyOf)
 
-    // O(n + k) time; a nested one unfolds into its operands, as RexBuilder of Calcite unfolds AND and OR.
+    // Time: best O(n), average O(n + k), worst O(n + k); memory: O(k).
     public fun <T, U> anyOf(predicates: Iterable<Predicate<T, U>>): Predicate<T, U> {
         val operands = mutableListOf<Predicate<T, U>>()
 

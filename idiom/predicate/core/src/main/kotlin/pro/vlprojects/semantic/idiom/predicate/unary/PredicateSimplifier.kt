@@ -19,7 +19,7 @@ import pro.vlprojects.semantic.idiom.predicate.unary.standard.Never
 // Rewrites a predicate bottom up by the laws of logic, as RexSimplify of Calcite rewrites a condition.
 internal object PredicateSimplifier {
 
-    // Time best O(1) for a leaf, average O(n) for n nodes, worst O(n^2) on hash collisions; memory O(depth) of stack.
+    // Time: best O(1), average O(n), worst O(n^2); memory: O(depth).
     fun <T> simplify(predicate: Predicate<T>): Predicate<T> = when (predicate) {
         is Conjunction -> simplify(predicate)
         is Disjunction -> simplify(predicate)
@@ -32,21 +32,21 @@ internal object PredicateSimplifier {
         else -> predicate
     }
 
-    // Time and memory of the join below: the operands are simplified lazily, with no list of their own.
+    // Time: best O(1), average O(k * m), worst O(k^2 * m); memory: O(k).
     private fun <T> simplify(predicate: Conjunction<T>) = predicate
         .operands
         .asSequence()
         .map(::simplify)
         .let { operands -> conjoin(operands, predicate) }
 
-    // Time and memory of the join below: the operands are simplified lazily, with no list of their own.
+    // Time: best O(1), average O(k * m), worst O(k^2 * m); memory: O(k).
     private fun <T> simplify(predicate: Disjunction<T>) = predicate
         .operands
         .asSequence()
         .map(::simplify)
         .let { operands -> disjoin(operands, predicate) }
 
-    // Time best O(1) on an absorbing constant, average O(k + k * m), worst O(k^2 + k * m) on hash collisions; memory O(k).
+    // Time: best O(1), average O(k * m), worst O(k^2 * m); memory: O(k).
     private fun <T> conjoin(operands: Sequence<Predicate<T>>, original: Conjunction<T>?): Predicate<T> {
         val distinct = mutableSetOf<Predicate<T>>()
 
@@ -65,16 +65,14 @@ internal object PredicateSimplifier {
 
         return when {
             merged.size < distinct.size -> conjoin(merged.asSequence(), null)
-
             hasComplement(distinct) -> Never
-
             else -> absorbDisjunctions(distinct).let { remaining ->
                 rebuild(remaining, original) { joined -> Predicate.allOf(joined) }
             }
         }
     }
 
-    // Time best O(1) on an absorbing constant, average O(k + k * m), worst O(k^2 + k * m) on hash collisions; memory O(k).
+    // Time: best O(1), average O(k * m), worst O(k^2 * m); memory: O(k).
     private fun <T> disjoin(operands: Sequence<Predicate<T>>, original: Disjunction<T>?): Predicate<T> {
         val distinct = mutableSetOf<Predicate<T>>()
 
@@ -93,26 +91,24 @@ internal object PredicateSimplifier {
 
         return when {
             merged.size < distinct.size -> disjoin(merged.asSequence(), null)
-
             hasComplement(distinct) -> Always
-
             else -> absorbConjunctions(distinct).let { remaining ->
                 rebuild(remaining, original) { joined -> Predicate.anyOf(joined) }
             }
         }
     }
 
-    // Time best O(k) with no nested join, average O(k * m), worst O(k^2 * m) on hash collisions; memory O(k).
+    // Time: best O(k), average O(k * m), worst O(k^2 * m); memory: O(k).
     private fun <T> absorbDisjunctions(operands: Set<Predicate<T>>) = operands.filterNot { operand ->
         operand is Disjunction && operand.operands.any(operands::contains)
     }
 
-    // Time best O(k) with no nested join, average O(k * m), worst O(k^2 * m) on hash collisions; memory O(k).
+    // Time: best O(k), average O(k * m), worst O(k^2 * m); memory: O(k).
     private fun <T> absorbConjunctions(operands: Set<Predicate<T>>) = operands.filterNot { operand ->
         operand is Conjunction && operand.operands.any(operands::contains)
     }
 
-    // Time O(k) in any case; memory O(1) when nothing changed and the original is kept, as rewrite of Lucene does.
+    // Time: best O(k), average O(k), worst O(k); memory: O(k).
     private fun <T> rebuild(
         operands: List<Predicate<T>>,
         original: CompositePredicate<T>?,
@@ -123,13 +119,13 @@ internal object PredicateSimplifier {
         else -> build(operands)
     }
 
-    // Time best O(1) on the first difference, worst O(k) for the same operands; memory O(1).
+    // Time: best O(1), average O(k), worst O(k); memory: O(1).
     private fun isSame(operands: List<Predicate<*>>, original: List<Predicate<*>>) = when {
         operands.size != original.size -> false
         else -> operands.indices.all { index -> operands[index] === original[index] }
     }
 
-    // Time beside its operands best O(1), worst O(s) to compare equal ones of size s; memory O(1).
+    // Time: best O(1), average O(1), worst O(s); memory: O(1).
     private fun <T> simplify(predicate: ExclusiveDisjunction<T>): Predicate<T> {
         val left = simplify(predicate.left)
         val right = simplify(predicate.right)
@@ -146,7 +142,7 @@ internal object PredicateSimplifier {
         }
     }
 
-    // Time beside its operands best O(1), worst O(s) to compare equal ones of size s; memory O(1).
+    // Time: best O(1), average O(1), worst O(s); memory: O(1).
     private fun <T> simplify(predicate: Implication<T>): Predicate<T> {
         val antecedent = simplify(predicate.antecedent)
         val consequent = simplify(predicate.consequent)
@@ -162,7 +158,7 @@ internal object PredicateSimplifier {
         }
     }
 
-    // Time beside its operands best O(1), worst O(s) to compare equal ones of size s; memory O(1).
+    // Time: best O(1), average O(1), worst O(s); memory: O(1).
     private fun <T> simplify(predicate: Equivalence<T>): Predicate<T> {
         val left = simplify(predicate.left)
         val right = simplify(predicate.right)
@@ -179,7 +175,7 @@ internal object PredicateSimplifier {
         }
     }
 
-    // Time O(1) in any case beside its operand; memory O(1), one node at most.
+    // Time: best O(1), average O(1), worst O(1); memory: O(1).
     private fun <T> simplify(predicate: Negation<T>): Predicate<T> {
         val operand = simplify(predicate.operand)
 
@@ -191,7 +187,7 @@ internal object PredicateSimplifier {
         }
     }
 
-    // Time O(1) in any case beside its operand; memory O(1), one node at most.
+    // Time: best O(1), average O(1), worst O(1); memory: O(1).
     private fun <T, R> simplify(predicate: Projection<T, R>): Predicate<T> {
         val simplified = simplify(predicate.predicate)
 
@@ -203,7 +199,7 @@ internal object PredicateSimplifier {
         }
     }
 
-    // Time O(1) in any case beside its operand; memory O(1), one node at most.
+    // Time: best O(1), average O(1), worst O(1); memory: O(1).
     private fun <T> simplify(predicate: NamedPredicate<T>): Predicate<T> {
         val simplified = simplify(predicate.predicate)
 
@@ -213,7 +209,7 @@ internal object PredicateSimplifier {
         }
     }
 
-    // Time O(1) and memory O(1) in any case; a predicate that knows its opposite gives it.
+    // Time: best O(1), average O(1), worst O(1); memory: O(1).
     private fun <T> negate(
         predicate: Predicate<T>,
         wrap: (Predicate<T>) -> Predicate<T> = { plain -> Negation(plain) },
@@ -228,12 +224,12 @@ internal object PredicateSimplifier {
         else -> wrap(predicate)
     }
 
-    // Time best O(1) on the first complement, average O(k), worst O(k^2) on hash collisions; memory O(k).
+    // Time: best O(1), average O(k), worst O(k^2); memory: O(k).
     private fun <T> hasComplement(operands: Set<Predicate<T>>) = operands.any { operand ->
         negate(operand) in operands
     }
 
-    // Time best O(k) with one leaf at most, average O(k + v), worst O(k + v^2) on hash collisions; memory O(k + v).
+    // Time: best O(k), average O(k + v), worst O(k + v^2); memory: O(k + v).
     private fun <T> mergeValues(
         operands: Collection<Predicate<T>>,
         combine: (Set<Any?>, Set<Any?>) -> Set<Any?>,
@@ -246,7 +242,7 @@ internal object PredicateSimplifier {
         }
     }
 
-    // Time average O(v) for v values, worst O(v^2) on hash collisions; memory O(v).
+    // Time: best O(v), average O(v), worst O(v^2); memory: O(v).
     private fun <T> combineValues(
         leaves: List<Predicate<T>>,
         combine: (Set<Any?>, Set<Any?>) -> Set<Any?>,
@@ -255,7 +251,7 @@ internal object PredicateSimplifier {
         .reduce(combine)
         .let { values -> Predicate.oneOf(values) }
 
-    // Time O(k) and memory O(k) in any case; the merged one stands in the place of the first leaf.
+    // Time: best O(k), average O(k), worst O(k); memory: O(k).
     private fun <T> placeValues(
         operands: Collection<Predicate<T>>,
         first: Predicate<T>,
@@ -268,7 +264,7 @@ internal object PredicateSimplifier {
         }
     }
 
-    // Time best and average O(k), worst O(k^2) on hash collisions; memory O(k).
+    // Time: best O(k), average O(k), worst O(k^2); memory: O(k).
     private fun <T> mergeProjections(
         operands: List<Predicate<T>>,
         join: (List<Predicate<Any?>>) -> Predicate<Any?>,
@@ -284,7 +280,7 @@ internal object PredicateSimplifier {
         }
     }
 
-    // Time average O(1), worst O(k) on hash collisions; memory O(1).
+    // Time: best O(1), average O(1), worst O(k); memory: O(1).
     private fun <T> placeProjection(
         operand: Predicate<T>,
         groups: Map<out Function<*>, List<Projection<*, *>>>,
@@ -299,7 +295,7 @@ internal object PredicateSimplifier {
         }
     }
 
-    // Time and memory O(g) for g projections; one selector reads one type, which the compiler does not see.
+    // Time: best O(g), average O(g), worst O(g); memory: O(g).
     @Suppress("UNCHECKED_CAST")
     private fun <T> joinProjections(
         group: List<Projection<*, *>>,
@@ -317,7 +313,7 @@ internal object PredicateSimplifier {
         }
     }
 
-    // Time O(1) and memory O(1) in any case.
+    // Time: best O(1), average O(1), worst O(1); memory: O(1).
     private fun Predicate<*>.hasValues() = when (this) {
         IsNull -> true
         is Equality -> true
@@ -325,7 +321,7 @@ internal object PredicateSimplifier {
         else -> false
     }
 
-    // Time O(1) and memory O(1) in any case: a set of one value for an equality.
+    // Time: best O(1), average O(1), worst O(1); memory: O(1).
     private fun Predicate<*>.toValues(): Set<Any?> = when (this) {
         IsNull -> setOf(null)
         is Equality -> setOf(value)

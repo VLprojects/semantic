@@ -30,6 +30,7 @@ ktlint_standard_parameter-list-wrapping = disabled
 ktlint_standard_function-expression-body = disabled
 ktlint_standard_chain-method-continuation = disabled
 ktlint_standard_class-signature = disabled
+ktlint_standard_blank-line-between-when-conditions = disabled
 
 # Don't allow any wildcard imports
 ij_kotlin_packages_to_use_import_on_demand = unset

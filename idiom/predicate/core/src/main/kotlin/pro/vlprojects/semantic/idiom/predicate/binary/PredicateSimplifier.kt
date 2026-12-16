@@ -14,7 +14,7 @@ import pro.vlprojects.semantic.idiom.predicate.binary.standard.Never
 // Rewrites a predicate bottom up by the laws of logic, as RexSimplify of Calcite rewrites a condition.
 internal object PredicateSimplifier {
 
-    // Time best O(1) for a leaf, average O(n) for n nodes, worst O(n^2) on hash collisions; memory O(depth) of stack.
+    // Time: best O(1), average O(n), worst O(n^2); memory: O(depth).
     fun <T, U> simplify(predicate: Predicate<T, U>): Predicate<T, U> = when (predicate) {
         is Conjunction -> simplify(predicate)
         is Disjunction -> simplify(predicate)
@@ -26,7 +26,7 @@ internal object PredicateSimplifier {
         else -> predicate
     }
 
-    // Time best O(1) on an absorbing constant, average O(k + k * m), worst O(k^2 + k * m) on hash collisions; memory O(k).
+    // Time: best O(1), average O(k * m), worst O(k^2 * m); memory: O(k).
     private fun <T, U> simplify(predicate: Conjunction<T, U>): Predicate<T, U> {
         val distinct = mutableSetOf<Predicate<T, U>>()
 
@@ -41,14 +41,13 @@ internal object PredicateSimplifier {
 
         return when {
             hasComplement(distinct) -> Never
-
             else -> absorbDisjunctions(distinct).let { remaining ->
                 rebuild(remaining, predicate) { joined -> Predicate.allOf(joined) }
             }
         }
     }
 
-    // Time best O(1) on an absorbing constant, average O(k + k * m), worst O(k^2 + k * m) on hash collisions; memory O(k).
+    // Time: best O(1), average O(k * m), worst O(k^2 * m); memory: O(k).
     private fun <T, U> simplify(predicate: Disjunction<T, U>): Predicate<T, U> {
         val distinct = mutableSetOf<Predicate<T, U>>()
 
@@ -63,14 +62,13 @@ internal object PredicateSimplifier {
 
         return when {
             hasComplement(distinct) -> Always
-
             else -> absorbConjunctions(distinct).let { remaining ->
                 rebuild(remaining, predicate) { joined -> Predicate.anyOf(joined) }
             }
         }
     }
 
-    // Time O(1) in any case beside its operand; memory O(1), one node at most.
+    // Time: best O(1), average O(1), worst O(1); memory: O(1).
     private fun <T, U> simplify(predicate: NamedPredicate<T, U>): Predicate<T, U> {
         val simplified = simplify(predicate.predicate)
 
@@ -80,7 +78,7 @@ internal object PredicateSimplifier {
         }
     }
 
-    // Time O(1) in any case beside its operand; memory O(1), one node at most.
+    // Time: best O(1), average O(1), worst O(1); memory: O(1).
     private fun <T, U> simplify(predicate: Negation<T, U>): Predicate<T, U> {
         val operand = simplify(predicate.operand)
 
@@ -92,17 +90,17 @@ internal object PredicateSimplifier {
         }
     }
 
-    // Time best O(k) with no nested join, average O(k * m), worst O(k^2 * m) on hash collisions; memory O(k).
+    // Time: best O(k), average O(k * m), worst O(k^2 * m); memory: O(k).
     private fun <T, U> absorbDisjunctions(operands: Set<Predicate<T, U>>) = operands.filterNot { operand ->
         operand is Disjunction && operand.operands.any(operands::contains)
     }
 
-    // Time best O(k) with no nested join, average O(k * m), worst O(k^2 * m) on hash collisions; memory O(k).
+    // Time: best O(k), average O(k * m), worst O(k^2 * m); memory: O(k).
     private fun <T, U> absorbConjunctions(operands: Set<Predicate<T, U>>) = operands.filterNot { operand ->
         operand is Conjunction && operand.operands.any(operands::contains)
     }
 
-    // Time O(k) in any case; memory O(1) when nothing changed and the original is kept, as rewrite of Lucene does.
+    // Time: best O(k), average O(k), worst O(k); memory: O(k).
     private fun <T, U> rebuild(
         operands: List<Predicate<T, U>>,
         original: CompositePredicate<T, U>,
@@ -112,13 +110,13 @@ internal object PredicateSimplifier {
         else -> build(operands)
     }
 
-    // Time best O(1) on the first difference, worst O(k) for the same operands; memory O(1).
+    // Time: best O(1), average O(k), worst O(k); memory: O(1).
     private fun isSame(operands: List<Predicate<*, *>>, original: List<Predicate<*, *>>) = when {
         operands.size != original.size -> false
         else -> operands.indices.all { index -> operands[index] === original[index] }
     }
 
-    // Time beside its operands best O(1), worst O(s) to compare equal ones of size s; memory O(1).
+    // Time: best O(1), average O(1), worst O(s); memory: O(1).
     private fun <T, U> simplify(predicate: ExclusiveDisjunction<T, U>): Predicate<T, U> {
         val left = simplify(predicate.left)
         val right = simplify(predicate.right)
@@ -135,7 +133,7 @@ internal object PredicateSimplifier {
         }
     }
 
-    // Time beside its operands best O(1), worst O(s) to compare equal ones of size s; memory O(1).
+    // Time: best O(1), average O(1), worst O(s); memory: O(1).
     private fun <T, U> simplify(predicate: Implication<T, U>): Predicate<T, U> {
         val antecedent = simplify(predicate.antecedent)
         val consequent = simplify(predicate.consequent)
@@ -151,7 +149,7 @@ internal object PredicateSimplifier {
         }
     }
 
-    // Time beside its operands best O(1), worst O(s) to compare equal ones of size s; memory O(1).
+    // Time: best O(1), average O(1), worst O(s); memory: O(1).
     private fun <T, U> simplify(predicate: Equivalence<T, U>): Predicate<T, U> {
         val left = simplify(predicate.left)
         val right = simplify(predicate.right)
@@ -168,7 +166,7 @@ internal object PredicateSimplifier {
         }
     }
 
-    // Time O(1) and memory O(1) in any case; a predicate that knows its opposite gives it.
+    // Time: best O(1), average O(1), worst O(1); memory: O(1).
     private fun <T, U> negate(
         predicate: Predicate<T, U>,
         wrap: (Predicate<T, U>) -> Predicate<T, U> = { plain -> Negation(plain) },
@@ -181,7 +179,7 @@ internal object PredicateSimplifier {
         else -> wrap(predicate)
     }
 
-    // Time best O(1) on the first complement, average O(k), worst O(k^2) on hash collisions; memory O(k).
+    // Time: best O(1), average O(k), worst O(k^2); memory: O(k).
     private fun <T, U> hasComplement(operands: Set<Predicate<T, U>>) = operands.any { operand ->
         negate(operand) in operands
     }
