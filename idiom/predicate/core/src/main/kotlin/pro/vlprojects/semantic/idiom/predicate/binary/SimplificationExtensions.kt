@@ -139,14 +139,8 @@ private fun <T, U> conjoin(simplifiedOperands: Sequence<Predicate<T, U>>): Predi
     }
 
     return when {
-        uniqueOperands.hasComplementaryPair() -> {
-            Never
-        }
-        else -> {
-            uniqueOperands
-                .reduceDisjunctions()
-                .let { remaining -> Predicate.allOf(remaining) }
-        }
+        uniqueOperands.hasComplementaryPair() -> Never
+        else -> uniqueOperands.reduceDisjunctions().let { remaining -> Predicate.allOf(remaining) }
     }
 }
 
@@ -164,14 +158,8 @@ private fun <T, U> disjoin(simplifiedOperands: Sequence<Predicate<T, U>>): Predi
     }
 
     return when {
-        uniqueOperands.hasComplementaryPair() -> {
-            Always
-        }
-        else -> {
-            uniqueOperands
-                .reduceConjunctions()
-                .let { remaining -> Predicate.anyOf(remaining) }
-        }
+        uniqueOperands.hasComplementaryPair() -> Always
+        else -> uniqueOperands.reduceConjunctions().let { remaining -> Predicate.anyOf(remaining) }
     }
 }
 

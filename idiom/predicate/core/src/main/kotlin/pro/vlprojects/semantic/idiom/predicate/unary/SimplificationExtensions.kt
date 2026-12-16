@@ -163,17 +163,9 @@ private fun <T> conjoin(simplifiedOperands: Sequence<Predicate<T>>): Predicate<T
         .mergeProjections(::conjoin)
 
     return when {
-        merged.size < uniqueOperands.size -> {
-            conjoin(merged.asSequence())
-        }
-        uniqueOperands.hasComplementaryPair() -> {
-            Never
-        }
-        else -> {
-            uniqueOperands
-                .reduceDisjunctions()
-                .let { remaining -> Predicate.allOf(remaining) }
-        }
+        merged.size < uniqueOperands.size -> conjoin(merged.asSequence())
+        uniqueOperands.hasComplementaryPair() -> Never
+        else -> uniqueOperands.reduceDisjunctions().let { remaining -> Predicate.allOf(remaining) }
     }
 }
 
@@ -195,17 +187,9 @@ private fun <T> disjoin(simplifiedOperands: Sequence<Predicate<T>>): Predicate<T
         .mergeProjections(::disjoin)
 
     return when {
-        merged.size < uniqueOperands.size -> {
-            disjoin(merged.asSequence())
-        }
-        uniqueOperands.hasComplementaryPair() -> {
-            Always
-        }
-        else -> {
-            uniqueOperands
-                .reduceConjunctions()
-                .let { remaining -> Predicate.anyOf(remaining) }
-        }
+        merged.size < uniqueOperands.size -> disjoin(merged.asSequence())
+        uniqueOperands.hasComplementaryPair() -> Always
+        else -> uniqueOperands.reduceConjunctions().let { remaining -> Predicate.anyOf(remaining) }
     }
 }
 
