@@ -3,7 +3,7 @@ package pro.vlprojects.semantic.idiom.predicate.binary.composite
 import pro.vlprojects.semantic.idiom.predicate.binary.Predicate
 import pro.vlprojects.semantic.idiom.predicate.binary.describeOperand
 
-internal data class Negation<in T, in U>(val operand: Predicate<T, U>) : CompositePredicate<T, U>() {
+internal class Negation<in T, in U>(val operand: Predicate<T, U>) : CompositePredicate<T, U>() {
 
     override val operands = listOf(operand)
 

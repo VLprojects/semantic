@@ -70,6 +70,21 @@ class CompositePredicateTests {
     }
 
     @Test
+    fun `connectives of the same operands differ in their hashes`() {
+        val hashes = listOf(
+            isActive and isVerified,
+            isActive or isVerified,
+            isActive xor isVerified,
+            isActive iff isVerified,
+            isActive implies isVerified,
+        )
+            .map { predicate -> predicate.hashCode() }
+
+        assertEquals(hashes.size, hashes.toSet().size)
+        assertNotEquals(isActive.hashCode(), (!isActive).hashCode())
+    }
+
+    @Test
     fun `connectives of the same operands are equal whatever their order`() {
         assertEquals(isActive and isVerified, isVerified and isActive)
         assertEquals(isActive or isVerified, isVerified or isActive)
