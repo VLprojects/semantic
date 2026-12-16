@@ -13,7 +13,9 @@ import pro.vlprojects.semantic.idiom.predicate.unary.standard.Never
 import pro.vlprojects.semantic.idiom.predicate.unary.standard.SubtypeOf
 import kotlin.reflect.KClass
 
-// Complexity: k operands once a nested join unfolds into its own.
+/**
+ * - k: operands once a nested join unfolds into its own
+ */
 public abstract class PredicateFactory {
 
     public fun <T> always(): Predicate<T> = Always

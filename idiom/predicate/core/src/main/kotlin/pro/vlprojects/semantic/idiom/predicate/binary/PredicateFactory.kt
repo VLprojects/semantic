@@ -6,7 +6,9 @@ import pro.vlprojects.semantic.idiom.predicate.binary.decorated.NamedPredicate
 import pro.vlprojects.semantic.idiom.predicate.binary.standard.Always
 import pro.vlprojects.semantic.idiom.predicate.binary.standard.Never
 
-// Complexity: k operands once a nested join unfolds into its own.
+/**
+ * - k: operands once a nested join unfolds into its own
+ */
 public abstract class PredicateFactory {
 
     public fun <T, U> always(): Predicate<T, U> = Always

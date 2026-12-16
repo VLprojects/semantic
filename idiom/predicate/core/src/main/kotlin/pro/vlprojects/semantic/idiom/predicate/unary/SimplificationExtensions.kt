@@ -16,10 +16,16 @@ import pro.vlprojects.semantic.idiom.predicate.unary.standard.IsNull
 import pro.vlprojects.semantic.idiom.predicate.unary.standard.Membership
 import pro.vlprojects.semantic.idiom.predicate.unary.standard.Never
 
-// Complexity: n nodes of the tree, k operands of a join, m operands of a nested join, s nodes of an operand,
-// v values of the leaves, g projections of one property.
-
-// Time: best O(1), average O(n), worst O(n^2); memory: best O(1), worst O(n).
+/**
+ * Time: best O(1), average O(n), worst O(n^2); memory: best O(1), worst O(n).
+ *
+ * - n: nodes of the tree
+ * - k: operands of a join
+ * - m: operands of a nested join
+ * - s: nodes of an operand
+ * - v: values of the leaves
+ * - g: projections of one property
+ */
 public fun <T> Predicate<T>.simplify(): Predicate<T> = when (this) {
     is Conjunction -> simplify()
     is Disjunction -> simplify()

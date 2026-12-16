@@ -11,9 +11,14 @@ import pro.vlprojects.semantic.idiom.predicate.binary.decorated.NamedPredicate
 import pro.vlprojects.semantic.idiom.predicate.binary.standard.Always
 import pro.vlprojects.semantic.idiom.predicate.binary.standard.Never
 
-// Complexity: n nodes of the tree, k operands of a join, m operands of a nested join, s nodes of an operand.
-
-// Time: best O(1), average O(n), worst O(n^2); memory: best O(1), worst O(n).
+/**
+ * Time: best O(1), average O(n), worst O(n^2); memory: best O(1), worst O(n).
+ *
+ * - n: nodes of the tree
+ * - k: operands of a join
+ * - m: operands of a nested join
+ * - s: nodes of an operand
+ */
 public fun <T, U> Predicate<T, U>.simplify(): Predicate<T, U> = when (this) {
     is Conjunction -> simplify()
     is Disjunction -> simplify()
