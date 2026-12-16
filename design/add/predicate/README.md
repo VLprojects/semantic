@@ -7,6 +7,7 @@ prints. Plain Kotlin; the order-free equality of a list comes from
 
 - [Why](#why)
 - [Quick start](#quick-start)
+- [Examples](#examples)
 - [Packages](#packages)
 - [Predicate](#predicate)
 - [Factories and ready predicates](#factories-and-ready-predicates)
@@ -61,6 +62,185 @@ canWithdraw.evaluate(account)
 accounts.filter(canWithdraw)
 println(canWithdraw)
 // unnamed predicate [isActive and isVerified and balance isPositive]
+```
+
+## Examples
+
+A predicate fits where a condition of a domain is written more than once or
+read by a person: the rules of a model, a check in a service, a filter of a
+batch, a rule assembled from settings, a test. The examples share one model:
+
+```kotlin
+class Account(
+    val id: AccountId,
+    val status: Status,
+    val currency: Currency,
+    val balance: BigDecimal,
+    val dailyLimit: BigDecimal,
+    val verifiedAt: Instant?,
+    val closedAt: Instant?,
+)
+```
+
+### Rules of a model in one place
+
+Each rule is declared once, named by its property, and the composite rules
+are built from the simple ones:
+
+```kotlin
+object AccountRules {
+
+    val isActive by Predicate.equalTo(Status.ACTIVE).on(Account::status)
+    val isBlocked by Predicate.equalTo(Status.BLOCKED).on(Account::status)
+    val isVerified by Predicate.notNullValue().on(Account::verifiedAt)
+    val hasMoney by Predicate<BigDecimal> { amount -> amount.signum() > 0 }.on(Account::balance)
+    val isMajor by Predicate.oneOf(RUB, USD, EUR).on(Account::currency)
+
+    val canWithdraw by isActive and isVerified and hasMoney
+}
+```
+
+The examples below import the rules of `AccountRules`.
+
+```kotlin
+println(AccountRules.isVerified)
+// isVerified predicate [verifiedAt is not null]
+println(AccountRules.canWithdraw)
+// canWithdraw predicate [isActive and isVerified and hasMoney]
+```
+
+### A check in a service
+
+A failed check names the rule it broke, so the log says why without a
+debugger:
+
+```kotlin
+fun withdraw(account: Account, amount: BigDecimal) {
+    check(canWithdraw(account)) { "Account cannot withdraw, [id: ${account.id}, rule: $canWithdraw]" }
+    // ...
+}
+```
+
+The rule does not say which of its parts failed; a list of rules does:
+
+```kotlin
+val rules = listOf(isActive, isVerified, hasMoney)
+val failed = rules.filterNot { rule -> rule(account) }
+
+log.info("Withdrawal is refused, [id: ${account.id}, failed: $failed]")
+// Withdrawal is refused, [id: 42, failed: [isVerified predicate [verifiedAt is not null]]]
+```
+
+A rule chooses a branch as any `Boolean` does:
+
+```kotlin
+val fee = when {
+    isMajor(account) -> Fee.STANDARD
+    else -> Fee.CONVERSION
+}
+
+account.takeIf(canWithdraw)?.let(::withdrawAll)
+```
+
+### A batch
+
+The functions of the standard library take a predicate as a lambda:
+
+```kotlin
+val (toNotify, skipped) = accounts.split(isActive and !hasMoney)
+
+val majorIds = accounts
+    .asSequence()
+    .filter(isMajor)
+    .map(Account::id)
+    .toList()
+
+val activeById = accountsById.filterValues(isActive)
+
+pending.removeAll(isBlocked)
+```
+
+### A rule from settings
+
+Rules switched on by settings join into one; `simplify()` drops the
+`always()` of a switched-off rule, so the log shows only what applies:
+
+```kotlin
+fun eligibility(settings: EligibilitySettings): Predicate<Account> {
+    val currency = when {
+        settings.currencies.isEmpty() -> Predicate.always<Account>()
+        else -> Predicate.oneOf(settings.currencies).on(Account::currency)
+    }
+    val verification = when {
+        settings.requiresVerification -> isVerified
+        else -> Predicate.always<Account>()
+    }
+
+    return (isActive and currency and verification).simplify()
+}
+
+println(eligibility(EligibilitySettings(currencies = emptyList(), requiresVerification = false)))
+// isActive predicate [status is equal to ACTIVE]
+println(eligibility(EligibilitySettings(currencies = listOf(RUB, USD), requiresVerification = true)))
+// unnamed predicate [isActive and currency is in (RUB, USD) and isVerified]
+```
+
+A list of rules of any length joins with `allOf` or `anyOf`:
+
+```kotlin
+val rule = buildList {
+    add(isActive)
+    if (settings.requiresVerification) add(isVerified)
+    if (settings.currencies.isNotEmpty()) add(Predicate.oneOf(settings.currencies).on(Account::currency))
+}.let(Predicate.Factory::allOf)
+```
+
+### Types and nullable values
+
+`instanceOf` checks the class of a value, `subtypeOf` a class itself, as a
+scan of the classpath finds it:
+
+```kotlin
+val isCorporateDebtor = Predicate.instanceOf<CorporateAccount>() and !hasMoney
+
+val eventTypes = scannedTypes.filter(Predicate.subtypeOf<DomainEvent>())
+```
+
+`nullValue()` and `notNullValue()` take a value of any type, so they check an
+optional property with no lambda:
+
+```kotlin
+val isClosed by Predicate.notNullValue().on(Account::closedAt)
+```
+
+### A pair of values
+
+A rule of two values takes both at once, as a payment takes an account and
+an amount; `and` and `by` come from `predicate.binary`:
+
+```kotlin
+val hasEnoughMoney by BinaryPredicate<Account, BigDecimal> { account, amount -> account.balance >= amount }
+val isWithinLimit by BinaryPredicate<Account, BigDecimal> { account, amount -> amount <= account.dailyLimit }
+
+val canPay = hasEnoughMoney and isWithinLimit
+
+val payable = payments.filter { payment -> canPay(account, payment.amount) }
+```
+
+### Tests
+
+A rule equals the rule of the same parts, so a test compares the rule a
+factory built with the one expected, and its string with the text a log
+will show:
+
+```kotlin
+@Test
+fun `eligibility checks the status and the verification`() {
+    val rule = eligibility(EligibilitySettings(currencies = emptyList(), requiresVerification = true))
+
+    assertEquals(isActive and isVerified, rule)
+    assertEquals("unnamed predicate [isActive and isVerified]", rule.toString())
+}
 ```
 
 ## Packages
