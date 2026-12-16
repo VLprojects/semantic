@@ -29,7 +29,6 @@ fun module(name: String, directory: String) {
 
 module("semantic-helper", "idiom/helper/core")
 module("semantic-format", "idiom/format/core")
-module("semantic-idiom-predicate", "idiom/predicate/core")
 
 module("semantic-type", "type/simple/core")
 module("semantic-type-jackson", "type/simple/jackson")
@@ -63,7 +62,7 @@ module("semantic-ddd-spring-boot", "design/ddd/spring-boot/autoconfigure")
 module("semantic-ddd-spring-boot-starter-jpa", "design/ddd/spring-boot/starter/jpa")
 module("semantic-ddd-spring-boot-starter-mongodb", "design/ddd/spring-boot/starter/mongodb")
 module("semantic-dbc", "design/dbc/core")
-module("semantic-algebra", "design/algebra/core")
+module("semantic-design-add-predicate", "design/add/predicate/core")
 module("semantic-pattern", "design/pattern/core")
 module("semantic-pattern-spring", "design/pattern/spring/core")
 

@@ -1,7 +1,0 @@
-package pro.vlprojects.semantic.idiom.predicate.unary.standard
-
-internal data object Never : StandardPredicate<Any?>() {
-    override val expression = "never"
-
-    override fun evaluate(target: Any?): Boolean = false
-}

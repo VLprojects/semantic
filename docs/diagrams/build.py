@@ -292,10 +292,8 @@ TREE = [
 		]))],
 	])])],
 	[("design", "approaches to designing a model", [
-		("algebra", "algebraic abstractions: the laws an operation obeys", [
-			[(1, ("blue", "design/algebra/core", "semantic-algebra", "orders and structures with their laws", [
-				("relation", "orders, equivalence"), ("structure", "monoids, groups"),
-			]))],
+		("add", "algebra-driven design: operations described by their laws", [
+			[(1, ("blue", "design/add/predicate/core", "semantic-design-add-predicate", "predicates and the connectives that join them"))],
 		]),
 		("dbc", "design by contract: what a call and a type guarantee", [
 			[(1, ("blue", "design/dbc/core", "semantic-dbc", "contracts checked at run time", [
@@ -333,7 +331,6 @@ TREE = [
 			("text", "symbols and words", ["predicate", "sanitizing", "transforming"]),
 			("number", "sign, safe narrowing"), ("time", "durations, periods"),
 		]))],
-		[(1, ("blue", "idiom/predicate/core", "semantic-idiom-predicate", "predicates and the connectives that join them"))],
 	])])],
 	[
 		("math", "computations over numbers", [(None, None, [

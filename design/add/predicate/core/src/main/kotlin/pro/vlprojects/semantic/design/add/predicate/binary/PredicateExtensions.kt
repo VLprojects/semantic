@@ -1,0 +1,35 @@
+package pro.vlprojects.semantic.design.add.predicate.binary
+
+import pro.vlprojects.semantic.design.add.predicate.binary.composite.Equivalence
+import pro.vlprojects.semantic.design.add.predicate.binary.composite.ExclusiveDisjunction
+import pro.vlprojects.semantic.design.add.predicate.binary.composite.Implication
+import pro.vlprojects.semantic.design.add.predicate.binary.composite.Negation
+import pro.vlprojects.semantic.design.add.predicate.binary.standard.Always
+import pro.vlprojects.semantic.design.add.predicate.binary.standard.Never
+import kotlin.properties.ReadOnlyProperty
+import kotlin.reflect.KProperty
+
+public fun Predicate<*, *>.isAlways(): Boolean = this === Always
+
+public fun Predicate<*, *>.isNever(): Boolean = this === Never
+
+public infix fun <T, U> Predicate<T, U>.and(other: Predicate<T, U>): Predicate<T, U> = Predicate.allOf(this, other)
+
+public infix fun <T, U> Predicate<T, U>.or(other: Predicate<T, U>): Predicate<T, U> = Predicate.anyOf(this, other)
+
+public infix fun <T, U> Predicate<T, U>.xor(other: Predicate<T, U>): Predicate<T, U> = ExclusiveDisjunction(this, other)
+
+public infix fun <T, U> Predicate<T, U>.implies(other: Predicate<T, U>): Predicate<T, U> = Implication(this, other)
+
+public infix fun <T, U> Predicate<T, U>.iff(other: Predicate<T, U>): Predicate<T, U> = Equivalence(this, other)
+
+public operator fun <T, U> Predicate<T, U>.not(): Predicate<T, U> = Negation(this)
+
+public operator fun <T, U> Predicate<T, U>.provideDelegate(
+    thisRef: Any?,
+    property: KProperty<*>,
+): ReadOnlyProperty<Any?, Predicate<T, U>> {
+    val named = Predicate.named(property.name, this)
+
+    return ReadOnlyProperty { _, _ -> named }
+}
