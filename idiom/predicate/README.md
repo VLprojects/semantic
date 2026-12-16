@@ -13,8 +13,10 @@ from `semantic-helper`.
 
 `Predicate` stays a `fun interface`, so any lambda is one. What the factories
 and the connectives build are internal classes of three sealed hierarchies,
-as the private classes of `Predicates` in Guava: a user sees only `Predicate`,
-and every one of them prints itself and knows its equal. A predicate is set
+as the private classes of `Predicates` in Guava: a user sees only `Predicate`.
+The roots of the three extend `AbstractPredicate`, which requires `equals`,
+`hashCode` and `toString`, so every one of them prints itself and knows its
+equal. A predicate is set
 apart by how it answers: by itself, from the answers of other predicates, or
 with the answer of the one it holds.
 
