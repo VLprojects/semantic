@@ -7,7 +7,7 @@ becomes a method that holds for any instance. Plain Kotlin, no dependencies.
 | Package | What is there |
 | --- | --- |
 | `structure.operation` | `UnaryOperation`, `BinaryOperation` and its properties `AssociativeOperation`, `CommutativeOperation`, `IdempotentOperation` |
-| `structure.group` | `Semigroup`, `Monoid` and its factory `of` |
+| `structure.group` | `Semigroup`, `CommutativeSemigroup`, `Band`, `Monoid` and its factory `of` |
 
 ## Operations
 
@@ -89,6 +89,28 @@ addition.over(listOf(1, 2, 3))
 // 6
 ```
 
+## Commutative semigroup and band
+
+A semigroup with one more property of its operation is a structure of its
+own, an operation with both laws:
+
+| Structure | Laws | Example |
+| --- | --- | --- |
+| `CommutativeSemigroup` | associative, commutative | addition, `max` |
+| `Band` | associative, idempotent | the first operand, `a · b = a` |
+
+```kotlin
+val first = Band<Int> { left, _ -> left }
+
+first.over(3, 1, 2)
+// 3
+first.repeat(times = 1_000_000).over(7)
+// 7, with no operation
+```
+
+Associativity and idempotence give `repeat` two ways; a band takes the one of
+idempotence, the operand itself, as it is faster.
+
 ## Monoid
 
 A monoid `(S, ·, e)` is a semigroup with a neutral element:
@@ -112,7 +134,7 @@ from it, and gives it for an empty one where a semigroup rejects it.
 
 ## Planned
 
-- `structure.group`: `CommutativeSemigroup`, `CommutativeMonoid`, `Group`, `AbelianGroup`, `Band`, `Semilattice`, `BoundedSemilattice`.
+- `structure.group`: `CommutativeMonoid`, `Group`, `AbelianGroup`, `Semilattice`, `BoundedSemilattice`.
 - `structure.lattice`: `Lattice`, `BoundedLattice`, `DistributiveLattice`, `BooleanAlgebra`.
 - `structure.ring`: `Semiring`, `Ring`, `CommutativeRing`, `Field`.
 - `structure.action`: `Torsor`, `Module`, `VectorSpace`.
