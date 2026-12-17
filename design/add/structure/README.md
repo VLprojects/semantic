@@ -11,7 +11,7 @@ from [`semantic-collection`](../../../idiom/collection/README.md).
 | `structure.group` | `Semigroup`, `CommutativeSemigroup`, `Band`, `Semilattice`, `BoundedSemilattice`, `Monoid`, `CommutativeMonoid`, `Group`, `AbelianGroup` and their factories `of`; `neutral` of the monoid in context |
 | `structure.lattice` | `Lattice`, `BoundedLattice`, `DistributiveLattice`, `BooleanAlgebra` |
 | `structure.ring` | `Semiring`, `Ring`, `CommutativeRing`, `Field` |
-| `structure.action` | `Module`, `Torsor` |
+| `structure.action` | `Module`, `VectorSpace`, `Algebra`, `Torsor` |
 
 ## Operations
 
@@ -574,7 +574,18 @@ time.difference(finishedAt, startedAt) // how long it took
 time.shift.over(Duration.ofDays(30), issuedAt) // the expiry
 ```
 
+## Vector space and algebra
+
+| Structure | Is | Example |
+| --- | --- | --- |
+| `VectorSpace` | `Module` whose scalars form a `Field` | points of a plane, budgets scaled by a share |
+| `Algebra` | `Module` over a `CommutativeRing` that is a `Ring` too, `r • (a · b) = (r • a) · b` | square matrices, polynomials, complex numbers |
+
+In a vector space a scaling by `r ≠ 0` is undone by `r⁻¹`, so it loses nothing.
+In an algebra vectors are also multiplied, and scalars pass through a product:
+`(r • a) · (s • b) = (r · s) • (a · b)`. A Boolean algebra seen as a ring is an
+algebra over `{0, 1}`.
+
 ## Planned
 
-- `structure.action`: `VectorSpace`, `Algebra`.
 - Instances for the standard types.

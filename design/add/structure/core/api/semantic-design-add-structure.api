@@ -1,3 +1,13 @@
+public abstract interface class pro/vlprojects/semantic/design/add/structure/action/Algebra : pro/vlprojects/semantic/design/add/structure/action/Module, pro/vlprojects/semantic/design/add/structure/ring/Ring {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/action/Algebra$Factory;
+	public abstract fun getScalars ()Lpro/vlprojects/semantic/design/add/structure/ring/CommutativeRing;
+	public synthetic fun getScalars ()Lpro/vlprojects/semantic/design/add/structure/ring/Ring;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/action/Algebra$Factory {
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/ring/CommutativeRing;Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;Lpro/vlprojects/semantic/design/add/structure/group/Monoid;Lpro/vlprojects/semantic/design/add/structure/operation/Action;)Lpro/vlprojects/semantic/design/add/structure/action/Algebra;
+}
+
 public abstract interface class pro/vlprojects/semantic/design/add/structure/action/Module {
 	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/action/Module$Factory;
 	public abstract fun getAddition ()Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;
@@ -18,6 +28,16 @@ public abstract interface class pro/vlprojects/semantic/design/add/structure/act
 
 public final class pro/vlprojects/semantic/design/add/structure/action/Torsor$Factory {
 	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/Group;Lpro/vlprojects/semantic/design/add/structure/operation/Action;Lkotlin/jvm/functions/Function2;)Lpro/vlprojects/semantic/design/add/structure/action/Torsor;
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/structure/action/VectorSpace : pro/vlprojects/semantic/design/add/structure/action/Module {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/action/VectorSpace$Factory;
+	public abstract fun getScalars ()Lpro/vlprojects/semantic/design/add/structure/ring/Field;
+	public synthetic fun getScalars ()Lpro/vlprojects/semantic/design/add/structure/ring/Ring;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/action/VectorSpace$Factory {
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/ring/Field;Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;Lpro/vlprojects/semantic/design/add/structure/operation/Action;)Lpro/vlprojects/semantic/design/add/structure/action/VectorSpace;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/group/AbelianGroup : pro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid, pro/vlprojects/semantic/design/add/structure/group/Group {
