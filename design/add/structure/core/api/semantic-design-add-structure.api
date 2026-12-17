@@ -3,6 +3,7 @@ public abstract interface class pro/vlprojects/semantic/design/add/structure/gro
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/group/CommutativeSemigroup : pro/vlprojects/semantic/design/add/structure/group/Semigroup, pro/vlprojects/semantic/design/add/structure/operation/CommutativeOperation {
+	public fun over (Ljava/util/Map;)Ljava/lang/Object;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/group/Monoid : pro/vlprojects/semantic/design/add/structure/group/Semigroup {

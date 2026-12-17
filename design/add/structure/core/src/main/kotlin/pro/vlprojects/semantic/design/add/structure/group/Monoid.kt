@@ -2,10 +2,20 @@ package pro.vlprojects.semantic.design.add.structure.group
 
 import pro.vlprojects.semantic.design.add.structure.operation.AssociativeOperation
 
+/**
+ * Monoid `(S, ·, e)` is an algebraic structure: a [Semigroup] with a neutral element,
+ * `e · a = a · e = a`. Examples: addition with `0`, multiplication with `1`, concatenation with
+ * the empty string.
+ *
+ * Consequence: a fold of no operands has a value, the neutral element, so Monoid folds from it and
+ * gives it for an empty collection where Semigroup rejects it. Monoid holds a value besides its
+ * operation, so it is built by [Factory.of].
+ */
 public interface Monoid<A> : Semigroup<A> {
 
     public val neutral: A
 
+    /** Folds [operands] from the neutral element; no operands give it. */
     override fun over(operands: Iterable<A>): A = operands.fold(neutral, this)
 
     public companion object Factory {
