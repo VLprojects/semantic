@@ -49,6 +49,10 @@ public final class pro/vlprojects/semantic/design/add/structure/group/Monoid$Fac
 	public final fun of (Lpro/vlprojects/semantic/design/add/structure/operation/AssociativeOperation;Ljava/lang/Object;)Lpro/vlprojects/semantic/design/add/structure/group/Monoid;
 }
 
+public final class pro/vlprojects/semantic/design/add/structure/group/MonoidContextKt {
+	public static final fun neutral (Lpro/vlprojects/semantic/design/add/structure/group/Monoid;)Ljava/lang/Object;
+}
+
 public abstract interface class pro/vlprojects/semantic/design/add/structure/group/Semigroup : pro/vlprojects/semantic/design/add/structure/operation/AssociativeOperation {
 }
 
@@ -109,6 +113,12 @@ public abstract interface class pro/vlprojects/semantic/design/add/structure/ope
 	public fun over (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 	public fun over ([Ljava/lang/Object;)Ljava/lang/Object;
 	public fun repeat (I)Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/operation/BinaryOperationContextKt {
+	public static final fun over (Lpro/vlprojects/semantic/design/add/structure/operation/BinaryOperation;Ljava/lang/Iterable;)Ljava/lang/Object;
+	public static final fun over (Lpro/vlprojects/semantic/design/add/structure/operation/BinaryOperation;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+	public static final fun over (Lpro/vlprojects/semantic/design/add/structure/operation/BinaryOperation;[Ljava/lang/Object;)Ljava/lang/Object;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/CommutativeOperation : pro/vlprojects/semantic/design/add/structure/operation/BinaryOperation {
