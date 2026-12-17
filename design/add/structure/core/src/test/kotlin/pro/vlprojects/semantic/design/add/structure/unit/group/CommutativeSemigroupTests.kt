@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
-import pro.vlprojects.semantic.design.add.structure.collection.Multiset
+import pro.vlprojects.semantic.collection.Multiset
 import pro.vlprojects.semantic.design.add.structure.group.CommutativeSemigroup
 
 class CommutativeSemigroupTests {

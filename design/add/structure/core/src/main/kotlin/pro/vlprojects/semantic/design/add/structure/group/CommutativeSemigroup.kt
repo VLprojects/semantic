@@ -1,7 +1,7 @@
 package pro.vlprojects.semantic.design.add.structure.group
 
-import pro.vlprojects.semantic.design.add.structure.collection.Multiset
-import pro.vlprojects.semantic.design.add.structure.collection.toMultiset
+import pro.vlprojects.semantic.collection.Multiset
+import pro.vlprojects.semantic.collection.extension.toMultiset
 import pro.vlprojects.semantic.design.add.structure.operation.CommutativeOperation
 
 /**
@@ -37,9 +37,11 @@ public fun interface CommutativeSemigroup<A> : Semigroup<A>, CommutativeOperatio
      * price takes about forty operations.
      *
      * At least one element is required. A list with repeats is counted by [toMultiset] first only when
-     * the operation costs more than hashing an element.
+     * the operation costs more than hashing an element. A multiset passed as an `Iterable` goes to
+     * `over(Iterable)` and is folded occurrence by occurrence, in `n - 1` operations.
      */
-    public fun over(multiset: Multiset<A>): A = multiset.counts
+    public fun over(multiset: Multiset<A>): A = multiset
+        .entries
         .map { (element, count) ->
             when (count) {
                 1 -> element

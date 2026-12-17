@@ -2,12 +2,12 @@
 
 Algebraic structures: the vocabulary of algebra-driven design. A structure is
 a set with operations, and the operations obey laws; what follows from a law
-becomes a method that holds for any instance. Plain Kotlin, no dependencies.
+becomes a method that holds for any instance. Plain Kotlin; the multiset comes
+from [`semantic-collection`](../../../idiom/collection/README.md).
 
 | Package | What is there |
 | --- | --- |
 | `structure.operation` | `UnaryOperation`, `BinaryOperation` and its properties `AssociativeOperation`, `CommutativeOperation`, `IdempotentOperation` |
-| `structure.collection` | `Multiset`, elements with their counts, and `toMultiset` |
 | `structure.group` | `Semigroup`, `CommutativeSemigroup`, `Band`, `Monoid` and its factory `of` |
 
 ## Operations
