@@ -2,8 +2,25 @@ public abstract interface class pro/vlprojects/semantic/design/add/structure/gro
 	public fun repeat (I)Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;
 }
 
+public abstract interface class pro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid : pro/vlprojects/semantic/design/add/structure/group/CommutativeSemigroup, pro/vlprojects/semantic/design/add/structure/group/Monoid {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid$Factory;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid$Factory {
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/CommutativeSemigroup;Ljava/lang/Object;)Lpro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid;
+}
+
 public abstract interface class pro/vlprojects/semantic/design/add/structure/group/CommutativeSemigroup : pro/vlprojects/semantic/design/add/structure/group/Semigroup, pro/vlprojects/semantic/design/add/structure/operation/CommutativeOperation {
 	public fun over (Lpro/vlprojects/semantic/collection/Multiset;)Ljava/lang/Object;
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/structure/group/Group : pro/vlprojects/semantic/design/add/structure/group/Monoid {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/group/Group$Factory;
+	public abstract fun getInverse ()Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/group/Group$Factory {
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/operation/AssociativeOperation;Ljava/lang/Object;Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;)Lpro/vlprojects/semantic/design/add/structure/group/Group;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/group/Monoid : pro/vlprojects/semantic/design/add/structure/group/Semigroup {
@@ -17,6 +34,10 @@ public final class pro/vlprojects/semantic/design/add/structure/group/Monoid$Fac
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/group/Semigroup : pro/vlprojects/semantic/design/add/structure/operation/AssociativeOperation {
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/structure/group/Semilattice : pro/vlprojects/semantic/design/add/structure/group/Band, pro/vlprojects/semantic/design/add/structure/group/CommutativeSemigroup {
+	public fun over (Lpro/vlprojects/semantic/collection/Multiset;)Ljava/lang/Object;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/AssociativeOperation : pro/vlprojects/semantic/design/add/structure/operation/BinaryOperation {
