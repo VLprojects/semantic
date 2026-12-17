@@ -65,6 +65,12 @@ class RingTests {
 
         assertEquals(0L, counting.multiplication.over(listOf(2L, 0L, 5L, 7L)))
         assertEquals(1, operations)
+
+        operations = 0
+
+        assertEquals(0L, counting.multiplication.repeat(times = 1_000_000).over(0L))
+        assertEquals(0, operations)
+        assertEquals(8L, counting.multiplication.repeat(times = 2).over(2L))
     }
 
     private val integers = Ring.of(

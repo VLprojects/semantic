@@ -44,7 +44,8 @@ public interface Semiring<A> {
 
         /**
          * The [multiplication] it holds stops a product at the first zero, as `0 · a = a · 0 = 0`: no
-         * operation is made past it, at the cost of one `equals` per operand.
+         * operation is made past it, at the cost of one `equals` per operand, and a power of zero is zero
+         * with no operation.
          */
         public fun <A> of(addition: CommutativeMonoid<A>, multiplication: Monoid<A>): Semiring<A> =
             object : Semiring<A> {

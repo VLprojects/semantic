@@ -1,5 +1,6 @@
 package pro.vlprojects.semantic.design.add.structure.group
 
+import pro.vlprojects.semantic.design.add.structure.operation.UnaryOperation
 import pro.vlprojects.semantic.design.add.structure.operation.reduce
 
 internal fun <A> Monoid<A>.withZeroElement(zero: A): Monoid<A> {
@@ -16,6 +17,17 @@ internal fun <A> Monoid<A>.withZeroElement(zero: A): Monoid<A> {
             return when {
                 iterator.hasNext() -> iterator.reduce(this, zero)
                 else -> neutral
+            }
+        }
+
+        override fun repeat(times: Int): UnaryOperation<A> {
+            val repeated = monoid.repeat(times)
+
+            return UnaryOperation { operand ->
+                when (operand) {
+                    zero -> zero
+                    else -> repeated.over(operand)
+                }
             }
         }
     }
