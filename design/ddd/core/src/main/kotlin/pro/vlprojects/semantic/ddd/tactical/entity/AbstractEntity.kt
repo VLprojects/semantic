@@ -17,10 +17,6 @@ public abstract class AbstractEntity<E : Entity<E, I>, I : Identifier> : Entity<
     protected open val invariants: List<BusinessRule<E>>
         get() = emptyList()
 
-    protected fun assignVersion(version: Long) {
-        this.version = version
-    }
-
     protected fun E.change(mutation: E.() -> Unit): E = apply {
         mutation()
         invariants.check(this)
@@ -33,7 +29,7 @@ public abstract class AbstractEntity<E : Entity<E, I>, I : Identifier> : Entity<
         else -> identifier == (other as Entity<*, *>).identifier
     }
 
-    override fun hashCode(): Int = identifier.hashCode()
+    final override fun hashCode(): Int = identifier.hashCode()
 
     override fun toString(): String = "${this::class.simpleName} [entity][id: ${identifier.toString().abbreviated()}]"
 }

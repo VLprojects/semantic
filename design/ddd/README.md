@@ -17,14 +17,14 @@ Packages of `semantic-ddd`, under `pro.vlprojects.semantic.ddd`:
 | Package | What is there |
 | --- | --- |
 | `tactical.id` | `Identifier`, the marker of a key, and `Identifiable`; how a key holds its value is the choice of the service, `AbstractTyped` of `semantic-type` or a class of its own |
-| `tactical.entity` | `Entity` with its version, `Versioned`, and `AbstractEntity` to extend, equal by identifier, with the version set by `assignVersion` |
+| `tactical.entity` | `Entity` with its version, `Versioned`, and `AbstractEntity` to extend, equal by identifier |
 | `tactical.aggregate` | `AggregateRoot`, `Revision` of an aggregate, `AbstractAggregateRoot` that registers events and `BaseRevision` built of any aggregate |
 | `tactical.vo` | `ValueObject` |
 | `tactical.event` | `Event` with its `EventMeta`, built by `EventMeta.of<ItemAdded>(eventId)` with the current time and the class name in kebab case by default; `EventId`, the marker of the id of an event, which the service implements as it likes, and `AbstractEvent` to extend, equal by id |
 | `tactical.rule` | `BusinessRule` |
 | `tactical.specification` | `Specification` |
 | `tactical.specification.composite` | The parts a specification is composed of: `AllOf`, `AnyOf` and `Not` hold other specifications, `Always` and `Never` hold for every candidate and for none, `allOf` and `anyOf` combine any number of specifications |
-| `tactical.exception` | What the blocks raise, with no layer of the application in it: `EntityNotFoundException` and `AggregateNotFoundException` that keep the class of the entity and its identifier, `ConflictException` of an entity that clashes with its stored state, `BusinessRuleException` of a broken rule. Every one is open: a service extends one for an entity of its own and marks it with its layer |
+| `tactical.exception` | What the blocks raise, with no layer of the application in it: `EntityNotFoundException` and `AggregateNotFoundException` that keep the class of the entity and its identifier, `EntityAlreadyExistsException` and `AggregateAlreadyExistsException` of an entity whose identifier is already taken, `BusinessRuleException` of a broken rule. Every one is open: a service extends one for an entity of its own and marks it with its layer |
 | `dsl` | The ways to write the blocks down: `rule` builds a `BusinessRule`, `check` runs a list of them, `checkRule` checks a one-off condition |
 
 The strategic patterns, bounded contexts and the like, will get a `strategic`
