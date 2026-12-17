@@ -23,7 +23,8 @@ package pro.vlprojects.semantic.collection
 public class Multiset<A> private constructor(private val cardinality: Map<A, Int>) : AbstractCollection<A>() {
 
     /** All occurrences, `Int.MAX_VALUE` at most, as Guava `Multiset.size` saturates. */
-    override val size: Int = cardinality.values
+    override val size: Int = cardinality
+        .values
         .sumOf(Int::toLong)
         .coerceAtMost(Int.MAX_VALUE.toLong())
         .toInt()
