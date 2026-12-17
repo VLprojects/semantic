@@ -13,6 +13,17 @@ public abstract interface class pro/vlprojects/semantic/design/add/relation/Symm
 public abstract interface class pro/vlprojects/semantic/design/add/relation/TransitiveRelation : pro/vlprojects/semantic/design/add/relation/Relation {
 }
 
+public abstract interface class pro/vlprojects/semantic/design/add/relation/equivalence/Equivalence : pro/vlprojects/semantic/design/add/relation/ReflexiveRelation, pro/vlprojects/semantic/design/add/relation/SymmetricRelation, pro/vlprojects/semantic/design/add/relation/TransitiveRelation {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/relation/equivalence/Equivalence$Factory;
+	public fun isEquivalent (Ljava/lang/Object;Ljava/lang/Object;)Z
+}
+
+public final class pro/vlprojects/semantic/design/add/relation/equivalence/Equivalence$Factory {
+	public final fun by (Lkotlin/jvm/functions/Function1;)Lpro/vlprojects/semantic/design/add/relation/equivalence/Equivalence;
+	public final fun equality ()Lpro/vlprojects/semantic/design/add/relation/equivalence/Equivalence;
+	public final fun identity ()Lpro/vlprojects/semantic/design/add/relation/equivalence/Equivalence;
+}
+
 public final class pro/vlprojects/semantic/design/add/relation/order/PartialComparison : java/lang/Enum {
 	public static final field EQUAL Lpro/vlprojects/semantic/design/add/relation/order/PartialComparison;
 	public static final field GREATER Lpro/vlprojects/semantic/design/add/relation/order/PartialComparison;
@@ -34,5 +45,23 @@ public abstract interface class pro/vlprojects/semantic/design/add/relation/orde
 	public fun isGreaterOrEqual (Ljava/lang/Object;Ljava/lang/Object;)Z
 	public fun isLess (Ljava/lang/Object;Ljava/lang/Object;)Z
 	public fun isLessOrEqual (Ljava/lang/Object;Ljava/lang/Object;)Z
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/relation/order/TotalOrder : java/util/Comparator, pro/vlprojects/semantic/design/add/relation/order/PartialOrder {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/relation/order/TotalOrder$Factory;
+	public fun invoke (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Boolean;
+	public synthetic fun invoke (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+	public fun isBetween (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z
+	public fun isComparable (Ljava/lang/Object;Ljava/lang/Object;)Z
+	public fun isEquivalent (Ljava/lang/Object;Ljava/lang/Object;)Z
+	public fun isGreater (Ljava/lang/Object;Ljava/lang/Object;)Z
+	public fun isLess (Ljava/lang/Object;Ljava/lang/Object;)Z
+	public fun max (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+	public fun min (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+	public fun partialCompare (Ljava/lang/Object;Ljava/lang/Object;)Lpro/vlprojects/semantic/design/add/relation/order/PartialComparison;
+}
+
+public final class pro/vlprojects/semantic/design/add/relation/order/TotalOrder$Factory {
+	public final fun of (Ljava/util/Comparator;)Lpro/vlprojects/semantic/design/add/relation/order/TotalOrder;
 }
 
