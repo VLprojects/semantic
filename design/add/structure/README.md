@@ -608,6 +608,29 @@ shortest.addition.over(routes.map(shortest.multiplication::over)) // the length 
 
 Addition of a dioid has no inverse, so a dioid is never a `Ring`.
 
+## Kleene algebra
+
+| Structure | Is | Example |
+| --- | --- | --- |
+| `KleeneAlgebra` | `IdempotentSemiring` with a star `a* = 1 + a + a² + …`, the least solution of `x = 1 + a · x` | `(min, +)` with `a* = 0`, booleans with `a* = true`, regular languages |
+
+Square matrices over a Kleene algebra are a Kleene algebra too, and the star of
+the matrix of edges holds the best path between every pair of vertices. The star
+is the Floyd–Warshall method in `O(n³)`, and the dioid picks the question:
+
+```kotlin
+val shortest = KleeneAlgebra.of(
+    addition = BoundedSemilattice.of(operation = Semilattice<Double>(::minOf), neutral = Double.POSITIVE_INFINITY),
+    multiplication = Monoid.of(operation = Double::plus, neutral = 0.0),
+    star = UnaryOperation { 0.0 },
+)
+
+KleeneAlgebra.matrices(shortest, size = 3).star.over(roads) // the shortest distance between all cities
+```
+
+With `(max, min)` the same call finds the widest paths, with `(max, ·)` the most
+reliable ones, with booleans whether a path exists.
+
 ## Planned
 
 - Instances for the standard types.

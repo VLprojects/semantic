@@ -219,6 +219,16 @@ public final class pro/vlprojects/semantic/design/add/structure/ring/IdempotentS
 	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/BoundedSemilattice;Lpro/vlprojects/semantic/design/add/structure/group/Monoid;)Lpro/vlprojects/semantic/design/add/structure/ring/IdempotentSemiring;
 }
 
+public abstract interface class pro/vlprojects/semantic/design/add/structure/ring/KleeneAlgebra : pro/vlprojects/semantic/design/add/structure/ring/IdempotentSemiring {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/ring/KleeneAlgebra$Factory;
+	public abstract fun getStar ()Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/ring/KleeneAlgebra$Factory {
+	public final fun matrices (Lpro/vlprojects/semantic/design/add/structure/ring/KleeneAlgebra;I)Lpro/vlprojects/semantic/design/add/structure/ring/KleeneAlgebra;
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/BoundedSemilattice;Lpro/vlprojects/semantic/design/add/structure/group/Monoid;Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;)Lpro/vlprojects/semantic/design/add/structure/ring/KleeneAlgebra;
+}
+
 public abstract interface class pro/vlprojects/semantic/design/add/structure/ring/Ring : pro/vlprojects/semantic/design/add/structure/ring/Semiring {
 	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/ring/Ring$Factory;
 	public abstract fun getAddition ()Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;
