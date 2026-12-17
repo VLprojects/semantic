@@ -1,5 +1,21 @@
+public abstract interface class pro/vlprojects/semantic/design/add/structure/group/AbelianGroup : pro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid, pro/vlprojects/semantic/design/add/structure/group/Group {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup$Factory;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/group/AbelianGroup$Factory {
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/CommutativeSemigroup;Ljava/lang/Object;Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;)Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;
+}
+
 public abstract interface class pro/vlprojects/semantic/design/add/structure/group/Band : pro/vlprojects/semantic/design/add/structure/group/Semigroup, pro/vlprojects/semantic/design/add/structure/operation/IdempotentOperation {
 	public fun repeat (I)Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/structure/group/BoundedSemilattice : pro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid, pro/vlprojects/semantic/design/add/structure/group/Semilattice {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/group/BoundedSemilattice$Factory;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/group/BoundedSemilattice$Factory {
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/Semilattice;Ljava/lang/Object;)Lpro/vlprojects/semantic/design/add/structure/group/BoundedSemilattice;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid : pro/vlprojects/semantic/design/add/structure/group/CommutativeSemigroup, pro/vlprojects/semantic/design/add/structure/group/Monoid {
@@ -40,6 +56,16 @@ public abstract interface class pro/vlprojects/semantic/design/add/structure/gro
 	public fun over (Lpro/vlprojects/semantic/collection/Multiset;)Ljava/lang/Object;
 }
 
+public abstract interface class pro/vlprojects/semantic/design/add/structure/lattice/Lattice {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/lattice/Lattice$Factory;
+	public abstract fun getJoin ()Lpro/vlprojects/semantic/design/add/structure/group/Semilattice;
+	public abstract fun getMeet ()Lpro/vlprojects/semantic/design/add/structure/group/Semilattice;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/lattice/Lattice$Factory {
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/Semilattice;Lpro/vlprojects/semantic/design/add/structure/group/Semilattice;)Lpro/vlprojects/semantic/design/add/structure/lattice/Lattice;
+}
+
 public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/AssociativeOperation : pro/vlprojects/semantic/design/add/structure/operation/BinaryOperation {
 	public fun repeat (I)Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;
 }
@@ -61,5 +87,15 @@ public abstract interface class pro/vlprojects/semantic/design/add/structure/ope
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/UnaryOperation : kotlin/jvm/functions/Function1 {
 	public fun over (Ljava/lang/Object;)Ljava/lang/Object;
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/structure/ring/Semiring {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/ring/Semiring$Factory;
+	public abstract fun getAddition ()Lpro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid;
+	public abstract fun getMultiplication ()Lpro/vlprojects/semantic/design/add/structure/group/Monoid;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/ring/Semiring$Factory {
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid;Lpro/vlprojects/semantic/design/add/structure/group/Monoid;)Lpro/vlprojects/semantic/design/add/structure/ring/Semiring;
 }
 

@@ -8,7 +8,9 @@ from [`semantic-collection`](../../../idiom/collection/README.md).
 | Package | What is there |
 | --- | --- |
 | `structure.operation` | `UnaryOperation`, `BinaryOperation` and its properties `AssociativeOperation`, `CommutativeOperation`, `IdempotentOperation` |
-| `structure.group` | `Semigroup`, `CommutativeSemigroup`, `Band`, `Semilattice`, `Monoid`, `CommutativeMonoid`, `Group` and their factories `of` |
+| `structure.group` | `Semigroup`, `CommutativeSemigroup`, `Band`, `Semilattice`, `BoundedSemilattice`, `Monoid`, `CommutativeMonoid`, `Group`, `AbelianGroup` and their factories `of` |
+| `structure.lattice` | `Lattice` |
+| `structure.ring` | `Semiring` |
 
 ## Operations
 
@@ -205,10 +207,70 @@ reorders.over(swap, rotate, reorders.inverse.over(rotate))
 
 A group need not be commutative: reorders of columns, rotations of a cube.
 
+## Abelian group and bounded semilattice
+
+Two more joins of the structures above:
+
+| Structure | Is | Example |
+| --- | --- | --- |
+| `AbelianGroup` | `Group` and `CommutativeMonoid` | addition of money in one currency with negation |
+| `BoundedSemilattice` | `Semilattice` and `CommutativeMonoid` | union of sets with the empty set |
+
+In an abelian group changes are reversed in any order, `−(a + b) = (−a) + (−b)`,
+so a balance is the fold of its changes however they are delivered:
+
+```kotlin
+val balance = AbelianGroup.of(operation = Long::plus, neutral = 0L, inverse = UnaryOperation(Long::unaryMinus))
+
+balance.over(deposit, withdrawal, balance.inverse.over(deposit))
+// withdrawal: the deposit is reversed
+```
+
+A bounded semilattice gives its neutral element, the least one, for no
+operands: a state merged from any number of replicas, none included, has a
+value.
+
+## Two operations: lattice and semiring
+
+A structure with two operations of one type tells them apart by name, not by
+type: each operation is a structure of its own, held under the name algebra
+gives it.
+
+A lattice `(L, ∨, ∧)` is two semilattices, the join and the meet, bound by
+absorption: `a ∨ (a ∧ b) = a`, `a ∧ (a ∨ b) = a`. The two operations define one
+order, `a ≤ b` exactly when `a ∨ b = b`:
+
+```kotlin
+val rights = Lattice.of<Set<String>>(
+    join = { left, right -> left + right },
+    meet = { left, right -> left intersect right },
+)
+
+rights.join.over(editor, reviewer)
+// what either role may do
+rights.meet.over(editor, reviewer)
+// what both roles may do
+```
+
+A semiring `(R, +, ·, 0, 1)` is a commutative monoid of addition and a monoid
+of multiplication, where multiplication distributes over addition and `0`
+annihilates. One algorithm over a semiring answers many questions: paths in a
+graph are counted over `(+, ·)`, found over `(∨, ∧)`, the shortest one over
+`(min, +)`:
+
+```kotlin
+val reachability = Semiring.of(
+    addition = CommutativeMonoid.of(operation = Boolean::or, neutral = false),
+    multiplication = Monoid.of(operation = Boolean::and, neutral = true),
+)
+
+reachability.addition.over(routes.map(reachability.multiplication::over))
+// is any route open: a route is open when all its legs are
+```
+
 ## Planned
 
-- `structure.group`: `AbelianGroup`, `BoundedSemilattice`.
-- `structure.lattice`: `Lattice`, `BoundedLattice`, `DistributiveLattice`, `BooleanAlgebra`.
-- `structure.ring`: `Semiring`, `Ring`, `CommutativeRing`, `Field`.
+- `structure.lattice`: `BoundedLattice`, `DistributiveLattice`, `BooleanAlgebra`.
+- `structure.ring`: `Ring`, `CommutativeRing`, `Field`.
 - `structure.action`: `Torsor`, `Module`, `VectorSpace`.
 - Instances for the standard types.
