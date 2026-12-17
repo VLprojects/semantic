@@ -1,12 +1,12 @@
-package pro.vlprojects.semantic.helper.unit.collection
+package pro.vlprojects.semantic.collection.unit.helper
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import pro.vlprojects.semantic.helper.collection.isEqualUnordered
-import pro.vlprojects.semantic.helper.collection.toCardinalityMap
-import pro.vlprojects.semantic.helper.collection.unorderedHashCode
+import pro.vlprojects.semantic.collection.helper.isEqualUnordered
+import pro.vlprojects.semantic.collection.helper.toCardinalityMap
+import pro.vlprojects.semantic.collection.helper.unorderedHashCode
 
 class CollectionHelperTests {
 

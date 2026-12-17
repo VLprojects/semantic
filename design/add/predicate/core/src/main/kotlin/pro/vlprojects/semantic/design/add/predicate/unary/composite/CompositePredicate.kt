@@ -1,9 +1,9 @@
 package pro.vlprojects.semantic.design.add.predicate.unary.composite
 
+import pro.vlprojects.semantic.collection.helper.isEqualUnordered
+import pro.vlprojects.semantic.collection.helper.unorderedHashCode
 import pro.vlprojects.semantic.design.add.predicate.unary.AbstractPredicate
 import pro.vlprojects.semantic.design.add.predicate.unary.Predicate
-import pro.vlprojects.semantic.helper.collection.isEqualUnordered
-import pro.vlprojects.semantic.helper.collection.unorderedHashCode
 
 internal sealed class CompositePredicate<in T> : AbstractPredicate<T>() {
 

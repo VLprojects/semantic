@@ -27,7 +27,13 @@ public final class pro/vlprojects/semantic/collection/Multiset$Factory {
 	public final fun of ([Lkotlin/Pair;)Lpro/vlprojects/semantic/collection/Multiset;
 }
 
-public final class pro/vlprojects/semantic/collection/MultisetExtensionsKt {
+public final class pro/vlprojects/semantic/collection/extension/MultisetExtensionsKt {
 	public static final fun toMultiset (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/collection/Multiset;
+}
+
+public final class pro/vlprojects/semantic/collection/helper/CollectionHelperKt {
+	public static final fun isEqualUnordered (Ljava/util/Collection;Ljava/util/Collection;)Z
+	public static final fun toCardinalityMap (Ljava/util/Collection;)Ljava/util/Map;
+	public static final fun unorderedHashCode (Ljava/util/Collection;)I
 }
 

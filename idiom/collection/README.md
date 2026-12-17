@@ -1,11 +1,13 @@
 # semantic-collection
 
-Data structures the Kotlin standard library lacks. Plain Kotlin, no
-dependencies.
+Collections the Kotlin standard library lacks and extensions of its own.
+Plain Kotlin, no dependencies.
 
 | Package | What is there |
 | --- | --- |
-| `collection` | `Multiset`, elements with their counts, and `toMultiset` |
+| `collection` | `Multiset`, elements with their counts |
+| `collection.helper` | extensions of the standard collections: comparison and a hash code without the order |
+| `collection.extension` | a way to a multiset from a standard collection: `toMultiset` |
 
 ## Multiset
 
@@ -39,3 +41,15 @@ listOf("a", "b", "a").toMultiset()
 ```
 
 `toMultiset` hashes every element once, `O(n)`.
+
+## Collections without the order
+
+Two collections are the same when they hold the same elements as many times,
+in any order. A hash code made the same way agrees with that comparison.
+
+```kotlin
+listOf(1, 2, 2).isEqualUnordered(listOf(2, 1, 2)) // true
+listOf(1, 1, 2).isEqualUnordered(listOf(1, 2, 2)) // false
+listOf("a", "b", "a").toCardinalityMap()    // {a=2, b=1}
+listOf("a", "b").unorderedHashCode() == listOf("b", "a").unorderedHashCode() // true
+```

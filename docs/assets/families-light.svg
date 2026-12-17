@@ -410,10 +410,16 @@
     <rect x="52.0" y="3802.0" width="154.6" height="18" rx="4" fill="#41679C" fill-opacity="0.2"/>
     <text x="60.0" y="3814.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#41679C" text-anchor="start">idiom/collection/core</text>
     <text x="52.0" y="3838.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1F2328" text-anchor="start">semantic-collection</text>
-    <text x="52.0" y="3870.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#41679C" text-anchor="start">data structures the standard library lacks</text>
+    <text x="52.0" y="3870.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#41679C" text-anchor="start">collections the standard library lacks</text>
     <rect x="52.0" y="3887.0" width="128.0" height="42" rx="4" fill="#41679C" fill-opacity="0.12"/>
     <text x="60.0" y="3904.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#1F2328" text-anchor="start">collection</text>
     <text x="60.0" y="3918.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#41679C" text-anchor="start">multiset</text>
+    <rect x="188.0" y="3887.0" width="128.0" height="42" rx="4" fill="#41679C" fill-opacity="0.12"/>
+    <text x="196.0" y="3904.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#1F2328" text-anchor="start">helper</text>
+    <text x="196.0" y="3918.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#41679C" text-anchor="start">order-free equality</text>
+    <rect x="324.0" y="3887.0" width="128.0" height="42" rx="4" fill="#41679C" fill-opacity="0.12"/>
+    <text x="332.0" y="3904.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#1F2328" text-anchor="start">extension</text>
+    <text x="332.0" y="3918.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#41679C" text-anchor="start">to a multiset</text>
     <rect x="40.0" y="3957.0" width="1160.0" height="151.0" rx="6" fill="#E3EFFF"/>
     <rect x="52.0" y="3969.0" width="128.2" height="18" rx="4" fill="#41679C" fill-opacity="0.2"/>
     <text x="60.0" y="3981.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#41679C" text-anchor="start">idiom/format/core</text>

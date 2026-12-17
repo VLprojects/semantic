@@ -3,7 +3,7 @@
 A predicate of one value and of two, the connectives that join predicates
 into new ones, a rewrite by the laws of logic and a name that a predicate
 prints. Plain Kotlin; the order-free equality of a list comes from
-`semantic-helper`.
+`semantic-collection`.
 
 - [Why](#why)
 - [Quick start](#quick-start)

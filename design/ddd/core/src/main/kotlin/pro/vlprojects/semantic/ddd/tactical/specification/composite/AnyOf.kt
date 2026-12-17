@@ -1,8 +1,8 @@
 package pro.vlprojects.semantic.ddd.tactical.specification.composite
 
+import pro.vlprojects.semantic.collection.helper.isEqualUnordered
+import pro.vlprojects.semantic.collection.helper.unorderedHashCode
 import pro.vlprojects.semantic.ddd.tactical.specification.Specification
-import pro.vlprojects.semantic.helper.collection.isEqualUnordered
-import pro.vlprojects.semantic.helper.collection.unorderedHashCode
 
 public class AnyOf<in T> internal constructor(
     public val specifications: List<Specification<T>>,

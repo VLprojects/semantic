@@ -1,4 +1,4 @@
-package pro.vlprojects.semantic.helper.collection
+package pro.vlprojects.semantic.collection.helper
 
 // O(n) expected time, O(k) memory for k distinct elements; unequal sizes are refused in O(1).
 public fun <T> Collection<T>.isEqualUnordered(other: Collection<T>): Boolean = when {
