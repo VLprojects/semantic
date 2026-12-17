@@ -7,10 +7,11 @@ from [`semantic-collection`](../../../idiom/collection/README.md).
 
 | Package | What is there |
 | --- | --- |
-| `structure.operation` | `UnaryOperation`, `BinaryOperation` and its properties `AssociativeOperation`, `CommutativeOperation`, `IdempotentOperation`; `over` of the operation in context |
+| `structure.operation` | `UnaryOperation`, `BinaryOperation` and its properties `AssociativeOperation`, `CommutativeOperation`, `IdempotentOperation`; `Action` of one set on another; `over` of the operation in context |
 | `structure.group` | `Semigroup`, `CommutativeSemigroup`, `Band`, `Semilattice`, `BoundedSemilattice`, `Monoid`, `CommutativeMonoid`, `Group`, `AbelianGroup` and their factories `of`; `neutral` of the monoid in context |
 | `structure.lattice` | `Lattice`, `BoundedLattice`, `DistributiveLattice`, `BooleanAlgebra` |
-| `structure.ring` | `Semiring`, `Ring`, `CommutativeRing` |
+| `structure.ring` | `Semiring`, `Ring`, `CommutativeRing`, `Field` |
+| `structure.action` | `Module`, `Torsor` |
 
 ## Operations
 
@@ -543,8 +544,37 @@ Java has no context parameters. A context parameter compiles to the first
 ordinary one, `BinaryOperationContextKt.over(moneyAddition, price, shipping)`,
 and Java calls the member instead: `moneyAddition.over(price, shipping)`.
 
+## Field, module and torsor
+
+| Structure | Is | Example |
+| --- | --- | --- |
+| `Field` | `CommutativeRing` whose multiplication of `a ≠ 0` is an `AbelianGroup`, `a · a⁻¹ = 1` | rationals, residues modulo a prime |
+| `Module` | `AbelianGroup` of vectors with a scalar multiplication by a `Ring` | vectors, stock by item, amounts scaled by a rate |
+| `Torsor` | points moved by a `Group` with one difference between any two | instants and durations, offsets in a file |
+
+The last two hold two sets, so their operation is an `Action<L, R>`, a map
+`L × R → R`: an element of `L` moves an element of `R`, and the types keep the
+operands from being swapped. A module is scaled by its scalars, a torsor is
+shifted by its group.
+
+In a field division is defined, `a / b = a · b⁻¹`, and a product is zero only
+when a factor is. A module defines linear combinations; by the scalar zero
+or one its scaling takes no operation. A torsor never adds points
+to each other, only moves them, and the differences along a path add up to the
+difference of its ends:
+
+```kotlin
+val time = Torsor.of<Duration, Instant>(
+    group = AbelianGroup.of(operation = Duration::plus, neutral = Duration.ZERO, inverse = UnaryOperation(Duration::negated)),
+    shift = Action { duration, instant -> instant.plus(duration) },
+    difference = { later, earlier -> Duration.between(earlier, later) },
+)
+
+time.difference(finishedAt, startedAt) // how long it took
+time.shift.over(Duration.ofDays(30), issuedAt) // the expiry
+```
+
 ## Planned
 
-- `structure.ring`: `Field`.
-- `structure.action`: `Torsor`, `Module`, `VectorSpace`, `Algebra`.
+- `structure.action`: `VectorSpace`, `Algebra`.
 - Instances for the standard types.

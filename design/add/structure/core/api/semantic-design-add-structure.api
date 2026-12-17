@@ -1,3 +1,25 @@
+public abstract interface class pro/vlprojects/semantic/design/add/structure/action/Module {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/action/Module$Factory;
+	public abstract fun getAddition ()Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;
+	public abstract fun getScalars ()Lpro/vlprojects/semantic/design/add/structure/ring/Ring;
+	public abstract fun getScaling ()Lpro/vlprojects/semantic/design/add/structure/operation/Action;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/action/Module$Factory {
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/ring/Ring;Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;Lpro/vlprojects/semantic/design/add/structure/operation/Action;)Lpro/vlprojects/semantic/design/add/structure/action/Module;
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/structure/action/Torsor {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/action/Torsor$Factory;
+	public abstract fun difference (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+	public abstract fun getGroup ()Lpro/vlprojects/semantic/design/add/structure/group/Group;
+	public abstract fun getShift ()Lpro/vlprojects/semantic/design/add/structure/operation/Action;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/action/Torsor$Factory {
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/Group;Lpro/vlprojects/semantic/design/add/structure/operation/Action;Lkotlin/jvm/functions/Function2;)Lpro/vlprojects/semantic/design/add/structure/action/Torsor;
+}
+
 public abstract interface class pro/vlprojects/semantic/design/add/structure/group/AbelianGroup : pro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid, pro/vlprojects/semantic/design/add/structure/group/Group {
 	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup$Factory;
 }
@@ -103,6 +125,10 @@ public final class pro/vlprojects/semantic/design/add/structure/lattice/Lattice$
 	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/Semilattice;Lpro/vlprojects/semantic/design/add/structure/group/Semilattice;)Lpro/vlprojects/semantic/design/add/structure/lattice/Lattice;
 }
 
+public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/Action : kotlin/jvm/functions/Function2 {
+	public fun over (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+}
+
 public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/AssociativeOperation : pro/vlprojects/semantic/design/add/structure/operation/BinaryOperation {
 	public fun repeat (I)Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;
 }
@@ -140,6 +166,17 @@ public abstract interface class pro/vlprojects/semantic/design/add/structure/rin
 
 public final class pro/vlprojects/semantic/design/add/structure/ring/CommutativeRing$Factory {
 	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;Lpro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid;)Lpro/vlprojects/semantic/design/add/structure/ring/CommutativeRing;
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/structure/ring/Field : pro/vlprojects/semantic/design/add/structure/ring/CommutativeRing {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/ring/Field$Factory;
+	public abstract fun getMultiplication ()Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;
+	public synthetic fun getMultiplication ()Lpro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid;
+	public synthetic fun getMultiplication ()Lpro/vlprojects/semantic/design/add/structure/group/Monoid;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/ring/Field$Factory {
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;)Lpro/vlprojects/semantic/design/add/structure/ring/Field;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/ring/Ring : pro/vlprojects/semantic/design/add/structure/ring/Semiring {
