@@ -8,7 +8,7 @@ from [`semantic-collection`](../../../idiom/collection/README.md).
 | Package | What is there |
 | --- | --- |
 | `structure.operation` | `UnaryOperation`, `BinaryOperation` and its properties `AssociativeOperation`, `CommutativeOperation`, `IdempotentOperation` |
-| `structure.group` | `Semigroup`, `CommutativeSemigroup`, `Band`, `Monoid` and its factory `of` |
+| `structure.group` | `Semigroup`, `CommutativeSemigroup`, `Band`, `Semilattice`, `Monoid`, `CommutativeMonoid`, `Group` and their factories `of` |
 
 ## Operations
 
@@ -149,9 +149,65 @@ addition.over()
 The neutral element makes no operands a value: a monoid folds a collection
 from it, and gives it for an empty one where a semigroup rejects it.
 
+## Commutative monoid and semilattice
+
+The next level joins the structures above:
+
+| Structure | Is | Example |
+| --- | --- | --- |
+| `CommutativeMonoid` | `Monoid` and `CommutativeSemigroup` | addition with `0`, union with the empty set |
+| `Semilattice` | `Band` and `CommutativeSemigroup` | `max`, union and intersection of sets |
+
+A commutative monoid folds a multiset by counts, as a commutative semigroup
+does, and gives the neutral element for an empty one:
+
+```kotlin
+val total = CommutativeMonoid.of(operation = Long::plus, neutral = 0L)
+
+total.over(Multiset.of(199L to 3, 50L to 1_000_000))
+// 50000597
+total.over(emptyList())
+// 0, an empty cart
+```
+
+In a semilattice neither the order of operands nor their repeats matter, so a
+fold depends only on the set of distinct operands. Parts merged in any order
+and any number of times agree, as replicas do with at-least-once delivery; a
+multiset folds without its counts, in `k - 1` operations:
+
+```kotlin
+val roles = Semilattice<Set<String>> { left, right -> left + right }
+
+roles.over(team, project, team)
+// the roles of the team and the project, the team counted once
+```
+
+## Group
+
+A group `(S, ·, e, ⁻¹)` is a monoid where each element has an inverse:
+`a · a⁻¹ = a⁻¹ · a = e`. `Group.inverse` is a `UnaryOperation`, so it passes
+wherever a function is expected. Any change is undone, `x · a · a⁻¹ = x`, and
+the inverse of a composition reverses the order, `(a · b)⁻¹ = b⁻¹ · a⁻¹`, as
+in an undo stack:
+
+```kotlin
+val reorders = Group.of<List<Int>>(
+    operation = { first, second -> first.map(second::get) },
+    neutral = listOf(0, 1, 2),
+    inverse = UnaryOperation { order -> order.indices.sortedBy(order::get) },
+)
+
+reorders.inverse.over(listOf(1, 2, 0))
+// [2, 0, 1]
+reorders.over(swap, rotate, reorders.inverse.over(rotate))
+// swap: the rotation is undone
+```
+
+A group need not be commutative: reorders of columns, rotations of a cube.
+
 ## Planned
 
-- `structure.group`: `CommutativeMonoid`, `Group`, `AbelianGroup`, `Semilattice`, `BoundedSemilattice`.
+- `structure.group`: `AbelianGroup`, `BoundedSemilattice`.
 - `structure.lattice`: `Lattice`, `BoundedLattice`, `DistributiveLattice`, `BooleanAlgebra`.
 - `structure.ring`: `Semiring`, `Ring`, `CommutativeRing`, `Field`.
 - `structure.action`: `Torsor`, `Module`, `VectorSpace`.
