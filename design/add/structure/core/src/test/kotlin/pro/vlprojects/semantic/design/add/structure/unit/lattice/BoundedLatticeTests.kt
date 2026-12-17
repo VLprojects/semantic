@@ -2,6 +2,7 @@ package pro.vlprojects.semantic.design.add.structure.unit.lattice
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import pro.vlprojects.semantic.collection.Multiset
 import pro.vlprojects.semantic.design.add.structure.group.BoundedSemilattice
 import pro.vlprojects.semantic.design.add.structure.lattice.BoundedLattice
 
@@ -52,6 +53,12 @@ class BoundedLatticeTests {
 
         assertEquals(0, counting.meet.over(listOf(3, 0, 5, 7)))
         assertEquals(1, operations)
+
+        operations = 0
+
+        assertEquals(10, counting.join.over(Multiset.of(3 to 2, 10 to 1, 5 to 4)))
+        assertEquals(0, counting.meet.over(Multiset.of(3 to 2, 0 to 1, 5 to 4)))
+        assertEquals(0, operations)
     }
 
     private val everything = setOf("read", "write", "approve", "deploy")

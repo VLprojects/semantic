@@ -1,5 +1,6 @@
 package pro.vlprojects.semantic.design.add.structure.group
 
+import pro.vlprojects.semantic.collection.Multiset
 import pro.vlprojects.semantic.design.add.structure.operation.reduce
 
 internal fun <A> BoundedSemilattice<A>.withZeroElement(zero: A): BoundedSemilattice<A> {
@@ -17,6 +18,11 @@ internal fun <A> BoundedSemilattice<A>.withZeroElement(zero: A): BoundedSemilatt
                 iterator.hasNext() -> iterator.reduce(this, zero)
                 else -> neutral
             }
+        }
+
+        override fun over(multiset: Multiset<A>) = when (zero) {
+            in multiset -> zero
+            else -> super.over(multiset)
         }
     }
 }
