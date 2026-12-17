@@ -54,7 +54,7 @@ A repetition is an operation, so it is made once and used again:
 val line = AssociativeOperation<String>(String::plus).repeat(times = 39)
 
 line.over("─")
-// 40 dashes, in 6 operations
+// 40 dashes, in 10 operations instead of 39
 ```
 
 Kotlin does not check a law: an operation keeps it by its code, and
