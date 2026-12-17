@@ -33,7 +33,7 @@ class Cart(
     var items = 0
         protected set
 
-    fun add() = change {
+    fun add() = apply {
         items += 1
         register(ItemAdded(EventMeta.of<ItemAdded>(UuidEventId.new()), BaseRevision.of(this)))
     }

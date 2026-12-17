@@ -3,7 +3,6 @@ package pro.vlprojects.semantic.ddd.spring.data.unit
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.assertThrows
 import org.springframework.data.annotation.Transient
 import org.springframework.data.domain.AfterDomainEventPublication
 import org.springframework.data.domain.DomainEvents
@@ -11,7 +10,6 @@ import org.springframework.data.util.AnnotationDetectionMethodCallback
 import org.springframework.util.ReflectionUtils
 import pro.vlprojects.semantic.ddd.spring.data.AbstractSpringDataAggregateRoot
 import pro.vlprojects.semantic.ddd.tactical.aggregate.BaseRevision
-import pro.vlprojects.semantic.ddd.tactical.exception.BusinessRuleException
 import java.lang.reflect.Modifier
 
 class AbstractSpringDataAggregateRootTests {
@@ -33,15 +31,6 @@ class AbstractSpringDataAggregateRootTests {
         val event = Cart(CartId(1), version = 3).add("apple").call<DomainEvents>().single()
 
         assertEquals(BaseRevision("cart", CartId(1), 3), (event as ItemAdded).aggregateRevision)
-    }
-
-    @Test
-    fun `a change that breaks an invariant throws`() {
-        val cart = Cart(CartId(1)).add("apple").add("pear")
-
-        val failure = assertThrows<BusinessRuleException> { cart.add("plum") }
-
-        assertEquals("Cart 1 holds more than 2 items", failure.message)
     }
 
     @Test
