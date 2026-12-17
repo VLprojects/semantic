@@ -3,10 +3,16 @@ package pro.vlprojects.semantic.design.add.structure.operation
 public fun interface BinaryOperation<A> : (A, A) -> A {
     public fun over(left: A, right: A): A = invoke(left, right)
 
+    public fun over(operand: A): A = invoke(operand, operand)
+
+    public fun over(operands: Iterable<A>): A? = operands.reduceOrNull(this)
+
     // Left-nested ((a·a)·a)·…, the only order defined without associativity: O(times) operations
-    public fun over(value: A): RepeatableOperation<A> = RepeatableOperation { times ->
+    public fun repeat(times: Int): UnaryOperation<A> {
         require(times >= 1) { "Repetition of an operation requires a positive count, [times: $times]" }
 
-        (1..times).fold(value) { result, _ -> invoke(result, value) }
+        return UnaryOperation { operand ->
+            (1..times).fold(operand) { result, _ -> invoke(result, operand) }
+        }
     }
 }

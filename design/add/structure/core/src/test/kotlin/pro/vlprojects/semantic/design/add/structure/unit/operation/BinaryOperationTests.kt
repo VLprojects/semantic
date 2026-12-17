@@ -1,6 +1,7 @@
 package pro.vlprojects.semantic.design.add.structure.unit.operation
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import pro.vlprojects.semantic.design.add.structure.operation.BinaryOperation
@@ -8,30 +9,46 @@ import pro.vlprojects.semantic.design.add.structure.operation.BinaryOperation
 class BinaryOperationTests {
 
     @Test
-    fun `a binary operation is invoked as a function of two operands`() {
-        assertEquals(1, subtraction(3, 2))
-    }
-
-    @Test
     fun `an operation over two operands performs it`() {
-        assertEquals(1, subtraction.over(3, 2))
+        assertEquals(2, subtraction.over(5, 3))
+        assertEquals(2, subtraction(5, 3))
     }
 
     @Test
-    fun `an operation repeated once is the operation over the value and itself`() {
-        assertEquals(0, subtraction.over(5).repeat(times = 1))
+    fun `an operation over one operand performs it on the operand and itself`() {
+        assertEquals(0, subtraction.over(5))
+    }
+
+    @Test
+    fun `an operation over operands performs it from left to right`() {
+        assertEquals(-4, subtraction.over(listOf(5, 3, 6)))
+    }
+
+    @Test
+    fun `an operation over one of operands gives it`() {
+        assertEquals(5, subtraction.over(listOf(5)))
+    }
+
+    @Test
+    fun `an operation over no operands gives null`() {
+        assertNull(subtraction.over(emptyList()))
+    }
+
+    @Test
+    fun `an operation repeated once equals the operation over one operand`() {
+        assertEquals(subtraction.over(5), subtraction.repeat(times = 1).over(5))
     }
 
     @Test
     fun `an operation without associativity is repeated from left to right`() {
-        assertEquals(-5, subtraction.over(5).repeat(times = 2))
-        assertEquals(-10, subtraction.over(5).repeat(times = 3))
+        assertEquals(-5, subtraction.repeat(times = 2).over(5))
+        assertEquals(-10, subtraction.repeat(times = 3).over(5))
     }
 
     @Test
-    fun `a repetition fewer than once is rejected`() {
-        assertThrows<IllegalArgumentException> { subtraction.over(5).repeat(times = 0) }
+    fun `a repetition fewer than once is rejected before an operand is given`() {
+        assertThrows<IllegalArgumentException> { subtraction.repeat(times = 0) }
     }
 
-    private val subtraction = BinaryOperation<Int> { left, right -> left - right }
+    private val subtraction = BinaryOperation<Int>(Int::minus)
 }

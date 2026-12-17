@@ -6,43 +6,55 @@ becomes a method that holds for any instance. Plain Kotlin, no dependencies.
 
 | Package | What is there |
 | --- | --- |
-| `structure.operation` | `UnaryOperation`, `BinaryOperation`, its properties `AssociativeOperation`, `CommutativeOperation`, `IdempotentOperation`, and `RepeatableOperation` |
-| `structure.group` | `Semigroup` and the fold of a collection in `SemigroupExtensions` |
+| `structure.operation` | `UnaryOperation`, `BinaryOperation` and its properties `AssociativeOperation`, `CommutativeOperation`, `IdempotentOperation` |
+| `structure.group` | `Semigroup` |
 
 ## Operations
 
 An operation is a `fun interface` over a function type: a lambda or a
 function reference is one, and it passes wherever a function is expected.
-`over` performs a binary operation on two operands, or fixes one operand to
-repeat the operation on it:
+`over` performs an operation and gives a value:
 
 ```kotlin
 val subtraction = BinaryOperation<Int>(Int::minus)
 
 subtraction.over(5, 3)
 // 2
-subtraction.over(5).repeat(times = 2)
-// (5 - 5) - 5 = -5
+subtraction.over(5)
+// 5 - 5 = 0
+subtraction.over(listOf(5, 3, 6))
+// (5 - 3) - 6 = -4
+subtraction.over(emptyList())
+// null
 ```
 
-`repeat` counts the operations, from one: `over(a).repeat(times = n)` is
-`a · a · … · a` with `n + 1` copies of `a`. Without a law only one order of
-operands is defined, from left to right, and it takes `n` operations.
+`repeat(times)` makes a new operation, `a ↦ a · a · … · a` with `times`
+operations and `times + 1` copies of `a`, and `over` performs it. `times`
+counts from one, and `repeat(times = 1).over(a)` is `over(a)`. Without a law
+only one order of operands is defined, from left to right, and it takes
+`times` operations:
+
+```kotlin
+subtraction.repeat(times = 2).over(5)
+// (5 - 5) - 5 = -5
+```
 
 A property of an operation is a type of its own, and a law gives `repeat` a
 faster way:
 
-| Type | Law | `over(a).repeat(times = n)` |
+| Type | Law | `repeat(times = n).over(a)` |
 | --- | --- | --- |
 | `AssociativeOperation` | `(a · b) · c = a · (b · c)` | `O(log n)` operations by binary exponentiation: the grouping of the copies does not matter |
 | `CommutativeOperation` | `a · b = b · a` | as for a binary operation |
 | `IdempotentOperation` | `a · a = a` | `a` itself, with no operation |
 
-```kotlin
-val concatenation = AssociativeOperation<String>(String::plus)
+A repetition is an operation, so it is made once and used again:
 
-concatenation.over("ab").repeat(times = 2)
-// "ababab"
+```kotlin
+val line = AssociativeOperation<String>(String::plus).repeat(times = 39)
+
+line.over("─")
+// 40 dashes, in 6 operations
 ```
 
 Kotlin does not check a law: an operation keeps it by its code, and
@@ -60,16 +72,11 @@ val addition = Semigroup<Int>(Int::plus)
 
 addition.over(5, 3)
 // 8
-addition.over(5).repeat(times = 2)
+addition.repeat(times = 2).over(5)
 // 15
-listOf(1, 2, 3).combineAllOrNull(addition)
+addition.over(listOf(1, 2, 3))
 // 6
-emptyList<Int>().combineAllOrNull(addition)
-// null
 ```
-
-`combineAllOrNull` folds a collection in its order; a semigroup has no
-neutral element, so no values give `null`.
 
 ## Planned
 

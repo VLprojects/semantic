@@ -1,30 +1,26 @@
 public abstract interface class pro/vlprojects/semantic/design/add/structure/group/Semigroup : pro/vlprojects/semantic/design/add/structure/operation/AssociativeOperation {
 }
 
-public final class pro/vlprojects/semantic/design/add/structure/group/SemigroupExtensionsKt {
-	public static final fun combineAllOrNull (Ljava/lang/Iterable;Lpro/vlprojects/semantic/design/add/structure/group/Semigroup;)Ljava/lang/Object;
-}
-
 public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/AssociativeOperation : pro/vlprojects/semantic/design/add/structure/operation/BinaryOperation {
-	public fun over (Ljava/lang/Object;)Lpro/vlprojects/semantic/design/add/structure/operation/RepeatableOperation;
+	public fun repeat (I)Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/BinaryOperation : kotlin/jvm/functions/Function2 {
-	public fun over (Ljava/lang/Object;)Lpro/vlprojects/semantic/design/add/structure/operation/RepeatableOperation;
+	public fun over (Ljava/lang/Iterable;)Ljava/lang/Object;
+	public fun over (Ljava/lang/Object;)Ljava/lang/Object;
 	public fun over (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+	public fun repeat (I)Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/CommutativeOperation : pro/vlprojects/semantic/design/add/structure/operation/BinaryOperation {
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/IdempotentOperation : pro/vlprojects/semantic/design/add/structure/operation/BinaryOperation {
-	public fun over (Ljava/lang/Object;)Lpro/vlprojects/semantic/design/add/structure/operation/RepeatableOperation;
-}
-
-public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/RepeatableOperation {
-	public abstract fun repeat (I)Ljava/lang/Object;
+	public fun over (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun repeat (I)Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/UnaryOperation : kotlin/jvm/functions/Function1 {
+	public fun over (Ljava/lang/Object;)Ljava/lang/Object;
 }
 

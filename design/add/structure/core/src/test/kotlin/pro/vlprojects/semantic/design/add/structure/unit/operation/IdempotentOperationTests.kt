@@ -8,21 +8,26 @@ import pro.vlprojects.semantic.design.add.structure.operation.IdempotentOperatio
 class IdempotentOperationTests {
 
     @Test
-    fun `a repetition of an idempotent operation is the value itself without an operation`() {
-        var operations = 0
-        val maximum = IdempotentOperation<Int> { left, right ->
-            operations++
-            maxOf(left, right)
-        }
+    fun `an idempotent operation over one operand gives it without an operation`() {
+        assertEquals(7, maximum.over(7))
+        assertEquals(0, operations)
+    }
 
-        assertEquals(7, maximum.over(7).repeat(times = 1_000_000))
+    @Test
+    fun `a repetition of an idempotent operation gives the operand without an operation`() {
+        assertEquals(7, maximum.repeat(times = 1_000_000).over(7))
         assertEquals(0, operations)
     }
 
     @Test
     fun `a repetition fewer than once is rejected`() {
-        val maximum = IdempotentOperation<Int>(::maxOf)
+        assertThrows<IllegalArgumentException> { maximum.repeat(times = 0) }
+    }
 
-        assertThrows<IllegalArgumentException> { maximum.over(7).repeat(times = 0) }
+    private var operations = 0
+
+    private val maximum = IdempotentOperation<Int> { left, right ->
+        operations++
+        maxOf(left, right)
     }
 }
