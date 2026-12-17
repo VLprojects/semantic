@@ -9,7 +9,7 @@ import pro.vlprojects.semantic.design.add.structure.operation.AssociativeOperati
 class AssociativeOperationTests {
 
     @Test
-    fun `an operation repeated once equals the operation over one operand`() {
+    fun `an operation repeated once equals the operation over the operand and itself`() {
         assertEquals("abab", concatenation.repeat(times = 1).over("ab"))
     }
 

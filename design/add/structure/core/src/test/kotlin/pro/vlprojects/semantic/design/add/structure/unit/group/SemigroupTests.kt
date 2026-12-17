@@ -10,7 +10,7 @@ class SemigroupTests {
     @Test
     fun `a semigroup is its associative operation`() {
         assertEquals(8, addition.over(5, 3))
-        assertEquals(10, addition.over(5))
+        assertEquals(6, addition.over(1, 2, 3))
         assertEquals(20, addition.repeat(times = 3).over(5))
     }
 

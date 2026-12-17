@@ -13,24 +13,31 @@ becomes a method that holds for any instance. Plain Kotlin, no dependencies.
 
 An operation is a `fun interface` over a function type: a lambda or a
 function reference is one, and it passes wherever a function is expected.
-`over` performs an operation and gives a value:
+`over` performs an operation over the operands it is given, from left to
+right, and gives a value:
 
 ```kotlin
 val subtraction = BinaryOperation<Int>(Int::minus)
 
 subtraction.over(5, 3)
 // 2
+subtraction.over(10, 3, 2, 1)
+// ((10 - 3) - 2) - 1 = 4
 subtraction.over(5)
-// 5 - 5 = 0
+// 5: one operand needs no operation
 subtraction.over(listOf(5, 3, 6))
 // (5 - 3) - 6 = -4
 subtraction.over(emptyList())
 // null
 ```
 
+Operands listed in a call give a value; a collection may be empty and gives
+`null` then. A collection of a type that is itself an operand, as
+`Semigroup<List<Int>>` has, is one operand, and a list of such lists is folded.
+
 `repeat(times)` makes a new operation, `a ↦ a · a · … · a` with `times`
 operations and `times + 1` copies of `a`, and `over` performs it. `times`
-counts from one, and `repeat(times = 1).over(a)` is `over(a)`. Without a law
+counts from one, and `repeat(times = 1).over(a)` is `over(a, a)`. Without a law
 only one order of operands is defined, from left to right, and it takes
 `times` operations:
 
@@ -72,6 +79,8 @@ val addition = Semigroup<Int>(Int::plus)
 
 addition.over(5, 3)
 // 8
+addition.over(1, 2, 3)
+// 6
 addition.repeat(times = 2).over(5)
 // 15
 addition.over(listOf(1, 2, 3))

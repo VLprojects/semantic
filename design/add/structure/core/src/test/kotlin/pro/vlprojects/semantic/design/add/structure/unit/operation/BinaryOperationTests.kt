@@ -15,8 +15,13 @@ class BinaryOperationTests {
     }
 
     @Test
-    fun `an operation over one operand performs it on the operand and itself`() {
-        assertEquals(0, subtraction.over(5))
+    fun `an operation over one operand gives it`() {
+        assertEquals(5, subtraction.over(5))
+    }
+
+    @Test
+    fun `an operation over many operands performs it from left to right`() {
+        assertEquals(4, subtraction.over(10, 3, 2, 1))
     }
 
     @Test
@@ -35,8 +40,8 @@ class BinaryOperationTests {
     }
 
     @Test
-    fun `an operation repeated once equals the operation over one operand`() {
-        assertEquals(subtraction.over(5), subtraction.repeat(times = 1).over(5))
+    fun `an operation repeated once equals the operation over the operand and itself`() {
+        assertEquals(subtraction.over(5, 5), subtraction.repeat(times = 1).over(5))
     }
 
     @Test
