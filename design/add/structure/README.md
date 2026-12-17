@@ -97,15 +97,15 @@ own, an operation with both laws:
 | Structure | Laws | Example |
 | --- | --- | --- |
 | `CommutativeSemigroup` | associative, commutative | addition, `max` |
-| `Band` | associative, idempotent | merge of maps where the right one overrides, `Map.plus` |
+| `Band` | associative, idempotent | layers of Spring Boot settings: a later one overrides, `Map.plus` |
 
 ```kotlin
 val overlay = Band<Map<String, String>> { left, right -> left + right }
 
-overlay.over(defaults, file, environment)
-// settings: the environment overrides the file, the file overrides the defaults
-overlay.repeat(times = 1_000_000).over(environment)
-// environment, with no operation
+overlay.over(application, applicationProd, environment)
+// application.yaml, then application-prod.yaml, then the environment over both
+overlay.over(application, applicationProd, applicationProd)
+// prod,prod is the same as prod
 ```
 
 Associativity and idempotence give `repeat` two ways; a band takes the one of

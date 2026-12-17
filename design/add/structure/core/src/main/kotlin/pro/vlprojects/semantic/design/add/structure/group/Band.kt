@@ -16,14 +16,16 @@ import pro.vlprojects.semantic.design.add.structure.operation.UnaryOperation
  *   in a row is applied once. Repeats apart, `a · b · a`, still count; with commutativity they do not,
  *   see Semilattice.
  *
- * Examples: merge of maps where the right one overrides the left, `Map.plus`, as layers of settings.
- * The order of layers matters, and a layer applied twice is applied once.
+ * Examples: layers of Spring Boot settings, flattened to keys like `server.port`: `application.yaml`,
+ * then a profile `application-prod.yaml`, then environment variables. A later layer overrides an
+ * earlier one, `Map.plus`; the order of layers matters, and a profile listed twice, `prod,prod`, is
+ * applied once.
  *
  * ```kotlin
  * val overlay = Band<Map<String, String>> { left, right -> left + right }
  *
- * overlay.over(defaults, file, environment) // the environment overrides the file, the file the defaults
- * overlay.over(defaults, environment, environment) // the same as overlay.over(defaults, environment)
+ * overlay.over(application, applicationProd, environment) // the environment overrides the profile
+ * overlay.over(application, applicationProd, applicationProd) // prod,prod is the same as prod
  * ```
  */
 public fun interface Band<A> : Semigroup<A>, IdempotentOperation<A> {

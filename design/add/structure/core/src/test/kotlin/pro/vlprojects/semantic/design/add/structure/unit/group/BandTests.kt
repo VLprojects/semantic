@@ -8,21 +8,27 @@ import pro.vlprojects.semantic.design.add.structure.group.Band
 class BandTests {
 
     @Test
-    fun `a band performs its operation over operands in their order`() {
-        val defaults = mapOf("host" to "localhost", "port" to "8080")
-        val file = mapOf("port" to "9090")
-        val environment = mapOf("host" to "example.org")
-
-        assertEquals(mapOf("host" to "example.org", "port" to "9090"), overlay.over(defaults, file, environment))
-        assertEquals(mapOf("host" to "localhost", "port" to "8080"), overlay.over(file, environment, defaults))
+    fun `a later layer of settings overrides an earlier one`() {
+        assertEquals(
+            mapOf("server.port" to "9090", "spring.datasource.url" to "jdbc:postgresql://db/prod"),
+            overlay.over(application, applicationProd, environment),
+        )
     }
 
     @Test
-    fun `a layer applied twice in a row is applied once`() {
-        val defaults = mapOf("host" to "localhost")
-        val environment = mapOf("host" to "example.org")
+    fun `the order of layers matters`() {
+        assertEquals(
+            mapOf("server.port" to "8080", "spring.datasource.url" to "jdbc:postgresql://localhost/app"),
+            overlay.over(applicationProd, environment, application),
+        )
+    }
 
-        assertEquals(overlay.over(defaults, environment), overlay.over(defaults, environment, environment))
+    @Test
+    fun `a profile listed twice is applied once`() {
+        assertEquals(
+            overlay.over(application, applicationProd),
+            overlay.over(application, applicationProd, applicationProd),
+        )
     }
 
     @Test
@@ -41,6 +47,15 @@ class BandTests {
     fun `a repetition fewer than once is rejected`() {
         assertThrows<IllegalArgumentException> { overlay.repeat(times = 0) }
     }
+
+    private val application = mapOf(
+        "server.port" to "8080",
+        "spring.datasource.url" to "jdbc:postgresql://localhost/app",
+    )
+
+    private val applicationProd = mapOf("spring.datasource.url" to "jdbc:postgresql://db/prod")
+
+    private val environment = mapOf("server.port" to "9090")
 
     private val overlay = Band<Map<String, String>> { left, right -> left + right }
 }
