@@ -67,7 +67,7 @@ line.over("─")
 ```
 
 Kotlin does not check a law: an operation keeps it by its code, and
-`semantic-design-add-laws` will check it in tests. `Double` breaks
+`semantic-design-add-law` will check it in tests. `Double` breaks
 associativity by rounding, so its addition is not an `AssociativeOperation`.
 
 ## Semigroup
