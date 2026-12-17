@@ -1,8 +1,8 @@
 package pro.vlprojects.semantic.design.add.structure.group
 
-import pro.vlprojects.semantic.design.add.structure.operation.reduce
+import pro.vlprojects.semantic.design.add.structure.operation.reduceUntil
 
-internal fun <A> BoundedSemilattice<A>.withAbsorbing(absorbing: A): BoundedSemilattice<A> {
+internal fun <A> BoundedSemilattice<A>.stopAt(element: A): BoundedSemilattice<A> {
     val semilattice = this
 
     return object : BoundedSemilattice<A> {
@@ -14,7 +14,7 @@ internal fun <A> BoundedSemilattice<A>.withAbsorbing(absorbing: A): BoundedSemil
             val iterator = operands.iterator()
 
             return when {
-                iterator.hasNext() -> iterator.reduce(this, absorbing)
+                iterator.hasNext() -> iterator.reduceUntil(stop = element, operation = this)
                 else -> neutral
             }
         }

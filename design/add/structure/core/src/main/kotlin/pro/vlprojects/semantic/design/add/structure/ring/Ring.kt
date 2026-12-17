@@ -2,7 +2,7 @@ package pro.vlprojects.semantic.design.add.structure.ring
 
 import pro.vlprojects.semantic.design.add.structure.group.AbelianGroup
 import pro.vlprojects.semantic.design.add.structure.group.Monoid
-import pro.vlprojects.semantic.design.add.structure.group.withAbsorbing
+import pro.vlprojects.semantic.design.add.structure.group.stopAt
 
 /**
  * Ring is an algebraic structure `(R, +, ·, 0, 1, −)` such that `(R, +, ·, 0, 1)` is a [Semiring] and
@@ -40,7 +40,7 @@ public interface Ring<A> : Semiring<A> {
         public fun <A> of(addition: AbelianGroup<A>, multiplication: Monoid<A>): Ring<A> = object : Ring<A> {
             override val addition = addition
 
-            override val multiplication = multiplication.withAbsorbing(addition.neutral)
+            override val multiplication = multiplication.stopAt(addition.neutral)
         }
     }
 }
