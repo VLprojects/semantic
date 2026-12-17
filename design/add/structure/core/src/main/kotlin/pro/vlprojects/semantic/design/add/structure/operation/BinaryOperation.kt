@@ -1,7 +1,11 @@
 package pro.vlprojects.semantic.design.add.structure.operation
 
 public fun interface BinaryOperation<A> : (A, A) -> A {
-    public fun over(operand: A, vararg others: A): A = others.fold(operand, this)
+    public fun over(vararg operands: A): A {
+        require(operands.size >= 1) { "An operation requires at least one operand, [operands: ${operands.size}]" }
+
+        return operands.reduce(this)
+    }
 
     public fun over(operands: Iterable<A>): A? = operands.reduceOrNull(this)
 

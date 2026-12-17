@@ -25,6 +25,11 @@ class BinaryOperationTests {
     }
 
     @Test
+    fun `an operation over no listed operands is rejected`() {
+        assertThrows<IllegalArgumentException> { subtraction.over() }
+    }
+
+    @Test
     fun `an operation over operands performs it from left to right`() {
         assertEquals(-4, subtraction.over(listOf(5, 3, 6)))
     }

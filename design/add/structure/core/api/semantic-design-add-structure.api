@@ -7,7 +7,7 @@ public abstract interface class pro/vlprojects/semantic/design/add/structure/ope
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/BinaryOperation : kotlin/jvm/functions/Function2 {
 	public fun over (Ljava/lang/Iterable;)Ljava/lang/Object;
-	public fun over (Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+	public fun over ([Ljava/lang/Object;)Ljava/lang/Object;
 	public fun repeat (I)Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;
 }
 
