@@ -43,6 +43,8 @@ public interface BoundedLattice<A> : Lattice<A> {
          * - `join.over(operands)` takes at most `n − 1` operations and none past the first top, at the
          *   cost of one `equals` per operand;
          * - `meet.over(operands)` takes the same and none past the first bottom;
+         * - `over(multiset)` of either takes no operation when the multiset holds the bound, at the cost
+         *   of one hash lookup, and `k − 1` operations for `k` distinct elements otherwise;
          * - `repeat(times)` of either takes no operation, as in a [Semilattice].
          */
         public fun <A> of(join: BoundedSemilattice<A>, meet: BoundedSemilattice<A>): BoundedLattice<A> =

@@ -56,6 +56,19 @@ public abstract interface class pro/vlprojects/semantic/design/add/structure/gro
 	public fun over (Lpro/vlprojects/semantic/collection/Multiset;)Ljava/lang/Object;
 }
 
+public abstract interface class pro/vlprojects/semantic/design/add/structure/lattice/BooleanAlgebra : pro/vlprojects/semantic/design/add/structure/lattice/BoundedLattice, pro/vlprojects/semantic/design/add/structure/lattice/DistributiveLattice {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/lattice/BooleanAlgebra$Factory;
+	public abstract fun getComplement ()Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;
+	public abstract fun getJoin ()Lpro/vlprojects/semantic/design/add/structure/group/BoundedSemilattice;
+	public synthetic fun getJoin ()Lpro/vlprojects/semantic/design/add/structure/group/Semilattice;
+	public abstract fun getMeet ()Lpro/vlprojects/semantic/design/add/structure/group/BoundedSemilattice;
+	public synthetic fun getMeet ()Lpro/vlprojects/semantic/design/add/structure/group/Semilattice;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/lattice/BooleanAlgebra$Factory {
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/BoundedSemilattice;Lpro/vlprojects/semantic/design/add/structure/group/BoundedSemilattice;Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;)Lpro/vlprojects/semantic/design/add/structure/lattice/BooleanAlgebra;
+}
+
 public abstract interface class pro/vlprojects/semantic/design/add/structure/lattice/BoundedLattice : pro/vlprojects/semantic/design/add/structure/lattice/Lattice {
 	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/lattice/BoundedLattice$Factory;
 	public abstract fun getJoin ()Lpro/vlprojects/semantic/design/add/structure/group/BoundedSemilattice;
@@ -107,6 +120,16 @@ public abstract interface class pro/vlprojects/semantic/design/add/structure/ope
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/UnaryOperation : kotlin/jvm/functions/Function1 {
 	public fun over (Ljava/lang/Object;)Ljava/lang/Object;
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/structure/ring/CommutativeRing : pro/vlprojects/semantic/design/add/structure/ring/Ring {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/ring/CommutativeRing$Factory;
+	public abstract fun getMultiplication ()Lpro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid;
+	public synthetic fun getMultiplication ()Lpro/vlprojects/semantic/design/add/structure/group/Monoid;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/ring/CommutativeRing$Factory {
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;Lpro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid;)Lpro/vlprojects/semantic/design/add/structure/ring/CommutativeRing;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/ring/Ring : pro/vlprojects/semantic/design/add/structure/ring/Semiring {

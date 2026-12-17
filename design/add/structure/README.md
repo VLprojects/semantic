@@ -9,8 +9,8 @@ from [`semantic-collection`](../../../idiom/collection/README.md).
 | --- | --- |
 | `structure.operation` | `UnaryOperation`, `BinaryOperation` and its properties `AssociativeOperation`, `CommutativeOperation`, `IdempotentOperation` |
 | `structure.group` | `Semigroup`, `CommutativeSemigroup`, `Band`, `Semilattice`, `BoundedSemilattice`, `Monoid`, `CommutativeMonoid`, `Group`, `AbelianGroup` and their factories `of` |
-| `structure.lattice` | `Lattice`, `BoundedLattice`, `DistributiveLattice` |
-| `structure.ring` | `Semiring`, `Ring` |
+| `structure.lattice` | `Lattice`, `BoundedLattice`, `DistributiveLattice`, `BooleanAlgebra` |
+| `structure.ring` | `Semiring`, `Ring`, `CommutativeRing` |
 
 ## Operations
 
@@ -303,9 +303,34 @@ follow the rules of school: `(−a) · b = −(a · b)`, `(−a) · (−b) = a �
 Annihilation is no longer a law but follows from the others, and a product
 still stops at the first zero.
 
+## Boolean algebra and commutative ring
+
+| Structure | Is | Example |
+| --- | --- | --- |
+| `BooleanAlgebra` | bounded distributive lattice with a complement, `a ∨ ¬a = 1`, `a ∧ ¬a = 0` | booleans, bit masks of flags, subsets of a finite set |
+| `CommutativeRing` | `Ring` whose multiplication is a `CommutativeMonoid` | integers, residues modulo `n`, polynomials |
+
+In a Boolean algebra De Morgan's laws hold, `¬(a ∨ b) = ¬a ∧ ¬b`, and the
+difference is `a ∧ ¬b`:
+
+```kotlin
+val flags = BooleanAlgebra.of(
+    join = BoundedSemilattice.of(operation = Long::or, neutral = 0L),
+    meet = BoundedSemilattice.of(operation = Long::and, neutral = -1L),
+    complement = UnaryOperation(Long::inv),
+)
+
+flags.meet.over(granted, flags.complement.over(revoked))
+// granted and not revoked
+```
+
+In a commutative ring equal factors may be gathered, so a product of a
+`Multiset` takes `O(k log n)` operations, and none when it holds zero: one hash
+lookup finds it. A bounded lattice folds a multiset that holds a bound in the
+same way, with no operation.
+
 ## Planned
 
-- `structure.lattice`: `BooleanAlgebra`.
-- `structure.ring`: `CommutativeRing`, `Field`.
+- `structure.ring`: `Field`.
 - `structure.action`: `Torsor`, `Module`, `VectorSpace`, `Algebra`.
 - Instances for the standard types.
