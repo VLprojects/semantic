@@ -111,7 +111,7 @@ Depends on nothing: `ddd` and the architecture styles build on it.
 | [`structure`](design/add/structure/README.md) | algebraic structures, the vocabulary of a type's operations: semigroups, monoids, groups, rings, lattices, boolean algebras | `group`, `ring`, `lattice` | in development |
 | [`law`](design/add/law/README.md) | the laws of an algebraic structure checked in tests: a monoid, a boolean algebra; taken only as a test dependency | `law` | planned |
 | [`predicate`](design/add/predicate/README.md) | a predicate as a function and the connectives that join predicates: and, or, not, xor, all of, a predicate over a property; a predicate prints the expression that built it | `predicate` | in development |
-| [`relation`](design/add/relation/README.md) | relations between two values of one type with their laws: a partial order, a total order, an equivalence | `relation` | planned |
+| [`relation`](design/add/relation/README.md) | relations between two values of one type with their laws: a preorder, a partial order, a total order, an equivalence | `relation`, `order` | in development |
 
 #### DDD
 
