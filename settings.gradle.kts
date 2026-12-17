@@ -27,6 +27,7 @@ fun module(name: String, directory: String) {
     project(":$name").projectDir = file(directory)
 }
 
+module("semantic-collection", "idiom/collection/core")
 module("semantic-helper", "idiom/helper/core")
 module("semantic-format", "idiom/format/core")
 

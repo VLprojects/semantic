@@ -155,6 +155,7 @@ Depends on nothing: `ddd` and the architecture styles build on it.
 
 | Directory | What it is | Contents | Status |
 | --- | --- | --- | --- |
+| [`collection`](idiom/collection/README.md) | collections: a multiset of elements with their counts, comparison and a hash code without the order | `Multiset`, `helper`, `extension` | in development |
 | [`format`](idiom/format/README.md) | a value written for a reader: letter cases, plurals, abbreviation, masking of a sensitive value | `abbreviation`, `mask` | in development, v1 |
 | [`helper`](idiom/helper/README.md) | extensions of the standard types, grouped by the type they extend: Unicode-aware text, number signs and safe narrowing, `Duration` of a number | `text`, `number`, `time` | in development, v1 |
 

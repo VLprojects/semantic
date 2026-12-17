@@ -1,0 +1,39 @@
+public final class pro/vlprojects/semantic/collection/Multiset : kotlin/collections/AbstractCollection {
+	public static final field Factory Lpro/vlprojects/semantic/collection/Multiset$Factory;
+	public fun contains (Ljava/lang/Object;)Z
+	public final fun count (Ljava/lang/Object;)I
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getElements ()Ljava/util/Set;
+	public final fun getEntries ()Ljava/util/Set;
+	public fun getSize ()I
+	public fun hashCode ()I
+	public fun iterator ()Ljava/util/Iterator;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class pro/vlprojects/semantic/collection/Multiset$Entry {
+	public fun <init> (Ljava/lang/Object;I)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun component2 ()I
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCount ()I
+	public final fun getElement ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class pro/vlprojects/semantic/collection/Multiset$Factory {
+	public final fun of (Ljava/util/Map;)Lpro/vlprojects/semantic/collection/Multiset;
+	public final fun of ([Lkotlin/Pair;)Lpro/vlprojects/semantic/collection/Multiset;
+}
+
+public final class pro/vlprojects/semantic/collection/extension/MultisetExtensionsKt {
+	public static final fun toMultiset (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/collection/Multiset;
+}
+
+public final class pro/vlprojects/semantic/collection/helper/CollectionHelperKt {
+	public static final fun isEqualUnordered (Ljava/util/Collection;Ljava/util/Collection;)Z
+	public static final fun toCardinalityMap (Ljava/util/Collection;)Ljava/util/Map;
+	public static final fun unorderedHashCode (Ljava/util/Collection;)I
+}
+

@@ -327,6 +327,9 @@ TREE = [
 		]),
 	])],
 	[("idiom", "extensions of the Kotlin standard library", [(None, None, [
+		[(1, ("blue", "idiom/collection/core", "semantic-collection", "collections the standard library lacks", [
+			("collection", "multiset"), ("helper", "order-free equality"), ("extension", "to a multiset"),
+		]))],
 		[(1, ("blue", "idiom/format/core", "semantic-format", "values written for a reader: cases and plurals", [
 			("abbreviation", "shortened text"), ("mask", "hidden characters"),
 		]))],

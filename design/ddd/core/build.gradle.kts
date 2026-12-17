@@ -3,7 +3,7 @@ plugins {
 }
 
 dependencies {
-    implementation(project(":semantic-helper"))
+    implementation(project(":semantic-collection"))
     implementation(project(":semantic-format"))
 
     testImplementation(project(":semantic-type"))
