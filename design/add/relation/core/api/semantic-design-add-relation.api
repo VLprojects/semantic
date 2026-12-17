@@ -1,0 +1,38 @@
+public abstract interface class pro/vlprojects/semantic/design/add/relation/AntisymmetricRelation : pro/vlprojects/semantic/design/add/relation/Relation {
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/relation/ReflexiveRelation : pro/vlprojects/semantic/design/add/relation/Relation {
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/relation/Relation : kotlin/jvm/functions/Function2 {
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/relation/SymmetricRelation : pro/vlprojects/semantic/design/add/relation/Relation {
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/relation/TransitiveRelation : pro/vlprojects/semantic/design/add/relation/Relation {
+}
+
+public final class pro/vlprojects/semantic/design/add/relation/order/PartialComparison : java/lang/Enum {
+	public static final field EQUAL Lpro/vlprojects/semantic/design/add/relation/order/PartialComparison;
+	public static final field GREATER Lpro/vlprojects/semantic/design/add/relation/order/PartialComparison;
+	public static final field INCOMPARABLE Lpro/vlprojects/semantic/design/add/relation/order/PartialComparison;
+	public static final field LESS Lpro/vlprojects/semantic/design/add/relation/order/PartialComparison;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lpro/vlprojects/semantic/design/add/relation/order/PartialComparison;
+	public static fun values ()[Lpro/vlprojects/semantic/design/add/relation/order/PartialComparison;
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/relation/order/PartialOrder : pro/vlprojects/semantic/design/add/relation/AntisymmetricRelation, pro/vlprojects/semantic/design/add/relation/order/Preorder {
+	public fun partialCompare (Ljava/lang/Object;Ljava/lang/Object;)Lpro/vlprojects/semantic/design/add/relation/order/PartialComparison;
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/relation/order/Preorder : pro/vlprojects/semantic/design/add/relation/ReflexiveRelation, pro/vlprojects/semantic/design/add/relation/TransitiveRelation {
+	public fun isComparable (Ljava/lang/Object;Ljava/lang/Object;)Z
+	public fun isEquivalent (Ljava/lang/Object;Ljava/lang/Object;)Z
+	public fun isGreater (Ljava/lang/Object;Ljava/lang/Object;)Z
+	public fun isGreaterOrEqual (Ljava/lang/Object;Ljava/lang/Object;)Z
+	public fun isLess (Ljava/lang/Object;Ljava/lang/Object;)Z
+	public fun isLessOrEqual (Ljava/lang/Object;Ljava/lang/Object;)Z
+}
+
