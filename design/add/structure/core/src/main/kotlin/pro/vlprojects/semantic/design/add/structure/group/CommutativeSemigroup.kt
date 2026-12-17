@@ -3,8 +3,17 @@ package pro.vlprojects.semantic.design.add.structure.group
 import pro.vlprojects.semantic.design.add.structure.operation.CommutativeOperation
 
 /**
- * CommutativeSemigroup `(S, ·)` is an algebraic structure: a [Semigroup] with a commutative
- * operation, `a · b = b · a`. Examples: addition, multiplication, `max`, union.
+ * CommutativeSemigroup `(S, ·)` is an algebraic structure: a [Semigroup] with a commutative operation,
+ * `a · b = b · a`.
+ *
+ * Examples: addition, multiplication, `max`, union of sets.
+ *
+ * ```kotlin
+ * val total = CommutativeSemigroup<Long>(Long::plus)
+ *
+ * total.over(shardResults) // shards joined in the order they finish
+ * total.over(mapOf(199L to 3, 50L to 1_000_000)) // a cart by quantities, about forty operations
+ * ```
  *
  * Consequences of the two laws together: the order of operands does not matter at all, so
  * - a fold of an unordered source, a `Set` or the values of a `Map`, gives one value however it is

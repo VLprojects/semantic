@@ -1,8 +1,16 @@
 package pro.vlprojects.semantic.design.add.structure.operation
 
 /**
- * A binary operation with the law of idempotence, `a · a = a`: `max`, `min`, union, merge of maps
- * where the right one overrides, the mean of two numbers. Addition breaks the law.
+ * A binary operation with the law of idempotence, `a · a = a`.
+ *
+ * Examples: `max`, `min`, union of sets, merge of maps where the right one overrides, the mean of two
+ * numbers. Addition breaks the law: `1 + 1 ≠ 1`.
+ *
+ * ```kotlin
+ * val union = IdempotentOperation<Set<String>> { left, right -> left + right }
+ *
+ * union.over(setOf("a"), setOf("a")) // [a]
+ * ```
  *
  * Consequence: `a · a · … · a = a` with any number of copies, so [repeat] gives the operand itself.
  */

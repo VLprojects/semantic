@@ -4,10 +4,17 @@ import pro.vlprojects.semantic.design.add.structure.operation.IdempotentOperatio
 import pro.vlprojects.semantic.design.add.structure.operation.UnaryOperation
 
 /**
- * Band `(S, ·)` is an algebraic structure: a [Semigroup] with an idempotent operation,
- * `a · a = a`. Example: merge of maps where the right one overrides the left, `Map.plus`, as layers
- * of settings: defaults, then a file, then the environment. The order of layers matters, a layer
- * applied twice is applied once.
+ * Band `(S, ·)` is an algebraic structure: a [Semigroup] with an idempotent operation, `a · a = a`.
+ *
+ * Example: merge of maps where the right one overrides the left, `Map.plus`, as layers of settings.
+ * The order of layers matters, and a layer applied twice is applied once.
+ *
+ * ```kotlin
+ * val overlay = Band<Map<String, String>> { left, right -> left + right }
+ *
+ * overlay.over(defaults, file, environment) // the environment overrides the file, the file the defaults
+ * overlay.over(defaults, environment, environment) // the same as overlay.over(defaults, environment)
+ * ```
  *
  * Consequences:
  * - `a · a · … · a = a`, so [repeat] gives the operand itself;

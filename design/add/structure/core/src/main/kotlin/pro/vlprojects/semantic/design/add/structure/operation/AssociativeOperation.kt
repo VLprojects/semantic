@@ -1,8 +1,16 @@
 package pro.vlprojects.semantic.design.add.structure.operation
 
 /**
- * A binary operation with the law of associativity, `(a · b) · c = a · (b · c)`: addition and
- * multiplication of integers, concatenation, `max`. `Double` breaks the law by rounding.
+ * A binary operation with the law of associativity, `(a · b) · c = a · (b · c)`.
+ *
+ * Examples: addition and multiplication of integers, concatenation of strings, `max`. Addition of
+ * `Double` breaks the law by rounding: `(0.1 + 0.2) + 0.3 ≠ 0.1 + (0.2 + 0.3)`.
+ *
+ * ```kotlin
+ * val concatenation = AssociativeOperation<String>(String::plus)
+ *
+ * concatenation.repeat(times = 39).over("─") // a line of 40 dashes in 10 operations
+ * ```
  *
  * Consequences:
  * - the grouping of operands does not matter, so a fold may be split into parts and the parts

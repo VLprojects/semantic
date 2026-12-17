@@ -1,12 +1,21 @@
 package pro.vlprojects.semantic.design.add.structure.operation
 
 /**
- * A binary operation `· : S × S → S` on a set `S`, given by the type `A`, with no law: subtraction,
- * division, exponentiation. A lambda or a function reference is one.
+ * A binary operation `· : S × S → S` on a set `S`, given by the type `A`, with no law. A lambda or a
+ * function reference is one.
  *
  * Without a law only one order of operands is defined, from left to right: `((a · b) · c) · d`.
  * A law of the operation is a subtype of its own, [AssociativeOperation], [CommutativeOperation],
  * [IdempotentOperation], and it may perform the same methods faster.
+ *
+ * Examples: subtraction, division, exponentiation; no law holds for them.
+ *
+ * ```kotlin
+ * val subtraction = BinaryOperation<Int>(Int::minus)
+ *
+ * subtraction.over(10, 3, 2) // (10 - 3) - 2 = 5
+ * subtraction.repeat(times = 2).over(5) // (5 - 5) - 5 = -5
+ * ```
  */
 public fun interface BinaryOperation<A> : (A, A) -> A {
 

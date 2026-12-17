@@ -4,8 +4,16 @@ import pro.vlprojects.semantic.design.add.structure.operation.AssociativeOperati
 
 /**
  * Monoid `(S, ·, e)` is an algebraic structure: a [Semigroup] with a neutral element,
- * `e · a = a · e = a`. Examples: addition with `0`, multiplication with `1`, concatenation with
- * the empty string.
+ * `e · a = a · e = a`.
+ *
+ * Examples: addition with `0`, multiplication with `1`, concatenation with the empty string.
+ *
+ * ```kotlin
+ * val addition = Monoid.of(operation = Int::plus, neutral = 0)
+ *
+ * addition.over(1, 2, 3) // 6
+ * addition.over(emptyList()) // 0
+ * ```
  *
  * Consequence: a fold of no operands has a value, the neutral element, so Monoid folds from it and
  * gives it for an empty collection where Semigroup rejects it. Monoid holds a value besides its
