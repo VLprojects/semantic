@@ -56,6 +56,26 @@ public abstract interface class pro/vlprojects/semantic/design/add/structure/gro
 	public fun over (Lpro/vlprojects/semantic/collection/Multiset;)Ljava/lang/Object;
 }
 
+public abstract interface class pro/vlprojects/semantic/design/add/structure/lattice/BoundedLattice : pro/vlprojects/semantic/design/add/structure/lattice/Lattice {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/lattice/BoundedLattice$Factory;
+	public abstract fun getJoin ()Lpro/vlprojects/semantic/design/add/structure/group/BoundedSemilattice;
+	public synthetic fun getJoin ()Lpro/vlprojects/semantic/design/add/structure/group/Semilattice;
+	public abstract fun getMeet ()Lpro/vlprojects/semantic/design/add/structure/group/BoundedSemilattice;
+	public synthetic fun getMeet ()Lpro/vlprojects/semantic/design/add/structure/group/Semilattice;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/lattice/BoundedLattice$Factory {
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/BoundedSemilattice;Lpro/vlprojects/semantic/design/add/structure/group/BoundedSemilattice;)Lpro/vlprojects/semantic/design/add/structure/lattice/BoundedLattice;
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/structure/lattice/DistributiveLattice : pro/vlprojects/semantic/design/add/structure/lattice/Lattice {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/lattice/DistributiveLattice$Factory;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/lattice/DistributiveLattice$Factory {
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/Semilattice;Lpro/vlprojects/semantic/design/add/structure/group/Semilattice;)Lpro/vlprojects/semantic/design/add/structure/lattice/DistributiveLattice;
+}
+
 public abstract interface class pro/vlprojects/semantic/design/add/structure/lattice/Lattice {
 	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/lattice/Lattice$Factory;
 	public abstract fun getJoin ()Lpro/vlprojects/semantic/design/add/structure/group/Semilattice;
@@ -87,6 +107,16 @@ public abstract interface class pro/vlprojects/semantic/design/add/structure/ope
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/UnaryOperation : kotlin/jvm/functions/Function1 {
 	public fun over (Ljava/lang/Object;)Ljava/lang/Object;
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/structure/ring/Ring : pro/vlprojects/semantic/design/add/structure/ring/Semiring {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/ring/Ring$Factory;
+	public abstract fun getAddition ()Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;
+	public synthetic fun getAddition ()Lpro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/ring/Ring$Factory {
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;Lpro/vlprojects/semantic/design/add/structure/group/Monoid;)Lpro/vlprojects/semantic/design/add/structure/ring/Ring;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/ring/Semiring {

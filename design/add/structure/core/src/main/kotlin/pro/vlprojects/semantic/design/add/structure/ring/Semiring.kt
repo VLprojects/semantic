@@ -2,6 +2,7 @@ package pro.vlprojects.semantic.design.add.structure.ring
 
 import pro.vlprojects.semantic.design.add.structure.group.CommutativeMonoid
 import pro.vlprojects.semantic.design.add.structure.group.Monoid
+import pro.vlprojects.semantic.design.add.structure.group.withAbsorbing
 
 /**
  * Semiring is an algebraic structure `(R, +, ·, 0, 1)` such that `(R, +, 0)` is a [CommutativeMonoid],
@@ -49,25 +50,7 @@ public interface Semiring<A> {
             object : Semiring<A> {
                 override val addition = addition
 
-                override val multiplication = object : Monoid<A> {
-                    override val neutral = multiplication.neutral
-
-                    override fun invoke(left: A, right: A) = multiplication(left, right)
-
-                    override fun over(operands: Iterable<A>): A {
-                        val iterator = operands.iterator()
-                        if (!iterator.hasNext()) {
-                            return neutral
-                        }
-
-                        var result = iterator.next()
-                        while (result != addition.neutral && iterator.hasNext()) {
-                            result = invoke(result, iterator.next())
-                        }
-
-                        return result
-                    }
-                }
+                override val multiplication = multiplication.withAbsorbing(addition.neutral)
             }
     }
 }
