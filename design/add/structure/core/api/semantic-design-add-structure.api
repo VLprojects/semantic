@@ -1,9 +1,27 @@
+public final class pro/vlprojects/semantic/design/add/structure/collection/Multiset {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/collection/Multiset$Factory;
+	public final fun count (Ljava/lang/Object;)I
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCounts ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/collection/Multiset$Factory {
+	public final fun of (Ljava/util/Map;)Lpro/vlprojects/semantic/design/add/structure/collection/Multiset;
+	public final fun of ([Lkotlin/Pair;)Lpro/vlprojects/semantic/design/add/structure/collection/Multiset;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/collection/MultisetExtensionsKt {
+	public static final fun toMultiset (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/design/add/structure/collection/Multiset;
+}
+
 public abstract interface class pro/vlprojects/semantic/design/add/structure/group/Band : pro/vlprojects/semantic/design/add/structure/group/Semigroup, pro/vlprojects/semantic/design/add/structure/operation/IdempotentOperation {
 	public fun repeat (I)Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/group/CommutativeSemigroup : pro/vlprojects/semantic/design/add/structure/group/Semigroup, pro/vlprojects/semantic/design/add/structure/operation/CommutativeOperation {
-	public fun over (Ljava/util/Map;)Ljava/lang/Object;
+	public fun over (Lpro/vlprojects/semantic/design/add/structure/collection/Multiset;)Ljava/lang/Object;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/group/Monoid : pro/vlprojects/semantic/design/add/structure/group/Semigroup {

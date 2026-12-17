@@ -7,6 +7,7 @@ becomes a method that holds for any instance. Plain Kotlin, no dependencies.
 | Package | What is there |
 | --- | --- |
 | `structure.operation` | `UnaryOperation`, `BinaryOperation` and its properties `AssociativeOperation`, `CommutativeOperation`, `IdempotentOperation` |
+| `structure.collection` | `Multiset`, elements with their counts, and `toMultiset` |
 | `structure.group` | `Semigroup`, `CommutativeSemigroup`, `Band`, `Monoid` and its factory `of` |
 
 ## Operations
@@ -112,19 +113,20 @@ Associativity and idempotence give `repeat` two ways; a band takes the one of
 idempotence, the operand itself, as it is faster.
 
 In a commutative semigroup the order of operands does not matter at all, so
-equal operands may be gathered: `a · b · a · a · b = a³ · b²`. `over` by
-multiplicities repeats each operand in `O(log n)` operations:
+equal operands may be gathered: `a · b · a · a · b = a³ · b²`. `over` of a
+`Multiset`, elements with their counts, repeats each element in `O(log n)`
+operations:
 
 ```kotlin
 val total = CommutativeSemigroup<Long>(Long::plus)
 
-total.over(mapOf(199L to 3, 50L to 1_000_000))
+total.over(Multiset.of(199L to 3, 50L to 1_000_000))
 // 50000597, in about forty operations instead of a million
 ```
 
 A list folds in `n - 1` operations, the fewest when nothing is known of its
-operands. Counting a list first, `groupingBy` and `eachCount`, pays only when
-the operation costs more than hashing an operand.
+operands. Counting a list first, `toMultiset`, pays only when the operation
+costs more than hashing an operand.
 
 ## Monoid
 
