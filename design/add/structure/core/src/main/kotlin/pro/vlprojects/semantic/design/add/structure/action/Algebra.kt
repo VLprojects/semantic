@@ -38,9 +38,7 @@ import pro.vlprojects.semantic.design.add.structure.ring.Ring
  * // the same as matrices.scaling.over(2L, matrices.multiplication.over(rotation, shear))
  * ```
  */
-public interface Algebra<R, A> :
-    Module<R, A>,
-    Ring<A> {
+public interface Algebra<R, A> : Module<R, A>, Ring<A> {
 
     override val scalars: CommutativeRing<R>
 
