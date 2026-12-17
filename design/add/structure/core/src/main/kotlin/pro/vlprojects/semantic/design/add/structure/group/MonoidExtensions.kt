@@ -1,8 +1,8 @@
 package pro.vlprojects.semantic.design.add.structure.group
 
-import pro.vlprojects.semantic.design.add.structure.operation.reduceUntil
+import pro.vlprojects.semantic.design.add.structure.operation.reduce
 
-internal fun <A> Monoid<A>.stopAt(element: A): Monoid<A> {
+internal fun <A> Monoid<A>.withZero(zero: A): Monoid<A> {
     val monoid = this
 
     return object : Monoid<A> {
@@ -14,7 +14,7 @@ internal fun <A> Monoid<A>.stopAt(element: A): Monoid<A> {
             val iterator = operands.iterator()
 
             return when {
-                iterator.hasNext() -> iterator.reduceUntil(stop = element, operation = this)
+                iterator.hasNext() -> iterator.reduce(this, zero)
                 else -> neutral
             }
         }

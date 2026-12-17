@@ -9,9 +9,9 @@ internal fun <A> Iterator<A>.reduce(operation: (A, A) -> A): A {
     return result
 }
 
-internal fun <A> Iterator<A>.reduceUntil(stop: A, operation: (A, A) -> A): A {
+internal fun <A> Iterator<A>.reduce(operation: (A, A) -> A, zero: A): A {
     var result = next()
-    while (result != stop && hasNext()) {
+    while (result != zero && hasNext()) {
         result = operation(result, next())
     }
 

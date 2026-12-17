@@ -1,7 +1,7 @@
 package pro.vlprojects.semantic.design.add.structure.lattice
 
 import pro.vlprojects.semantic.design.add.structure.group.BoundedSemilattice
-import pro.vlprojects.semantic.design.add.structure.group.stopAt
+import pro.vlprojects.semantic.design.add.structure.group.withZero
 
 /**
  * BoundedLattice is an algebraic structure `(L, ∨, ∧, 0, 1)` such that `(L, ∨, ∧)` is a [Lattice],
@@ -43,9 +43,9 @@ public interface BoundedLattice<A> : Lattice<A> {
          */
         public fun <A> of(join: BoundedSemilattice<A>, meet: BoundedSemilattice<A>): BoundedLattice<A> =
             object : BoundedLattice<A> {
-                override val join = join.stopAt(meet.neutral)
+                override val join = join.withZero(meet.neutral)
 
-                override val meet = meet.stopAt(join.neutral)
+                override val meet = meet.withZero(join.neutral)
             }
     }
 }
