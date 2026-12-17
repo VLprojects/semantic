@@ -132,6 +132,22 @@ public abstract interface class pro/vlprojects/semantic/design/add/structure/ope
 	public fun over (Ljava/lang/Object;)Ljava/lang/Object;
 }
 
+public final class pro/vlprojects/semantic/design/add/structure/ring/BigDecimalRing : pro/vlprojects/semantic/design/add/structure/ring/CommutativeRing {
+	public static final field INSTANCE Lpro/vlprojects/semantic/design/add/structure/ring/BigDecimalRing;
+	public fun getAddition ()Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;
+	public synthetic fun getAddition ()Lpro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid;
+	public fun getMultiplication ()Lpro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid;
+	public synthetic fun getMultiplication ()Lpro/vlprojects/semantic/design/add/structure/group/Monoid;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/ring/BigIntegerRing : pro/vlprojects/semantic/design/add/structure/ring/CommutativeRing {
+	public static final field INSTANCE Lpro/vlprojects/semantic/design/add/structure/ring/BigIntegerRing;
+	public fun getAddition ()Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;
+	public synthetic fun getAddition ()Lpro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid;
+	public fun getMultiplication ()Lpro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid;
+	public synthetic fun getMultiplication ()Lpro/vlprojects/semantic/design/add/structure/group/Monoid;
+}
+
 public abstract interface class pro/vlprojects/semantic/design/add/structure/ring/CommutativeRing : pro/vlprojects/semantic/design/add/structure/ring/Ring {
 	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/ring/CommutativeRing$Factory;
 	public abstract fun getMultiplication ()Lpro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid;
@@ -140,6 +156,22 @@ public abstract interface class pro/vlprojects/semantic/design/add/structure/rin
 
 public final class pro/vlprojects/semantic/design/add/structure/ring/CommutativeRing$Factory {
 	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;Lpro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid;)Lpro/vlprojects/semantic/design/add/structure/ring/CommutativeRing;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/ring/IntRing : pro/vlprojects/semantic/design/add/structure/ring/CommutativeRing {
+	public static final field INSTANCE Lpro/vlprojects/semantic/design/add/structure/ring/IntRing;
+	public fun getAddition ()Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;
+	public synthetic fun getAddition ()Lpro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid;
+	public fun getMultiplication ()Lpro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid;
+	public synthetic fun getMultiplication ()Lpro/vlprojects/semantic/design/add/structure/group/Monoid;
+}
+
+public final class pro/vlprojects/semantic/design/add/structure/ring/LongRing : pro/vlprojects/semantic/design/add/structure/ring/CommutativeRing {
+	public static final field INSTANCE Lpro/vlprojects/semantic/design/add/structure/ring/LongRing;
+	public fun getAddition ()Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;
+	public synthetic fun getAddition ()Lpro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid;
+	public fun getMultiplication ()Lpro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid;
+	public synthetic fun getMultiplication ()Lpro/vlprojects/semantic/design/add/structure/group/Monoid;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/ring/Ring : pro/vlprojects/semantic/design/add/structure/ring/Semiring {

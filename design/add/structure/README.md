@@ -10,7 +10,7 @@ from [`semantic-collection`](../../../idiom/collection/README.md).
 | `structure.operation` | `UnaryOperation`, `BinaryOperation` and its properties `AssociativeOperation`, `CommutativeOperation`, `IdempotentOperation`; `over` of the operation in context |
 | `structure.group` | `Semigroup`, `CommutativeSemigroup`, `Band`, `Semilattice`, `BoundedSemilattice`, `Monoid`, `CommutativeMonoid`, `Group`, `AbelianGroup` and their factories `of`; `neutral` of the monoid in context |
 | `structure.lattice` | `Lattice`, `BoundedLattice`, `DistributiveLattice`, `BooleanAlgebra` |
-| `structure.ring` | `Semiring`, `Ring`, `CommutativeRing` |
+| `structure.ring` | `Semiring`, `Ring`, `CommutativeRing`; the rings of numbers `IntRing`, `LongRing`, `BigIntegerRing`, `BigDecimalRing` |
 
 ## Operations
 
@@ -329,6 +329,33 @@ In a commutative ring equal factors may be gathered, so a product of a
 lookup finds it. A bounded lattice folds a multiset that holds a bound in the
 same way, with no operation.
 
+## Rings of numbers
+
+The rings of the standard numbers are ready, as in KMath: an object is the
+ring, and its `addition` and `multiplication` are structures of their own.
+
+| Object | Set | Note |
+| --- | --- | --- |
+| `IntRing`, `LongRing` | residues modulo `2³²` and `2⁶⁴` | `plus` and `times` wrap on overflow and keep every law |
+| `BigIntegerRing` | integers `ℤ` | no overflow |
+| `BigDecimalRing` | decimals, exact | `add` and `multiply` with no `MathContext`: rounding on a step breaks associativity |
+
+```kotlin
+LongRing.addition.over(cart.map(CartLine::cents))
+// the total in cents, 0 for an empty cart
+LongRing.addition.inverse.over(refund)
+// −refund
+BigDecimalRing.addition.over(payments.map(Payment::amount))
+// the exact sum, BigDecimal.ZERO for no payments
+BigIntegerRing.multiplication.over((1..30).map(Int::toBigInteger))
+// 30!, with no overflow
+```
+
+`Double` and `Float` have no ring: rounding breaks associativity, and
+`(0.1 + 0.2) + 0.3` is not `0.1 + (0.2 + 0.3)`. `BigDecimal.equals` compares
+scales, `0.00 ≠ 0`, so a product of `BigDecimalRing` stops early only at a zero
+of scale `0`; any other zero takes all the operations and gives the same value.
+
 ## Structures in context
 
 A context parameter is a parameter not listed in a call: the caller puts a
@@ -522,10 +549,10 @@ operations, a ring or a lattice, is one value in context, and its operations
 are named in it:
 
 ```kotlin
-context(integers: Ring<Long>)
-fun Long.squarePlusOne() = integers.addition.over(integers.multiplication.over(this, this), 1L)
+context(ring: Ring<Long>)
+fun Long.squarePlusOne() = ring.addition.over(ring.multiplication.over(this, this), 1L)
 
-with(integers) { 3L.squarePlusOne() }
+with(LongRing) { 3L.squarePlusOne() }
 // 10
 ```
 
@@ -547,4 +574,5 @@ and Java calls the member instead: `moneyAddition.over(price, shipping)`.
 
 - `structure.ring`: `Field`.
 - `structure.action`: `Torsor`, `Module`, `VectorSpace`, `Algebra`.
-- Instances for the standard types.
+- Structures of the standard types: `max` and `min` of an order, sets, lists, strings, maps, booleans.
+- Structures built of others: a map merged by keys, a pair, `null` as a neutral element.
