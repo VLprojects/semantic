@@ -625,7 +625,7 @@ val shortest = KleeneAlgebra.of(
     star = UnaryOperation { 0.0 },
 )
 
-KleeneAlgebra.matrices(shortest, size = 3).star.over(roads) // the shortest distance between all cities
+KleeneAlgebra.ofMatrices(shortest, size = 3).star.over(roads) // the shortest distance between all cities
 ```
 
 With `(max, min)` the same call finds the widest paths, with `(max, ·)` the most

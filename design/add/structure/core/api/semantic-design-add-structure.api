@@ -225,8 +225,8 @@ public abstract interface class pro/vlprojects/semantic/design/add/structure/rin
 }
 
 public final class pro/vlprojects/semantic/design/add/structure/ring/KleeneAlgebra$Factory {
-	public final fun matrices (Lpro/vlprojects/semantic/design/add/structure/ring/KleeneAlgebra;I)Lpro/vlprojects/semantic/design/add/structure/ring/KleeneAlgebra;
 	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/BoundedSemilattice;Lpro/vlprojects/semantic/design/add/structure/group/Monoid;Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;)Lpro/vlprojects/semantic/design/add/structure/ring/KleeneAlgebra;
+	public final fun ofMatrices (Lpro/vlprojects/semantic/design/add/structure/ring/KleeneAlgebra;I)Lpro/vlprojects/semantic/design/add/structure/ring/KleeneAlgebra;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/ring/Ring : pro/vlprojects/semantic/design/add/structure/ring/Semiring {

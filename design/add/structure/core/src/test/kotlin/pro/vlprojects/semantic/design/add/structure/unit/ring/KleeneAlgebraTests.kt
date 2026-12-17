@@ -29,7 +29,7 @@ class KleeneAlgebraTests {
     @Test
     fun `the star of a matrix holds the shortest distance between every pair of vertices`() {
         val distances = KleeneAlgebra
-            .matrices(shortest, size = 4)
+            .ofMatrices(shortest, size = 4)
             .star
             .over(roads)
 
@@ -61,7 +61,7 @@ class KleeneAlgebraTests {
         }
 
         val bottlenecks = KleeneAlgebra
-            .matrices(widest, size = 4)
+            .ofMatrices(widest, size = 4)
             .star
             .over(widths)
 
@@ -70,7 +70,7 @@ class KleeneAlgebraTests {
 
     @Test
     fun `the star of a matrix unfolds`() {
-        val matrices = KleeneAlgebra.matrices(shortest, size = 4)
+        val matrices = KleeneAlgebra.ofMatrices(shortest, size = 4)
         val closure = matrices.star.over(roads)
 
         assertEquals(

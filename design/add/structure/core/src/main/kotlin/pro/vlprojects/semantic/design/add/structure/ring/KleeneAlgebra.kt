@@ -2,6 +2,7 @@ package pro.vlprojects.semantic.design.add.structure.ring
 
 import pro.vlprojects.semantic.design.add.structure.group.BoundedSemilattice
 import pro.vlprojects.semantic.design.add.structure.group.Monoid
+import pro.vlprojects.semantic.design.add.structure.group.Semilattice
 import pro.vlprojects.semantic.design.add.structure.operation.UnaryOperation
 
 /**
@@ -19,7 +20,7 @@ import pro.vlprojects.semantic.design.add.structure.operation.UnaryOperation
  * - `0* = 1`, `1* = 1`, `(a*)* = a*`, `a* · a* = a*`, and `(a + b)* = a* · (b · a*)*`;
  * - square matrices over a Kleene algebra form a Kleene algebra, and the star of the matrix of edges
  *   holds the best path between every pair of vertices: one Floyd–Warshall method in `O(n³)` answers
- *   any path question of the dioid, see [Factory.matrices];
+ *   any path question of the dioid, see [Factory.ofMatrices];
  * - when `1` is the top, `1 + a = 1`, as with nonnegative lengths, widths or probabilities, a cycle never
  *   helps and `a* = 1`.
  *
@@ -35,7 +36,7 @@ import pro.vlprojects.semantic.design.add.structure.operation.UnaryOperation
  *     star = UnaryOperation { 0.0 },
  * )
  *
- * KleeneAlgebra.matrices(shortest, size = 3).star.over(roads) // the shortest distance between all cities
+ * KleeneAlgebra.ofMatrices(shortest, size = 3).star.over(roads) // the shortest distance between all cities
  * ```
  */
 public interface KleeneAlgebra<A> : IdempotentSemiring<A> {
@@ -83,9 +84,19 @@ public interface KleeneAlgebra<A> : IdempotentSemiring<A> {
          * - `addition` takes `n²` operations;
          * - `multiplication` takes `n³` multiplications and `n²(n − 1)` additions of [entries];
          * - `star` takes `2n³` multiplications, `n³ + n²` additions and `n` stars of [entries], instead of
-         *   summing the powers of the matrix.
+         *   summing the powers of the matrix;
+         * - `star.over` of the matrix of zeros takes no star, at the cost of `n²` `equals`, as in [of].
          */
-        public fun <A> matrices(entries: KleeneAlgebra<A>, size: Int): KleeneAlgebra<List<List<A>>> =
-            MatrixKleeneAlgebra(entries, size)
+        public fun <A> ofMatrices(entries: KleeneAlgebra<A>, size: Int): KleeneAlgebra<List<List<A>>> = of(
+            addition = BoundedSemilattice.of(
+                operation = Semilattice(entries::addMatrices),
+                neutral = entries.createZeroMatrix(size),
+            ),
+            multiplication = Monoid.of(
+                operation = entries::multiplyMatrices,
+                neutral = entries.createIdentityMatrix(size),
+            ),
+            star = UnaryOperation(entries::starMatrix),
+        )
     }
 }
