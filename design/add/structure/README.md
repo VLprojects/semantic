@@ -1,19 +1,119 @@
 # semantic-design-add-structure
 
-Algebraic structures: the vocabulary of algebra-driven design. A type names
-its operations by a structure, and the structure brings the laws those
-operations obey. Plain Kotlin, no dependencies.
+Algebraic structures: the vocabulary of algebra-driven design. A structure is
+a set with operations, and the operations obey laws; what follows from a law
+becomes a method that holds for any instance. Plain Kotlin, no dependencies.
 
-| Package | What will be there |
+| Package | What is there |
 | --- | --- |
-| `structure.group` | `Semigroup`, `Monoid`, `Group`: one operation that combines two values |
-| `structure.ring` | `Ring`, later `Field`: two operations, addition and multiplication |
-| `structure.lattice` | `Lattice`, `BoundedLattice`, `BooleanAlgebra`: meet and join, and a complement |
+| `structure.operation` | `UnaryOperation`, `BinaryOperation` and its properties `AssociativeOperation`, `CommutativeOperation`, `IdempotentOperation` |
+| `structure.group` | `Semigroup`, `Monoid` and its factory `of` |
 
-Instances for the standard types come with the structures. The laws are
-checked by `semantic-design-add-laws` in tests; orders and equivalences live
-in `semantic-design-add-relation`.
+## Operations
 
-## Status
+An operation is a `fun interface` over a function type: a lambda or a
+function reference is one, and it passes wherever a function is expected.
+`over` performs an operation over the operands it is given, from left to
+right, and gives a value:
 
-Planned: the module is empty, the structures come in the next pull requests.
+```kotlin
+val subtraction = BinaryOperation<Int>(Int::minus)
+
+subtraction.over(5, 3)
+// 2
+subtraction.over(10, 3, 2, 1)
+// ((10 - 3) - 2) - 1 = 4
+subtraction.over(5)
+// 5: one operand needs no operation
+subtraction.over(listOf(5, 3, 6))
+// (5 - 3) - 6 = -4
+subtraction.over(emptyList())
+// IllegalArgumentException: an operation requires at least one operand
+```
+
+Operands must be at least one, listed in a call or in a collection: `over()`
+and `over(emptyList())` are rejected. One or two operands take overloads of
+their own, and only more of them are gathered into an array, as `maxOf` does.
+A collection of a type that is itself an operand, as `Semigroup<List<Int>>`
+has, is one operand, and a list of such lists is folded.
+
+`repeat(times)` makes a new operation, `a ↦ a · a · … · a` with `times`
+operations and `times + 1` copies of `a`, and `over` performs it. `times`
+counts from one, and `repeat(times = 1).over(a)` is `over(a, a)`. Without a law
+only one order of operands is defined, from left to right, and it takes
+`times` operations:
+
+```kotlin
+subtraction.repeat(times = 2).over(5)
+// (5 - 5) - 5 = -5
+```
+
+A property of an operation is a type of its own, and a law gives `repeat` a
+faster way:
+
+| Type | Law | `repeat(times = n).over(a)` |
+| --- | --- | --- |
+| `AssociativeOperation` | `(a · b) · c = a · (b · c)` | `O(log n)` operations by binary exponentiation: the grouping of the copies does not matter |
+| `CommutativeOperation` | `a · b = b · a` | as for a binary operation |
+| `IdempotentOperation` | `a · a = a` | `a` itself, with no operation |
+
+A repetition is an operation, so it is made once and used again:
+
+```kotlin
+val line = AssociativeOperation<String>(String::plus).repeat(times = 39)
+
+line.over("─")
+// 40 dashes, in 10 operations instead of 39
+```
+
+Kotlin does not check a law: an operation keeps it by its code, and
+`semantic-design-add-laws` will check it in tests. `Double` breaks
+associativity by rounding, so its addition is not an `AssociativeOperation`.
+
+## Semigroup
+
+A semigroup `(S, ·)` is a set with an associative operation. Given the set
+by its type, the operation is all there is to it, so a `Semigroup` is an
+`AssociativeOperation` itself:
+
+```kotlin
+val addition = Semigroup<Int>(Int::plus)
+
+addition.over(5, 3)
+// 8
+addition.over(1, 2, 3)
+// 6
+addition.repeat(times = 2).over(5)
+// 15
+addition.over(listOf(1, 2, 3))
+// 6
+```
+
+## Monoid
+
+A monoid `(S, ·, e)` is a semigroup with a neutral element:
+`e · a = a · e = a`. `Monoid.neutral` is the element: `0` for addition, `1`
+for multiplication, the empty string for concatenation. A monoid holds a
+value besides its operation, so it is built by `Monoid.of`:
+
+```kotlin
+val addition = Monoid.of(operation = Int::plus, neutral = 0)
+
+addition.over(1, 2, 3)
+// 6
+addition.over(emptyList())
+// 0
+addition.over()
+// 0
+```
+
+The neutral element makes no operands a value: a monoid folds a collection
+from it, and gives it for an empty one where a semigroup rejects it.
+
+## Planned
+
+- `structure.group`: `CommutativeSemigroup`, `CommutativeMonoid`, `Group`, `AbelianGroup`, `Band`, `Semilattice`, `BoundedSemilattice`.
+- `structure.lattice`: `Lattice`, `BoundedLattice`, `DistributiveLattice`, `BooleanAlgebra`.
+- `structure.ring`: `Semiring`, `Ring`, `CommutativeRing`, `Field`.
+- `structure.action`: `Torsor`, `Module`, `VectorSpace`.
+- Instances for the standard types.
