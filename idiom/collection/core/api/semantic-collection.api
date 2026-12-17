@@ -1,0 +1,18 @@
+public final class pro/vlprojects/semantic/collection/Multiset {
+	public static final field Factory Lpro/vlprojects/semantic/collection/Multiset$Factory;
+	public final fun count (Ljava/lang/Object;)I
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCounts ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class pro/vlprojects/semantic/collection/Multiset$Factory {
+	public final fun of (Ljava/util/Map;)Lpro/vlprojects/semantic/collection/Multiset;
+	public final fun of ([Lkotlin/Pair;)Lpro/vlprojects/semantic/collection/Multiset;
+}
+
+public final class pro/vlprojects/semantic/collection/MultisetExtensionsKt {
+	public static final fun toMultiset (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/collection/Multiset;
+}
+

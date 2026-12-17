@@ -1,0 +1,28 @@
+# semantic-collection
+
+Data structures the Kotlin standard library lacks. Plain Kotlin, no
+dependencies.
+
+| Package | What is there |
+| --- | --- |
+| `collection` | `Multiset`, elements with their counts, and `toMultiset` |
+
+## Multiset
+
+A multiset is a set whose elements may occur many times: `{a: 3, b: 2}` stands
+for `a, a, a, b, b` and keeps no order, as Guava `Multiset` does. Every count is
+at least one and is checked when the multiset is built; counts of one element
+listed twice are added.
+
+```kotlin
+val cart = Multiset.of("apple" to 3, "pear" to 2)
+
+cart.count("apple")
+// 3
+cart.count("plum")
+// 0
+listOf("a", "b", "a").toMultiset()
+// {a: 2, b: 1}
+```
+
+`toMultiset` hashes every element once, `O(n)`.

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1264 4492" width="1264" height="4492" role="img">
-  <rect width="1264" height="4492" rx="12" fill="#151B23"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1264 4659" width="1264" height="4659" role="img">
+  <rect width="1264" height="4659" rx="12" fill="#151B23"/>
   <g transform="translate(12,12)">
     <rect x="16.0" y="16.0" width="1208.0" height="1686.0" rx="12" fill="#1D242D"/>
     <text x="40.0" y="46.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#E6EDF3" text-anchor="start">architecture</text>
@@ -402,67 +402,75 @@
     <text x="56.0" y="3496.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#6E7681" text-anchor="start">classic patterns of objects</text>
     <text x="56.0" y="3509.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#6E7681" text-anchor="start">by the Gang of Four and by</text>
     <text x="56.0" y="3522.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="9" font-weight="400" fill="#6E7681" text-anchor="start">Fowler</text>
-    <rect x="16.0" y="3725.0" width="1208.0" height="439.0" rx="12" fill="#1D242D"/>
+    <rect x="16.0" y="3725.0" width="1208.0" height="606.0" rx="12" fill="#1D242D"/>
     <text x="40.0" y="3755.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#E6EDF3" text-anchor="start">idiom</text>
     <rect x="100.0" y="3740.0" width="223.2" height="18" rx="4" fill="#9198A1" fill-opacity="0.2"/>
     <text x="108.0" y="3752.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#9198A1" text-anchor="start">extensions of the Kotlin standard library</text>
     <rect x="40.0" y="3790.0" width="1160.0" height="151.0" rx="6" fill="#6E9BFF"/>
-    <rect x="52.0" y="3802.0" width="128.2" height="18" rx="4" fill="#1B3A80" fill-opacity="0.2"/>
-    <text x="60.0" y="3814.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">idiom/format/core</text>
-    <text x="52.0" y="3838.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#06173D" text-anchor="start">semantic-format</text>
-    <text x="52.0" y="3870.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1B3A80" text-anchor="start">values written for a reader: cases and plurals</text>
+    <rect x="52.0" y="3802.0" width="154.6" height="18" rx="4" fill="#1B3A80" fill-opacity="0.2"/>
+    <text x="60.0" y="3814.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">idiom/collection/core</text>
+    <text x="52.0" y="3838.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#06173D" text-anchor="start">semantic-collection</text>
+    <text x="52.0" y="3870.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1B3A80" text-anchor="start">data structures the standard library lacks</text>
     <rect x="52.0" y="3887.0" width="128.0" height="42" rx="4" fill="#1B3A80" fill-opacity="0.12"/>
-    <text x="60.0" y="3904.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#06173D" text-anchor="start">abbreviation</text>
-    <text x="60.0" y="3918.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">shortened text</text>
-    <rect x="188.0" y="3887.0" width="128.0" height="42" rx="4" fill="#1B3A80" fill-opacity="0.12"/>
-    <text x="196.0" y="3904.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#06173D" text-anchor="start">mask</text>
-    <text x="196.0" y="3918.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">hidden characters</text>
-    <rect x="40.0" y="3957.0" width="1160.0" height="183.0" rx="6" fill="#6E9BFF"/>
+    <text x="60.0" y="3904.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#06173D" text-anchor="start">collection</text>
+    <text x="60.0" y="3918.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">multiset</text>
+    <rect x="40.0" y="3957.0" width="1160.0" height="151.0" rx="6" fill="#6E9BFF"/>
     <rect x="52.0" y="3969.0" width="128.2" height="18" rx="4" fill="#1B3A80" fill-opacity="0.2"/>
-    <text x="60.0" y="3981.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">idiom/helper/core</text>
-    <text x="52.0" y="4005.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#06173D" text-anchor="start">semantic-helper</text>
-    <text x="52.0" y="4037.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1B3A80" text-anchor="start">extensions of the standard types, a package per kind</text>
-    <rect x="52.0" y="4054.0" width="400.0" height="74" rx="4" fill="#1B3A80" fill-opacity="0.12"/>
-    <text x="60.0" y="4071.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#06173D" text-anchor="start">text</text>
-    <text x="60.0" y="4085.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">symbols and words</text>
-    <rect x="60.0" y="4096.0" width="75.4" height="22" rx="4" fill="#1B3A80" fill-opacity="0.16"/>
-    <text x="68.0" y="4111.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#06173D" text-anchor="start">predicate</text>
-    <rect x="141.4" y="4096.0" width="82.0" height="22" rx="4" fill="#1B3A80" fill-opacity="0.16"/>
-    <text x="149.4" y="4111.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#06173D" text-anchor="start">sanitizing</text>
-    <rect x="229.4" y="4096.0" width="95.2" height="22" rx="4" fill="#1B3A80" fill-opacity="0.16"/>
-    <text x="237.4" y="4111.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#06173D" text-anchor="start">transforming</text>
-    <rect x="460.0" y="4054.0" width="128.0" height="74" rx="4" fill="#1B3A80" fill-opacity="0.12"/>
-    <text x="468.0" y="4071.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#06173D" text-anchor="start">number</text>
-    <text x="468.0" y="4085.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">sign, safe narrowing</text>
-    <rect x="596.0" y="4054.0" width="128.0" height="74" rx="4" fill="#1B3A80" fill-opacity="0.12"/>
-    <text x="604.0" y="4071.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#06173D" text-anchor="start">time</text>
-    <text x="604.0" y="4085.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">durations, periods</text>
-    <rect x="16.0" y="4212.0" width="580.0" height="240.0" rx="12" fill="#1D242D"/>
-    <text x="40.0" y="4242.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#E6EDF3" text-anchor="start">math</text>
-    <rect x="90.4" y="4227.0" width="163.8" height="18" rx="4" fill="#9198A1" fill-opacity="0.2"/>
-    <text x="98.4" y="4239.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#9198A1" text-anchor="start">computations over numbers</text>
-    <rect x="40.0" y="4277.0" width="532.0" height="151.0" rx="6" fill="#6E9BFF"/>
-    <rect x="52.0" y="4289.0" width="75.4" height="18" rx="4" fill="#1B3A80" fill-opacity="0.2"/>
-    <text x="60.0" y="4301.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">math/core</text>
-    <text x="52.0" y="4325.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#06173D" text-anchor="start">semantic-math</text>
-    <text x="52.0" y="4357.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1B3A80" text-anchor="start">a package per computation</text>
-    <rect x="52.0" y="4374.0" width="128.0" height="42" rx="4" fill="#1B3A80" fill-opacity="0.12"/>
-    <text x="60.0" y="4391.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#06173D" text-anchor="start">rounding</text>
-    <text x="60.0" y="4405.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">rounding modes</text>
-    <rect x="188.0" y="4374.0" width="128.0" height="42" rx="4" fill="#1B3A80" fill-opacity="0.12"/>
-    <text x="196.0" y="4391.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#06173D" text-anchor="start">statistics</text>
-    <text x="196.0" y="4405.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">mean, percentiles</text>
-    <rect x="644.0" y="4212.0" width="580.0" height="240.0" rx="12" fill="#1D242D"/>
-    <text x="668.0" y="4242.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#E6EDF3" text-anchor="start">type</text>
-    <rect x="718.4" y="4227.0" width="107.9" height="18" rx="4" fill="#9198A1" fill-opacity="0.2"/>
-    <text x="726.4" y="4239.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#9198A1" text-anchor="start">rich value objects</text>
-    <rect x="668.0" y="4277.0" width="532.0" height="151.0" rx="6" fill="#6E9BFF"/>
-    <rect x="680.0" y="4289.0" width="128.2" height="18" rx="4" fill="#1B3A80" fill-opacity="0.2"/>
-    <text x="688.0" y="4301.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">type/rich/version</text>
-    <text x="680.0" y="4325.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#06173D" text-anchor="start">semantic-type-version</text>
-    <text x="680.0" y="4357.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1B3A80" text-anchor="start">a module per category</text>
-    <rect x="680.0" y="4374.0" width="128.0" height="42" rx="4" fill="#1B3A80" fill-opacity="0.12"/>
-    <text x="688.0" y="4391.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#06173D" text-anchor="start">version</text>
-    <text x="688.0" y="4405.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">version schemes</text>
+    <text x="60.0" y="3981.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">idiom/format/core</text>
+    <text x="52.0" y="4005.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#06173D" text-anchor="start">semantic-format</text>
+    <text x="52.0" y="4037.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1B3A80" text-anchor="start">values written for a reader: cases and plurals</text>
+    <rect x="52.0" y="4054.0" width="128.0" height="42" rx="4" fill="#1B3A80" fill-opacity="0.12"/>
+    <text x="60.0" y="4071.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#06173D" text-anchor="start">abbreviation</text>
+    <text x="60.0" y="4085.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">shortened text</text>
+    <rect x="188.0" y="4054.0" width="128.0" height="42" rx="4" fill="#1B3A80" fill-opacity="0.12"/>
+    <text x="196.0" y="4071.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#06173D" text-anchor="start">mask</text>
+    <text x="196.0" y="4085.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">hidden characters</text>
+    <rect x="40.0" y="4124.0" width="1160.0" height="183.0" rx="6" fill="#6E9BFF"/>
+    <rect x="52.0" y="4136.0" width="128.2" height="18" rx="4" fill="#1B3A80" fill-opacity="0.2"/>
+    <text x="60.0" y="4148.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">idiom/helper/core</text>
+    <text x="52.0" y="4172.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#06173D" text-anchor="start">semantic-helper</text>
+    <text x="52.0" y="4204.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1B3A80" text-anchor="start">extensions of the standard types, a package per kind</text>
+    <rect x="52.0" y="4221.0" width="400.0" height="74" rx="4" fill="#1B3A80" fill-opacity="0.12"/>
+    <text x="60.0" y="4238.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#06173D" text-anchor="start">text</text>
+    <text x="60.0" y="4252.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">symbols and words</text>
+    <rect x="60.0" y="4263.0" width="75.4" height="22" rx="4" fill="#1B3A80" fill-opacity="0.16"/>
+    <text x="68.0" y="4278.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#06173D" text-anchor="start">predicate</text>
+    <rect x="141.4" y="4263.0" width="82.0" height="22" rx="4" fill="#1B3A80" fill-opacity="0.16"/>
+    <text x="149.4" y="4278.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#06173D" text-anchor="start">sanitizing</text>
+    <rect x="229.4" y="4263.0" width="95.2" height="22" rx="4" fill="#1B3A80" fill-opacity="0.16"/>
+    <text x="237.4" y="4278.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#06173D" text-anchor="start">transforming</text>
+    <rect x="460.0" y="4221.0" width="128.0" height="74" rx="4" fill="#1B3A80" fill-opacity="0.12"/>
+    <text x="468.0" y="4238.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#06173D" text-anchor="start">number</text>
+    <text x="468.0" y="4252.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">sign, safe narrowing</text>
+    <rect x="596.0" y="4221.0" width="128.0" height="74" rx="4" fill="#1B3A80" fill-opacity="0.12"/>
+    <text x="604.0" y="4238.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#06173D" text-anchor="start">time</text>
+    <text x="604.0" y="4252.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">durations, periods</text>
+    <rect x="16.0" y="4379.0" width="580.0" height="240.0" rx="12" fill="#1D242D"/>
+    <text x="40.0" y="4409.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#E6EDF3" text-anchor="start">math</text>
+    <rect x="90.4" y="4394.0" width="163.8" height="18" rx="4" fill="#9198A1" fill-opacity="0.2"/>
+    <text x="98.4" y="4406.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#9198A1" text-anchor="start">computations over numbers</text>
+    <rect x="40.0" y="4444.0" width="532.0" height="151.0" rx="6" fill="#6E9BFF"/>
+    <rect x="52.0" y="4456.0" width="75.4" height="18" rx="4" fill="#1B3A80" fill-opacity="0.2"/>
+    <text x="60.0" y="4468.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">math/core</text>
+    <text x="52.0" y="4492.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#06173D" text-anchor="start">semantic-math</text>
+    <text x="52.0" y="4524.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1B3A80" text-anchor="start">a package per computation</text>
+    <rect x="52.0" y="4541.0" width="128.0" height="42" rx="4" fill="#1B3A80" fill-opacity="0.12"/>
+    <text x="60.0" y="4558.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#06173D" text-anchor="start">rounding</text>
+    <text x="60.0" y="4572.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">rounding modes</text>
+    <rect x="188.0" y="4541.0" width="128.0" height="42" rx="4" fill="#1B3A80" fill-opacity="0.12"/>
+    <text x="196.0" y="4558.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#06173D" text-anchor="start">statistics</text>
+    <text x="196.0" y="4572.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">mean, percentiles</text>
+    <rect x="644.0" y="4379.0" width="580.0" height="240.0" rx="12" fill="#1D242D"/>
+    <text x="668.0" y="4409.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#E6EDF3" text-anchor="start">type</text>
+    <rect x="718.4" y="4394.0" width="107.9" height="18" rx="4" fill="#9198A1" fill-opacity="0.2"/>
+    <text x="726.4" y="4406.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#9198A1" text-anchor="start">rich value objects</text>
+    <rect x="668.0" y="4444.0" width="532.0" height="151.0" rx="6" fill="#6E9BFF"/>
+    <rect x="680.0" y="4456.0" width="128.2" height="18" rx="4" fill="#1B3A80" fill-opacity="0.2"/>
+    <text x="688.0" y="4468.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">type/rich/version</text>
+    <text x="680.0" y="4492.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#06173D" text-anchor="start">semantic-type-version</text>
+    <text x="680.0" y="4524.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1B3A80" text-anchor="start">a module per category</text>
+    <rect x="680.0" y="4541.0" width="128.0" height="42" rx="4" fill="#1B3A80" fill-opacity="0.12"/>
+    <text x="688.0" y="4558.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#06173D" text-anchor="start">version</text>
+    <text x="688.0" y="4572.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#1B3A80" text-anchor="start">version schemes</text>
   </g>
 </svg>
