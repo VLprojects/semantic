@@ -7,7 +7,7 @@ JPA and MongoDB, and Spring Boot live in modules of their own.
 
 The contracts of the core are in place, and so are the base classes of the
 Spring Data and JPA modules; the MongoDB and Spring Boot modules are empty so
-far. Identifiers in JSON are written by `semantic-type-jackson` for a key on
+far. Identifiers in JSON are written by `semantic-type-simple-jackson` for a key on
 `Typed`.
 
 ## The core
@@ -16,7 +16,7 @@ Packages of `semantic-ddd`, under `pro.vlprojects.semantic.ddd`:
 
 | Package | What is there |
 | --- | --- |
-| `tactical.id` | `Identifier`, the marker of a key, and `Identifiable`; how a key holds its value is the choice of the service, `AbstractTyped` of `semantic-type` or a class of its own |
+| `tactical.id` | `Identifier`, the marker of a key, and `Identifiable`; how a key holds its value is the choice of the service, `AbstractTyped` of `semantic-type-simple` or a class of its own |
 | `tactical.entity` | `Entity` with its version, `Versioned`, and `AbstractEntity` to extend, equal by identifier, with the version set by `assignVersion` |
 | `tactical.aggregate` | `AggregateRoot`, `Revision` of an aggregate, `AbstractAggregateRoot` that registers events and `BaseRevision` built of any aggregate |
 | `tactical.vo` | `ValueObject` |
@@ -52,7 +52,7 @@ happened; the revision, `Revision`, built by `BaseRevision.of(aggregate)`, holds
 name, the identifier and the version of the aggregate. Both are set once when the event
 is raised. The id of an event is an `EventId`, a marker over `Identifier` with no value
 of its own: a `UUID` or anything else is the choice of the service, which
-implements it, for example on `AbstractTyped` of `semantic-type`, and hands a new
+implements it, for example on `AbstractTyped` of `semantic-type-simple`, and hands a new
 one to `EventMeta.of`. The name of an event and of an aggregate is its class in kebab case, `ItemAdded` is
 `item-added` and `ShoppingCart` is `shopping-cart`, so renaming a class
 renames it for the receivers. An event is typed by its aggregate and the identifier of
@@ -192,7 +192,7 @@ members with the mapping: `identifier` is the `@EmbeddedId`; `version` is the
 
 The key of a JPA base is any `Identifier` that JPA embeds: the base does not
 know its fields and does not name its columns. A key on `AbstractJpaTyped` of
-`semantic-type-spring-data-jpa` is stored in one column named after the field
+`semantic-type-simple-spring-data-jpa` is stored in one column named after the field
 of the entity, `identifier`; a service that wants `id` overrides the column in
 its entity. A key of its own maps its fields itself, and a composite key is
 one of them. JPA asks the class of a key to be `Serializable`, so the JPA

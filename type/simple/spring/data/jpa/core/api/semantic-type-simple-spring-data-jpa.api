@@ -1,0 +1,28 @@
+public abstract class pro/vlprojects/semantic/type/simple/spring/data/jpa/AbstractJpaTyped : java/io/Serializable, pro/vlprojects/semantic/type/simple/Typed {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Object;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getValue ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class pro/vlprojects/semantic/type/simple/spring/data/jpa/TypedAttributeConverter : jakarta/persistence/AttributeConverter {
+	public fun <init> (Lpro/vlprojects/semantic/type/simple/factory/TypedFactory;)V
+	public synthetic fun convertToDatabaseColumn (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun convertToDatabaseColumn (Lpro/vlprojects/semantic/type/simple/Typed;)Ljava/lang/Object;
+	public synthetic fun convertToEntityAttribute (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun convertToEntityAttribute (Ljava/lang/Object;)Lpro/vlprojects/semantic/type/simple/Typed;
+}
+
+public abstract interface annotation class pro/vlprojects/semantic/type/simple/spring/data/jpa/TypedColumn : java/lang/annotation/Annotation {
+}
+
+public final class pro/vlprojects/semantic/type/simple/spring/data/jpa/TypedColumnBinder : org/hibernate/binder/TypeBinder {
+	public fun <init> ()V
+	public synthetic fun bind (Ljava/lang/annotation/Annotation;Lorg/hibernate/boot/spi/MetadataBuildingContext;Lorg/hibernate/mapping/Component;)V
+	public synthetic fun bind (Ljava/lang/annotation/Annotation;Lorg/hibernate/boot/spi/MetadataBuildingContext;Lorg/hibernate/mapping/PersistentClass;)V
+	public fun bind (Lpro/vlprojects/semantic/type/simple/spring/data/jpa/TypedColumn;Lorg/hibernate/boot/spi/MetadataBuildingContext;Lorg/hibernate/mapping/Component;)V
+	public fun bind (Lpro/vlprojects/semantic/type/simple/spring/data/jpa/TypedColumn;Lorg/hibernate/boot/spi/MetadataBuildingContext;Lorg/hibernate/mapping/PersistentClass;)V
+}
+

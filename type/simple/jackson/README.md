@@ -1,4 +1,4 @@
-# semantic-type-jackson
+# semantic-type-simple-jackson
 
 A Jackson 3 module for typed values: a typed value is written to JSON as the value it holds and read
 back through the factory its type declares with `@DeclaredFactory`. One module covers every typed
@@ -6,7 +6,7 @@ value: no serializer per type.
 
 ```kotlin
 dependencies {
-    implementation("pro.vlprojects.semantic:semantic-type-jackson")
+    implementation("pro.vlprojects.semantic:semantic-type-simple-jackson")
 }
 ```
 
@@ -44,5 +44,5 @@ class Cart(
 
 The module is listed for the service loader, so `findAndAddModules()` finds it. With Spring Boot
 nothing to configure: `TypedJacksonAutoConfiguration` of
-[`semantic-type-spring-boot`](../spring-boot/autoconfigure/README.md) registers it as a bean, and
+[`semantic-type-simple-spring-boot`](../spring-boot/autoconfigure/README.md) registers it as a bean, and
 the `JsonMapper` of Spring Boot adds it.

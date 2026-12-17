@@ -2,7 +2,7 @@ package pro.vlprojects.semantic.ddd.spring.data.unit
 
 import pro.vlprojects.semantic.ddd.spring.data.AbstractSpringDataEntity
 import pro.vlprojects.semantic.ddd.tactical.id.Identifier
-import pro.vlprojects.semantic.type.AbstractTyped
+import pro.vlprojects.semantic.type.simple.AbstractTyped
 
 class ItemId(
     value: Long,

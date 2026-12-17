@@ -4,8 +4,8 @@ Typed values in JPA entities, in two ways:
 
 | Module | Artifact | The typed value | What it gives |
 | --- | --- | --- | --- |
-| [`core`](core) | `semantic-type-spring-data-jpa` | extends `AbstractJpaTyped` and is an `@Embeddable` | a key in `@EmbeddedId`, a reference to another aggregate, a value object; the column is named after the field |
-| [`ksp`](ksp) | `semantic-type-spring-data-jpa-ksp` | any `Typed` with a factory, `TypedString` or `AbstractTyped` among them | a field of an entity stored in a column of its value by an `AttributeConverter` that KSP generates |
+| [`core`](core) | `semantic-type-simple-spring-data-jpa` | extends `AbstractJpaTyped` and is an `@Embeddable` | a key in `@EmbeddedId`, a reference to another aggregate, a value object; the column is named after the field |
+| [`ksp`](ksp) | `semantic-type-simple-spring-data-jpa-ksp` | any `Typed` with a factory, `TypedString` or `AbstractTyped` among them | a field of an entity stored in a column of its value by an `AttributeConverter` that KSP generates |
 
 A key stays an `@Embeddable`: Hibernate 7 applies no converter to `@Id`.
 
@@ -67,8 +67,8 @@ plugins {
 }
 
 dependencies {
-    implementation("pro.vlprojects.semantic:semantic-type-spring-data-jpa")
-    ksp("pro.vlprojects.semantic:semantic-type-spring-data-jpa-ksp")
+    implementation("pro.vlprojects.semantic:semantic-type-simple-spring-data-jpa")
+    ksp("pro.vlprojects.semantic:semantic-type-simple-spring-data-jpa-ksp")
 }
 ```
 

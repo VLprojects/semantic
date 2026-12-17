@@ -3,7 +3,7 @@ plugins {
 }
 
 dependencies {
-    api(project(":semantic-type-spring-boot"))
-    api(project(":semantic-type-spring-data-mongodb"))
+    api(project(":semantic-type-simple-spring-boot"))
+    api(project(":semantic-type-simple-spring-data-mongodb"))
     api(libs.spring.boot.starter.data.mongodb)
 }

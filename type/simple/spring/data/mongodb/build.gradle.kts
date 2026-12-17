@@ -3,7 +3,7 @@ plugins {
 }
 
 dependencies {
-    api(project(":semantic-type-spring-data"))
+    api(project(":semantic-type-simple-spring-data"))
     api(libs.spring.data.mongodb)
 
     testImplementation(libs.mongodb.driver.sync)

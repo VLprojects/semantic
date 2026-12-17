@@ -1,16 +1,16 @@
-# semantic-type-spring-boot-starter-jpa
+# semantic-type-simple-spring-boot-starter-jpa
 
 One dependency for a JPA service with typed values. It holds no code, only dependencies:
 
 | Dependency | What it gives |
 | --- | --- |
-| `semantic-type-spring-boot` | the auto-configuration of the type family |
-| `semantic-type-spring-data-jpa` | `AbstractJpaTyped` for a key or a reference in an entity, `TypedAttributeConverter` for any other typed value |
+| `semantic-type-simple-spring-boot` | the auto-configuration of the type family |
+| `semantic-type-simple-spring-data-jpa` | `AbstractJpaTyped` for a key or a reference in an entity, `TypedAttributeConverter` for any other typed value |
 | `spring-boot-starter-data-jpa` | Spring Data JPA and Hibernate |
 
 ```kotlin
 dependencies {
-    implementation("pro.vlprojects.semantic:semantic-type-spring-boot-starter-jpa")
+    implementation("pro.vlprojects.semantic:semantic-type-simple-spring-boot-starter-jpa")
 }
 ```
 
@@ -30,16 +30,16 @@ plugins {
 }
 
 dependencies {
-    implementation("pro.vlprojects.semantic:semantic-type-spring-boot-starter-jpa")
-    ksp("pro.vlprojects.semantic:semantic-type-spring-data-jpa-ksp")
+    implementation("pro.vlprojects.semantic:semantic-type-simple-spring-boot-starter-jpa")
+    ksp("pro.vlprojects.semantic:semantic-type-simple-spring-data-jpa-ksp")
 }
 ```
 
 The version of the KSP plugin follows the version of Kotlin in the service. How the processor
 names the converters and which types it skips, the
-[README of `semantic-type-spring-data-jpa`](../../../spring/data/jpa/README.md) tells.
+[README of `semantic-type-simple-spring-data-jpa`](../../../spring/data/jpa/README.md) tells.
 
 ## Not in the starter
 
-Typed values in requests, in configuration properties and in JSON need `semantic-type-spring` and
-`semantic-type-jackson`: the auto-configuration turns them on when the service adds them.
+Typed values in requests, in configuration properties and in JSON need `semantic-type-simple-spring` and
+`semantic-type-simple-jackson`: the auto-configuration turns them on when the service adds them.

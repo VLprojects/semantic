@@ -1,0 +1,57 @@
+public final class pro/vlprojects/semantic/type/simple/spring/boot/amqp/TypedMessageHandlerMethodFactory : org/springframework/messaging/handler/annotation/support/MessageHandlerMethodFactory {
+	public fun <init> (Lorg/springframework/amqp/rabbit/listener/RabbitListenerEndpointRegistrar;Lorg/springframework/beans/factory/BeanFactory;)V
+	public fun createInvocableHandlerMethod (Ljava/lang/Object;Ljava/lang/reflect/Method;)Lorg/springframework/messaging/handler/invocation/InvocableHandlerMethod;
+}
+
+public final class pro/vlprojects/semantic/type/simple/spring/boot/amqp/TypedRabbitAutoConfiguration {
+	public fun <init> ()V
+	public final fun typedRabbitListenerConfigurer (Lorg/springframework/beans/factory/BeanFactory;)Lpro/vlprojects/semantic/type/simple/spring/boot/amqp/TypedRabbitListenerConfigurer;
+}
+
+public final class pro/vlprojects/semantic/type/simple/spring/boot/amqp/TypedRabbitListenerConfigurer : org/springframework/amqp/rabbit/annotation/RabbitListenerConfigurer {
+	public fun <init> (Lorg/springframework/beans/factory/BeanFactory;)V
+	public fun configureRabbitListeners (Lorg/springframework/amqp/rabbit/listener/RabbitListenerEndpointRegistrar;)V
+}
+
+public final class pro/vlprojects/semantic/type/simple/spring/boot/convert/TypedBeanFactoryConversionPostProcessor : org/springframework/beans/factory/config/BeanFactoryPostProcessor {
+	public fun <init> ()V
+	public fun postProcessBeanFactory (Lorg/springframework/beans/factory/config/ConfigurableListableBeanFactory;)V
+}
+
+public final class pro/vlprojects/semantic/type/simple/spring/boot/convert/TypedConversionAutoConfiguration {
+	public static final field Companion Lpro/vlprojects/semantic/type/simple/spring/boot/convert/TypedConversionAutoConfiguration$Companion;
+	public fun <init> ()V
+	public static final fun typedBeanFactoryConversionPostProcessor ()Lpro/vlprojects/semantic/type/simple/spring/boot/convert/TypedBeanFactoryConversionPostProcessor;
+	public final fun typedBoxingConverter ()Lpro/vlprojects/semantic/type/simple/spring/TypedBoxingConverter;
+	public final fun typedUnboxingConverter ()Lpro/vlprojects/semantic/type/simple/spring/TypedUnboxingConverter;
+}
+
+public final class pro/vlprojects/semantic/type/simple/spring/boot/convert/TypedConversionAutoConfiguration$Companion {
+	public final fun typedBeanFactoryConversionPostProcessor ()Lpro/vlprojects/semantic/type/simple/spring/boot/convert/TypedBeanFactoryConversionPostProcessor;
+}
+
+public final class pro/vlprojects/semantic/type/simple/spring/boot/data/jdbc/TypedDataJdbcAutoConfiguration {
+	public fun <init> ()V
+	public final fun jdbcCustomConversions (Lorg/springframework/data/jdbc/core/dialect/JdbcDialect;Lorg/springframework/beans/factory/ObjectProvider;)Lorg/springframework/data/jdbc/core/convert/JdbcCustomConversions;
+}
+
+public final class pro/vlprojects/semantic/type/simple/spring/boot/data/mongodb/TypedDataMongoAutoConfiguration {
+	public fun <init> ()V
+	public final fun mongoCustomConversions (Lorg/springframework/boot/data/mongodb/autoconfigure/DataMongoProperties;Lorg/springframework/beans/factory/ObjectProvider;)Lorg/springframework/data/mongodb/core/convert/MongoCustomConversions;
+}
+
+public final class pro/vlprojects/semantic/type/simple/spring/boot/http/TypedHttpServiceAutoConfiguration {
+	public fun <init> ()V
+	public final fun typedHttpServiceGroupConfigurer ()Lpro/vlprojects/semantic/type/simple/spring/boot/http/TypedHttpServiceGroupConfigurer;
+}
+
+public final class pro/vlprojects/semantic/type/simple/spring/boot/http/TypedHttpServiceGroupConfigurer : org/springframework/web/client/support/RestClientHttpServiceGroupConfigurer {
+	public fun <init> ()V
+	public fun configureGroups (Lorg/springframework/web/service/registry/HttpServiceGroupConfigurer$Groups;)V
+}
+
+public final class pro/vlprojects/semantic/type/simple/spring/boot/jackson/TypedJacksonAutoConfiguration {
+	public fun <init> ()V
+	public final fun semanticTypeModule ()Lpro/vlprojects/semantic/type/simple/jackson/SemanticTypeModule;
+}
+

@@ -1,4 +1,4 @@
-# semantic-type
+# semantic-type-simple
 
 One plain value wrapped in a type of the model: a `CartId` in place of a `UUID`, an `Email` in place
 of a `String`. A typed value is equal to another of the same class with an equal value, is made only
@@ -6,7 +6,7 @@ by the factory of its type and carries no dependency but Kotlin reflection.
 
 ```kotlin
 dependencies {
-    implementation("pro.vlprojects.semantic:semantic-type")
+    implementation("pro.vlprojects.semantic:semantic-type-simple")
 }
 ```
 
@@ -73,7 +73,7 @@ val newestFirst = TypedComparator.reverseOrder<DeliveryDate, LocalDate>()
 
 | Module | Where a typed value goes |
 | --- | --- |
-| [`semantic-type-jackson`](../jackson/README.md) | JSON |
-| [`semantic-type-spring`](../spring/core/README.md) | parameters of requests, configuration properties, headers of messages |
-| [`semantic-type-spring-data`](../spring/data/core/README.md) | stores of Spring Data: [JPA](../spring/data/jpa/README.md), [JDBC](../spring/data/jdbc/README.md), [MongoDB](../spring/data/mongodb/README.md) |
-| [`semantic-type-spring-boot`](../spring-boot/autoconfigure/README.md) | all of them in a Spring Boot service, without configuration |
+| [`semantic-type-simple-jackson`](../jackson/README.md) | JSON |
+| [`semantic-type-simple-spring`](../spring/core/README.md) | parameters of requests, configuration properties, headers of messages |
+| [`semantic-type-simple-spring-data`](../spring/data/core/README.md) | stores of Spring Data: [JPA](../spring/data/jpa/README.md), [JDBC](../spring/data/jdbc/README.md), [MongoDB](../spring/data/mongodb/README.md) |
+| [`semantic-type-simple-spring-boot`](../spring-boot/autoconfigure/README.md) | all of them in a Spring Boot service, without configuration |

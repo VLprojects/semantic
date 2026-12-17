@@ -8,7 +8,7 @@ import pro.vlprojects.semantic.ddd.tactical.entity.AbstractEntity
 import pro.vlprojects.semantic.ddd.tactical.event.AbstractEvent
 import pro.vlprojects.semantic.ddd.tactical.event.EventMeta
 import pro.vlprojects.semantic.ddd.tactical.id.Identifier
-import pro.vlprojects.semantic.type.AbstractTyped
+import pro.vlprojects.semantic.type.simple.AbstractTyped
 import java.time.Instant
 
 class CartId(
