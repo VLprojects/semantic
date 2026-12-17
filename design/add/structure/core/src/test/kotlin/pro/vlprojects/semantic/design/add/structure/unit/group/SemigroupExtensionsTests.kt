@@ -23,5 +23,5 @@ class SemigroupExtensionsTests {
         assertNull(emptyList<String>().combineAllOrNull(concatenation))
     }
 
-    private val concatenation = Semigroup.of<String> { left, right -> left + right }
+    private val concatenation = Semigroup<String> { left, right -> left + right }
 }

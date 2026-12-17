@@ -1,13 +1,5 @@
 package pro.vlprojects.semantic.design.add.structure.group
 
-import pro.vlprojects.semantic.design.add.structure.operation.BinaryOperation
+import pro.vlprojects.semantic.design.add.structure.operation.AssociativeOperation
 
-public interface Semigroup<A> {
-    public val operation: BinaryOperation<A>
-
-    public companion object Factory {
-        public fun <A> of(operation: BinaryOperation<A>): Semigroup<A> = object : Semigroup<A> {
-            override val operation = operation
-        }
-    }
-}
+public fun interface Semigroup<A> : AssociativeOperation<A>

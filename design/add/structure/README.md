@@ -1,53 +1,79 @@
 # semantic-design-add-structure
 
-Algebraic structures: the vocabulary of algebra-driven design. A type names
-its operations by a structure, and the structure brings the laws those
-operations obey. Plain Kotlin, no dependencies.
+Algebraic structures: the vocabulary of algebra-driven design. A structure is
+a set with operations, and the operations obey laws; what follows from a law
+becomes a method that holds for any instance. Plain Kotlin, no dependencies.
 
 | Package | What is there |
 | --- | --- |
-| `structure.operation` | `UnaryOperation` and `BinaryOperation`: the operations a structure is made of |
-| `structure.group` | `Semigroup` and `Monoid`, their factories `of`, and the folds of a collection in `SemigroupExtensions` and `MonoidExtensions` |
+| `structure.operation` | `UnaryOperation`, `BinaryOperation`, its properties `AssociativeOperation`, `CommutativeOperation`, `IdempotentOperation`, and `RepeatableOperation` |
+| `structure.group` | `Semigroup` and the fold of a collection in `SemigroupExtensions` |
 
-A structure is a set with operations and distinguished elements, as in
-algebra: a monoid `(S, ·, e)` holds a `BinaryOperation` and a `neutral`
-element. An operation is a `fun interface`, so a lambda or a function
-reference is one. An instance of a structure lives apart from the type it
-describes, as a `Comparator` does: one type may carry several, `Int` a monoid
-of addition and one of multiplication.
+## Operations
 
-## Semigroup and monoid
-
-A semigroup `(S, ·)` is a set with an associative operation:
-`(a · b) · c = a · (b · c)`. `Semigroup.operation` is the operation.
-
-A monoid `(S, ·, e)` is a semigroup with a neutral element:
-`e · a = a · e = a`. `Monoid.neutral` is the element: `0` for addition, `1`
-for multiplication, the empty string for concatenation.
+An operation is a `fun interface` over a function type: a lambda or a
+function reference is one, and it passes wherever a function is expected.
+`over` performs a binary operation on two operands, or fixes one operand to
+repeat the operation on it:
 
 ```kotlin
-val addition = Monoid.of(operation = Int::plus, neutral = 0)
+val subtraction = BinaryOperation<Int>(Int::minus)
 
-addition.operation(2, 3)
-// 5
-listOf(1, 2, 3).combineAll(addition)
-// 6
-emptyList<Int>().combineAll(addition)
-// 0
+subtraction.over(5, 3)
+// 2
+subtraction.over(5).repeat(times = 2)
+// (5 - 5) - 5 = -5
 ```
 
-`combineAll` folds a collection from the neutral element; a semigroup has
-none, so `combineAllOrNull` answers `null` for no values. Both keep the order
-of the values: a monoid need not be commutative, and `"a" · "b"` is not
-`"b" · "a"`.
+`repeat` counts the operations, from one: `over(a).repeat(times = n)` is
+`a · a · … · a` with `n + 1` copies of `a`. Without a law only one order of
+operands is defined, from left to right, and it takes `n` operations.
 
-Kotlin does not check a law: an instance keeps it by its code, and
+A property of an operation is a type of its own, and a law gives `repeat` a
+faster way:
+
+| Type | Law | `over(a).repeat(times = n)` |
+| --- | --- | --- |
+| `AssociativeOperation` | `(a · b) · c = a · (b · c)` | `O(log n)` operations by binary exponentiation: the grouping of the copies does not matter |
+| `CommutativeOperation` | `a · b = b · a` | as for a binary operation |
+| `IdempotentOperation` | `a · a = a` | `a` itself, with no operation |
+
+```kotlin
+val concatenation = AssociativeOperation<String>(String::plus)
+
+concatenation.over("ab").repeat(times = 2)
+// "ababab"
+```
+
+Kotlin does not check a law: an operation keeps it by its code, and
 `semantic-design-add-laws` will check it in tests. `Double` breaks
-associativity by rounding, so it has no instance here.
+associativity by rounding, so its addition is not an `AssociativeOperation`.
+
+## Semigroup
+
+A semigroup `(S, ·)` is a set with an associative operation. Given the set
+by its type, the operation is all there is to it, so a `Semigroup` is an
+`AssociativeOperation` itself:
+
+```kotlin
+val addition = Semigroup<Int>(Int::plus)
+
+addition.over(5, 3)
+// 8
+addition.over(5).repeat(times = 2)
+// 15
+listOf(1, 2, 3).combineAllOrNull(addition)
+// 6
+emptyList<Int>().combineAllOrNull(addition)
+// null
+```
+
+`combineAllOrNull` folds a collection in its order; a semigroup has no
+neutral element, so no values give `null`.
 
 ## Planned
 
-- `structure.group`: `CommutativeSemigroup`, `CommutativeMonoid`, `Group`, `AbelianGroup`, `Band`, `Semilattice`, `BoundedSemilattice`.
+- `structure.group`: `Monoid`, `CommutativeSemigroup`, `CommutativeMonoid`, `Group`, `AbelianGroup`, `Band`, `Semilattice`, `BoundedSemilattice`.
 - `structure.lattice`: `Lattice`, `BoundedLattice`, `DistributiveLattice`, `BooleanAlgebra`.
 - `structure.ring`: `Semiring`, `Ring`, `CommutativeRing`, `Field`.
 - `structure.action`: `Torsor`, `Module`, `VectorSpace`.
