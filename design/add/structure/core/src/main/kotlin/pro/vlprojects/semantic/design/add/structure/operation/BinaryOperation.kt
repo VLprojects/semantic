@@ -1,6 +1,10 @@
 package pro.vlprojects.semantic.design.add.structure.operation
 
 public fun interface BinaryOperation<A> : (A, A) -> A {
+    public fun over(operand: A): A = operand
+
+    public fun over(left: A, right: A): A = invoke(left, right)
+
     public fun over(vararg operands: A): A = operands.asList().let(::over)
 
     public fun over(operands: Iterable<A>): A {
