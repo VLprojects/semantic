@@ -31,8 +31,10 @@ subtraction.over(emptyList())
 // null
 ```
 
-Operands listed in a call give a value; a collection may be empty and gives
-`null` then. A collection of a type that is itself an operand, as
+Operands listed in a call give a value, as `maxOf(a, vararg other)` does; a
+collection may be empty and gives `null` then. A call with operands builds an
+array for them: in a hot loop invoke the operation itself,
+`subtraction(left, right)`. A collection of a type that is itself an operand, as
 `Semigroup<List<Int>>` has, is one operand, and a list of such lists is folded.
 
 `repeat(times)` makes a new operation, `a ↦ a · a · … · a` with `times`
