@@ -1,7 +1,7 @@
 package pro.vlprojects.semantic.design.add.structure.operation
 
 public fun interface BinaryOperation<A> : (A, A) -> A {
-    public fun over(first: A, vararg rest: A): A = rest.fold(first, this)
+    public fun over(operand: A, vararg others: A): A = others.fold(operand, this)
 
     public fun over(operands: Iterable<A>): A? = operands.reduceOrNull(this)
 
