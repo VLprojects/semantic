@@ -27,7 +27,11 @@ import pro.vlprojects.semantic.collection.Multiset
  * ```
  */
 public fun interface Semilattice<A> : Band<A>, CommutativeSemigroup<A> {
-    /** `k - 1` operations for `k` distinct elements: each is taken once, as repeats change nothing. */
+    /**
+     * `k - 1` operations for `k` distinct elements and no allocation per element: the counts are
+     * skipped, as repeats change nothing. The inherited fold takes as many operations, as [repeat] of a
+     * band takes none, but builds a repetition for each element.
+     */
     override fun over(multiset: Multiset<A>): A = multiset
         .elements
         .let(::over)
