@@ -38,6 +38,23 @@ class AssociativeOperationTests {
     }
 
     @Test
+    fun `a repetition makes no doubling past the highest bit`() {
+        var operations = 0
+        val counting = AssociativeOperation<Long> { left, right ->
+            operations++
+            left + right
+        }
+
+        assertEquals(6L, counting.repeat(times = 1).over(3L))
+        assertEquals(1, operations)
+
+        operations = 0
+
+        assertEquals(120L, counting.repeat(times = 39).over(3L))
+        assertEquals(9, operations)
+    }
+
+    @Test
     fun `a repetition is reused for other operands`() {
         val tripled = concatenation.repeat(times = 2)
 

@@ -32,12 +32,14 @@ public fun interface BinaryOperation<A> : (A, A) -> A {
 
     /**
      * `n - 1` operations for `n` operands, from left to right: the fewest possible when nothing is
-     * known of the operands. At least one operand is required.
+     * known of the operands. One pass of one iterator, so an iterable that iterates once is folded
+     * too. At least one operand is required.
      */
     public fun over(operands: Iterable<A>): A {
-        require(operands.any()) { "An operation requires at least one operand" }
+        val iterator = operands.iterator()
+        require(iterator.hasNext()) { "An operation requires at least one operand" }
 
-        return operands.reduce(this)
+        return iterator.reduce(this)
     }
 
     /**
