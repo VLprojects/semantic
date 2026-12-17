@@ -7,7 +7,7 @@ import pro.vlprojects.semantic.design.add.structure.group.withZeroElement
 
 /**
  * CommutativeRing is an algebraic structure `(R, +, ·, 0, 1, −)` such that `(R, +, ·, 0, 1, −)` is a
- * [Ring] and `(R, ·, 1)` is a [CommutativeMonoid].
+ * [Ring] and a [CommutativeSemiring].
  *
  * Laws, for all `a, b, c ∈ R`:
  * - the laws of a [Ring];
@@ -32,7 +32,7 @@ import pro.vlprojects.semantic.design.add.structure.group.withZeroElement
  * integers.multiplication.over(Multiset.of(2L to 10, 3L to 5)) // 2¹⁰ · 3⁵ in about ten operations
  * ```
  */
-public interface CommutativeRing<A> : Ring<A> {
+public interface CommutativeRing<A> : Ring<A>, CommutativeSemiring<A> {
 
     override val multiplication: CommutativeMonoid<A>
 

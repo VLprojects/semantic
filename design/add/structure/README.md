@@ -586,6 +586,28 @@ In an algebra vectors are also multiplied, and scalars pass through a product:
 `(r • a) · (s • b) = (r · s) • (a · b)`. A Boolean algebra seen as a ring is an
 algebra over `{0, 1}`.
 
+## Commutative and idempotent semirings
+
+| Structure | Is | Example |
+| --- | --- | --- |
+| `CommutativeSemiring` | `Semiring` whose multiplication is a `CommutativeMonoid`; `CommutativeRing` is one | natural numbers, `(∨, ∧)`, `(min, +)` |
+| `IdempotentSemiring` | `Semiring` whose addition is a `BoundedSemilattice`, `a + a = a` | `(min, +)` — shortest paths, `(max, min)` — widest, `(max, ·)` — most reliable |
+
+An idempotent semiring, or dioid, is ordered by its addition: `a ≤ b ⇔ a + b = b`.
+A sum is the best of its terms, so a duplicate changes nothing, and one path
+algorithm answers a new question with a new dioid:
+
+```kotlin
+val shortest = IdempotentSemiring.of(
+    addition = BoundedSemilattice.of(operation = Semilattice<Double>(::minOf), neutral = Double.POSITIVE_INFINITY),
+    multiplication = Monoid.of(operation = Double::plus, neutral = 0.0),
+)
+
+shortest.addition.over(routes.map(shortest.multiplication::over)) // the length of the shortest route
+```
+
+Addition of a dioid has no inverse, so a dioid is never a `Ring`.
+
 ## Planned
 
 - Instances for the standard types.
