@@ -13,7 +13,7 @@ public abstract interface class pro/vlprojects/semantic/design/add/structure/act
 	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/action/Torsor$Factory;
 	public abstract fun difference (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 	public abstract fun getGroup ()Lpro/vlprojects/semantic/design/add/structure/group/Group;
-	public abstract fun getTranslation ()Lpro/vlprojects/semantic/design/add/structure/operation/Action;
+	public abstract fun getShift ()Lpro/vlprojects/semantic/design/add/structure/operation/Action;
 }
 
 public final class pro/vlprojects/semantic/design/add/structure/action/Torsor$Factory {

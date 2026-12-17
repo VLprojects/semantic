@@ -7,7 +7,7 @@ package pro.vlprojects.semantic.design.add.structure.operation
  *
  * Laws: none. A structure that holds an action states its laws: a ring acts on a
  * [Module][pro.vlprojects.semantic.design.add.structure.action.Module] by scaling, a group acts on a
- * [Torsor][pro.vlprojects.semantic.design.add.structure.action.Torsor] by translation.
+ * [Torsor][pro.vlprojects.semantic.design.add.structure.action.Torsor] by a shift.
  *
  * Consequences: the operands are of different types, so they are never swapped by mistake and an
  * element of `R` is never added to another by an operation meant to move it.

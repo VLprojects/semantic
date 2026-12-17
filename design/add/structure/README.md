@@ -566,12 +566,12 @@ difference of its ends:
 ```kotlin
 val time = Torsor.of<Duration, Instant>(
     group = AbelianGroup.of(operation = Duration::plus, neutral = Duration.ZERO, inverse = UnaryOperation(Duration::negated)),
-    translation = Action { duration, instant -> instant.plus(duration) },
+    shift = Action { duration, instant -> instant.plus(duration) },
     difference = { later, earlier -> Duration.between(earlier, later) },
 )
 
 time.difference(finishedAt, startedAt) // how long it took
-time.translation.over(Duration.ofDays(30), issuedAt) // the expiry
+time.shift.over(Duration.ofDays(30), issuedAt) // the expiry
 ```
 
 ## Planned
