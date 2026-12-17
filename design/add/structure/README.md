@@ -7,7 +7,7 @@ becomes a method that holds for any instance. Plain Kotlin, no dependencies.
 | Package | What is there |
 | --- | --- |
 | `structure.operation` | `UnaryOperation`, `BinaryOperation` and its properties `AssociativeOperation`, `CommutativeOperation`, `IdempotentOperation` |
-| `structure.group` | `Semigroup` |
+| `structure.group` | `Semigroup`, `Monoid` and its factory `of` |
 
 ## Operations
 
@@ -89,9 +89,30 @@ addition.over(listOf(1, 2, 3))
 // 6
 ```
 
+## Monoid
+
+A monoid `(S, ·, e)` is a semigroup with a neutral element:
+`e · a = a · e = a`. `Monoid.neutral` is the element: `0` for addition, `1`
+for multiplication, the empty string for concatenation. A monoid holds a
+value besides its operation, so it is built by `Monoid.of`:
+
+```kotlin
+val addition = Monoid.of(operation = Int::plus, neutral = 0)
+
+addition.over(1, 2, 3)
+// 6
+addition.over(emptyList())
+// 0
+addition.over()
+// 0
+```
+
+The neutral element makes no operands a value: a monoid folds a collection
+from it, and gives it for an empty one where a semigroup rejects it.
+
 ## Planned
 
-- `structure.group`: `Monoid`, `CommutativeSemigroup`, `CommutativeMonoid`, `Group`, `AbelianGroup`, `Band`, `Semilattice`, `BoundedSemilattice`.
+- `structure.group`: `CommutativeSemigroup`, `CommutativeMonoid`, `Group`, `AbelianGroup`, `Band`, `Semilattice`, `BoundedSemilattice`.
 - `structure.lattice`: `Lattice`, `BoundedLattice`, `DistributiveLattice`, `BooleanAlgebra`.
 - `structure.ring`: `Semiring`, `Ring`, `CommutativeRing`, `Field`.
 - `structure.action`: `Torsor`, `Module`, `VectorSpace`.
