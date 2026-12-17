@@ -9,8 +9,8 @@ from [`semantic-collection`](../../../idiom/collection/README.md).
 | --- | --- |
 | `structure.operation` | `UnaryOperation`, `BinaryOperation` and its properties `AssociativeOperation`, `CommutativeOperation`, `IdempotentOperation` |
 | `structure.group` | `Semigroup`, `CommutativeSemigroup`, `Band`, `Semilattice`, `BoundedSemilattice`, `Monoid`, `CommutativeMonoid`, `Group`, `AbelianGroup` and their factories `of` |
-| `structure.lattice` | `Lattice` |
-| `structure.ring` | `Semiring` |
+| `structure.lattice` | `Lattice`, `BoundedLattice`, `DistributiveLattice` |
+| `structure.ring` | `Semiring`, `Ring` |
 
 ## Operations
 
@@ -269,9 +269,43 @@ reachability.addition.over(routes.map(reachability.multiplication::over))
 // is any route open: a route is open when all its legs are
 ```
 
+A product stops at the first zero, as `0 · a = 0`: no operation is made past
+it, at the cost of one `equals` per operand.
+
+## Bounded and distributive lattices, ring
+
+| Structure | Is | Example |
+| --- | --- | --- |
+| `BoundedLattice` | `Lattice` whose join and meet are bounded semilattices | subsets of a finite set, with `∅` and the whole set |
+| `DistributiveLattice` | `Lattice` where `a ∧ (b ∨ c) = (a ∧ b) ∨ (a ∧ c)` | sets, `max` and `min` of a total order |
+| `Ring` | `Semiring` whose addition is an `AbelianGroup` | integers, residues modulo `n`, square matrices |
+
+In a bounded lattice the bottom `0` is neutral in the join and the top `1` in
+the meet, and each absorbs in the other operation: `1 ∨ a = 1`, `0 ∧ a = 0`. So
+the join stops at the first top, the meet at the first bottom, and no operands
+give a bound:
+
+```kotlin
+val rights = BoundedLattice.of<Set<String>>(
+    join = BoundedSemilattice.of(operation = { left, right -> left + right }, neutral = emptySet()),
+    meet = BoundedSemilattice.of(operation = { left, right -> left intersect right }, neutral = everything),
+)
+
+rights.meet.over(policies)
+// what every policy allows, everything when there are no policies
+```
+
+In a distributive lattice every expression of `∨` and `∧` has a normal form, a
+join of meets, as a condition is brought to a disjunctive normal form.
+
+In a ring addition has an inverse, so subtraction is defined and the signs
+follow the rules of school: `(−a) · b = −(a · b)`, `(−a) · (−b) = a · b`.
+Annihilation is no longer a law but follows from the others, and a product
+still stops at the first zero.
+
 ## Planned
 
-- `structure.lattice`: `BoundedLattice`, `DistributiveLattice`, `BooleanAlgebra`.
-- `structure.ring`: `Ring`, `CommutativeRing`, `Field`.
-- `structure.action`: `Torsor`, `Module`, `VectorSpace`.
+- `structure.lattice`: `BooleanAlgebra`.
+- `structure.ring`: `CommutativeRing`, `Field`.
+- `structure.action`: `Torsor`, `Module`, `VectorSpace`, `Algebra`.
 - Instances for the standard types.

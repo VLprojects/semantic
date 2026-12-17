@@ -8,3 +8,12 @@ internal fun <A> Iterator<A>.reduce(operation: (A, A) -> A): A {
 
     return result
 }
+
+internal fun <A> Iterator<A>.reduce(operation: (A, A) -> A, zero: A): A {
+    var result = next()
+    while (result != zero && hasNext()) {
+        result = operation(result, next())
+    }
+
+    return result
+}
