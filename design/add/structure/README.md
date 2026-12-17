@@ -555,7 +555,7 @@ and Java calls the member instead: `moneyAddition.over(price, shipping)`.
 The last two hold two sets, so their operation is an `Action<L, R>`, a map
 `L × R → R`: an element of `L` moves an element of `R`, and the types keep the
 operands from being swapped. A module is scaled by its scalars, a torsor is
-translated by its group.
+shifted by its group.
 
 In a field division is defined, `a / b = a · b⁻¹`, and a product is zero only
 when a factor is. A module defines linear combinations; by the scalar zero
