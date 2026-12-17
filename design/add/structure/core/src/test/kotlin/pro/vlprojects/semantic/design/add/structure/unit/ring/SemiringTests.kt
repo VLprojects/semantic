@@ -45,6 +45,26 @@ class SemiringTests {
         assertFalse(reachability.addition.over(closed.map(reachability.multiplication::over)))
     }
 
+    @Test
+    fun `a product stops at the first zero`() {
+        var operations = 0
+        val stopping = Semiring.of(
+            addition = CommutativeMonoid.of(operation = Long::plus, neutral = 0L),
+            multiplication = Monoid.of(
+                operation = { left: Long, right: Long ->
+                    operations++
+                    left * right
+                },
+                neutral = 1L,
+            ),
+        )
+
+        assertEquals(0L, stopping.multiplication.over(listOf(2L, 0L, 5L, 7L)))
+        assertEquals(1, operations)
+        assertEquals(70L, stopping.multiplication.over(listOf(2L, 5L, 7L)))
+        assertEquals(1L, stopping.multiplication.over(emptyList()))
+    }
+
     private val counting = Semiring.of(
         addition = CommutativeMonoid.of(operation = Long::plus, neutral = 0L),
         multiplication = Monoid.of(operation = Long::times, neutral = 1L),

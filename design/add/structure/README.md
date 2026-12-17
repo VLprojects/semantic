@@ -66,7 +66,7 @@ A repetition is an operation, so it is made once and used again:
 val line = AssociativeOperation<String>(String::plus).repeat(times = 39)
 
 line.over("─")
-// 40 dashes, in 10 operations instead of 39
+// 40 dashes, in 9 operations instead of 39
 ```
 
 Kotlin does not check a law: an operation keeps it by its code, and
@@ -148,8 +148,9 @@ addition.over()
 // 0
 ```
 
-The neutral element makes no operands a value: a monoid folds a collection
-from it, and gives it for an empty one where a semigroup rejects it.
+The neutral element makes no operands a value: a monoid gives it for an empty
+collection where a semigroup rejects it, and folds operands in `n - 1`
+operations, as `e · a` changes nothing.
 
 ## Commutative monoid and semilattice
 

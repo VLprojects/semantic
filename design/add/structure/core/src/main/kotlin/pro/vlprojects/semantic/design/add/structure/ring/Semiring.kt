@@ -16,7 +16,7 @@ import pro.vlprojects.semantic.design.add.structure.group.Monoid
  * - a sum of products may be factored and expanded, so one algorithm over a semiring answers many
  *   questions: matrix multiplication over `(+, ·)` counts paths in a graph, over `(∨, ∧)` tells
  *   whether a path exists, over `(min, +)` finds the shortest one;
- * - a product with a zero factor is zero, so a fold of products may stop at the first zero.
+ * - a product with a zero factor is zero, so [multiplication] stops a product at the first zero.
  *
  * Both operations may have the type of `R`, so they are told apart by name, not by type, and
  * Semiring is built by [Factory.of].
@@ -40,11 +40,16 @@ public interface Semiring<A> {
     public val multiplication: Monoid<A>
 
     public companion object Factory {
+
+        /**
+         * The [multiplication] it holds stops a product at the first zero, as `0 · a = a · 0 = 0`: no
+         * operation is made past it, at the cost of one `equals` per operand.
+         */
         public fun <A> of(addition: CommutativeMonoid<A>, multiplication: Monoid<A>): Semiring<A> =
             object : Semiring<A> {
                 override val addition = addition
 
-                override val multiplication = multiplication
+                override val multiplication = MonoidWithZero(multiplication, zero = addition.neutral)
             }
     }
 }

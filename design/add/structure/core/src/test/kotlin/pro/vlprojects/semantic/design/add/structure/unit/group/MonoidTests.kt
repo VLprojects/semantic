@@ -35,6 +35,21 @@ class MonoidTests {
         assertEquals(20, addition.repeat(times = 3).over(5))
     }
 
+    @Test
+    fun `a monoid over operands takes one operation fewer than the operands`() {
+        var operations = 0
+        val counting = Monoid.of(
+            operation = { left: Int, right: Int ->
+                operations++
+                left + right
+            },
+            neutral = 0,
+        )
+
+        assertEquals(6, counting.over(listOf(1, 2, 3)))
+        assertEquals(2, operations)
+    }
+
     private val addition = Monoid.of(operation = Int::plus, neutral = 0)
 
     private val concatenation = Monoid.of(operation = String::plus, neutral = "")

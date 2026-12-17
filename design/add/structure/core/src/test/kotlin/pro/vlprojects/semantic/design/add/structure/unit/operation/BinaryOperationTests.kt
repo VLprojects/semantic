@@ -44,6 +44,13 @@ class BinaryOperationTests {
     }
 
     @Test
+    fun `an operation over operands that iterate once performs it`() {
+        val iterator = listOf(10, 3, 2).iterator()
+
+        assertEquals(5, subtraction.over(Iterable { iterator }))
+    }
+
+    @Test
     fun `an operation repeated once equals the operation over the operand and itself`() {
         assertEquals(subtraction.over(5, 5), subtraction.repeat(times = 1).over(5))
     }

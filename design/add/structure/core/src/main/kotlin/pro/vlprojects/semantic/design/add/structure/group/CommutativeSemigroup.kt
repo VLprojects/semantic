@@ -34,7 +34,8 @@ public fun interface CommutativeSemigroup<A> : Semigroup<A>, CommutativeOperatio
      * `O(k log m)` operations for `k` distinct elements counted up to `m` times: each element is
      * repeated by binary exponentiation and the results are folded, valid as commutativity lets equal
      * operands be gathered, `{a: 3, b: 2}` is `a · a · a · b · b`. A cart of a million items of one
-     * price takes about forty operations.
+     * price takes about forty operations. The repeats are folded as they are made, with no list of
+     * them.
      *
      * At least one element is required. A list with repeats is counted by [toMultiset] first only when
      * the operation costs more than hashing an element. A multiset passed as an `Iterable` goes to
@@ -42,11 +43,13 @@ public fun interface CommutativeSemigroup<A> : Semigroup<A>, CommutativeOperatio
      */
     public fun over(multiset: Multiset<A>): A = multiset
         .entries
+        .asSequence()
         .map { (element, count) ->
             when (count) {
                 1 -> element
                 else -> repeat(times = count - 1).over(element)
             }
         }
+        .asIterable()
         .let(::over)
 }

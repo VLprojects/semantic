@@ -18,14 +18,15 @@ package pro.vlprojects.semantic.design.add.structure.operation
  * ```kotlin
  * val concatenation = AssociativeOperation<String>(String::plus)
  *
- * concatenation.repeat(times = 39).over("─") // a line of 40 dashes in 10 operations
+ * concatenation.repeat(times = 39).over("─") // a line of 40 dashes in 9 operations
  * ```
  */
 public fun interface AssociativeOperation<A> : BinaryOperation<A> {
 
     /**
      * `O(log times)` operations and `O(1)` memory, by binary exponentiation: the operand doubled `2ᵏ`
-     * times is joined to the result for each set bit of [times]. Valid by associativity, as
+     * times is joined to the result for each set bit of [times], and no doubling is made past the
+     * highest bit. Valid by associativity, as
      * `aᵐ · aⁿ = aᵐ⁺ⁿ` makes the grouping of copies free.
      */
     override fun repeat(times: Int): UnaryOperation<A> {
@@ -37,8 +38,8 @@ public fun interface AssociativeOperation<A> : BinaryOperation<A> {
             var remaining = times
             while (remaining > 0) {
                 if (remaining % 2 == 1) result = invoke(result, doubled)
-                doubled = invoke(doubled, doubled)
                 remaining /= 2
+                if (remaining > 0) doubled = invoke(doubled, doubled)
             }
             result
         }
