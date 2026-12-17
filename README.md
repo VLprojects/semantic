@@ -97,7 +97,7 @@ Depends on nothing: `ddd` and the architecture styles build on it.
 
 | Directory | What it is | Contents | Status |
 | --- | --- | --- | --- |
-| [`add`](#add) | algebra-driven design: a type described by its operations and the laws they obey | predicate, structure | |
+| [`add`](#add) | algebra-driven design: a type described by its operations and the laws they obey | law, predicate, structure | |
 | [`dbc`](design/dbc/core) | design by contract: conditions of a call and invariants of a type, checked at run time | `condition`, `invariant` | planned |
 | [`ddd`](#ddd) | domain-driven design with Spring Data and Spring Boot adapters | core, spring-boot, spring/data | |
 | [`pattern`](design/pattern/README.md) | classic patterns of objects grouped as the Gang of Four groups them, and enterprise patterns of Fowler; a registry, its registrar, a factory, a resolver and Plugin first | `creational.registry`, `creational.factory`, `behavioral.resolver`, `enterprise.configuration` | design |
@@ -109,6 +109,7 @@ Depends on nothing: `ddd` and the architecture styles build on it.
 | Directory | What it is | Contents | Status |
 | --- | --- | --- | --- |
 | [`structure`](design/add/structure/README.md) | algebraic structures, the vocabulary of a type's operations: semigroups, monoids, groups, rings, lattices, boolean algebras | `group`, `ring`, `lattice` | in development |
+| [`law`](design/add/law/README.md) | the laws of an algebraic structure checked in tests: a monoid, a boolean algebra; taken only as a test dependency | `law` | planned |
 | [`predicate`](design/add/predicate/README.md) | a predicate as a function and the connectives that join predicates: and, or, not, xor, all of, a predicate over a property; a predicate prints the expression that built it | `predicate` | in development |
 
 #### DDD
