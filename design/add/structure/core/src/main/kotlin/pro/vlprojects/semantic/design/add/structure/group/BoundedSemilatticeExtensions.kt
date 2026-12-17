@@ -2,7 +2,7 @@ package pro.vlprojects.semantic.design.add.structure.group
 
 import pro.vlprojects.semantic.design.add.structure.operation.reduce
 
-internal fun <A> BoundedSemilattice<A>.withZero(zero: A): BoundedSemilattice<A> {
+internal fun <A> BoundedSemilattice<A>.withZeroElement(zeroElement: A): BoundedSemilattice<A> {
     val semilattice = this
 
     return object : BoundedSemilattice<A> {
@@ -14,7 +14,7 @@ internal fun <A> BoundedSemilattice<A>.withZero(zero: A): BoundedSemilattice<A> 
             val iterator = operands.iterator()
 
             return when {
-                iterator.hasNext() -> iterator.reduce(this, zero)
+                iterator.hasNext() -> iterator.reduce(this, zeroElement)
                 else -> neutral
             }
         }
