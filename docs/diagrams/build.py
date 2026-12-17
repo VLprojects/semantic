@@ -296,7 +296,9 @@ TREE = [
 			[(1, ("blue", "design/add/structure/core", "semantic-design-add-structure", "algebraic structures with their laws", [
 				("group", "monoids, groups"), ("ring", "rings, fields"), ("lattice", "boolean algebras"),
 			]))],
-			[(1, ("blue", "design/add/law/core", "semantic-design-add-law", "laws of structures checked in tests")),
+			[(1, ("blue", "design/add/law/core", "semantic-design-add-law", "laws of structures checked in tests", [
+				("operation", "associativity, fold"), ("group", "semigroup, monoid"),
+			])),
 				(1, ("blue", "design/add/predicate/core", "semantic-design-add-predicate", "predicates and the connectives that join them"))],
 		]),
 		("dbc", "design by contract: what a call and a type guarantee", [
