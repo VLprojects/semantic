@@ -1,11 +1,12 @@
 package pro.vlprojects.semantic.design.add.structure.action
 
 import pro.vlprojects.semantic.design.add.structure.group.Group
-import pro.vlprojects.semantic.design.add.structure.operation.ExternalOperation
+import pro.vlprojects.semantic.design.add.structure.operation.Action
 
 /**
  * Torsor is an algebraic structure `(G, X, •, −)` such that `(G, ·, e)` is a [Group], `• : G × X → X`
- * is its action on `X` and every two points of `X` differ by exactly one element of `G`.
+ * is its translation of `X`, an action of the group, and every two points of `X` differ by exactly one
+ * element of `G`.
  *
  * Laws, for all `g, h ∈ G` and `x, y ∈ X`:
  * - the laws of a [Group] for [group];
@@ -26,19 +27,19 @@ import pro.vlprojects.semantic.design.add.structure.operation.ExternalOperation
  * ```kotlin
  * val time = Torsor.of<Duration, Instant>(
  *     group = AbelianGroup.of(operation = Duration::plus, neutral = Duration.ZERO, inverse = UnaryOperation(Duration::negated)),
- *     action = ExternalOperation { duration, instant -> instant.plus(duration) },
+ *     translation = Action { duration, instant -> instant.plus(duration) },
  *     difference = { later, earlier -> Duration.between(earlier, later) },
  * )
  *
  * time.difference(finishedAt, startedAt) // how long it took
- * time.action.over(Duration.ofDays(30), issuedAt) // the expiry
+ * time.translation.over(Duration.ofDays(30), issuedAt) // the expiry
  * ```
  */
 public interface Torsor<G, X> {
 
     public val group: Group<G>
 
-    public val action: ExternalOperation<G, X>
+    public val translation: Action<G, X>
 
     /** The one element of the [group] that moves [right] to [left]: `difference(left, right) • right = left`. */
     public fun difference(left: X, right: X): G
@@ -46,17 +47,17 @@ public interface Torsor<G, X> {
     public companion object Factory {
 
         /**
-         * Its [action] by the neutral element takes no operation, as `e • x = x`, and the [difference] of
+         * Its [translation] by the neutral element takes no operation, as `e • x = x`, and the [difference] of
          * a point with itself takes none, as `difference(x, x) = e`, at the cost of one `equals` per call.
          */
-        public fun <G, X> of(group: Group<G>, action: ExternalOperation<G, X>, difference: (X, X) -> G): Torsor<G, X> =
+        public fun <G, X> of(group: Group<G>, translation: Action<G, X>, difference: (X, X) -> G): Torsor<G, X> =
             object : Torsor<G, X> {
                 override val group = group
 
-                override val action = ExternalOperation<G, X> { element, point ->
+                override val translation = Action<G, X> { element, point ->
                     when (element) {
                         group.neutral -> point
-                        else -> action(element, point)
+                        else -> translation(element, point)
                     }
                 }
 

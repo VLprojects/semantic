@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import pro.vlprojects.semantic.design.add.structure.action.Torsor
 import pro.vlprojects.semantic.design.add.structure.group.AbelianGroup
-import pro.vlprojects.semantic.design.add.structure.operation.ExternalOperation
+import pro.vlprojects.semantic.design.add.structure.operation.Action
 import pro.vlprojects.semantic.design.add.structure.operation.UnaryOperation
 import java.time.Duration
 import java.time.Instant
@@ -13,7 +13,7 @@ class TorsorTests {
 
     @Test
     fun `the difference moves one point to the other`() {
-        assertEquals(finishedAt, time.action.over(time.difference(finishedAt, startedAt), startedAt))
+        assertEquals(finishedAt, time.translation.over(time.difference(finishedAt, startedAt), startedAt))
     }
 
     @Test
@@ -27,22 +27,22 @@ class TorsorTests {
     }
 
     @Test
-    fun `actions compose as the group operation`() {
+    fun `translations compose as the group operation`() {
         val hour = Duration.ofHours(1)
         val minute = Duration.ofMinutes(1)
 
         assertEquals(
-            time.action.over(time.group.over(hour, minute), startedAt),
-            time.action.over(hour, time.action.over(minute, startedAt)),
+            time.translation.over(time.group.over(hour, minute), startedAt),
+            time.translation.over(hour, time.translation.over(minute, startedAt)),
         )
     }
 
     @Test
-    fun `the neutral element and the difference of a point with itself take no operation`() {
+    fun `a translation by the neutral element and the difference of a point with itself take no operation`() {
         var operations = 0
         val counting = Torsor.of(
             group = durations,
-            action = ExternalOperation { duration: Duration, instant: Instant ->
+            translation = Action { duration: Duration, instant: Instant ->
                 operations++
                 instant.plus(duration)
             },
@@ -52,7 +52,7 @@ class TorsorTests {
             },
         )
 
-        assertEquals(startedAt, counting.action.over(Duration.ZERO, startedAt))
+        assertEquals(startedAt, counting.translation.over(Duration.ZERO, startedAt))
         assertEquals(Duration.ZERO, counting.difference(startedAt, startedAt))
         assertEquals(0, operations)
         assertEquals(Duration.ofSeconds(90), counting.difference(finishedAt, startedAt))
@@ -71,7 +71,7 @@ class TorsorTests {
 
     private val time = Torsor.of(
         group = durations,
-        action = ExternalOperation { duration: Duration, instant: Instant -> instant.plus(duration) },
+        translation = Action { duration: Duration, instant: Instant -> instant.plus(duration) },
         difference = { later: Instant, earlier: Instant -> Duration.between(earlier, later) },
     )
 }

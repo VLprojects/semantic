@@ -1,7 +1,7 @@
 package pro.vlprojects.semantic.design.add.structure.action
 
 import pro.vlprojects.semantic.design.add.structure.group.AbelianGroup
-import pro.vlprojects.semantic.design.add.structure.operation.ExternalOperation
+import pro.vlprojects.semantic.design.add.structure.operation.Action
 import pro.vlprojects.semantic.design.add.structure.ring.Ring
 
 /**
@@ -33,10 +33,10 @@ import pro.vlprojects.semantic.design.add.structure.ring.Ring
  *         neutral = emptyMap(),
  *         inverse = UnaryOperation { counts -> counts.mapValues { (_, count) -> -count } },
  *     ),
- *     scalarMultiplication = ExternalOperation { times, counts -> counts.mapValues { (_, count) -> times * count } },
+ *     scaling = Action { times, counts -> counts.mapValues { (_, count) -> times * count } },
  * )
  *
- * stock.scalarMultiplication.over(12L, box) // twelve boxes
+ * stock.scaling.over(12L, box) // twelve boxes
  * ```
  */
 public interface Module<R, M> {
@@ -45,18 +45,18 @@ public interface Module<R, M> {
 
     public val addition: AbelianGroup<M>
 
-    public val scalarMultiplication: ExternalOperation<R, M>
+    public val scaling: Action<R, M>
 
     public companion object Factory {
 
         /**
-         * Its [scalarMultiplication] makes use of `0 • a = 0` and `1 • a = a`: by the scalar zero or one
+         * Its [scaling] makes use of `0 • a = 0` and `1 • a = a`: by the scalar zero or one
          * it takes no operation, at the cost of at most two `equals` per call.
          */
         public fun <R, M> of(
             scalars: Ring<R>,
             addition: AbelianGroup<M>,
-            scalarMultiplication: ExternalOperation<R, M>,
+            scaling: Action<R, M>,
         ): Module<R, M> {
             val zero = scalars.addition.neutral
             val one = scalars.multiplication.neutral
@@ -66,11 +66,11 @@ public interface Module<R, M> {
 
                 override val addition = addition
 
-                override val scalarMultiplication = ExternalOperation<R, M> { scalar, element ->
+                override val scaling = Action<R, M> { scalar, element ->
                     when (scalar) {
                         zero -> addition.neutral
                         one -> element
-                        else -> scalarMultiplication(scalar, element)
+                        else -> scaling(scalar, element)
                     }
                 }
             }

@@ -1,23 +1,23 @@
 public abstract interface class pro/vlprojects/semantic/design/add/structure/action/Module {
 	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/action/Module$Factory;
 	public abstract fun getAddition ()Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;
-	public abstract fun getScalarMultiplication ()Lpro/vlprojects/semantic/design/add/structure/operation/ExternalOperation;
 	public abstract fun getScalars ()Lpro/vlprojects/semantic/design/add/structure/ring/Ring;
+	public abstract fun getScaling ()Lpro/vlprojects/semantic/design/add/structure/operation/Action;
 }
 
 public final class pro/vlprojects/semantic/design/add/structure/action/Module$Factory {
-	public final fun of (Lpro/vlprojects/semantic/design/add/structure/ring/Ring;Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;Lpro/vlprojects/semantic/design/add/structure/operation/ExternalOperation;)Lpro/vlprojects/semantic/design/add/structure/action/Module;
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/ring/Ring;Lpro/vlprojects/semantic/design/add/structure/group/AbelianGroup;Lpro/vlprojects/semantic/design/add/structure/operation/Action;)Lpro/vlprojects/semantic/design/add/structure/action/Module;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/action/Torsor {
 	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/action/Torsor$Factory;
 	public abstract fun difference (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-	public abstract fun getAction ()Lpro/vlprojects/semantic/design/add/structure/operation/ExternalOperation;
 	public abstract fun getGroup ()Lpro/vlprojects/semantic/design/add/structure/group/Group;
+	public abstract fun getTranslation ()Lpro/vlprojects/semantic/design/add/structure/operation/Action;
 }
 
 public final class pro/vlprojects/semantic/design/add/structure/action/Torsor$Factory {
-	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/Group;Lpro/vlprojects/semantic/design/add/structure/operation/ExternalOperation;Lkotlin/jvm/functions/Function2;)Lpro/vlprojects/semantic/design/add/structure/action/Torsor;
+	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/Group;Lpro/vlprojects/semantic/design/add/structure/operation/Action;Lkotlin/jvm/functions/Function2;)Lpro/vlprojects/semantic/design/add/structure/action/Torsor;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/group/AbelianGroup : pro/vlprojects/semantic/design/add/structure/group/CommutativeMonoid, pro/vlprojects/semantic/design/add/structure/group/Group {
@@ -125,6 +125,10 @@ public final class pro/vlprojects/semantic/design/add/structure/lattice/Lattice$
 	public final fun of (Lpro/vlprojects/semantic/design/add/structure/group/Semilattice;Lpro/vlprojects/semantic/design/add/structure/group/Semilattice;)Lpro/vlprojects/semantic/design/add/structure/lattice/Lattice;
 }
 
+public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/Action : kotlin/jvm/functions/Function2 {
+	public fun over (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+}
+
 public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/AssociativeOperation : pro/vlprojects/semantic/design/add/structure/operation/BinaryOperation {
 	public fun repeat (I)Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;
 }
@@ -144,10 +148,6 @@ public final class pro/vlprojects/semantic/design/add/structure/operation/Binary
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/CommutativeOperation : pro/vlprojects/semantic/design/add/structure/operation/BinaryOperation {
-}
-
-public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/ExternalOperation : kotlin/jvm/functions/Function2 {
-	public fun over (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 }
 
 public abstract interface class pro/vlprojects/semantic/design/add/structure/operation/IdempotentOperation : pro/vlprojects/semantic/design/add/structure/operation/BinaryOperation {

@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test
 import pro.vlprojects.semantic.design.add.structure.action.Module
 import pro.vlprojects.semantic.design.add.structure.group.AbelianGroup
 import pro.vlprojects.semantic.design.add.structure.group.Monoid
-import pro.vlprojects.semantic.design.add.structure.operation.ExternalOperation
+import pro.vlprojects.semantic.design.add.structure.operation.Action
 import pro.vlprojects.semantic.design.add.structure.operation.UnaryOperation
 import pro.vlprojects.semantic.design.add.structure.ring.Ring
 
@@ -14,30 +14,30 @@ class ModuleTests {
     @Test
     fun `a scalar distributes over a sum of vectors`() {
         assertEquals(
-            plane.scalarMultiplication.over(3L, plane.addition.over(a, b)),
-            plane.addition.over(plane.scalarMultiplication.over(3L, a), plane.scalarMultiplication.over(3L, b)),
+            plane.scaling.over(3L, plane.addition.over(a, b)),
+            plane.addition.over(plane.scaling.over(3L, a), plane.scaling.over(3L, b)),
         )
     }
 
     @Test
     fun `a sum of scalars distributes over a vector`() {
         assertEquals(
-            plane.scalarMultiplication.over(integers.addition.over(2L, 3L), a),
-            plane.addition.over(plane.scalarMultiplication.over(2L, a), plane.scalarMultiplication.over(3L, a)),
+            plane.scaling.over(integers.addition.over(2L, 3L), a),
+            plane.addition.over(plane.scaling.over(2L, a), plane.scaling.over(3L, a)),
         )
     }
 
     @Test
     fun `a product of scalars acts one after another`() {
         assertEquals(
-            plane.scalarMultiplication.over(integers.multiplication.over(2L, 3L), a),
-            plane.scalarMultiplication.over(2L, plane.scalarMultiplication.over(3L, a)),
+            plane.scaling.over(integers.multiplication.over(2L, 3L), a),
+            plane.scaling.over(2L, plane.scaling.over(3L, a)),
         )
     }
 
     @Test
     fun `minus one negates a vector`() {
-        assertEquals(plane.addition.inverse.over(a), plane.scalarMultiplication.over(-1L, a))
+        assertEquals(plane.addition.inverse.over(a), plane.scaling.over(-1L, a))
     }
 
     @Test
@@ -46,16 +46,16 @@ class ModuleTests {
         val counting = Module.of(
             scalars = integers,
             addition = vectors,
-            scalarMultiplication = ExternalOperation { scalar: Long, vector: List<Long> ->
+            scaling = Action { scalar: Long, vector: List<Long> ->
                 operations++
                 vector.map { coordinate -> scalar * coordinate }
             },
         )
 
-        assertEquals(listOf(0L, 0L), counting.scalarMultiplication.over(0L, a))
-        assertEquals(a, counting.scalarMultiplication.over(1L, a))
+        assertEquals(listOf(0L, 0L), counting.scaling.over(0L, a))
+        assertEquals(a, counting.scaling.over(1L, a))
         assertEquals(0, operations)
-        assertEquals(listOf(2L, 4L), counting.scalarMultiplication.over(2L, a))
+        assertEquals(listOf(2L, 4L), counting.scaling.over(2L, a))
         assertEquals(1, operations)
     }
 
@@ -77,7 +77,7 @@ class ModuleTests {
     private val plane = Module.of(
         scalars = integers,
         addition = vectors,
-        scalarMultiplication = ExternalOperation { scalar: Long, vector: List<Long> ->
+        scaling = Action { scalar: Long, vector: List<Long> ->
             vector.map { coordinate ->
                 scalar *
                     coordinate
