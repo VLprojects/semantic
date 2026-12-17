@@ -2,12 +2,13 @@
 
 Algebraic structures: the vocabulary of algebra-driven design. A structure is
 a set with operations, and the operations obey laws; what follows from a law
-becomes a method that holds for any instance. Plain Kotlin, no dependencies.
+becomes a method that holds for any instance. Plain Kotlin; the multiset comes
+from [`semantic-collection`](../../../idiom/collection/README.md).
 
 | Package | What is there |
 | --- | --- |
 | `structure.operation` | `UnaryOperation`, `BinaryOperation` and its properties `AssociativeOperation`, `CommutativeOperation`, `IdempotentOperation` |
-| `structure.group` | `Semigroup`, `Monoid` and its factory `of` |
+| `structure.group` | `Semigroup`, `CommutativeSemigroup`, `Band`, `Monoid` and its factory `of` |
 
 ## Operations
 
@@ -89,6 +90,44 @@ addition.over(listOf(1, 2, 3))
 // 6
 ```
 
+## Commutative semigroup and band
+
+A semigroup with one more property of its operation is a structure of its
+own, an operation with both laws:
+
+| Structure | Laws | Example |
+| --- | --- | --- |
+| `CommutativeSemigroup` | associative, commutative | addition, `max` |
+| `Band` | associative, idempotent | layers of Spring Boot settings: a later one overrides, `Map.plus` |
+
+```kotlin
+val overlay = Band<Map<String, String>> { left, right -> left + right }
+
+overlay.over(application, applicationProd, environment)
+// application.yaml, then application-prod.yaml, then the environment over both
+overlay.over(application, applicationProd, applicationProd)
+// prod,prod is the same as prod
+```
+
+Associativity and idempotence give `repeat` two ways; a band takes the one of
+idempotence, the operand itself, as it is faster.
+
+In a commutative semigroup the order of operands does not matter at all, so
+equal operands may be gathered: `a · b · a · a · b = a³ · b²`. `over` of a
+`Multiset`, elements with their counts, repeats each element in `O(log n)`
+operations:
+
+```kotlin
+val total = CommutativeSemigroup<Long>(Long::plus)
+
+total.over(Multiset.of(199L to 3, 50L to 1_000_000))
+// 50000597, in about forty operations instead of a million
+```
+
+A list folds in `n - 1` operations, the fewest when nothing is known of its
+operands. Counting a list first, `toMultiset`, pays only when the operation
+costs more than hashing an operand.
+
 ## Monoid
 
 A monoid `(S, ·, e)` is a semigroup with a neutral element:
@@ -112,7 +151,7 @@ from it, and gives it for an empty one where a semigroup rejects it.
 
 ## Planned
 
-- `structure.group`: `CommutativeSemigroup`, `CommutativeMonoid`, `Group`, `AbelianGroup`, `Band`, `Semilattice`, `BoundedSemilattice`.
+- `structure.group`: `CommutativeMonoid`, `Group`, `AbelianGroup`, `Semilattice`, `BoundedSemilattice`.
 - `structure.lattice`: `Lattice`, `BoundedLattice`, `DistributiveLattice`, `BooleanAlgebra`.
 - `structure.ring`: `Semiring`, `Ring`, `CommutativeRing`, `Field`.
 - `structure.action`: `Torsor`, `Module`, `VectorSpace`.

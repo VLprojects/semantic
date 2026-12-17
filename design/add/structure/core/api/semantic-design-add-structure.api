@@ -1,3 +1,11 @@
+public abstract interface class pro/vlprojects/semantic/design/add/structure/group/Band : pro/vlprojects/semantic/design/add/structure/group/Semigroup, pro/vlprojects/semantic/design/add/structure/operation/IdempotentOperation {
+	public fun repeat (I)Lpro/vlprojects/semantic/design/add/structure/operation/UnaryOperation;
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/structure/group/CommutativeSemigroup : pro/vlprojects/semantic/design/add/structure/group/Semigroup, pro/vlprojects/semantic/design/add/structure/operation/CommutativeOperation {
+	public fun over (Lpro/vlprojects/semantic/collection/Multiset;)Ljava/lang/Object;
+}
+
 public abstract interface class pro/vlprojects/semantic/design/add/structure/group/Monoid : pro/vlprojects/semantic/design/add/structure/group/Semigroup {
 	public static final field Factory Lpro/vlprojects/semantic/design/add/structure/group/Monoid$Factory;
 	public abstract fun getNeutral ()Ljava/lang/Object;
