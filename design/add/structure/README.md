@@ -7,8 +7,8 @@ from [`semantic-collection`](../../../idiom/collection/README.md).
 
 | Package | What is there |
 | --- | --- |
-| `structure.operation` | `UnaryOperation`, `BinaryOperation` and its properties `AssociativeOperation`, `CommutativeOperation`, `IdempotentOperation` |
-| `structure.group` | `Semigroup`, `CommutativeSemigroup`, `Band`, `Semilattice`, `BoundedSemilattice`, `Monoid`, `CommutativeMonoid`, `Group`, `AbelianGroup` and their factories `of` |
+| `structure.operation` | `UnaryOperation`, `BinaryOperation` and its properties `AssociativeOperation`, `CommutativeOperation`, `IdempotentOperation`; `over` of the operation in context |
+| `structure.group` | `Semigroup`, `CommutativeSemigroup`, `Band`, `Semilattice`, `BoundedSemilattice`, `Monoid`, `CommutativeMonoid`, `Group`, `AbelianGroup` and their factories `of`; `neutral` of the monoid in context |
 | `structure.lattice` | `Lattice`, `BoundedLattice`, `DistributiveLattice`, `BooleanAlgebra` |
 | `structure.ring` | `Semiring`, `Ring`, `CommutativeRing` |
 
@@ -328,6 +328,220 @@ In a commutative ring equal factors may be gathered, so a product of a
 `Multiset` takes `O(k log n)` operations, and none when it holds zero: one hash
 lookup finds it. A bounded lattice folds a multiset that holds a bound in the
 same way, with no operation.
+
+## Structures in context
+
+A context parameter is a parameter not listed in a call: the caller puts a
+value in context, and every function that declares the parameter takes the
+value from there. A structure is such a value. It is chosen once, where the
+work starts, and the functions below perform its operation with no parameter
+for it in every call.
+
+The examples share these declarations:
+
+```kotlin
+class Money(val amount: BigDecimal) {
+    operator fun plus(other: Money) = Money(amount + other.amount)
+
+    companion object {
+        val ZERO = Money(BigDecimal.ZERO)
+    }
+}
+
+class CartItem(val cost: Money)
+
+class Order(
+    val items: List<CartItem>,
+    val shipping: Money,
+    val createdAt: Instant,
+    val paidAt: Instant,
+    val shippedAt: Instant,
+)
+
+val moneyAddition = Monoid.of(operation = Money::plus, neutral = Money.ZERO)
+val latest = CommutativeSemigroup<Instant>(::maxOf)
+val concatenation = Monoid.of(operation = String::plus, neutral = "")
+```
+
+### Step 1. `with`: the structure as a receiver
+
+`with` makes a structure the receiver of a block, and its members need no
+name there. Nothing is imported for it:
+
+```kotlin
+val subtotal = with(moneyAddition) {
+    over(order.items.map(CartItem::cost))
+}
+// the same as moneyAddition.over(order.items.map(CartItem::cost))
+```
+
+### Step 2. A context parameter: the structure through the layers
+
+A function that needs a structure declares it in `context(…)` instead of its
+parameter list. Without context, the structure is a parameter of every
+function on the way, and every call passes it on:
+
+```kotlin
+fun Order.subtotal(addition: Monoid<Money>) = addition.over(items.map(CartItem::cost))
+
+fun Order.total(addition: Monoid<Money>) = addition.over(subtotal(addition), shipping)
+
+fun List<Order>.revenue(addition: Monoid<Money>) = addition.over(map { order -> order.total(addition) })
+
+val revenue = orders.revenue(moneyAddition)
+```
+
+With a context parameter, a call passes it on by itself: `total()` calls
+`subtotal()` with no argument, and only the first call puts the structure in
+context:
+
+```kotlin
+context(addition: Monoid<Money>)
+fun Order.subtotal() = addition.over(items.map(CartItem::cost))
+
+context(addition: Monoid<Money>)
+fun Order.total() = addition.over(subtotal(), shipping)
+
+context(addition: Monoid<Money>)
+fun List<Order>.revenue() = addition.over(map { order -> order.total() })
+
+val revenue = with(moneyAddition) { orders.revenue() }
+```
+
+A structure gets into context in one of three ways:
+
+| Where | Code | Note |
+| --- | --- | --- |
+| a `with` block | `with(moneyAddition) { orders.revenue() }` | the structure is also the receiver, its members need no name |
+| a `context` block | `context(moneyAddition) { orders.revenue() }` | only context, no receiver; takes several values: `context(moneyAddition, latest) { … }` |
+| a context parameter of the caller | `context(addition: Monoid<Money>) fun …` | the function passes it on to whatever it calls |
+
+### Step 3. `over` and `neutral` with no name of the structure
+
+Inside a function, a context parameter is used by its name:
+`addition.over(…)`. The functions of this module take the structure from
+context, so the name is not written:
+
+| Function | Package | Does |
+| --- | --- | --- |
+| `over(left, right)` | `structure.operation` | `operation.over(left, right)` |
+| `over(vararg operands)` | `structure.operation` | `operation.over(operands)` |
+| `over(operands: Iterable<A>)` | `structure.operation` | `operation.over(operands)` |
+| `neutral()` | `structure.group` | `monoid.neutral` |
+
+```kotlin
+import pro.vlprojects.semantic.design.add.structure.group.neutral
+import pro.vlprojects.semantic.design.add.structure.operation.over
+
+context(addition: Monoid<Money>)
+fun Order.total() = over(subtotal(), shipping)
+
+context(addition: Monoid<Money>)
+fun List<Order>.revenue() = over(map { order -> order.total() })
+
+context(latest: Semigroup<Instant>)
+fun Order.updatedAt() = over(createdAt, paidAt, shippedAt)
+
+context(addition: Monoid<Money>)
+fun Order.total(giftWrapping: Money?) = over(subtotal(), shipping, giftWrapping ?: neutral())
+```
+
+`over` performs exactly the member it calls, so a law of the structure in
+context keeps its effect: `over(emptyList())` with a monoid gives its neutral
+element, with a semigroup it is rejected. In a `with` block the member of the
+receiver is taken first, with the same result.
+
+`neutral` is a function, not a property, as the member is: Kotlin does not
+allow a property to take a type parameter missing from its receiver.
+
+### Step 4. One function for any structure
+
+A function over a type parameter is written once and works with every
+structure of that kind. Whoever calls it chooses the structure. The names
+follow `foldByKey` and `reduceByKey` of Apache Spark:
+
+```kotlin
+context(monoid: Monoid<A>)
+fun <K, A> Map<K, List<A>>.foldByKey() = mapValues { (_, values) -> over(values) }
+
+with(moneyAddition) { paymentsByCustomer.foldByKey() }
+// the revenue of each customer, Money.ZERO for one with no payments
+with(concatenation) { paragraphsByChapter.foldByKey() }
+// the text of each chapter, "" for an empty one
+```
+
+A function asks for the weakest structure it needs. A function in a
+`Semigroup<A>` context takes a semigroup, a commutative semigroup, a band and
+a monoid alike, as each of them is a semigroup:
+
+```kotlin
+context(semigroup: Semigroup<A>)
+fun <K, A> Map<K, List<A>>.reduceByKey() = mapValues { (_, values) -> over(values) }
+
+with(latest) { loginsByUser.reduceByKey() }
+// a commutative semigroup
+with(moneyAddition) { paymentsByCustomer.reduceByKey() }
+// a monoid
+```
+
+A semigroup has no value for no operands, so `reduceByKey` rejects a key with
+an empty list, as `over(emptyList())` does.
+
+The other way round does not compile. `foldByKey` needs a neutral element
+for an empty list, and `latest` has none:
+
+```kotlin
+with(latest) { loginsByUser.foldByKey() }
+// error: No context argument for 'monoid: Monoid<A>' found
+```
+
+### Two structures of one type
+
+`Int` has two monoids, addition with `0` and multiplication with `1`. In
+context the compiler tells structures apart only by type, and here it sees
+two of the same:
+
+| Code | Result |
+| --- | --- |
+| a function with `context(addition: Monoid<Int>, multiplication: Monoid<Int>)` | its body may use the names, but no call of it compiles, `context(intAddition, intMultiplication) { … }` included: *Multiple potential context arguments* |
+| `over(2, 3)` inside such a function | does not compile: *Multiple potential context arguments* |
+| `with(intAddition) { with(intMultiplication) { over(2, 3) } }` | compiles and gives `6`: the innermost `with` wins, with no warning |
+
+So two structures of one type are ordinary parameters, named at the call:
+
+```kotlin
+fun squarePlusOne(x: Int, addition: Monoid<Int>, multiplication: Monoid<Int>) =
+    addition.over(multiplication.over(x, x), 1)
+
+squarePlusOne(3, addition = intAddition, multiplication = intMultiplication)
+// 10
+```
+
+and a `with` block holds one structure of a type. A structure with two
+operations, a ring or a lattice, is one value in context, and its operations
+are named in it:
+
+```kotlin
+context(integers: Ring<Long>)
+fun Long.squarePlusOne() = integers.addition.over(integers.multiplication.over(this, this), 1L)
+
+with(integers) { 3L.squarePlusOne() }
+// 10
+```
+
+### What is left out, and why
+
+| Syntax | Why not |
+| --- | --- |
+| an operator, `a + b` in context | a member of the type wins over it, with no warning: with `longest`, the longest of two strings, `"ab" + "c"` is still `String.plus`, `"abc"`. An imported one wins over the standard library: with an intersection of sets, `setOf(1, 2) + setOf(2, 3)` would become `{2}` |
+| an infix `a over b` | reads as division; on the JVM it has the signature of `over(left, right)` and needs a name of its own |
+| `fold()` and `reduce()` with no arguments | `over(operands)` already folds; new overloads of standard names would be read as the standard ones |
+
+### Java
+
+Java has no context parameters. A context parameter compiles to the first
+ordinary one, `BinaryOperationContextKt.over(moneyAddition, price, shipping)`,
+and Java calls the member instead: `moneyAddition.over(price, shipping)`.
 
 ## Planned
 
