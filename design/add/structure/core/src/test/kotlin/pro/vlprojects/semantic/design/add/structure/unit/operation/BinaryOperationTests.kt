@@ -1,7 +1,6 @@
 package pro.vlprojects.semantic.design.add.structure.unit.operation
 
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import pro.vlprojects.semantic.design.add.structure.operation.BinaryOperation
@@ -40,8 +39,8 @@ class BinaryOperationTests {
     }
 
     @Test
-    fun `an operation over no operands gives null`() {
-        assertNull(subtraction.over(emptyList()))
+    fun `an operation over no operands in a collection is rejected`() {
+        assertThrows<IllegalArgumentException> { subtraction.over(emptyList()) }
     }
 
     @Test

@@ -28,11 +28,11 @@ subtraction.over(5)
 subtraction.over(listOf(5, 3, 6))
 // (5 - 3) - 6 = -4
 subtraction.over(emptyList())
-// null
+// IllegalArgumentException: an operation requires at least one operand
 ```
 
-Operands listed in a call give a value and must be at least one: `over()`
-is rejected. A collection may be empty and gives `null` then. A call with operands builds an
+Operands must be at least one, listed in a call or in a collection: `over()`
+and `over(emptyList())` are rejected. A call with operands builds an
 array for them: in a hot loop invoke the operation itself,
 `subtraction(left, right)`. A collection of a type that is itself an operand, as
 `Semigroup<List<Int>>` has, is one operand, and a list of such lists is folded.
