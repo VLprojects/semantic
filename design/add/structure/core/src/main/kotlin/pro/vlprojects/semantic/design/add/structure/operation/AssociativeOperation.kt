@@ -7,11 +7,11 @@ public fun interface AssociativeOperation<A> : BinaryOperation<A> {
 
         return UnaryOperation { operand ->
             var result = operand
-            var block = operand
+            var doubled = operand
             var remaining = times
             while (remaining > 0) {
-                if (remaining % 2 == 1) result = invoke(result, block)
-                block = invoke(block, block)
+                if (remaining % 2 == 1) result = invoke(result, doubled)
+                doubled = invoke(doubled, doubled)
                 remaining /= 2
             }
             result
