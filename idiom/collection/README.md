@@ -14,6 +14,10 @@ order: `{a: 3, b: 2}` stands for `a, a, a, b, b`, as Guava `Multiset` does. Ever
 count is at least one and is checked when the multiset is built; counts of one
 element listed twice are added.
 
+A multiset is immutable: it copies the counts it is built from and gives copies
+out. Its elements are keys of a hash map and must not change their `equals` or
+`hashCode`.
+
 Occurrences are not stored: the iterator repeats each element lazily, and the
 counts come without iterating.
 

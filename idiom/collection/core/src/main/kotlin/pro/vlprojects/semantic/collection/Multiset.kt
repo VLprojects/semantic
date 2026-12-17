@@ -5,7 +5,9 @@ package pro.vlprojects.semantic.collection
  * count of its occurrences, at least one. `{a: 3, b: 2}` stands for `a, a, a, b, b`, as Guava
  * `Multiset` does.
  *
- * Every count is checked when the multiset is built, so a multiset is always valid. Occurrences are
+ * A multiset is immutable: it copies the counts it is built from and gives copies out, so nothing
+ * changes it after it is built. Every count is checked when the multiset is built, so a multiset is
+ * always valid. Its elements are keys of a hash map and must not change their `equals` or `hashCode`. Occurrences are
  * not stored: the iterator repeats each element lazily, and [count], [elements] and [entries] give
  * the counts without iterating.
  *
@@ -27,7 +29,7 @@ public class Multiset<A> private constructor(private val cardinality: Map<A, Int
         .toInt()
 
     /** Each element once. */
-    public val elements: Set<A> = cardinality.keys
+    public val elements: Set<A> = cardinality.keys.toSet()
 
     /** Each element once with its count, as `Map.entries`. */
     public val entries: Set<Entry<A>> = cardinality

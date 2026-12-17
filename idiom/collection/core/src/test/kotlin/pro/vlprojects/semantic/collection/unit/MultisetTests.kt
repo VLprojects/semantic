@@ -57,6 +57,23 @@ class MultisetTests {
     }
 
     @Test
+    fun `a multiset does not change with the map it is built from`() {
+        val counts = mutableMapOf("apple" to 3)
+        val basket = Multiset.of(counts)
+
+        counts["apple"] = 5
+
+        assertEquals(3, basket.count("apple"))
+    }
+
+    @Test
+    fun `a multiset does not change with the elements it gives out`() {
+        (cart.elements as MutableSet<String>).remove("apple")
+
+        assertEquals(3, cart.count("apple"))
+    }
+
+    @Test
     fun `counts of one element listed twice are added`() {
         assertEquals(Multiset.of("apple" to 3), Multiset.of("apple" to 1, "apple" to 2))
     }
