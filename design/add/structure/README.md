@@ -97,15 +97,15 @@ own, an operation with both laws:
 | Structure | Laws | Example |
 | --- | --- | --- |
 | `CommutativeSemigroup` | associative, commutative | addition, `max` |
-| `Band` | associative, idempotent | the first operand, `a · b = a` |
+| `Band` | associative, idempotent | merge of maps where the right one overrides, `Map.plus` |
 
 ```kotlin
-val first = Band<Int> { left, _ -> left }
+val overlay = Band<Map<String, String>> { left, right -> left + right }
 
-first.over(3, 1, 2)
-// 3
-first.repeat(times = 1_000_000).over(7)
-// 7, with no operation
+overlay.over(defaults, file, environment)
+// settings: the environment overrides the file, the file overrides the defaults
+overlay.repeat(times = 1_000_000).over(environment)
+// environment, with no operation
 ```
 
 Associativity and idempotence give `repeat` two ways; a band takes the one of

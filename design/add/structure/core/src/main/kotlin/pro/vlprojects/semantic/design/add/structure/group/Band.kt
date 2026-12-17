@@ -5,14 +5,15 @@ import pro.vlprojects.semantic.design.add.structure.operation.UnaryOperation
 
 /**
  * Band `(S, ·)` is an algebraic structure: a [Semigroup] with an idempotent operation,
- * `a · a = a`. Examples: the first operand `a · b = a`, the last one `a · b = b` as
- * last-write-wins, `max`.
+ * `a · a = a`. Example: merge of maps where the right one overrides the left, `Map.plus`, as layers
+ * of settings: defaults, then a file, then the environment. The order of layers matters, a layer
+ * applied twice is applied once.
  *
  * Consequences:
  * - `a · a · … · a = a`, so [repeat] gives the operand itself;
- * - `x · a · a = x · a`: an operand repeated in a row changes nothing, so an update delivered twice in
- *   a row is applied once. Repeats apart, `a · b · a`, still count; with commutativity they do not,
- *   see Semilattice.
+ * - `x · a · a = x · a`: an operand repeated in a row changes nothing, so the same layer or update
+ *   applied twice in a row is applied once. Repeats apart, `a · b · a`, still count; with
+ *   commutativity they do not, see Semilattice.
  */
 public fun interface Band<A> : Semigroup<A>, IdempotentOperation<A> {
 

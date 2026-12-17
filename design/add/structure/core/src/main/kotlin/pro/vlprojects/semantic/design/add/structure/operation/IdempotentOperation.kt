@@ -1,8 +1,8 @@
 package pro.vlprojects.semantic.design.add.structure.operation
 
 /**
- * A binary operation with the law of idempotence, `a · a = a`: `max`, `min`, union, the first
- * operand, the mean of two numbers. Addition breaks the law.
+ * A binary operation with the law of idempotence, `a · a = a`: `max`, `min`, union, merge of maps
+ * where the right one overrides, the mean of two numbers. Addition breaks the law.
  *
  * Consequence: `a · a · … · a = a` with any number of copies, so [repeat] gives the operand itself.
  */
