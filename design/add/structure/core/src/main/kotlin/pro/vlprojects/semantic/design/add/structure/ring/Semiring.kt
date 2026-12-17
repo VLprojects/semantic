@@ -49,7 +49,25 @@ public interface Semiring<A> {
             object : Semiring<A> {
                 override val addition = addition
 
-                override val multiplication = MonoidWithZero(multiplication, zero = addition.neutral)
+                override val multiplication = object : Monoid<A> {
+                    override val neutral = multiplication.neutral
+
+                    override fun invoke(left: A, right: A) = multiplication(left, right)
+
+                    override fun over(operands: Iterable<A>): A {
+                        val iterator = operands.iterator()
+                        if (!iterator.hasNext()) {
+                            return neutral
+                        }
+
+                        var result = iterator.next()
+                        while (result != addition.neutral && iterator.hasNext()) {
+                            result = invoke(result, iterator.next())
+                        }
+
+                        return result
+                    }
+                }
             }
     }
 }
