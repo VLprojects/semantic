@@ -18,37 +18,37 @@ package pro.vlprojects.semantic.collection
  * for ((element, count) in cart.entries) { ... }
  * ```
  */
-public class Multiset<A> private constructor(private val cardinalityMap: Map<A, Int>) : AbstractCollection<A>() {
+public class Multiset<A> private constructor(private val cardinality: Map<A, Int>) : AbstractCollection<A>() {
 
     /** All occurrences, `Int.MAX_VALUE` at most, as Guava `Multiset.size` saturates. */
-    override val size: Int = cardinalityMap.values
+    override val size: Int = cardinality.values
         .sumOf(Int::toLong)
         .coerceAtMost(Int.MAX_VALUE.toLong())
         .toInt()
 
     /** Each element once. */
-    public val elements: Set<A> = cardinalityMap.keys
+    public val elements: Set<A> = cardinality.keys
 
     /** Each element once with its count, as `Map.entries`. */
-    public val entries: Set<Entry<A>> = cardinalityMap
+    public val entries: Set<Entry<A>> = cardinality
         .map { (element, count) -> Entry(element, count) }
         .toSet()
 
     /** `O(1)`; zero for an element that does not occur. */
-    public fun count(element: A): Int = cardinalityMap[element] ?: 0
+    public fun count(element: A): Int = cardinality[element] ?: 0
 
-    override fun contains(element: A): Boolean = element in cardinalityMap
+    override fun contains(element: A): Boolean = element in cardinality
 
-    override fun iterator(): Iterator<A> = cardinalityMap
+    override fun iterator(): Iterator<A> = cardinality
         .asSequence()
         .flatMap { (element, count) -> generateSequence { element }.take(count) }
         .iterator()
 
-    override fun equals(other: Any?): Boolean = other is Multiset<*> && cardinalityMap == other.cardinalityMap
+    override fun equals(other: Any?): Boolean = other is Multiset<*> && cardinality == other.cardinality
 
-    override fun hashCode(): Int = cardinalityMap.hashCode()
+    override fun hashCode(): Int = cardinality.hashCode()
 
-    override fun toString(): String = "Multiset$cardinalityMap"
+    override fun toString(): String = "Multiset$cardinality"
 
     public class Entry<A>(public val element: A, public val count: Int) {
 
