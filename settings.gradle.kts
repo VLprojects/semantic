@@ -63,6 +63,7 @@ module("semantic-ddd-spring-boot-starter-jpa", "design/ddd/spring-boot/starter/j
 module("semantic-ddd-spring-boot-starter-mongodb", "design/ddd/spring-boot/starter/mongodb")
 module("semantic-dbc", "design/dbc/core")
 module("semantic-design-add-structure", "design/add/structure/core")
+module("semantic-design-add-law", "design/add/law/core")
 module("semantic-design-add-predicate", "design/add/predicate/core")
 module("semantic-pattern", "design/pattern/core")
 module("semantic-pattern-spring", "design/pattern/spring/core")
