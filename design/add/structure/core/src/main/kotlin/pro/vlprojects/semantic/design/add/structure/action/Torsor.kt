@@ -1,7 +1,7 @@
 package pro.vlprojects.semantic.design.add.structure.action
 
 import pro.vlprojects.semantic.design.add.structure.group.Group
-import pro.vlprojects.semantic.design.add.structure.operation.Action
+import pro.vlprojects.semantic.design.add.structure.operation.ExternalOperation
 
 /**
  * Torsor is an algebraic structure `(G, X, •, −)` such that `(G, ·, e)` is a [Group], `• : G × X → X`
@@ -26,7 +26,7 @@ import pro.vlprojects.semantic.design.add.structure.operation.Action
  * ```kotlin
  * val time = Torsor.of<Duration, Instant>(
  *     group = AbelianGroup.of(operation = Duration::plus, neutral = Duration.ZERO, inverse = UnaryOperation(Duration::negated)),
- *     action = Action { duration, instant -> instant.plus(duration) },
+ *     action = ExternalOperation { duration, instant -> instant.plus(duration) },
  *     difference = { later, earlier -> Duration.between(earlier, later) },
  * )
  *
@@ -38,7 +38,7 @@ public interface Torsor<G, X> {
 
     public val group: Group<G>
 
-    public val action: Action<G, X>
+    public val action: ExternalOperation<G, X>
 
     /** The one element of the [group] that moves [right] to [left]: `difference(left, right) • right = left`. */
     public fun difference(left: X, right: X): G
@@ -49,11 +49,11 @@ public interface Torsor<G, X> {
          * Its [action] by the neutral element takes no operation, as `e • x = x`, and the [difference] of
          * a point with itself takes none, as `difference(x, x) = e`, at the cost of one `equals` per call.
          */
-        public fun <G, X> of(group: Group<G>, action: Action<G, X>, difference: (X, X) -> G): Torsor<G, X> =
+        public fun <G, X> of(group: Group<G>, action: ExternalOperation<G, X>, difference: (X, X) -> G): Torsor<G, X> =
             object : Torsor<G, X> {
                 override val group = group
 
-                override val action = Action<G, X> { element, point ->
+                override val action = ExternalOperation<G, X> { element, point ->
                     when (element) {
                         group.neutral -> point
                         else -> action(element, point)

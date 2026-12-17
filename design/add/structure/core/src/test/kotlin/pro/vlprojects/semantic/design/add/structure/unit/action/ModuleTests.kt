@@ -2,14 +2,14 @@ package pro.vlprojects.semantic.design.add.structure.unit.action
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
-import pro.vlprojects.semantic.design.add.structure.action.LeftModule
+import pro.vlprojects.semantic.design.add.structure.action.Module
 import pro.vlprojects.semantic.design.add.structure.group.AbelianGroup
 import pro.vlprojects.semantic.design.add.structure.group.Monoid
-import pro.vlprojects.semantic.design.add.structure.operation.Action
+import pro.vlprojects.semantic.design.add.structure.operation.ExternalOperation
 import pro.vlprojects.semantic.design.add.structure.operation.UnaryOperation
 import pro.vlprojects.semantic.design.add.structure.ring.Ring
 
-class LeftModuleTests {
+class ModuleTests {
 
     @Test
     fun `a scalar distributes over a sum of vectors`() {
@@ -43,10 +43,10 @@ class LeftModuleTests {
     @Test
     fun `the scalars zero and one take no operation`() {
         var operations = 0
-        val counting = LeftModule.of(
+        val counting = Module.of(
             scalars = integers,
             addition = vectors,
-            scalarMultiplication = Action { scalar: Long, vector: List<Long> ->
+            scalarMultiplication = ExternalOperation { scalar: Long, vector: List<Long> ->
                 operations++
                 vector.map { coordinate -> scalar * coordinate }
             },
@@ -74,10 +74,10 @@ class LeftModuleTests {
         inverse = UnaryOperation { vector -> vector.map(Long::unaryMinus) },
     )
 
-    private val plane = LeftModule.of(
+    private val plane = Module.of(
         scalars = integers,
         addition = vectors,
-        scalarMultiplication = Action { scalar: Long, vector: List<Long> ->
+        scalarMultiplication = ExternalOperation { scalar: Long, vector: List<Long> ->
             vector.map { coordinate ->
                 scalar *
                     coordinate

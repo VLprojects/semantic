@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import pro.vlprojects.semantic.design.add.structure.action.Torsor
 import pro.vlprojects.semantic.design.add.structure.group.AbelianGroup
-import pro.vlprojects.semantic.design.add.structure.operation.Action
+import pro.vlprojects.semantic.design.add.structure.operation.ExternalOperation
 import pro.vlprojects.semantic.design.add.structure.operation.UnaryOperation
 import java.time.Duration
 import java.time.Instant
@@ -42,7 +42,7 @@ class TorsorTests {
         var operations = 0
         val counting = Torsor.of(
             group = durations,
-            action = Action { duration: Duration, instant: Instant ->
+            action = ExternalOperation { duration: Duration, instant: Instant ->
                 operations++
                 instant.plus(duration)
             },
@@ -71,7 +71,7 @@ class TorsorTests {
 
     private val time = Torsor.of(
         group = durations,
-        action = Action { duration: Duration, instant: Instant -> instant.plus(duration) },
+        action = ExternalOperation { duration: Duration, instant: Instant -> instant.plus(duration) },
         difference = { later: Instant, earlier: Instant -> Duration.between(earlier, later) },
     )
 }

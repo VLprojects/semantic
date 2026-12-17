@@ -1,17 +1,17 @@
 package pro.vlprojects.semantic.design.add.structure.ring
 
 import pro.vlprojects.semantic.design.add.structure.group.AbelianGroup
-import pro.vlprojects.semantic.design.add.structure.group.CommutativeMonoid
 import pro.vlprojects.semantic.design.add.structure.group.withZeroElement
-import pro.vlprojects.semantic.design.add.structure.operation.UnaryOperation
 
 /**
  * Field is an algebraic structure `(F, +, ·, 0, 1, −, ⁻¹)` such that `(F, +, ·, 0, 1, −)` is a
- * [CommutativeRing], `0 ≠ 1` and `(F ∖ {0}, ·, 1, ⁻¹)` is an abelian group.
+ * [CommutativeRing], `0 ≠ 1` and `(F ∖ {0}, ·, 1, ⁻¹)` is an [AbelianGroup]: [multiplication] is a group
+ * on every element but zero.
  *
  * Laws, for all `a, b, c ∈ F`:
  * - the laws of a [CommutativeRing];
- * - reciprocal: `a · a⁻¹ = 1` for every `a ≠ 0`; [reciprocal] of `0` is not defined;
+ * - multiplicative inverse: `a · a⁻¹ = 1` for every `a ≠ 0`; `multiplication.inverse` of `0` is not
+ *   defined;
  * - `0 ≠ 1`.
  *
  * Consequences:
@@ -33,16 +33,19 @@ import pro.vlprojects.semantic.design.add.structure.operation.UnaryOperation
  *         neutral = BigInteger.ZERO,
  *         inverse = UnaryOperation { operand -> operand.negate().mod(prime) },
  *     ),
- *     multiplication = CommutativeMonoid.of(operation = { left, right -> (left * right).mod(prime) }, neutral = BigInteger.ONE),
- *     reciprocal = UnaryOperation { operand -> operand.modInverse(prime) },
+ *     multiplication = AbelianGroup.of(
+ *         operation = { left, right -> (left * right).mod(prime) },
+ *         neutral = BigInteger.ONE,
+ *         inverse = UnaryOperation { operand -> operand.modInverse(prime) },
+ *     ),
  * )
  *
- * residues.multiplication.over(a, residues.reciprocal.over(b)) // a / b modulo the prime
+ * residues.multiplication.over(a, residues.multiplication.inverse.over(b)) // a / b modulo the prime
  * ```
  */
 public interface Field<A> : CommutativeRing<A> {
 
-    public val reciprocal: UnaryOperation<A>
+    override val multiplication: AbelianGroup<A>
 
     public companion object Factory {
 
@@ -57,14 +60,11 @@ public interface Field<A> : CommutativeRing<A> {
          */
         public fun <A> of(
             addition: AbelianGroup<A>,
-            multiplication: CommutativeMonoid<A>,
-            reciprocal: UnaryOperation<A>,
+            multiplication: AbelianGroup<A>,
         ): Field<A> = object : Field<A> {
             override val addition = addition
 
             override val multiplication = multiplication.withZeroElement(addition.neutral)
-
-            override val reciprocal = reciprocal
         }
     }
 }
