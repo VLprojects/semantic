@@ -36,7 +36,13 @@ public interface Ring<A> : Semiring<A> {
 
     public companion object Factory {
 
-        /** The [multiplication] it holds stops a product at the first zero, as in [Semiring.of]. */
+        /**
+         * Its [multiplication] makes use of the zero element, as `0 · a = a · 0 = 0`:
+         * - `over(operands)` takes at most `n − 1` operations and none past the first zero, at the cost of
+         *   one `equals` per operand;
+         * - `repeat(times).over(0)` takes no operation instead of `O(log times)`, at the cost of one
+         *   `equals`.
+         */
         public fun <A> of(addition: AbelianGroup<A>, multiplication: Monoid<A>): Ring<A> = object : Ring<A> {
             override val addition = addition
 

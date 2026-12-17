@@ -1,6 +1,7 @@
 package pro.vlprojects.semantic.design.add.structure.lattice
 
 import pro.vlprojects.semantic.design.add.structure.group.BoundedSemilattice
+import pro.vlprojects.semantic.design.add.structure.group.Semilattice
 import pro.vlprojects.semantic.design.add.structure.group.withZeroElement
 
 /**
@@ -38,8 +39,11 @@ public interface BoundedLattice<A> : Lattice<A> {
     public companion object Factory {
 
         /**
-         * The [join] it holds stops at the first top and the [meet] at the first bottom: no operation is
-         * made past a bound, at the cost of one `equals` per operand.
+         * Its [join] and [meet] make use of the bounds, as `1 ∨ a = 1` and `0 ∧ a = 0`:
+         * - `join.over(operands)` takes at most `n − 1` operations and none past the first top, at the
+         *   cost of one `equals` per operand;
+         * - `meet.over(operands)` takes the same and none past the first bottom;
+         * - `repeat(times)` of either takes no operation, as in a [Semilattice].
          */
         public fun <A> of(join: BoundedSemilattice<A>, meet: BoundedSemilattice<A>): BoundedLattice<A> =
             object : BoundedLattice<A> {

@@ -43,9 +43,11 @@ public interface Semiring<A> {
     public companion object Factory {
 
         /**
-         * The [multiplication] it holds stops a product at the first zero, as `0 · a = a · 0 = 0`: no
-         * operation is made past it, at the cost of one `equals` per operand, and a power of zero is zero
-         * with no operation.
+         * Its [multiplication] makes use of the zero element, as `0 · a = a · 0 = 0`:
+         * - `over(operands)` takes at most `n − 1` operations and none past the first zero, at the cost of
+         *   one `equals` per operand;
+         * - `repeat(times).over(0)` takes no operation instead of `O(log times)`, at the cost of one
+         *   `equals`.
          */
         public fun <A> of(addition: CommutativeMonoid<A>, multiplication: Monoid<A>): Semiring<A> =
             object : Semiring<A> {
