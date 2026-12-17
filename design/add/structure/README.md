@@ -186,7 +186,7 @@ roles.over(team, project, team)
 
 A group `(S, ·, e, ⁻¹)` is a monoid where each element has an inverse:
 `a · a⁻¹ = a⁻¹ · a = e`. `Group.inverse` is a `UnaryOperation`, so it passes
-wherever a function is expected. Any change is undone, `x · a · a⁻¹ = x`, and
+wherever a function is expected. Every change is reversible, `x · a · a⁻¹ = x`, and
 the inverse of a composition reverses the order, `(a · b)⁻¹ = b⁻¹ · a⁻¹`, as
 in an undo stack:
 
@@ -200,7 +200,7 @@ val reorders = Group.of<List<Int>>(
 reorders.inverse.over(listOf(1, 2, 0))
 // [2, 0, 1]
 reorders.over(swap, rotate, reorders.inverse.over(rotate))
-// swap: the rotation is undone
+// swap: the rotation is reversed
 ```
 
 A group need not be commutative: reorders of columns, rotations of a cube.

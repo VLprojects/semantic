@@ -22,7 +22,7 @@ class GroupTests {
     }
 
     @Test
-    fun `a change is undone by its inverse`() {
+    fun `a change is reversed by its inverse`() {
         assertEquals(swap, reorders.over(swap, rotate, reorders.inverse.over(rotate)))
     }
 

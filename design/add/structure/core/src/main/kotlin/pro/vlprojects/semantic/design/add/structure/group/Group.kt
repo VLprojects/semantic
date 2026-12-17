@@ -13,8 +13,8 @@ import pro.vlprojects.semantic.design.add.structure.operation.UnaryOperation
  * - inverse element: `a · a⁻¹ = a⁻¹ · a = e`.
  *
  * Consequences:
- * - any change is undone: `x · a · a⁻¹ = x`;
- * - the inverse of a composition reverses the order: `(a · b)⁻¹ = b⁻¹ · a⁻¹`, so changes are undone
+ * - every change is reversible: `x · a · a⁻¹ = x`;
+ * - the inverse of a composition reverses the order: `(a · b)⁻¹ = b⁻¹ · a⁻¹`, so changes are reversed
  *   from the last one, as in an undo stack;
  * - the inverse is unique and `(a⁻¹)⁻¹ = a`;
  * - cancellation: `a · x = a · y` gives `x = y`, so `a · x = b` has the one solution `x = a⁻¹ · b`.
