@@ -1,0 +1,79 @@
+public abstract class pro/vlprojects/semantic/design/add/law/CompositeLaw : pro/vlprojects/semantic/design/add/law/Law {
+	public fun <init> (Ljava/util/List;)V
+	public final fun getLaws ()Ljava/util/List;
+	public fun verify (Ljava/util/List;)V
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/law/Law {
+	public abstract fun getName ()Ljava/lang/String;
+	public abstract fun verify (Ljava/util/List;)V
+}
+
+public final class pro/vlprojects/semantic/design/add/law/group/LeftNeutralLaw : pro/vlprojects/semantic/design/add/law/Law {
+	public fun <init> (Lpro/vlprojects/semantic/design/add/structure/group/Monoid;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Lpro/vlprojects/semantic/design/add/structure/group/Monoid;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getName ()Ljava/lang/String;
+	public fun verify (Ljava/util/List;)V
+}
+
+public final class pro/vlprojects/semantic/design/add/law/group/MonoidLaw : pro/vlprojects/semantic/design/add/law/CompositeLaw {
+	public fun <init> (Lpro/vlprojects/semantic/design/add/structure/group/Monoid;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Lpro/vlprojects/semantic/design/add/structure/group/Monoid;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getName ()Ljava/lang/String;
+}
+
+public final class pro/vlprojects/semantic/design/add/law/group/NeutralFoldLaw : pro/vlprojects/semantic/design/add/law/Law {
+	public fun <init> (Lpro/vlprojects/semantic/design/add/structure/group/Monoid;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Lpro/vlprojects/semantic/design/add/structure/group/Monoid;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getName ()Ljava/lang/String;
+	public fun verify (Ljava/util/List;)V
+}
+
+public final class pro/vlprojects/semantic/design/add/law/group/RightNeutralLaw : pro/vlprojects/semantic/design/add/law/Law {
+	public fun <init> (Lpro/vlprojects/semantic/design/add/structure/group/Monoid;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Lpro/vlprojects/semantic/design/add/structure/group/Monoid;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getName ()Ljava/lang/String;
+	public fun verify (Ljava/util/List;)V
+}
+
+public final class pro/vlprojects/semantic/design/add/law/group/SemigroupLaw : pro/vlprojects/semantic/design/add/law/CompositeLaw {
+	public fun <init> (Lpro/vlprojects/semantic/design/add/structure/group/Semigroup;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Lpro/vlprojects/semantic/design/add/structure/group/Semigroup;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getName ()Ljava/lang/String;
+}
+
+public final class pro/vlprojects/semantic/design/add/law/operation/AssociativityLaw : pro/vlprojects/semantic/design/add/law/Law {
+	public fun <init> (Lpro/vlprojects/semantic/design/add/structure/operation/BinaryOperation;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Lpro/vlprojects/semantic/design/add/structure/operation/BinaryOperation;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getName ()Ljava/lang/String;
+	public fun verify (Ljava/util/List;)V
+}
+
+public final class pro/vlprojects/semantic/design/add/law/operation/CommutativityLaw : pro/vlprojects/semantic/design/add/law/Law {
+	public fun <init> (Lpro/vlprojects/semantic/design/add/structure/operation/BinaryOperation;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Lpro/vlprojects/semantic/design/add/structure/operation/BinaryOperation;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getName ()Ljava/lang/String;
+	public fun verify (Ljava/util/List;)V
+}
+
+public final class pro/vlprojects/semantic/design/add/law/operation/FoldLaw : pro/vlprojects/semantic/design/add/law/Law {
+	public fun <init> (Lpro/vlprojects/semantic/design/add/structure/operation/BinaryOperation;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Lpro/vlprojects/semantic/design/add/structure/operation/BinaryOperation;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getName ()Ljava/lang/String;
+	public fun verify (Ljava/util/List;)V
+}
+
+public final class pro/vlprojects/semantic/design/add/law/operation/IdempotencyLaw : pro/vlprojects/semantic/design/add/law/Law {
+	public fun <init> (Lpro/vlprojects/semantic/design/add/structure/operation/BinaryOperation;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Lpro/vlprojects/semantic/design/add/structure/operation/BinaryOperation;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getName ()Ljava/lang/String;
+	public fun verify (Ljava/util/List;)V
+}
+
+public final class pro/vlprojects/semantic/design/add/law/operation/RepetitionLaw : pro/vlprojects/semantic/design/add/law/Law {
+	public fun <init> (Lpro/vlprojects/semantic/design/add/structure/operation/BinaryOperation;Lkotlin/jvm/functions/Function2;)V
+	public synthetic fun <init> (Lpro/vlprojects/semantic/design/add/structure/operation/BinaryOperation;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getName ()Ljava/lang/String;
+	public fun verify (Ljava/util/List;)V
+}
+
