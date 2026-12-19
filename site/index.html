@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>semantic</title>
+<style>
+:root{--sans:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text',system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:#f5f5f7;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{padding:120px 0 72px}
+.eyebrow{font:600 13px/1 var(--mono);color:#86868b;letter-spacing:-.01em}
+h1{margin:20px 0 0;font:700 clamp(56px,9vw,96px)/1.02 var(--sans);letter-spacing:-.035em}
+.lead{max-width:640px;margin:28px 0 0;font:500 21px/1.45 var(--sans);color:#a1a1a6}
+.lead b{color:#f5f5f7;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding:0 0 120px}
+.tile{position:relative;display:flex;flex-direction:column;min-height:300px;padding:32px;border-radius:28px;background:#111113;color:inherit;text-decoration:none;overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.tile:hover{transform:scale(1.015)}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 100% 100%,rgba(191,140,255,.28),rgba(191,140,255,0) 70%),radial-gradient(60% 50% at 0% 110%,rgba(102,212,207,.18),rgba(102,212,207,0) 70%);pointer-events:none}
+.tile .path{position:relative;font:500 13px/1 var(--mono);color:#86868b}
+.tile h2{position:relative;margin:auto 0 0;font:700 40px/1.05 var(--sans);letter-spacing:-.03em}
+.tile p{position:relative;margin:12px 0 0;font:500 16px/1.45 var(--sans);color:#a1a1a6}
+.tile .go{position:relative;margin-top:20px;font:600 15px/1 var(--sans);color:#409cff}
+.tile.soon{pointer-events:none}
+.tile.soon::before{background:radial-gradient(70% 60% at 100% 100%,rgba(255,255,255,.06),rgba(255,255,255,0) 70%)}
+.tile.soon h2{color:#6e6e73}
+.tile.soon .go{color:#6e6e73}
+footer{padding:0 0 64px;font:500 13px/1.5 var(--sans);color:#6e6e73}
+footer a{color:#a1a1a6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Kotlin · VLprojects</div>
+    <h1>semantic</h1>
+    <p class="lead"><b>Строительные блоки для сервисов на&nbsp;Kotlin</b>: от&nbsp;стандартной библиотеки до&nbsp;архитектуры сервиса. Не&nbsp;фреймворк, а&nbsp;набор маленьких независимых модулей.</p>
+  </header>
+  <main class="grid">
+    <a class="tile" href="design/add/structure/operation/">
+      <span class="path">design/add/structure</span>
+      <h2>Операции</h2>
+      <p>Унарная и&nbsp;бинарная операция, действие, законы и&nbsp;цена repeat.</p>
+      <span class="go">Читать главу ›</span>
+    </a>
+    <div class="tile soon"><span class="path">design/add/structure</span><h2>Группы</h2><p>Моноиды, группы и&nbsp;обратный элемент.</p><span class="go">Скоро</span></div>
+    <div class="tile soon"><span class="path">design/add/structure</span><h2>Решётки</h2><p>Полурешётки, решётки и&nbsp;порядок.</p><span class="go">Скоро</span></div>
+    <div class="tile soon"><span class="path">design/add/structure</span><h2>Кольца</h2><p>Полукольца, кольца и&nbsp;две операции сразу.</p><span class="go">Скоро</span></div>
+    <div class="tile soon"><span class="path">design/add/structure</span><h2>Действия</h2><p>Торсоры и&nbsp;модули: элементы одного множества действуют на&nbsp;другое.</p><span class="go">Скоро</span></div>
+  </main>
+  <footer>Исходный код&nbsp;— <a href="https://github.com/VLprojects/semantic">github.com/VLprojects/semantic</a></footer>
+</div>
+</body>
+</html>
