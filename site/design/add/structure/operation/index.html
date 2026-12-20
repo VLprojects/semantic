@@ -1664,6 +1664,9 @@ html.anim .cst-slot{position:static;opacity:1;transform:none;margin-top:24px}
 html.anim .cst-step{min-height:0;opacity:1;margin-top:48px}
 }
 
+.ft,.lawgrid .tile.law,.lt,.vennfig,.pc,.foldcall,.ex.on,.tile{position:relative;isolation:isolate}
+.ft::after,.lawgrid .tile.law::after,.lt::after,.vennfig::after,.pc::after,.foldcall::after,.ex.on::after,.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.2' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E");background-size:256px;opacity:.07;mix-blend-mode:normal}
+.lt.s3:not(.vivid-gc)::after,.lt.s6.idemt::after,.tile.paper::after,.ft-b::after{opacity:.05}
 .dx-in:has(+.dsc-cmp){padding-bottom:56px}
 .dx-in:has(+.dsc-cmp) .dx-row:first-child{padding-left:36px}
 .dx-in:has(+.dsc-cmp) .dx-row+.dx-row{margin-top:64px}
