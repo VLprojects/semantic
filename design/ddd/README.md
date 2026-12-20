@@ -102,7 +102,7 @@ are published by `save()` only: an aggregate changed and not saved publishes
 nothing.
 
 `AbstractSpringDataEntity` is the base of an entity: it extends
-`AbstractEntity` of the core, with its identifier, version and invariants, and
+`AbstractEntity` of the core, with its identifier and version, and
 is a `Persistable` whose `getId()` is the identifier.
 
 Each module has a hierarchy of its own, the root extending the entity of the

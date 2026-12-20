@@ -1,8 +1,6 @@
 package pro.vlprojects.semantic.ddd.tactical.entity
 
-import pro.vlprojects.semantic.ddd.dsl.check
 import pro.vlprojects.semantic.ddd.tactical.id.Identifier
-import pro.vlprojects.semantic.ddd.tactical.rule.BusinessRule
 import pro.vlprojects.semantic.format.abbreviation.abbreviated
 
 public abstract class AbstractEntity<E : Entity<E, I>, I : Identifier> : Entity<E, I> {
@@ -14,16 +12,8 @@ public abstract class AbstractEntity<E : Entity<E, I>, I : Identifier> : Entity<
     override var version: Long = 0
         protected set
 
-    protected open val invariants: List<BusinessRule<E>>
-        get() = emptyList()
-
     protected fun assignVersion(version: Long) {
         this.version = version
-    }
-
-    protected fun E.change(mutation: E.() -> Unit): E = apply {
-        mutation()
-        invariants.check(this)
     }
 
     override fun equals(other: Any?): Boolean = when {
