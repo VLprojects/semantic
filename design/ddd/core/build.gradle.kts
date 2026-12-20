@@ -6,5 +6,5 @@ dependencies {
     implementation(project(":semantic-collection"))
     implementation(project(":semantic-format"))
 
-    testImplementation(project(":semantic-type"))
+    testImplementation(project(":semantic-type-simple"))
 }

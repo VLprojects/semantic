@@ -3,7 +3,7 @@ plugins {
 }
 
 dependencies {
-    implementation(project(":semantic-type-spring-data-jpa"))
+    implementation(project(":semantic-type-simple-spring-data-jpa"))
     implementation(libs.ksp.symbol.processing.api)
     implementation(libs.kotlinpoet)
     implementation(libs.kotlinpoet.ksp)

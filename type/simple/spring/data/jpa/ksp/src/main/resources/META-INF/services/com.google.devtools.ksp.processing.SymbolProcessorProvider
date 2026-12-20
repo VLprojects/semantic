@@ -1,1 +1,1 @@
-pro.vlprojects.semantic.type.spring.data.jpa.ksp.TypedAttributeConverterProcessorProvider
+pro.vlprojects.semantic.type.simple.spring.data.jpa.ksp.TypedAttributeConverterProcessorProvider

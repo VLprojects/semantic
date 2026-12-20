@@ -3,7 +3,7 @@ plugins {
 }
 
 dependencies {
-    api(project(":semantic-type-spring-boot"))
-    api(project(":semantic-type-spring-data-jdbc"))
+    api(project(":semantic-type-simple-spring-boot"))
+    api(project(":semantic-type-simple-spring-data-jdbc"))
     api(libs.spring.boot.starter.data.jdbc)
 }

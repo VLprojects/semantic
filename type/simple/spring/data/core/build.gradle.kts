@@ -3,6 +3,6 @@ plugins {
 }
 
 dependencies {
-    api(project(":semantic-type-spring"))
+    api(project(":semantic-type-simple-spring"))
     api(libs.spring.data.commons)
 }
