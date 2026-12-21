@@ -4,9 +4,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.assertThrows
-import pro.vlprojects.semantic.ddd.dsl.rule
-import pro.vlprojects.semantic.ddd.tactical.exception.BusinessRuleException
 import pro.vlprojects.semantic.ddd.tactical.specification.Specification
 import pro.vlprojects.semantic.ddd.tactical.specification.composite.AllOf
 import pro.vlprojects.semantic.ddd.tactical.specification.composite.Always
@@ -59,13 +56,6 @@ class SpecificationTests {
 
         assertTrue(nonEmpty.isSatisfiedBy(listOf(1)))
         assertFalse(nonEmpty.isSatisfiedBy(emptyList()))
-    }
-
-    @Test
-    fun `a specification makes a business rule`() {
-        val failure = assertThrows<BusinessRuleException> { rule(Positive) { "$this is not positive" }.check(-1) }
-
-        assertEquals("-1 is not positive", failure.message)
     }
 
     @Test

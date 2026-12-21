@@ -1,9 +1,3 @@
-public final class pro/vlprojects/semantic/ddd/dsl/BusinessRulesKt {
-	public static final fun check (Ljava/lang/Iterable;Ljava/lang/Object;)V
-	public static final fun checkRule (ZLkotlin/jvm/functions/Function0;)V
-	public static final fun rule (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lpro/vlprojects/semantic/ddd/tactical/rule/BusinessRule;
-}
-
 public final class pro/vlprojects/semantic/ddd/support/ClassExtensionsKt {
 	public static final fun toTypeName (Lkotlin/reflect/KClass;)Ljava/lang/String;
 }
@@ -94,10 +88,6 @@ public class pro/vlprojects/semantic/ddd/tactical/exception/AggregateNotFoundExc
 	public synthetic fun <init> (Lkotlin/reflect/KClass;Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 }
 
-public class pro/vlprojects/semantic/ddd/tactical/exception/BusinessRuleException : java/lang/RuntimeException {
-	public fun <init> (Ljava/lang/String;)V
-}
-
 public class pro/vlprojects/semantic/ddd/tactical/exception/ConflictException : java/lang/RuntimeException {
 	public fun <init> (Lkotlin/reflect/KClass;Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;Ljava/lang/String;)V
 	public synthetic fun <init> (Lkotlin/reflect/KClass;Lpro/vlprojects/semantic/ddd/tactical/id/Identifier;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -117,10 +107,6 @@ public abstract interface class pro/vlprojects/semantic/ddd/tactical/id/Identifi
 }
 
 public abstract interface class pro/vlprojects/semantic/ddd/tactical/id/Identifier {
-}
-
-public final class pro/vlprojects/semantic/ddd/tactical/rule/BusinessRule {
-	public final fun check (Ljava/lang/Object;)V
 }
 
 public abstract interface class pro/vlprojects/semantic/ddd/tactical/specification/Specification : kotlin/jvm/functions/Function1 {

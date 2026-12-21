@@ -285,7 +285,7 @@ TREE = [
 			("failure", "failure types"), ("result", "success or failure"),
 			("raise", "raise, recover"), ("accumulate", "many failures"),
 		]))],
-		[(1, ("blue", "correctness/rule/core", "semantic-rule", "named business checks", [
+		[(1, ("blue", "correctness/rule/core", "semantic-correctness-rule", "named business checks", [
 			("dsl", "rule, checkRule"), ("composite", "all, any, not"),
 		])), (1, ("blue", "correctness/validation/core", "semantic-validation", "every rule of a value checked at once", [
 			("validator", "validators of a type"), ("path", "where a value failed"),
@@ -305,7 +305,7 @@ TREE = [
 		("ddd", "domain-driven design with Spring Data and Spring Boot adapters", [
 			[(1, ("blue", "design/ddd/core", "semantic-ddd", "building blocks of a model; no framework", [
 				("tactical", "building blocks", ["base", "specification", "specification.composite"]),
-				("dsl", "business rule DSL"), ("architecture", "domain errors", ["error"]),
+				("architecture", "domain errors", ["error"]),
 				("support", "collection helpers"),
 			]))],
 			[(1, ("green", "design/ddd/spring-boot/autoconfigure", "semantic-ddd-spring-boot", "auto-configuration of the modules on the classpath", [
