@@ -1,0 +1,91 @@
+public abstract interface class pro/vlprojects/semantic/design/add/predicate/binary/Predicate : kotlin/jvm/functions/Function2 {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate$Factory;
+	public abstract fun evaluate (Ljava/lang/Object;Ljava/lang/Object;)Z
+	public fun invoke (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Boolean;
+	public synthetic fun invoke (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class pro/vlprojects/semantic/design/add/predicate/binary/Predicate$Factory : pro/vlprojects/semantic/design/add/predicate/binary/PredicateFactory {
+}
+
+public final class pro/vlprojects/semantic/design/add/predicate/binary/PredicateExtensionsKt {
+	public static final fun and (Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;
+	public static final fun iff (Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;
+	public static final fun implies (Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;
+	public static final fun isAlways (Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;)Z
+	public static final fun isNever (Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;)Z
+	public static final fun not (Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;
+	public static final fun or (Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;
+	public static final fun provideDelegate (Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;Ljava/lang/Object;Lkotlin/reflect/KProperty;)Lkotlin/properties/ReadOnlyProperty;
+	public static final fun xor (Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;
+}
+
+public abstract class pro/vlprojects/semantic/design/add/predicate/binary/PredicateFactory {
+	public fun <init> ()V
+	public final fun allOf (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;
+	public final fun allOf ([Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;
+	public final fun always ()Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;
+	public final fun anyOf (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;
+	public final fun anyOf ([Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;
+	public final fun named (Ljava/lang/String;Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;
+	public final fun never ()Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;
+	public final fun noneOf (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;
+	public final fun noneOf ([Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;
+}
+
+public final class pro/vlprojects/semantic/design/add/predicate/binary/SimplificationExtensionsKt {
+	public static final fun simplify (Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/binary/Predicate;
+}
+
+public final class pro/vlprojects/semantic/design/add/predicate/unary/CollectionExtensionsKt {
+	public static final fun split (Ljava/lang/Iterable;Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;)Lkotlin/Pair;
+	public static final fun split (Lkotlin/sequences/Sequence;Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;)Lkotlin/Pair;
+}
+
+public abstract interface class pro/vlprojects/semantic/design/add/predicate/unary/Predicate : kotlin/jvm/functions/Function1 {
+	public static final field Factory Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate$Factory;
+	public abstract fun evaluate (Ljava/lang/Object;)Z
+	public fun invoke (Ljava/lang/Object;)Ljava/lang/Boolean;
+	public synthetic fun invoke (Ljava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class pro/vlprojects/semantic/design/add/predicate/unary/Predicate$Factory : pro/vlprojects/semantic/design/add/predicate/unary/PredicateFactory {
+}
+
+public final class pro/vlprojects/semantic/design/add/predicate/unary/PredicateExtensionsKt {
+	public static final fun and (Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public static final fun iff (Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public static final fun implies (Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public static final fun isAlways (Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;)Z
+	public static final fun isNever (Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;)Z
+	public static final fun not (Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public static final fun on (Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;Lkotlin/jvm/functions/Function1;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public static final fun or (Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public static final fun provideDelegate (Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;Ljava/lang/Object;Lkotlin/reflect/KProperty;)Lkotlin/properties/ReadOnlyProperty;
+	public static final fun xor (Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+}
+
+public abstract class pro/vlprojects/semantic/design/add/predicate/unary/PredicateFactory {
+	public fun <init> ()V
+	public final fun allOf (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public final fun allOf ([Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public final fun always ()Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public final fun anyOf (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public final fun anyOf ([Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public final fun equalTo (Ljava/lang/Object;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public final fun instanceOf (Lkotlin/reflect/KClass;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public final fun named (Ljava/lang/String;Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public final fun never ()Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public final fun noneOf (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public final fun noneOf ([Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public final fun notNullValue ()Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public final fun nullValue ()Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public final fun oneOf (Ljava/lang/Iterable;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public final fun oneOf ([Ljava/lang/Object;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+	public final fun subtypeOf (Lkotlin/reflect/KClass;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+}
+
+public final class pro/vlprojects/semantic/design/add/predicate/unary/SimplificationExtensionsKt {
+	public static final fun simplify (Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;)Lpro/vlprojects/semantic/design/add/predicate/unary/Predicate;
+}
+

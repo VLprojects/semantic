@@ -292,10 +292,13 @@ TREE = [
 		]))],
 	])])],
 	[("design", "approaches to designing a model", [
-		("algebra", "algebraic abstractions: the laws an operation obeys", [
-			[(1, ("blue", "design/algebra/core", "semantic-algebra", "orders and structures with their laws", [
-				("relation", "orders, equivalence"), ("structure", "monoids, groups"),
+		("add", "algebra-driven design: operations described by their laws", [
+			[(1, ("blue", "design/add/structure/core", "semantic-design-add-structure", "algebraic structures with their laws", [
+				("group", "monoids, groups"), ("ring", "rings, fields"), ("lattice", "boolean algebras"),
 			]))],
+			[(1, ("blue", "design/add/law/core", "semantic-design-add-law", "laws of structures checked in tests")),
+				(1, ("blue", "design/add/predicate/core", "semantic-design-add-predicate", "predicates and the connectives that join them"))],
+			[(1, ("blue", "design/add/relation/core", "semantic-design-add-relation", "orders and equivalence with their laws"))],
 		]),
 		("dbc", "design by contract: what a call and a type guarantee", [
 			[(1, ("blue", "design/dbc/core", "semantic-dbc", "contracts checked at run time", [
@@ -326,6 +329,9 @@ TREE = [
 		]),
 	])],
 	[("idiom", "extensions of the Kotlin standard library", [(None, None, [
+		[(1, ("blue", "idiom/collection/core", "semantic-collection", "collections the standard library lacks", [
+			("collection", "multiset"), ("helper", "order-free equality"), ("extension", "to a multiset"),
+		]))],
 		[(1, ("blue", "idiom/format/core", "semantic-format", "values written for a reader: cases and plurals", [
 			("abbreviation", "shortened text"), ("mask", "hidden characters"),
 		]))],

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 472" width="664" height="472" role="img">
+  <rect width="664" height="472" rx="12" fill="#F6F8FA"/>
+  <g transform="translate(12,12)">
+    <rect x="16" y="16" width="608" height="416" rx="12" fill="#FFFFFF"/>
+    <text x="40.0" y="60.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8C959F" text-anchor="start">as written</text>
+    <text x="480.0" y="60.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#8C959F" text-anchor="start">after simplify()</text>
+    <text x="40.0" y="97.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1F2328" text-anchor="start">and</text>
+    <path d="M46,104 L46,119 Q46,123 50,123 L62,123" stroke="#AFB8C1" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="64.0" y="113.0" width="94.0" height="22.0" rx="4" fill="#E3E8ED"/>
+    <text x="72.0" y="129.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1F2328" text-anchor="start">isVerified</text>
+    <path d="M46,104 L46,151 Q46,155 50,155 L62,155" stroke="#DDE2E7" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="68.0" y="161.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#8C959F" text-anchor="start">or</text>
+    <path d="M74,168 L74,183 Q74,187 78,187 L90,187" stroke="#AFB8C1" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="92.0" y="177.0" width="78.4" height="22.0" rx="4" fill="#E3E8ED"/>
+    <text x="100.0" y="193.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1F2328" text-anchor="start">isActive</text>
+    <path d="M74,168 L74,215 Q74,219 78,219 L90,219" stroke="#DDE2E7" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="92.0" y="209.0" width="55.0" height="22.0" rx="4" fill="#F9FAFB"/>
+    <text x="100.0" y="225.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#8C959F" text-anchor="start">never</text>
+    <path d="M46,104 L46,247 Q46,251 50,251 L62,251" stroke="#DDE2E7" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="68.0" y="257.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#8C959F" text-anchor="start">or</text>
+    <path d="M74,264 L74,279 Q74,283 78,283 L90,283" stroke="#AFB8C1" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="92.0" y="273.0" width="78.4" height="22.0" rx="4" fill="#E3E8ED"/>
+    <text x="100.0" y="289.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1F2328" text-anchor="start">hasMoney</text>
+    <path d="M74,264 L74,311 Q74,315 78,315 L90,315" stroke="#DDE2E7" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="96.0" y="321.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#8C959F" text-anchor="start">and</text>
+    <path d="M102,328 L102,343 Q102,347 106,347 L118,347" stroke="#DDE2E7" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="120.0" y="337.0" width="78.4" height="22.0" rx="4" fill="#F9FAFB"/>
+    <text x="128.0" y="353.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#8C959F" text-anchor="start">hasMoney</text>
+    <path d="M102,328 L102,375 Q102,379 106,379 L118,379" stroke="#DDE2E7" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="120.0" y="369.0" width="78.4" height="22.0" rx="4" fill="#F9FAFB"/>
+    <text x="128.0" y="385.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#8C959F" text-anchor="start">isActive</text>
+    <text x="480.0" y="97.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1F2328" text-anchor="start">and</text>
+    <path d="M486,104 L486,119 Q486,123 490,123 L502,123" stroke="#AFB8C1" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="504.0" y="113.0" width="94.0" height="22.0" rx="4" fill="#E3E8ED"/>
+    <text x="512.0" y="129.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1F2328" text-anchor="start">isVerified</text>
+    <path d="M486,104 L486,151 Q486,155 490,155 L502,155" stroke="#AFB8C1" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="504.0" y="145.0" width="78.4" height="22.0" rx="4" fill="#E3E8ED"/>
+    <text x="512.0" y="161.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1F2328" text-anchor="start">isActive</text>
+    <path d="M486,104 L486,183 Q486,187 490,187 L502,187" stroke="#AFB8C1" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="504.0" y="177.0" width="78.4" height="22.0" rx="4" fill="#E3E8ED"/>
+    <text x="512.0" y="193.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1F2328" text-anchor="start">hasMoney</text>
+    <text x="252.0" y="224.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#59636E" text-anchor="start">a or never is a</text>
+    <text x="252.0" y="320.0" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#59636E" text-anchor="start">a or (a and b) is a</text>
+    <path d="M252,91 L450,91" stroke="#AFB8C1" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M449,87 L456,91 L449,95 Z" fill="#AFB8C1"/>
+  </g>
+</svg>

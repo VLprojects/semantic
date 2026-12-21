@@ -27,6 +27,7 @@ fun module(name: String, directory: String) {
     project(":$name").projectDir = file(directory)
 }
 
+module("semantic-collection", "idiom/collection/core")
 module("semantic-helper", "idiom/helper/core")
 module("semantic-format", "idiom/format/core")
 
@@ -62,7 +63,10 @@ module("semantic-ddd-spring-boot", "design/ddd/spring-boot/autoconfigure")
 module("semantic-ddd-spring-boot-starter-jpa", "design/ddd/spring-boot/starter/jpa")
 module("semantic-ddd-spring-boot-starter-mongodb", "design/ddd/spring-boot/starter/mongodb")
 module("semantic-dbc", "design/dbc/core")
-module("semantic-algebra", "design/algebra/core")
+module("semantic-design-add-structure", "design/add/structure/core")
+module("semantic-design-add-law", "design/add/law/core")
+module("semantic-design-add-predicate", "design/add/predicate/core")
+module("semantic-design-add-relation", "design/add/relation/core")
 module("semantic-pattern", "design/pattern/core")
 module("semantic-pattern-spring", "design/pattern/spring/core")
 
