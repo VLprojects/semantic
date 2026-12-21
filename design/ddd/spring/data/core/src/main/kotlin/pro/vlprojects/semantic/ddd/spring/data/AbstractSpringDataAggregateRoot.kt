@@ -9,7 +9,7 @@ import pro.vlprojects.semantic.format.abbreviation.abbreviated
 import org.springframework.data.annotation.Transient as StoreTransient
 
 public abstract class AbstractSpringDataAggregateRoot<A : AggregateRoot<A, I>, I : Identifier> :
-    AbstractSpringDataEntity<A, I>(),
+    AbstractSpringDataEntity<I>(),
     AggregateRoot<A, I> {
 
     @Transient

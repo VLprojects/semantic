@@ -11,7 +11,7 @@ import jakarta.persistence.MappedSuperclass
 
 @MappedSuperclass
 public abstract class AbstractJpaAggregateRoot<A : AggregateRoot<A, I>, I> :
-    AbstractJpaEntity<A, I>(),
+    AbstractJpaEntity<I>(),
     AggregateRoot<A, I>
     where I : Identifier, I : Serializable {
 

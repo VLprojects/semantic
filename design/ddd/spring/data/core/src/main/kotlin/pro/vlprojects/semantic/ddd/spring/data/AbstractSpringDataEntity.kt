@@ -7,8 +7,8 @@ import pro.vlprojects.semantic.ddd.tactical.entity.Entity
 import pro.vlprojects.semantic.ddd.tactical.id.Identifier
 import org.springframework.data.annotation.Transient as StoreTransient
 
-public abstract class AbstractSpringDataEntity<E : Entity<E, I>, I : Identifier> :
-    AbstractEntity<E, I>(),
+public abstract class AbstractSpringDataEntity<I : Identifier> :
+    AbstractEntity<I>(),
     Persistable<I> {
 
     // The modifier keeps JPA from storing the flag, the annotation the other stores.
@@ -28,6 +28,6 @@ public abstract class AbstractSpringDataEntity<E : Entity<E, I>, I : Identifier>
         this === other -> true
         other == null -> false
         ProxyUtils.getUserClass(this) != ProxyUtils.getUserClass(other) -> false
-        else -> identifier == (other as Entity<*, *>).identifier
+        else -> identifier == (other as Entity<*>).identifier
     }
 }

@@ -11,7 +11,7 @@ class ItemId(
 
 open class Item(
     identifier: ItemId,
-) : AbstractSpringDataEntity<Item, ItemId>() {
+) : AbstractSpringDataEntity<ItemId>() {
 
     init {
         this.identifier = identifier
@@ -22,7 +22,7 @@ open class Item(
 
 class Bundle(
     identifier: ItemId,
-) : AbstractSpringDataEntity<Bundle, ItemId>() {
+) : AbstractSpringDataEntity<ItemId>() {
 
     init {
         this.identifier = identifier

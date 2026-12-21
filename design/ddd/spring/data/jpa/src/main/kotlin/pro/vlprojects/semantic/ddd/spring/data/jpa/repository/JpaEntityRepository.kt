@@ -11,7 +11,7 @@ import java.io.Serializable
 import jakarta.persistence.LockModeType
 
 @NoRepositoryBean
-public interface JpaEntityRepository<E : Entity<E, I>, I> :
+public interface JpaEntityRepository<E : Entity<I>, I> :
     JpaRepository<E, I>,
     EntityRepository<E, I>
     where I : Identifier, I : Serializable {

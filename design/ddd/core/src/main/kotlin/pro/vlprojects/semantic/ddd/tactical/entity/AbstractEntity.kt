@@ -3,7 +3,7 @@ package pro.vlprojects.semantic.ddd.tactical.entity
 import pro.vlprojects.semantic.ddd.tactical.id.Identifier
 import pro.vlprojects.semantic.format.abbreviation.abbreviated
 
-public abstract class AbstractEntity<E : Entity<E, I>, I : Identifier> : Entity<E, I> {
+public abstract class AbstractEntity<I : Identifier> : Entity<I> {
 
     // Open, so that the base of a store maps them and a lazy proxy answers with its own key, not an empty field.
     override lateinit var identifier: I
@@ -20,7 +20,7 @@ public abstract class AbstractEntity<E : Entity<E, I>, I : Identifier> : Entity<
         this === other -> true
         other == null -> false
         this::class != other::class -> false
-        else -> identifier == (other as Entity<*, *>).identifier
+        else -> identifier == (other as Entity<*>).identifier
     }
 
     override fun hashCode(): Int = identifier.hashCode()
