@@ -1,0 +1,6 @@
+public final class pro/vlprojects/semantic/architecture/style/archunit/LayerDependencyRule {
+	public static final field INSTANCE Lpro/vlprojects/semantic/architecture/style/archunit/LayerDependencyRule;
+	public final fun create ()Lcom/tngtech/archunit/lang/ArchRule;
+	public final fun create (Lpro/vlprojects/semantic/architecture/style/LayerDependencyPolicy;)Lcom/tngtech/archunit/lang/ArchRule;
+}
+
